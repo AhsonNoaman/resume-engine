@@ -63,6 +63,17 @@ def match_option(value, options: list[str]) -> str | None:
         for o in options:
             if norm(o) == "no" or norm(o).startswith("no ") or norm(o).startswith("no,") or norm(o) in ("n", "false"):
                 return o
+    # the same two answers worded as sentences: "I have not", "Never", "Opt out", "I do not agree" / "I have", "Opt in", "I agree"
+    if nv in ("yes", "y", "true", "no", "n", "false"):
+        want_no = nv in ("no", "n", "false")
+        NO_RX = re.compile(r"^(no\b|not\b|never\b|none\b|neither\b|i (do not|don't|have not|haven't|am not|did not|was not|would not|wouldn't)\b|"
+                           r"opt out|decline|disagree|i do not (agree|consent|wish)|unsubscribe|not applicable|n/a$)", re.I)
+        YES_RX = re.compile(r"^(yes\b|y$|true$|i (do|have|am|did|was|would|agree|consent|accept|acknowledge|confirm)\b(?! not)|"
+                            r"opt in|agree|accept|acknowledge|consent|confirm|currently\b|i'?m (a |an |currently))", re.I)
+        rx = NO_RX if want_no else YES_RX
+        hits = [o for o in options if rx.search(o.strip())]
+        if len(hits) == 1 or (hits and len(options) == 2):
+            return hits[0]
     # decline / prefer not to say
     if any(w in v.lower() for w in DECLINE_WORDS):
         for o in options:
