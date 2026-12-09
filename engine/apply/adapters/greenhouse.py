@@ -738,17 +738,33 @@ class Greenhouse(Adapter):
         own = type(self).validation_errors is not Greenhouse.validation_errors   # a subclass's own error scan
         before = set(self.validation_errors(page)) if own else set()
         self._n0 = page.evaluate(MARK_JS, CONFIRM_RE.pattern)   # errors / confirmation text already on the page do not count
+        posted: list[str] = []   # every POST the page sends after the click: a pressed submit is never pressed twice
+        def on_request(req):
+            try:
+                if req.method in ("POST", "PUT", "PATCH") and not re.search(r"analytics|segment\.|google|hcaptcha|sentry|datadog|telemetry|collect|beacon|intercom", req.url, re.I):
+                    posted.append(req.url)
+            except Exception:  # noqa: BLE001
+                pass
+        page.on("request", on_request)
         try:
             btn.scroll_into_view_if_needed(timeout=5000)
             self._click(page, btn, 10000)
         except Exception as e:  # noqa: BLE001
+            page.remove_listener("request", on_request)
             return SubmitResult(False, f"could not click the submit button ({type(e).__name__})")
+        self._submit_clicked = True   # run.py: an exception from here on means the submit may have gone through
+        try:
+            return self._after_click(page, root, url0, btn, own, before, posted)
+        finally:
+            page.remove_listener("request", on_request)
+
+    def _after_click(self, page, root, url0: str, btn, own: bool, before: set, posted: list) -> SubmitResult:
         end, gone, t0, pressed_again = time.time() + 60, 0, time.time(), False
         while time.time() < end:
             page.wait_for_timeout(500)
-            if not pressed_again and time.time() - t0 > 15:
-                # fifteen quiet seconds with the same enabled button still showing: the first click did not take
-                # (a late banner, a focus steal); Greenhouse disables the button while it submits, so this is safe
+            if not pressed_again and time.time() - t0 > 15 and not posted:
+                # fifteen quiet seconds, nothing was sent, the same enabled button still showing: the first click did
+                # not take (a late banner, a focus steal); a click that sent anything is never repeated
                 pressed_again = True
                 try:
                     if btn.is_visible() and btn.is_enabled() and not self._confirmation(page):
@@ -756,14 +772,18 @@ class Greenhouse(Adapter):
                         self._click(page, btn, 5000)
                 except Exception:  # noqa: BLE001
                     pass
-            errs = [e for e in (self.validation_errors(page) if own else self._errors(page, True)) if e not in before and not CONFIRM_RE.search(e)]
-            if errs:
-                return SubmitResult(False, "; ".join(errs)[:300])
-            msg = self._confirmation(page)
-            if msg:
-                return SubmitResult(True, msg)
-            if self.captcha_present(page):
-                return SubmitResult(False, "a captcha challenge appeared at submit")
+            try:
+                errs = [e for e in (self.validation_errors(page) if own else self._errors(page, True)) if e not in before and not CONFIRM_RE.search(e)]
+                if errs:
+                    return SubmitResult(False, "; ".join(errs)[:300])
+                msg = self._confirmation(page)
+                if msg:
+                    return SubmitResult(True, msg)
+                if self.captcha_present(page):
+                    return SubmitResult(False, "a captcha challenge appeared at submit")
+            except Exception:  # noqa: BLE001  (the page navigated under the browser: look again after it settles)
+                page.wait_for_timeout(1000)
+                continue
             u0, u1 = urlsplit(url0), urlsplit(page.url)
             moved = (u1.path + "#" + u1.fragment) if (u1.path, u1.fragment) != (u0.path, u0.fragment) else ""
             if moved and re.search(r"confirm|thank|success|submitted|applied", moved, re.I) and not re.search(r"log ?in|sign ?in|error", moved, re.I):
@@ -773,5 +793,31 @@ class Greenhouse(Adapter):
                                 and not NOT_FOUND_RE.search(page.evaluate("() => (document.body.innerText || '').slice(0, 5000)"))) else 0
             if gone >= 3:
                 return SubmitResult(True, "the application form is gone after submit")
-        errs = self.validation_errors(page)
-        return SubmitResult(False, "; ".join(errs)[:300] if errs else "no confirmation")
+        try:
+            errs = self.validation_errors(page)
+        except Exception:  # noqa: BLE001
+            errs = []
+        if errs:
+            return SubmitResult(False, "; ".join(errs)[:300])
+        return SubmitResult(False, "no confirmation" + (" (the form was sent)" if posted else " (nothing was sent)") + self._diagnosis(page, btn))
+
+    def _diagnosis(self, page, btn) -> str:
+        """What the page shows when a submit confirmed nothing: the URL, the button's state, visible alerts, challenge
+        frames; printed into the note so a run's log explains itself."""
+        try:
+            d = page.evaluate("""() => {
+              const vis = e => e.getClientRects().length > 0 && e.checkVisibility({visibilityProperty: true});
+              const txt = e => ((e.innerText ?? e.textContent) || '').replace(/\\s+/g, ' ').trim();
+              const alerts = [...document.querySelectorAll('[role="alert"], [aria-live], .error, .alert, [class*="error"], [class*="toast"]')]
+                .filter(vis).map(txt).filter(Boolean).slice(0, 5);
+              const frames = [...document.querySelectorAll('iframe')].filter(vis).map(f => (f.getAttribute('src') || f.title || '').slice(0, 80)).slice(0, 5);
+              const forms = [...document.querySelectorAll('form')].filter(vis).length;
+              return {alerts, frames, forms, text: (document.body.innerText || '').replace(/\\s+/g, ' ').slice(0, 400)}; }""")
+            try:
+                b = f"button visible={btn.is_visible()} enabled={btn.is_enabled()} text={btn.inner_text().strip()[:40]!r}"
+            except Exception:  # noqa: BLE001
+                b = "button gone"
+            return (f" [url={page.url[:120]} {b} forms={d['forms']} alerts={d['alerts']} frames={d['frames']} "
+                    f"text={d['text'][:300]!r}]")
+        except Exception as e:  # noqa: BLE001
+            return f" [diagnosis failed: {type(e).__name__}]"

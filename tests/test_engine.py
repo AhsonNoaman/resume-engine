@@ -464,3 +464,33 @@ def test_more_eligibility_defaults():
     assert ask("Are you willing to relocate?") == "Yes"
     assert ask("Will you have graduated before the internship start date?") == "No"
     assert ask("Are you currently enrolled in a degree program?") == "Yes"
+
+
+def test_review_round_findings():
+    """What the second review round found: terms options worded 'Do not accept', a former intern is never a current
+    employee, a US citizen picks the citizen option, combined citizen/permanent-resident options, graduation pickers
+    without his year, graduation-by-date questions, long phone labels."""
+    ctx = A.Context(ANS, row(location="Austin, TX", country="US", city="Austin, TX", graduation="Dec 2027"))
+    def ask(label, kind="select", options=("Yes", "No"), req=True):
+        return A.answer(Field(id="q", label=label, kind=kind, options=list(options or []), required=req), ctx)
+    assert forms.match_option("Yes", ["Accept", "Do not accept"]) == "Accept" and forms.match_option("No", ["Accept", "Do not accept"]) == "Do not accept"
+    assert ask("I have read and accept the terms", "radio", ["Accept", "Do not accept"]).value == "Accept"
+    uber = A.Context(ANS, row(company="Uber", location="New York, NY", country="US", city="New York, NY"))
+    a = A.answer(Field(id="q", label="Uber Employment History", kind="select", required=True,
+                       options=["I am a current employee", "I am a former employee or intern", "I have never been employed by Uber"]), uber)
+    assert a.value == "I am a former employee or intern", a
+    assert ask("Uber Employment History", "select", ["I am a current employee", "I am a former employee", "I have never been employed by Uber"]).value == "I have never been employed by Uber"
+    sp = ["I am a U.S. citizen or permanent resident and do not need sponsorship", "Visa holder - will not require sponsorship", "I will need sponsorship now or in the future"]
+    assert ask("Will you now or in the future require sponsorship?", "select", sp).value == sp[0]
+    assert ask("Citizenship Status", "select", ["U.S. Citizen / Permanent Resident", "Non-U.S. Citizen", "Other"]).value == "U.S. Citizen / Permanent Resident"
+    la = lambda label, kind="select", options=None: A.assume_any(ctx, Field(id="q", label=label, kind=kind, options=list(options or []), required=True))
+    assert la("Expected graduation year", "select", ["2024", "2025", "2026", "Other"]).value == "Other"
+    assert la("Expected graduation year", "select", ["2026", "2027", "2028"]).value == "2027"
+    assert la("Expected graduation year", "select", ["2025", "2026", "2028", "2029"]).value == "2028"
+    assert ask("Will you have graduated by June 2028?").value == "Yes"
+    assert ask("Will you have graduated by June 2027?").value == "No"
+    assert ask("Will you have graduated before the internship start date?").value == "No"
+    assert ask("Phone number (we will only use this to contact you about your application)", "text", None).value == ANS["identity"]["phone"]
+    assert ask("Mobile phone", "tel", None).value == ANS["identity"]["phone"]
+    assert ask("Would you be comfortable taking customer calls over the phone?", "radio").source == "unknown"   # not the phone field
+    assert la("Would you be comfortable taking customer calls over the phone?", "radio", ["Yes", "No"]).value == "Yes"   # the last resort

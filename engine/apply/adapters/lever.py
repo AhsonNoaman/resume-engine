@@ -372,6 +372,7 @@ class Lever(Greenhouse):
                     continue
                 return SubmitResult(False, f"could not click the submit button ({self._short(e)})")
         self._pressed = True
+        self._submit_clicked = True
         end, gone, stale = time.time() + 25, 0, 0
         while time.time() < end:
             page.wait_for_timeout(400)

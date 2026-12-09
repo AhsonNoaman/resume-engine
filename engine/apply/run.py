@@ -183,8 +183,7 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             for f, a in decided:
                 if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
                         and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
-                    text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label)
-                                                                                           or len(f.label) > 40)))
+                    text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label))))
                     if text:
                         a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
                         drafts_used.append(f.id)
@@ -273,7 +272,18 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         if not decision.submit:
             entry.update(status="needs_you", note=entry["note"] + "filled but not submitted: " + "; ".join(decision.reasons))
             return entry
-        result = adapter.submit(page)
+        try:
+            result = adapter.submit(page)
+        except Exception as e:  # noqa: BLE001
+            if not (getattr(adapter, "_submit_clicked", False) or getattr(adapter, "_pressed", False)):
+                raise
+            # the page changed under the browser after the click (a navigation, a re-render): it may well have
+            # gone through, so no machine presses it again; he checks his email before applying by hand
+            entry.update(status="needs_you", submit_pressed=True,
+                         note=entry["note"] + f"submit pressed, then the page changed under the browser ({type(e).__name__}): "
+                                              "check your email for a confirmation before applying again")
+            entry["shots"].append(masked_shot(page, key, "aftersubmit", decided))
+            return entry
         if result.ok:
             entry.update(status="submitted", note=entry["note"] + (result.message or "confirmation page seen"))
             entry["drafts"] = drafts_used
@@ -329,6 +339,25 @@ def pick_rows(args) -> list[dict]:
         auto = [r for r in rows if adapters.pick(r) is not None]
         return auto[: args.limit] + [r for r in rows if adapters.pick(r) is None]
     return rows[: args.limit]
+
+
+EVIDENCE = ROOT / "apply" / "evidence"
+
+
+def keep_evidence(key: str, shot: str) -> None:
+    """The last screenshot of a row that stopped, kept in the repository for three days (the Actions artifact store
+    is not reachable from every network; the queue's note points at the file)."""
+    try:
+        import shutil
+        EVIDENCE.mkdir(parents=True, exist_ok=True)
+        name = re.sub(r"[^A-Za-z0-9]+", "_", key)[:60] + "_" + Path(shot).stem.split("_")[-1] + ".png"
+        shutil.copyfile(shot, EVIDENCE / name)
+        cutoff = time.time() - 3 * 86400
+        for old in EVIDENCE.glob("*.png"):
+            if old.stat().st_mtime < cutoff:
+                old.unlink()
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def reopen_unblocked(answers: dict) -> int:
@@ -396,6 +425,9 @@ def main(argv=None) -> int:
                 entry = {"key": row.get("key"), "company": row.get("company"), "title": row.get("title"), "url": row.get("url"),
                          "where": args.where, "status": "needs_you", "answers": [], "shots": [], "seconds": 0,
                          "note": f"{sysname}: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF"}
+                decision = policy.precheck(row, answers, led)
+                if not decision.proceed:   # a duplicate, a cap, the daily limit: the same verdict as for any other row
+                    entry.update(status=decision.status_if_blocked, note="; ".join(decision.reasons))
             else:
                 entry = apply_one(pw, row, answers, args.where, dry_run=args.dry_run, headed=True if args.headed else None, led=led)
             entry["seconds"] = round(time.time() - t, 1)
@@ -404,7 +436,7 @@ def main(argv=None) -> int:
                 print(f"   {a['source']:8} {('*' if a['required'] else ' ')} {a['label'][:70]!r} -> {str(a['value'])[:80]!r} {a['note'][:80]}", flush=True)
             if entry.get("trace"):
                 print(entry["trace"], flush=True)
-            if entry["status"] == "error" and not args.dry_run and not args.url and row.get("key"):
+            if entry["status"] == "error" and not args.dry_run and not args.url and row.get("key") and not entry.get("submit_pressed"):
                 attempts = int(row.get("attempts") or 0) + 1
                 if attempts < 3:   # a flaky page load is not a verdict: try again on a later run, quietly
                     led.append({"at": ledger.now(), **{k: v for k, v in entry.items() if k != "trace"}})
@@ -426,6 +458,8 @@ def main(argv=None) -> int:
                 continue
             led.append({"at": ledger.now(), **{k: v for k, v in entry.items() if k != "trace"}})
             ledger.append({k: v for k, v in entry.items() if k != "trace"})
+            if entry["status"] in ("needs_you", "needs_local", "error") and entry.get("shots"):
+                keep_evidence(row.get("key") or "", entry["shots"][-1])
             if entry["status"] not in ("deferred",):
                 extra = {"blocked_on": entry["blocked_on"]} if entry.get("blocked_on") else {}
                 if entry.get("submit_pressed"):
@@ -436,9 +470,11 @@ def main(argv=None) -> int:
                 notify.send(notify.result_message(row, entry["status"], entry["note"], entry.get("answers", []), args.where),
                             photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"))
             elif entry["status"] not in ("deferred", "duplicate", "skipped"):
-                digest.append({"row": row, "status": entry["status"], "note": entry["note"]})
+                digest.append({"row": row, "status": entry["status"], "note": entry["note"],
+                               "shot": next((s for s in reversed(entry.get("shots", [])) if s), None)})
     if digest:
-        notify.send(notify.digest_message(digest, args.where), silent=True)
+        shot_of = next((d.get("shot") for d in digest if d.get("shot")), None)
+        notify.send(notify.digest_message(digest, args.where), photo=shot_of, silent=True)
     return 1 if failures and failures == len(rows) else 0   # red only when nothing could be processed at all
 
 
