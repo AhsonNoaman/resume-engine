@@ -28,10 +28,11 @@ def is_no(v) -> bool:
     return str(v).strip().lower() in ("no", "n", "false")
 
 
-NEG_RX = re.compile(r"^(no\b|nope\b|not\b|never\b|none\b|neither\b|n$|false$)|"
+NEG_RX = re.compile(r"^(no\b|nope\b|not\b|never\b|none\b|neither\b|n$|false$|do not\b|don't\b|does not\b|cannot\b|can't\b|will not\b|won't\b)|"
                     r"\b(i (do not|don't|have not|haven't|am not|did not|didn't|was not|wasn't|would not|wouldn't|will not|won't|"
-                    r"cannot|can't|have never|never|am no longer|no longer)|never (been|worked|held|had|applied)|not (currently|a|an|been|yet)\b|"
-                    r"opt[- ]out|decline|disagree|unsubscribe|not applicable|n/a|none of the above|not interested)\b", re.I)
+                    r"cannot|can't|have never|never|am no longer|no longer)|never (been|worked|held|had|applied)|"
+                    r"not (currently|a|an|been|yet|interested|applicable|at all)\b|do not (accept|agree|consent|wish|want|require|need)|"
+                    r"opt[- ]out|decline|disagree|unsubscribe|n/a|none of the above|no longer)\b", re.I)
 POS_RX = re.compile(r"^(yes\b|y$|true$|yep\b|yeah\b)|"
                     r"\b(i (do|have|am|did|was|would|will|can|agree|consent|accept|acknowledge|confirm|understand|certify|currently)\b(?! not)|"
                     r"opt[- ]in|agree|accept|acknowledge|consent|confirm|certify|currently\b|i'?m (a |an |currently))", re.I)

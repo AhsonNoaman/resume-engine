@@ -151,7 +151,7 @@ def _citizenship(ctx: Context, f: Field) -> Answer:
         want = (r"(u\.?s\.?|united states|american)\b.*\b(citizen|national)" if us else r"canad\w*\b.*\bcitizen" if ca else None)
         if want:
             for o in f.options:
-                if re.search(want, o, re.I) and not re.search(r"\bnon|\bnot\b|permanent resident|green card", o, re.I):
+                if re.search(want, o, re.I) and not re.search(r"\bnon-?(u\.?s|citizen)|\bnot\b|other than", o, re.I):
                     return Answer(o, "rule")
             for o in f.options:   # a plain "Citizen" option on a form for the posting's country
                 if re.search(r"^citizen\b", o.strip(), re.I) and ((us and ctx.country == "US") or (ca and ctx.country == "CA")):
@@ -198,7 +198,11 @@ def _auth(ctx: Context, f: Field, which: str) -> Answer:
         else:   # needs_sponsorship
             prefer = (r"\brequire|will need|need (a |an )?(visa|sponsorship)|yes" if yes
                       else r"(do not|don't|will not|won't|not) (require|need)|no sponsorship|without sponsorship|\bno\b")
-            avoid = r"(do not|don't|will not|won't|not) (require|need)|no sponsorship" if yes else r"^(yes|i (will )?require|i need)|unknown"
+            avoid = r"(do not|don't|will not|won't|not) (require|need)|no sponsorship" if yes else r"^(yes|i (will )?require|i need)|unknown|visa holder|on a visa"
+            if not yes and country == "US":   # "U.S. citizen or permanent resident: no sponsorship needed" says it best
+                for o in f.options:
+                    if re.search(r"citizen|permanent resident|green card", o, re.I) and not re.search(r"\bnot\b|non-?citizen", o, re.I):
+                        return Answer(o, "rule")
         for o in f.options:
             if re.search(prefer, o, re.I) and not re.search(avoid, o, re.I):
                 return Answer(o, "rule")
@@ -347,6 +351,21 @@ def _self_rating(ctx: Context, f: Field) -> Answer:
     return Answer(None, "unknown")
 
 
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def _graduated_by(ctx: Context, f: Field) -> Answer:
+    """'Will you have graduated by June 2028?': his graduation against the date in the question; without a date, the
+    internship's own term, which comes before graduation."""
+    grad = parse_month_year(str(ctx.row.get("graduation") or _g(ctx.a, "education", "graduation_default") or ""))
+    m = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?,?\s+(20\d\d)\b", f.label, re.I)
+    y = re.search(r"\b(20\d\d)\b", f.label)
+    when = (MONTHS.index(m.group(1).lower()[:3]) + 1, int(m.group(2))) if m else ((12, int(y.group(1))) if y else None)
+    if grad and when:
+        return _yesno(ctx, f, "Yes" if (grad[1], grad[0]) <= (when[1], when[0]) else "No")
+    return _yesno(ctx, f, "No")
+
+
 def _test_score(ctx: Context, f: Field) -> Answer:
     """SAT / ACT / GRE: not taken. 'N/A' where a form insists, nothing where it does not."""
     if f.options:
@@ -403,6 +422,16 @@ def _pick_option(ctx: Context, low: str, opts: list[str]) -> tuple[str | None, s
         return first(r"prefer not|decline|not to|rather not|not specified") or first(r"^other") or opts[-1], "assumed: not stated"
     if re.search(r"gender|race|ethnic|veteran|disab|orientation|transgender|hispanic|identif", low):
         return first(r"decline|prefer not|not to|wish|rather not|not specified|choose not") or opts[-1], "assumed: declined to self-identify"
+    if re.search(r"graduat|class of|completion|expected (end|finish)", low):
+        grad = str(ctx.row.get("graduation") or _g(ctx.a, "education", "graduation_default") or "")
+        m = re.search(r"(20\d\d)", grad)
+        year = int(m.group(1)) if m else None
+        years = [(int(y.group(1)), o) for o in opts for y in [re.search(r"(20\d\d)", o)] if y]
+        if year and years:
+            exact = [o for y, o in years if y == year]
+            later = sorted((y, o) for y, o in years if y > year)   # the next year offered, never an earlier one (not a graduate yet)
+            return (exact[0] if exact else later[0][1] if later else first(r"other|later|beyond|after")) or opts[-1], "assumed: the nearest graduation year offered"
+        return first(r"other|later|beyond") or opts[-1], "assumed: the last graduation option"
     if re.search(r"years?|experience", low):
         return first(r"less than|under|none|no experience|entry|student|^0\b|0-1|0 - 1") or smallest_number() or opts[0], "assumed: the least experience band"
     if re.search(r"education|degree|qualification", low):
@@ -568,6 +597,10 @@ def _employed_here(ctx: Context, f: Field) -> Answer:
     for name, ans in table.items():
         if name != "default" and norm(name) and (norm(name) in co or co in norm(name)):
             v = ans
+    if f.options and is_yes(v):   # a former intern: the "former / previously" option, never "current"
+        for o in f.options:
+            if re.search(r"former|previous|past|used to|was (an? )?(intern|employee)|have worked|have been", o, re.I) and not re.search(r"\bnever\b|current", o, re.I):
+                return Answer(o, "rule")
     return _yesno(ctx, f, str(v))
 
 
@@ -655,7 +688,10 @@ def _consent(ctx: Context, f: Field) -> Answer:
 
 
 def _phone(ctx: Context, f: Field) -> Answer:
-    if "?" in f.label or len(f.label) > 45 or f.kind in ("number", "radio", "select", "combobox", "checkbox", "multiselect", "textarea"):
+    lab = f.label.lower().strip()
+    named = bool(re.match(r"^(work |home |mobile |cell |primary |contact |your |best |preferred )?(phone|mobile|cell|telephone)( number)?\b", lab))
+    if f.kind in ("number", "radio", "select", "combobox", "checkbox", "multiselect", "textarea") or \
+            (not named and f.kind != "tel" and ("?" in f.label or len(f.label) > 45)):
         # "...over the phone?" (Ramp), "...SMS to the phone number provided?" (Lucid): not the phone field, another rule's
         return Answer(None, "pass", "mentions a phone but is not a phone field")
     v = ctx.val("identity", "phone")
@@ -741,7 +777,7 @@ RULES: list[tuple[str, object]] = [
     (r"degree (type|level)|highest (level of )?education|education level|level of (education|study)|^degree$|degree", _degree),
     (r"\bmajor\b(?! life)|field of study|discipline|concentration|program of study|area of study", lambda c, f: _text(c.val("education", "major"))),
     (r"minor", lambda c, f: Answer(c.val("education", "minor") or None, "rule" if c.val("education", "minor") else "skip")),
-    (r"(will you|do you expect to|have you) (have )?(graduat|complet)\w*.{0,50}\b(before|prior to|by)\b", lambda c, f: _yesno(c, f, "No")),
+    (r"(will you|do you expect to|have you|are you going to) (have )?(graduat|complet)\w*.{0,50}\b(before|prior to|by)\b", _graduated_by),
     (r"gpa|grade point|cgpa|average", _gpa),
     (r"(graduat\w*|completion|end|finish)\w*.*\bmonth|month.*\b(graduat|completion)", lambda c, f: _grad_part(c, f, "month")),
     (r"(graduat\w*|completion|end|finish)\w*.*\byear|year.*\b(graduat|completion)|class of", lambda c, f: _grad_part(c, f, "year")),
