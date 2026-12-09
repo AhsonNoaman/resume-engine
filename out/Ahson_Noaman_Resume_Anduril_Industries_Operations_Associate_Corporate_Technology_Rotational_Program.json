@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anduril_Industries_Operations_Associate_Corporate_Technology_Rotational_Program.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anduril_Industries_Operations_Associate_Corporate_Technology_Rotational_Program.tex",
+ "company": "Anduril Industries",
+ "title": "Operations Associate, Corporate Technology (Rotational Program)",
+ "city": "Costa Mesa, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.995,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections",
+   "g_stock",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_airport",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Risk",
+  "Data and Tools"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 551,
+ "angle": "",
+ "ok": true
+}

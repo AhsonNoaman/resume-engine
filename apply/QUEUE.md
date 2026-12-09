@@ -2,6 +2,10 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09T19:02 | ready | KHAITE | Product Development, Knitwear Intern, Spring 2027 | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_KHAITE_Product_Development_Knitwear_Intern_Spring_2027.pdf) | [link](https://job-boards.greenhouse.io/khaite/jobs/5505828008) |
+| 2026-12-09T19:01 | ready | SpaceX | Business Operations Analyst (SpaceXSI) | Austin, TX | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_SpaceX_Business_Operations_Analyst_SpaceXSI.pdf) | [link](https://boards.greenhouse.io/spacex/jobs/8974927002?gh_jid=8974927002) |
+| 2026-12-09T19:01 | ready | Cfsenergy | Intern - Business Strategy - Summer 2027 | Devens, MA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Cfsenergy_Intern_Business_Strategy_Summer_2027.pdf) | [link](https://jobs.lever.co/cfsenergy/493f191c-7e8b-4b07-b8f7-400baa7a793c) |
+| 2026-12-09T19:01 | ready | Anduril Industries | Operations Associate, Corporate Technology (Rotational Program) | Costa Mesa, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Anduril_Industries_Operations_Associate_Corporate_Technology_Rotational_Program.pdf) | [link](https://boards.greenhouse.io/andurilindustries/jobs/5308393007?gh_jid=5308393007) |
 | 2026-12-09T18:48 | ready | Smartsheet | Product Management Intern - AI Experiences Team | Bellevue, WA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Smartsheet_Product_Management_Intern_AI_Experiences_Team.pdf) | [link](https://job-boards.greenhouse.io/smartsheetjobads/jobs/8457673) |
 | 2026-12-09T18:48 | ready | RAVE Aerospace | Product Management Intern | Brea, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_RAVE_Aerospace_Product_Management_Intern.pdf) | [link](https://apply.workable.com/raveaerospace/j/3DB5554B06/apply) |
 | 2026-12-09T18:48 | ready | Viking Forest Products | Business Analytics Intern - Trading Operations | Eden Prairie, MN | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Viking_Forest_Products_Business_Analytics_Intern_Trading_Operations.pdf) | [link](https://vikingforestproductsllc.applytojob.com/apply/z4hyxmNCVs/Business-Analytics-Intern) |
