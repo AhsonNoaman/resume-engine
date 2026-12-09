@@ -452,3 +452,15 @@ def test_apply_one_never_stops_on_a_question(monkeypatch):
     assert by_label["Please specify"]["value"] == "N/A"
     assert by_label["Are you legally authorized to work in Canada?"]["source"] == "rule"
     assert "questions I could not answer" not in entry["note"]
+
+
+def test_more_eligibility_defaults():
+    ctx = A.Context(ANS, row(location="Austin, TX", country="US", city="Austin, TX"))
+    yn = ["Yes", "No"]
+    ask = lambda label: A.answer(Field(id="q", label=label, kind="select", options=yn, required=True), ctx).value
+    assert ask("Do you require an accommodation to complete this application?") == "No"
+    assert ask("Can you perform the essential functions of the job with or without reasonable accommodation?") == "Yes"
+    assert ask("Will you require relocation assistance?") == "No"
+    assert ask("Are you willing to relocate?") == "Yes"
+    assert ask("Will you have graduated before the internship start date?") == "No"
+    assert ask("Are you currently enrolled in a degree program?") == "Yes"

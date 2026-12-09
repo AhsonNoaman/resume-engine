@@ -721,6 +721,8 @@ RULES: list[tuple[str, object]] = [
     (r"where (do|will|would|are) you (plan|intend|expect|want|like|going)\w* (on |to )?(work|be (based|located|working)|live|reside)|"
      r"working from|based out of|work location|^where will you", _location),   # "Where do you plan on working from (for payroll tax purposes)?"
     (r"^city|current (city|location)|where (are you|do you) (currently )?(located|live|based|reside)|your location|^location", _location),
+    (r"(need|require|request)\w*.{0,30}relocation (assistance|support|package|benefit)|relocation (assistance|support|package)",
+     lambda c, f: _yesno(c, f, "No")),
     (r"relocat", lambda c, f: _yesno(c, f, c.val("location", "willing_to_relocate"))),
     (r"remote|hybrid|on-?site|in[- ]office|work (setting|arrangement|preference)|commute|work from", _work_setting),
     # EEO / demographics
@@ -739,6 +741,7 @@ RULES: list[tuple[str, object]] = [
     (r"degree (type|level)|highest (level of )?education|education level|level of (education|study)|^degree$|degree", _degree),
     (r"\bmajor\b(?! life)|field of study|discipline|concentration|program of study|area of study", lambda c, f: _text(c.val("education", "major"))),
     (r"minor", lambda c, f: Answer(c.val("education", "minor") or None, "rule" if c.val("education", "minor") else "skip")),
+    (r"(will you|do you expect to|have you) (have )?(graduat|complet)\w*.{0,50}\b(before|prior to|by)\b", lambda c, f: _yesno(c, f, "No")),
     (r"gpa|grade point|cgpa|average", _gpa),
     (r"(graduat\w*|completion|end|finish)\w*.*\bmonth|month.*\b(graduat|completion)", lambda c, f: _grad_part(c, f, "month")),
     (r"(graduat\w*|completion|end|finish)\w*.*\byear|year.*\b(graduat|completion)|class of", lambda c, f: _grad_part(c, f, "year")),
@@ -759,6 +762,7 @@ RULES: list[tuple[str, object]] = [
     (r"convict|criminal|felony|misdemeanou?r|pending charges|offen[cs]e|arrest", lambda c, f: _yesno(c, f, "No")),
     (r"sanction|debarred|restricted part|denied part|excluded part|person of interest|export control list|watch ?list", lambda c, f: _yesno(c, f, "No")),
     (r"currently (work|employed) (for|by|at|with) a competitor|competitor", lambda c, f: _yesno(c, f, "No")),
+    (r"(require|need|request)\w*.{0,40}accommodation|accommodation.{0,40}(require|need|request)", lambda c, f: _yesno(c, f, "No")),
     (r"essential functions|reasonable accommodation|physical (requirements|demands)|able to perform", lambda c, f: _yesno(c, f, "Yes")),
     (r"reliable (means of )?transportation|own transportation|commute to|able to travel|can you travel|willing to travel", lambda c, f: _yesno(c, f, "Yes")),
     (r"(willing|able|available|comfortable|prepared|commit|can you|could you|are you open)\b.{0,80}\b(work|start|attend|relocate|overtime|weekend|shift|"
