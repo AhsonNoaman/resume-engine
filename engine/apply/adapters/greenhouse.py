@@ -13,6 +13,7 @@ import re
 import time
 from urllib.parse import urlsplit
 
+from .. import verify
 from ..forms import is_no, is_yes, match_option, match_place, norm, parse_month_year
 from .base import Adapter, Field, OpenResult, SubmitResult
 
@@ -179,6 +180,26 @@ CAPTCHA_JS = r"""() => {
   const c = [...document.querySelectorAll('[class*="captcha"], [id*="captcha"], [class*="challenge"]')].find(e => vis(e) && big(e));
   if (c && /security check|verify/i.test(c.innerText || '')) return 'security check';
   return '';
+}"""
+
+# Greenhouse, Dec 2026: the first press of "Submit application" shows "A verification code was sent to <email>. To
+# submit your application, enter the 8-character code to confirm you're a human" and eight boxes; the boxes are
+# marked data-gh-code-box so the Python side can type into them in order.
+VERIFY_JS = r"""() => {
+  const vis = e => e.getClientRects().length > 0 && e.checkVisibility({visibilityProperty: true});
+  const body = (document.body.innerText || '').replace(/\s+/g, ' ');
+  const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+  const m = body.match(/verification code (was|has been) (sent|e-?mailed) to/i) || body.match(/enter the (\d+)[- ]?(character|digit) code/i);
+  if (!m) return null;
+  const len = (body.match(/(\d+)[- ]?(character|digit) code/i) || [])[1];
+  const ins = [...document.querySelectorAll('input')].filter(i => vis(i) && !['hidden', 'file', 'checkbox', 'radio', 'submit', 'button'].includes(i.type));
+  const boxes = ins.filter(i => i.maxLength === 1 || (i.getAttribute('autocomplete') || '') === 'one-time-code' ||
+                               /code|otp|verif|security/i.test((i.id || '') + ' ' + (i.name || '') + ' ' + (i.getAttribute('aria-label') || '') + ' ' + (i.placeholder || '')));
+  document.querySelectorAll('[data-gh-code-box]').forEach(e => e.removeAttribute('data-gh-code-box'));
+  boxes.forEach((b, i) => b.setAttribute('data-gh-code-box', String(i)));
+  const after = body.slice(Math.max(0, body.search(/sent to|e-?mailed to/i)));
+  const em = after.match(EMAIL) || body.match(EMAIL);
+  return {email: em ? em[0] : '', boxes: boxes.length, length: len ? parseInt(len, 10) : 8};
 }"""
 
 ERRORS_JS = r"""(arg) => {   // arg [formRoot, onlyNew]; no arg (subclasses): the whole document, as before
@@ -399,6 +420,7 @@ class Greenhouse(Adapter):
         return OpenResult(False, "no_form")
 
     def open(self, page, row: dict) -> OpenResult:
+        self._row = row
         url = self.apply_url(row)
         if not url:
             return OpenResult(False, "no_form")
@@ -753,15 +775,75 @@ class Greenhouse(Adapter):
             page.remove_listener("request", on_request)
             return SubmitResult(False, f"could not click the submit button ({type(e).__name__})")
         self._submit_clicked = True   # run.py: an exception from here on means the submit may have gone through
+        self._code_pending = False
+        self._code_entered = ""
         try:
             return self._after_click(page, root, url0, btn, own, before, posted)
         finally:
             page.remove_listener("request", on_request)
 
+    def _verify_prompt(self, page) -> dict | None:
+        try:
+            return page.evaluate(VERIFY_JS)
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _enter_code(self, page, info: dict, pressed_at: float) -> SubmitResult | None:
+        """The e-mailed code: read it (inbox, then Telegram), type it into the boxes, press submit again.
+        None when it went in (the caller keeps waiting for the confirmation), a SubmitResult when it could not."""
+        row = getattr(self, "_row", {}) or {}
+        length = int(info.get("length") or 8)
+        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, info.get("email") or "", length)
+        if not code:
+            self._code_pending = True
+            return SubmitResult(False, f"verification code: the board e-mailed a {length}-character code to "
+                                       f"{info.get('email') or 'him'} and it could not be read ({how})")
+        boxes = page.locator("[data-gh-code-box]")
+        n = boxes.count()
+        try:
+            if n >= length:
+                boxes.first.click()
+                boxes.first.press_sequentially(code, delay=60)
+                got = "".join((boxes.nth(i).input_value() or "") for i in range(length))
+                if got.upper() != code.upper():
+                    for i, ch in enumerate(code):
+                        boxes.nth(i).fill(ch)
+            elif n >= 1:
+                boxes.first.fill(code)
+            else:
+                return SubmitResult(False, f"verification code: the page asked for a code but showed no box to type it in")
+        except Exception as e:  # noqa: BLE001
+            return SubmitResult(False, f"verification code: could not type it ({type(e).__name__})")
+        page.wait_for_timeout(600)
+        btn = self._submit_button(page, self._form(page))
+        if btn is None:
+            return SubmitResult(False, "verification code typed, but no submit button to press again")
+        try:
+            end = time.time() + 10
+            while time.time() < end and not btn.is_enabled():
+                page.wait_for_timeout(300)
+            self._dismiss(page)
+            self._click(page, btn, 10000)
+        except Exception as e:  # noqa: BLE001
+            return SubmitResult(False, f"verification code typed, could not press submit again ({type(e).__name__})")
+        self._submit_clicked = True
+        self._code_entered = f"the e-mailed code was read from the {how} and typed in"
+        return None
+
     def _after_click(self, page, root, url0: str, btn, own: bool, before: set, posted: list) -> SubmitResult:
-        end, gone, t0, pressed_again = time.time() + 60, 0, time.time(), False
+        end, gone, t0, pressed_again, code_done = time.time() + 60, 0, time.time(), False, False
         while time.time() < end:
             page.wait_for_timeout(500)
+            if not code_done:
+                info = self._verify_prompt(page)
+                if info and info.get("boxes"):
+                    code_done = True
+                    self._submit_clicked = False   # nothing was submitted yet: the board wants the code first
+                    res = self._enter_code(page, info, t0)
+                    if res is not None:
+                        return res
+                    end, t0, pressed_again, before = time.time() + 60, time.time(), True, set(before) | set(self.validation_errors(page) if own else self._errors(page, True))
+                    continue
             if not pressed_again and time.time() - t0 > 15 and not posted:
                 # fifteen quiet seconds, nothing was sent, the same enabled button still showing: the first click did
                 # not take (a late banner, a focus steal); a click that sent anything is never repeated
@@ -778,7 +860,7 @@ class Greenhouse(Adapter):
                     return SubmitResult(False, "; ".join(errs)[:300])
                 msg = self._confirmation(page)
                 if msg:
-                    return SubmitResult(True, msg)
+                    return SubmitResult(True, msg + (f" ({self._code_entered})" if code_done and getattr(self, "_code_entered", "") else ""))
                 if self.captcha_present(page):
                     return SubmitResult(False, "a captcha challenge appeared at submit")
             except Exception:  # noqa: BLE001  (the page navigated under the browser: look again after it settles)

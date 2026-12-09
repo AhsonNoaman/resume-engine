@@ -494,3 +494,11 @@ def test_review_round_findings():
     assert ask("Mobile phone", "tel", None).value == ANS["identity"]["phone"]
     assert ask("Would you be comfortable taking customer calls over the phone?", "radio").source == "unknown"   # not the phone field
     assert la("Would you be comfortable taking customer calls over the phone?", "radio", ["Yes", "No"]).value == "Yes"   # the last resort
+
+
+def test_verification_codes_in_mail():
+    from engine.apply import verify
+    assert verify.codes_in("Enter the following code to verify your email: K7P2QW9X. This code expires in 10 minutes.")[0] == "K7P2QW9X"
+    assert verify.codes_in("Your verification code is\n\nABCD1234\n\nThank you for applying")[0] == "ABCD1234"
+    assert verify.codes_in("SECURITY REQUIRED COMPLETE nothing") == []
+    assert verify.codes_in("Subject: Verify your email\n\nUse code 12345678 to continue; reference 87654321")[0] == "12345678"

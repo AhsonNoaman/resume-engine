@@ -471,3 +471,40 @@ if __name__ == "__main__":
         _pw.stop()
     print(f"{len(order) - failed}/{len(order)} passed")
     sys.exit(1 if failed else 0)
+
+
+VERIFY = (ROOT / "tests" / "fixtures" / "greenhouse" / "verify.html").as_uri()
+
+
+def test_verify_code_step(monkeypatch):
+    """The first press shows 'A verification code was sent to ...' and eight boxes: the code is read (here: a stub),
+    typed in, submit pressed again, and the confirmation seen. Nothing counts as pressed until the code is in."""
+    from engine.apply import verify
+    asked = []
+    monkeypatch.setattr(verify, "fetch", lambda company, since, email_addr="", length=8, log=print: (asked.append((company, email_addr, length)) or ("AB12CD34", "inbox")))
+    a, page = opened(VERIFY)
+    a._row = {"company": "Test Co"}
+    fs = by_id(a.fields(page))
+    _fill_required(a, page, fs)
+    a.upload_resume(page, pdf())
+    r = a.submit(page)
+    assert r.ok is True and "Thank you for applying" in r.message and "read from the inbox" in r.message, r
+    assert asked == [("Test Co", "ahsonnoaman@gmail.com", 8)], asked
+    assert page.locator("form#application-form").count() == 0 and a._submit_clicked is True
+    page.close()
+
+
+def test_verify_code_unreadable(monkeypatch):
+    """No inbox, no reply: the row waits with code_pending; nothing was submitted, so it is never a duplicate."""
+    from engine.apply import verify
+    monkeypatch.setattr(verify, "fetch", lambda *a, **k: (None, "no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); no Telegram bot"))
+    a, page = opened(VERIFY)
+    a._row = {"company": "Test Co"}
+    fs = by_id(a.fields(page))
+    _fill_required(a, page, fs)
+    a.upload_resume(page, pdf())
+    r = a.submit(page)
+    assert r.ok is False and r.message.startswith("verification code") and "ahsonnoaman@gmail.com" in r.message, r
+    assert a._code_pending is True and a._submit_clicked is False
+    assert page.locator("form#application-form").count() == 1
+    page.close()
