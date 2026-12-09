@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Copart_Technology_Product_Analyst_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Copart_Technology_Product_Analyst_Intern.tex",
+ "company": "Copart",
+ "title": "Technology Product Analyst Intern",
+ "city": "Dallas, TX",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.989,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_stock_design",
+   "g_prior",
+   "g_launch"
+  ],
+  "uber": [
+   "u_airport",
+   "u_courier",
+   "u_capstone",
+   "u_llm"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_req"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Risk",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 536,
+ "angle": "",
+ "ok": true
+}

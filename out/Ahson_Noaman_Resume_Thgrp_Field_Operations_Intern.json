@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Thgrp_Field_Operations_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Thgrp_Field_Operations_Intern.tex",
+ "company": "Thgrp",
+ "title": "Field Operations Intern",
+ "city": "Columbus, IN",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_launch",
+   "g_size",
+   "g_linear"
+  ],
+  "uber": [
+   "u_airport",
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_north",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 554,
+ "angle": "",
+ "ok": true
+}

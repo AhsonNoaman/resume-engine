@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Claytonhomes_Risk_Management_Internship.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Claytonhomes_Risk_Management_Internship.tex",
+ "company": "Claytonhomes",
+ "title": "Risk Management Internship",
+ "city": "Maryville, TN",
+ "graduation": "Dec 2027",
+ "family": "risk",
+ "pages": 1,
+ "fill": 0.991,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections",
+   "g_collections_data",
+   "g_policy",
+   "g_metrics"
+  ],
+  "uber": [
+   "u_model",
+   "u_capstone",
+   "u_dash",
+   "u_results"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Risk",
+  "Data and Tools",
+  "AI",
+  "Markets"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 539,
+ "angle": "",
+ "ok": true
+}

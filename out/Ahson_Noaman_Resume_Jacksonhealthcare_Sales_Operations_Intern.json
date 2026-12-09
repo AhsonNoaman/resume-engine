@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Jacksonhealthcare_Sales_Operations_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Jacksonhealthcare_Sales_Operations_Intern.tex",
+ "company": "Jacksonhealthcare",
+ "title": "Sales Operations Intern",
+ "city": "Alpharetta, GA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 551,
+ "angle": "",
+ "ok": true
+}

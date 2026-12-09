@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Booz_Allen_Corporate_Growth_AI_Data_Intelligence_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Booz_Allen_Corporate_Growth_AI_Data_Intelligence_Intern.tex",
+ "company": "Booz Allen",
+ "title": "Corporate Growth AI & Data Intelligence Intern",
+ "city": "McLean, VA",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.989,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_size",
+   "g_lead",
+   "g_collections_data"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_courier",
+   "u_model",
+   "u_llm",
+   "u_results"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 555,
+ "angle": "",
+ "ok": true
+}
