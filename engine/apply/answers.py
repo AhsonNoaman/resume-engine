@@ -259,6 +259,33 @@ def _work_setting(ctx: Context, f: Field) -> Answer:
     return a
 
 
+def _intern_or_coop(ctx: Context, f: Field) -> Answer:
+    """'Intern (3 months) or Co-op (4 months)?': the internship, which is what a summer term is."""
+    if f.options:
+        o = next((x for x in f.options if re.search(r"intern", x, re.I) and not re.search(r"co-?op", x, re.I)), None) \
+            or next((x for x in f.options if re.search(r"intern", x, re.I)), None)
+        return Answer(o, "assumed", "assumed: the internship option") if o else Answer(None, "unknown")
+    return Answer("Intern", "assumed", "assumed: the internship option")
+
+
+def _self_rating(ctx: Context, f: Field) -> Answer:
+    """A self-rating ('rate your familiarity with AI tools'): one below the top of the scale, never the top."""
+    if not f.options:
+        return Answer(None, "unknown")
+    opts = [o for o in f.options if not re.search(r"^(select|choose|please|--)", o.strip(), re.I)]
+    nums = [(o, float(m.group(1))) for o in opts for m in [re.match(r"\s*(\d+(?:\.\d+)?)", o)] if m]
+    if len(nums) >= 3 and len(nums) == len(opts):   # a numeric scale: about 80 percent of the way up
+        ordered = sorted(nums, key=lambda x: x[1])
+        return Answer(ordered[max(0, round(len(ordered) * 0.8) - 1)][0], "assumed", "assumed: a strong self-rating, not the top")
+    for want in ("advanced", "proficient", "strong", "very comfortable", "comfortable", "intermediate", "experienced", "some experience"):
+        o = next((x for x in opts if want in x.lower()), None)
+        if o:
+            return Answer(o, "assumed", "assumed: a strong self-rating, not the top")
+    if len(opts) >= 3:
+        return Answer(opts[-2], "assumed", "assumed: one below the top of the scale")
+    return Answer(None, "unknown")
+
+
 def _test_score(ctx: Context, f: Field) -> Answer:
     """SAT / ACT / GRE: not taken. 'N/A' where a form insists, nothing where it does not."""
     if f.options:
@@ -537,6 +564,9 @@ RULES: list[tuple[str, object]] = [
      lambda c, f: _yesno(c, f, "Yes")),
     (r"(sat|act|gre|gmat|lsat|mcat)\b.{0,30}score|standardized test", _test_score),
     (r"currently employed|employment status|are you (currently )?working", lambda c, f: _yesno(c, f, "Yes") if f.options else Answer(None, "skip")),
+    (r"intern(ship)?\b.{0,60}\bor\b.{0,60}co-?op|co-?op\b.{0,60}\bor\b.{0,60}intern", _intern_or_coop),
+    (r"rate your|how would you rate|familiarity|proficien|how (comfortable|experienced|confident|skilled)|level of (experience|comfort|expertise)|"
+     r"on a scale", _self_rating),
     (r"previously applied|applied (to|with|for) .* before|applied before", lambda c, f: _yesno(c, f, c.val("standard", "previously_applied"))),
     (r"current (employer|company|organi[sz]ation)|^company$|^employer$|most recent (employer|company)", lambda c, f: _text(c.current_company())),
     (r"current (title|role|position|job title)|^title$|^job title|most recent (title|role)", lambda c, f: _text(c.current_title())),
