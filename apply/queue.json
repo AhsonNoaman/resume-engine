@@ -442,7 +442,7 @@
  },
  {
   "key": "gh:8457673",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Smartsheet",
   "title": "Product Management Intern - AI Experiences Team",
   "location": "Bellevue, WA",
@@ -464,13 +464,14 @@
   "notes": [],
   "jd": "For over 20 years, Smartsheet has empowered teams to manage work seamlessly and scale solutions smarter. Now, in our most ambitious chapter yet, we are uniting human teams with AI agents. By orchestrating the work agents do best, automating manual tasks and uncovering insights at scale, we create the space for people to focus on what truly matters: judgment, creativity, and big thinking. That is magic at work, and it’s what we show up for every day.\n Smartsheet is hiring a Product Management Intern for the AI Experiences team, which owns how AI shows up in Smartsheet: the Smart Assist panel and full screen, the Home entry point, conversation history, prompt guidance, and the shared components other product teams build on. You will own one real question about how people meet, trust and keep using AI, and take it from raw evidence to a working prototype and a recommendation that product leadership reads at the end of the summer. This is a working PM seat, not a research sidecar. You will work daily with Agent Engineering, design, engineering, support and the field, and you will leave with a prototype, a written recommendation and a portfolio piece you can show.\n Internship Details \n Location and schedule: This internship is based at our Bellevue, Washington, office. Interns work on-site three days a week and remotely two days a week.\n Start date: The internship begins in May or June 2027.\n Duration: The program runs for 12 weeks. 40 hours a week.\n Compensation: The hourly rate ",
   "built": "2026-12-09T18:48",
-  "updated": "2026-12-09T22:01:18Z",
+  "updated": "2026-12-09T22:35:36Z",
   "rehearsed": "2026-12-09T19:47:55Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "note": "verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); not asked on Telegram again this run (an earlier ask went unanswered)). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) an",
+  "code_pending": "2026-12-09T22:35:36Z"
  },
  {
   "key": "gh:5308393007",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Anduril Industries",
   "title": "Operations Associate, Corporate Technology (Rotational Program)",
   "location": "Costa Mesa, California, United States",
@@ -494,9 +495,10 @@
   ],
   "jd": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century’s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril’s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, sensor fusion, and networking technology to the military in months, not years.\n About the Team \n The Corporate Technology (CorpTech) organization builds Anduril's internal software applications and business processes, owns information and product security, manages the company-wide analytics platform, runs IT infrastructure, and drives cross-functional technical and operational projects. The CorpTech Operations team sits within the CIO Office and owns the operating systems that make CorpTech run—planning, financial management, project oversight, and organizational effectiveness. We are the connective tissue of a 700+ person global technology organization.\n About the Rotational Program\n We’re hiring Operations professionals into a structured, two-year rotational program on the CorpTech Operations team. This is a job for people who want to own pr",
   "built": "2026-12-09T19:01",
-  "updated": "2026-12-09T20:27:43Z",
+  "updated": "2026-12-09T22:31:57Z",
   "rehearsed": "2026-12-09T19:39:03Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "note": "verification code: the board e-mailed a 8-character code to andi@recruiting.anduril.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); no reply on Telegram within 6 minutes). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) and this row goes again by i",
+  "code_pending": "2026-12-09T22:31:57Z"
  },
  {
   "key": "lv:493f191c-7e8b-4b07-b8f7-400baa7a793c",
@@ -531,7 +533,7 @@
  },
  {
   "key": "gh:8974927002",
-  "status": "ready",
+  "status": "needs_you",
   "company": "SpaceX",
   "title": "Business Operations Analyst (SpaceXSI)",
   "location": "Austin, TX",
@@ -555,9 +557,10 @@
   ],
   "jd": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars.\n BUSINESS OPERATIONS ANALYST (SPACEXSI)   \n One of the most ambitious missions that SpaceX has undertaken to date, SpaceXSI is leveraging our experience in building rockets and spacecraft to develop the world's most scalable solution for the future of superintelligence to connect humanity, fund Mars colonization, and understand the universe.   \n SpaceXSI Business Operations combines traditional planning and analysis with broader business decision-making and strategy, directly supporting SpaceX’s leadership. Business Operations is embedded in daily operations, supporting both near-term execution and long-term planning. Team members are expected to analyze data and provide recommendations and to lead cross-functional decision-making and implementation of the recommendations. SpaceXSI Business Operations is lean and dynamic, operating with a fluid structure that favors high agency. We expect high performers to expand their scope across the program’s most critical bottlenecks.   \n   RESPONSIBILITIES:   \n Own cost improvement and unit economics for specific SpaceX hardware programs, including establishing and tracking should-cost and cost targets against plan    \n Analyze key performance indicators, espec",
   "built": "2026-12-09T19:01",
-  "updated": "2026-12-09T21:28:55Z",
+  "updated": "2026-12-09T22:34:05Z",
   "rehearsed": "2026-12-09T19:47:22Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "note": "verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); not asked on Telegram again this run (an earlier ask went unanswered)). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) an",
+  "code_pending": "2026-12-09T22:34:05Z"
  },
  {
   "key": "gh:5505828008",
@@ -588,7 +591,7 @@
  },
  {
   "key": "gh:5290872007",
-  "status": "ready",
+  "status": "submitted",
   "company": "Lucid Motors",
   "title": "Supply Chain Intern - Business Operations, Summer 2027",
   "location": "Southfield, MI",
@@ -613,8 +616,8 @@
   "jd": "About Lucid \n At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   \n We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. \n We are looking for a Business Operations Intern to join our supplier industrialization engineering (SIE) team. The SIE Global Operations team owns the execution layer for Supplier Industrialization & Quality: initiative implementation, Auros (QMS platform) Communities of Practice, SIE onboarding and the training pyramid, procedures and rollout, and coordination across Commodity Program Management, KSA, China and Operations. \n The intern will support the team on a Business Operations project, such as building and ",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:09:48Z",
-  "updated": "2026-12-09T21:19:18Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "updated": "2026-12-09T22:25:32Z",
+  "note": "Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job post (the e-mailed code was read from the telegram and typed in)"
  },
  {
   "key": "gh:5290803007",
@@ -680,7 +683,7 @@
  },
  {
   "key": "gh:4544828009",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Bevi",
   "title": "Associate Product Manager - Hardware",
   "location": "Boston",
@@ -703,8 +706,9 @@
   "jd": "Bevi is on a mission to transform how beverages are delivered and consumed. Our connected beverage platform eliminates the need for single-use bottles and cans, making it easy, fun, and sustainable to stay hydrated. As the category leader in IoT-enabled beverage technology, we're building a future where Bevi machines are everywhere people live, work, and connect. We've raised over $160M in venture capital, serve thousands of customers across the US, Canada, UK and Ireland, and we've been rapidly growing year over year, saving over 1 billion bottles from waste. In addition to driving hypergrowth with our current product line, Bevi is heavily investing in new product development.\n About the Role  \n We're looking for an Associate Product Manager to join Bevi's hardware product team. You'll be the team's voice of the customer: running user studies, testing prototypes and turning what you learn into clear requirements that engineering, industrial design and marketing can build from. \n You'll own real workstreams from your first month and work closely with Hardware Engineering, Industrial Design, Product Research, Operations and Marketing. You'll report to our Senior Product Manager of Hardware. \n Your Day to Day  \n Support a High-Impact Hardware Launch (~70%)  \n Own defined workstreams on one of Bevi's highest-priority hardware launches, from early testing through market launch. \n Create test methodologies quickly and execute them with prototypes, lab tests and small field trials ",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:04Z",
-  "updated": "2026-12-09T21:25:50Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "updated": "2026-12-09T22:33:07Z",
+  "note": "verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); not asked on Telegram again this run (an earlier ask went unanswered)). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) an",
+  "code_pending": "2026-12-09T22:33:07Z"
  },
  {
   "key": "ab:9e1b00ac-d455-4711-9073-7d502daadd46",
@@ -798,7 +802,7 @@
  },
  {
   "key": "gh:8462946",
-  "status": "ready",
+  "status": "needs_you",
   "company": "MongoDB",
   "title": "2027 - Finance Intern, San Francisco",
   "location": "San Francisco",
@@ -823,8 +827,9 @@
   "jd": "We’re seeking a curious, analytical intern who brings a fresh perspective and is eager to help the Financial Planning & Analysis team identify ways to improve. As a Financial Planning & Analysis Intern at MongoDB, you’ll build relationships across the business and serve as a trusted partner to the Product & Technology Finance team. You’ll develop a strong understanding of business drivers and how financial plans support MongoDB’s broader objectives.\n In this role, you’ll collaborate with stakeholders on budgeting, headcount planning, and resource optimization, while building and maintaining financial and operating models. You’ll also help improve how we input and manage forecasts in our financial systems, and conduct ad hoc analyses to inform operating strategies, resource allocation, and investment decisions for product initiatives.\n What we are looking for in you: \n In the process of receiving a Bachelor’s or Master's degree in Finance, Economics, Math or a related field\n Foundational experience using data and spreadsheets to support decision-making, with curiosity about a career in financial planning and analysis.\n Uses sound judgment when working with incomplete data, making and clearly explaining reasonable assumptions while knowing when to pause and seek guidance.\n Ability to balance accuracy with efficiency, knowing when to prioritize each.\n Proficient in Microsoft Excel, Word, and PowerPoint and Google Sheets, Docs, and Slides\n Strong written and verbal communication ",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:15:03Z",
-  "updated": "2026-12-09T21:32:07Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "updated": "2026-12-09T22:35:03Z",
+  "note": "verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); not asked on Telegram again this run (an earlier ask went unanswered)). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) an",
+  "code_pending": "2026-12-09T22:35:03Z"
  },
  {
   "key": "ab:196d6d6c-94fc-4bea-af95-0f410da90ff7",
@@ -888,7 +893,7 @@
  },
  {
   "key": "gh:5448733008",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Anthropic",
   "title": "GTM Support & Automation Analyst",
   "location": "San Francisco, CA | New York City, NY; Seattle, WA",
@@ -912,12 +917,13 @@
   ],
   "jd": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n About the role\n GTM Systems runs the platform Anthropic's sales, partner and deal teams work in every day. It spans Salesforce, quoting, contract, billing and routing tools, Slack, and our own internal AI tools. Hundreds of requests reach us each week. Most of them are the same handful of problems showing up in new places.\n We're hiring a GTM Support & Automation Analyst to work directly with the field and fix those problems at the source. This is a builder's role. You'll take a share of the support load, find the patterns in it, and build the fixes. Some fixes are a flow or a validation rule. Some are a Slack workflow. More and more are Claude agents that do the work end to end, with a person approving the step that matters.\n You'll also take on problems that don't come with a spec. Someone on the team will bring you a pain point. You figure out what's actually broken and ship something that makes it go away.\n Responsibilities\n Be the first systems contact for sellers, deal desk and order management. Own a support rotation for their requests. Resolve what you can fast. Route the rest with enough context that nobody has to ask again.\n Treat ",
   "built": "2026-12-09T20:26",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now",
-  "updated": "2026-12-09T21:30:14Z"
+  "note": "verification code: the board e-mailed a 8-character code to arbdemands@anthropic.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); not asked on Telegram again this run (an earlier ask went unanswered)). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7)",
+  "updated": "2026-12-09T22:34:27Z",
+  "code_pending": "2026-12-09T22:34:27Z"
  },
  {
   "key": "gh:8468672",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Navan",
   "title": "Revenue Operations Analyst",
   "location": "New York, NY",
@@ -939,8 +945,9 @@
   "notes": [],
   "jd": "About the Role \n Navan is seeking a Revenue Operations Analyst to turn travel and expense data into business cases for prospects and customers. This role supports Sales, Account Management, and Business Partners globally and combines rigorous Excel analysis, AI tooling, and deck creation and presentations.\n What You’ll Do: \n Support Sales and Account Management with Business Value Assessments (BVAs), spend validation, margin analysis, pricing, and analysis for new deals and existing customers.\n The Business Value Assessment (BVA) is a deep travel analytics exercise in which we develop customer-ready presentations and present findings directly to prospects, and explain recommendations and respond to questions about the analysis.\n Use OpenAI tools to build, test, and improve the BVA while validating outputs against source data within OpenAI\n Use Excel extensively to clean and reconcile large datasets, model savings and deal economics, and document assumptions for the BVA\n Partner with Business Systems and Data to put reliable analytical workflows into use across regions.\n Support pricing and margin analysis for new deals.\n What We’re Looking For: \n Required: Extensive hands-on Excel use in prior roles, including advanced formulas, pivot tables, data reconciliation, and scenario modeling.\n Required: Ability to present findings and recommendations directly to prospects, explain the analysis clearly, and respond confidently to questions.\n Required: Ability to create clear, custome",
   "built": "2026-12-09T21:17",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now",
-  "updated": "2026-12-09T21:24:27Z"
+  "note": "verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD); not asked on Telegram again this run (an earlier ask went unanswered)). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) an",
+  "updated": "2026-12-09T22:32:42Z",
+  "code_pending": "2026-12-09T22:32:42Z"
  },
  {
   "key": "sr:3743990017336236",
