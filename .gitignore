@@ -8,3 +8,5 @@ __pycache__/
 apply/shots/
 tests/.tmp/
 apply/logs/
+out/test.pdf
+out/dummy.pdf
