@@ -201,7 +201,7 @@
  },
  {
   "key": "wk:94e5006a83",
-  "status": "ready",
+  "status": "needs_you",
   "company": "RAVE Aerospace LLC",
   "title": "Intern - Hardware Technical Project Management",
   "location": "Brea, CA, US",
@@ -224,7 +224,8 @@
   "jd": "Intern - Hardware Technical Project Management - RAVE Aerospace LLC",
   "built": "2026-12-09T18:48",
   "rehearsed": "2026-12-09T18:48:43Z",
-  "updated": "2026-12-09T18:48:43Z"
+  "updated": "2026-12-09T20:32:03Z",
+  "note": "workable has no adapter: filled with the generic adapter for you to finish; filled but not submitted: no adapter for workable"
  },
  {
   "key": "wd:bah:r0254911",
@@ -286,7 +287,7 @@
  },
  {
   "key": "wd:sallie-mae:r26_000743",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Sallie Mae",
   "title": "College Intern - Product Management - Student Lending",
   "location": "Newark, DE",
@@ -311,11 +312,12 @@
   "jd": "",
   "built": "2026-12-09T18:48",
   "rehearsed": "2026-12-09T18:49:06Z",
-  "updated": "2026-12-09T18:49:06Z"
+  "updated": "2026-12-09T20:32:23Z",
+  "note": "could not open the form (no_form)"
  },
  {
   "key": "url:ats.rippling.com/fieldpulse/jobs/687b0e5c-fa21-41e4-bc28-a61d801329f3",
-  "status": "ready",
+  "status": "needs_you",
   "company": "FieldPulse",
   "title": "AI Product Manager Intern",
   "location": "Dallas, TX",
@@ -338,7 +340,8 @@
   "jd": "AI Product Manager Internship \n AI Product Manager Internship \n FieldPulse builds field service software for the trades, including plumbers, electricians, HVAC techs, and contractors. Our platform helps their teams book jobs, send estimates, finish the work, and get paid faster, all in one place. Trusted by thousands of businesses globally, FieldPulse pairs cutting-edge technology with a customer-first mindset to support the people who keep our world running. We’re growing fast, and we’d love for you to help us build what’s next. \n In this role: AI isn't one team's side project here. It runs through our products and how every department works, and you'll be in the middle of both. \n In our products: Maverick, the AI assistant built right into FieldPulse, helps contractors get work done just by asking, and you'll be part of building it. Operator AI answers calls and books jobs for businesses across the trades. \n In what you ship: Interns here push code to production. You'll build with AI tools like Claude Code, ship your work, and watch real people use it. \n Across the company: Teams from Sales and Customer Success to Marketing use AI every day, and you'll help them do more with it through internal AI tools and agents. \n Where You'll Work:  \n In-office at our headquarters in Dallas, TX. \n You’ll be right in the heart of the action, surrounded by a team of passionate, high-energy individuals who thrive in a collaborative, fast-paced environment. \n Duration: Summer 2027 (approx. ",
   "built": "2026-12-09T18:48",
   "rehearsed": "2026-12-09T18:49:23Z",
-  "updated": "2026-12-09T18:49:23Z"
+  "updated": "2026-12-09T20:32:41Z",
+  "note": "simplify has no adapter: filled with the generic adapter for you to finish; the resume could not be attached (RuntimeError: no file input on the form is labelled for a resume/CV); attach it and submit yourself"
  },
  {
   "key": "wd:tmobile:req383605",
@@ -454,7 +457,7 @@
  },
  {
   "key": "gh:5308393007",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Anduril Industries",
   "title": "Operations Associate, Corporate Technology (Rotational Program)",
   "location": "Costa Mesa, California, United States",
@@ -478,12 +481,13 @@
   ],
   "jd": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century’s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril’s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, sensor fusion, and networking technology to the military in months, not years.\n About the Team \n The Corporate Technology (CorpTech) organization builds Anduril's internal software applications and business processes, owns information and product security, manages the company-wide analytics platform, runs IT infrastructure, and drives cross-functional technical and operational projects. The CorpTech Operations team sits within the CIO Office and owns the operating systems that make CorpTech run—planning, financial management, project oversight, and organizational effectiveness. We are the connective tissue of a 700+ person global technology organization.\n About the Rotational Program\n We’re hiring Operations professionals into a structured, two-year rotational program on the CorpTech Operations team. This is a job for people who want to own pr",
   "built": "2026-12-09T19:01",
-  "updated": "2026-12-09T19:39:03Z",
-  "rehearsed": "2026-12-09T19:39:03Z"
+  "updated": "2026-12-09T20:27:43Z",
+  "rehearsed": "2026-12-09T19:39:03Z",
+  "note": "submit did not confirm: no confirmation"
  },
  {
   "key": "lv:493f191c-7e8b-4b07-b8f7-400baa7a793c",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Cfsenergy",
   "title": "Intern - Business Strategy - Summer 2027",
   "location": "Devens, MA",
@@ -508,12 +512,13 @@
   ],
   "jd": "About Commonwealth Fusion Systems: \nCommonwealth Fusion Systems is on a mission to deliver the urgent transition to fusion energy.\nCombining decades of research, top talent, and new technologies, we’re designing and building commercially viable fusion power plants. And we're working with policymakers, suppliers, and many others to build the energy industry of the future.\nWe’re in the best position to make it happen. Since 2018, we’ve raised $4 billion of capital, making us the largest and leading fusion company in the world.\nNow we’re looking for more thinkers, doers, builders, and makers to join us. People who’ll bring new perspectives, solve tough problems, and thrive as part of a team. \nIf that’s you and this role fits, we want to hear from you.\nJoin the power movement as a Business Strategy Intern\nWe are looking for a talented intern to join our team! CFS interns are highly valued within the organization and placed into meaningful and challenging roles.\nProgram Details:: \n 13-18 week internship \n 40-50 hours per week with set hourly salary based on year in school\n Opportunity on site in Devens, MA. If an intern is going to be on site, you will be responsible for your own transportation and housing\n Specific project assignments and required technical skillset will vary based on the team’s existing need.\n Opportunities available for currently enrolled college students in all levels of schooling from bachelor’s degree to PhD\n Interns must be authorized to work in the United ",
   "built": "2026-12-09T19:01",
-  "updated": "2026-12-09T19:46:23Z",
-  "rehearsed": "2026-12-09T19:46:23Z"
+  "updated": "2026-12-09T20:30:37Z",
+  "rehearsed": "2026-12-09T19:46:23Z",
+  "note": "questions I could not answer: Please tell us what interested you to apply to CFS"
  },
  {
   "key": "gh:8974927002",
-  "status": "ready",
+  "status": "needs_you",
   "company": "SpaceX",
   "title": "Business Operations Analyst (SpaceXSI)",
   "location": "Austin, TX",
@@ -537,8 +542,9 @@
   ],
   "jd": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars.\n BUSINESS OPERATIONS ANALYST (SPACEXSI)   \n One of the most ambitious missions that SpaceX has undertaken to date, SpaceXSI is leveraging our experience in building rockets and spacecraft to develop the world's most scalable solution for the future of superintelligence to connect humanity, fund Mars colonization, and understand the universe.   \n SpaceXSI Business Operations combines traditional planning and analysis with broader business decision-making and strategy, directly supporting SpaceX’s leadership. Business Operations is embedded in daily operations, supporting both near-term execution and long-term planning. Team members are expected to analyze data and provide recommendations and to lead cross-functional decision-making and implementation of the recommendations. SpaceXSI Business Operations is lean and dynamic, operating with a fluid structure that favors high agency. We expect high performers to expand their scope across the program’s most critical bottlenecks.   \n   RESPONSIBILITIES:   \n Own cost improvement and unit economics for specific SpaceX hardware programs, including establishing and tracking should-cost and cost targets against plan    \n Analyze key performance indicators, espec",
   "built": "2026-12-09T19:01",
-  "updated": "2026-12-09T19:47:22Z",
-  "rehearsed": "2026-12-09T19:47:22Z"
+  "updated": "2026-12-09T20:31:53Z",
+  "rehearsed": "2026-12-09T19:47:22Z",
+  "note": "questions I could not answer: Are you legally authorized to work in the United States?; Citizenship Status; Location (City)"
  },
  {
   "key": "gh:5505828008",
@@ -569,7 +575,7 @@
  },
  {
   "key": "gh:5290872007",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Lucid Motors",
   "title": "Supply Chain Intern - Business Operations, Summer 2027",
   "location": "Southfield, MI",
@@ -594,11 +600,12 @@
   "jd": "About Lucid \n At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   \n We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. \n We are looking for a Business Operations Intern to join our supplier industrialization engineering (SIE) team. The SIE Global Operations team owns the execution layer for Supplier Industrialization & Quality: initiative implementation, Auros (QMS platform) Communities of Practice, SIE onboarding and the training pyramid, procedures and rollout, and coordination across Commodity Program Management, KSA, China and Operations. \n The intern will support the team on a Business Operations project, such as building and ",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:09:48Z",
-  "updated": "2026-12-09T20:09:48Z"
+  "updated": "2026-12-09T20:27:00Z",
+  "note": "questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p"
  },
  {
   "key": "gh:5290803007",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Lucid Motors",
   "title": "Intern, AI Strategy and Governance, Summer 2027",
   "location": "Newark, CA",
@@ -624,11 +631,12 @@
   "jd": "About Lucid \n At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   \n We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. \n As an AI Strategy and Governance intern, you will help Lucid stand up its official AI governance program in 2027. Working with the Enterprise AI Strategy team and partnering across IT, Cybersecurity, Legal, Privacy, Finance, HR, and the business, you will help define how Lucid adopts AI responsibly and at scale: the principles we stand for, the bodies that make decisions, and the processes and tools that keep AI use visible, safe, and aligned with our values and strategy.   \n You must possess a strong business an",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:11:26Z",
-  "updated": "2026-12-09T20:11:26Z"
+  "updated": "2026-12-09T20:28:31Z",
+  "note": "questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p"
  },
  {
   "key": "gh:5290807007",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Lucid Motors",
   "title": "Intern, AI Strategy and Value Realization, Summer 2027",
   "location": "Newark, CA",
@@ -654,11 +662,12 @@
   "jd": "About Lucid \n At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   \n We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. \n As an AI Strategy and Value Realization intern, you will help Lucid prove and grow the value of its AI investments in 2027. Working with the Enterprise AI Strategy team and partnering across Finance, HR, IT, Legal, and the business, you will help establish how Lucid measures AI value and ROI, and how we transform the way our workforce works with AI.   \n You must possess a strong business and analytical foundation and solid technical acumen in AI, including how generative AI, large language models and AI agents wo",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:13:04Z",
-  "updated": "2026-12-09T20:13:04Z"
+  "updated": "2026-12-09T20:29:19Z",
+  "note": "questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p"
  },
  {
   "key": "gh:4544828009",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Bevi",
   "title": "Associate Product Manager - Hardware",
   "location": "Boston",
@@ -681,11 +690,12 @@
   "jd": "Bevi is on a mission to transform how beverages are delivered and consumed. Our connected beverage platform eliminates the need for single-use bottles and cans, making it easy, fun, and sustainable to stay hydrated. As the category leader in IoT-enabled beverage technology, we're building a future where Bevi machines are everywhere people live, work, and connect. We've raised over $160M in venture capital, serve thousands of customers across the US, Canada, UK and Ireland, and we've been rapidly growing year over year, saving over 1 billion bottles from waste. In addition to driving hypergrowth with our current product line, Bevi is heavily investing in new product development.\n About the Role  \n We're looking for an Associate Product Manager to join Bevi's hardware product team. You'll be the team's voice of the customer: running user studies, testing prototypes and turning what you learn into clear requirements that engineering, industrial design and marketing can build from. \n You'll own real workstreams from your first month and work closely with Hardware Engineering, Industrial Design, Product Research, Operations and Marketing. You'll report to our Senior Product Manager of Hardware. \n Your Day to Day  \n Support a High-Impact Hardware Launch (~70%)  \n Own defined workstreams on one of Bevi's highest-priority hardware launches, from early testing through market launch. \n Create test methodologies quickly and execute them with prototypes, lab tests and small field trials ",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:04Z",
-  "updated": "2026-12-09T20:14:04Z"
+  "updated": "2026-12-09T20:29:44Z",
+  "note": "questions I could not answer: Please confirm you've reviewed the salary information in the job posting."
  },
  {
   "key": "ab:9e1b00ac-d455-4711-9073-7d502daadd46",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Clera",
   "title": "GTM Intern",
   "location": "San Francisco",
@@ -710,11 +720,12 @@
   "jd": "ABOUT THE ROLE\nJoin the go-to-market team at an AI developer tools startup to create campaigns, community events, and social content. This hands-on internship turns product activity and developer stories into marketing moments across online and in-person channels.\nWHAT YOU'LL DO\n - Create and launch marketing content such as social posts, concept videos, memes, and creative campaigns.\n - Organize in-person events and online initiatives, including founder dinners, hackathon tracks, contests, and launch weeks.\n - Write, publish, and engage with audiences on X, LinkedIn, Instagram, and Reddit.\n - Build prototypes and conversational agents using the product, then turn the work into compelling content.\n - Interview developers and founders to uncover and share stories about what they are building.\nWHAT WE'RE LOOKING FOR\n - Experience level of 0 to 3 years, with demonstrable examples of marketing content or campaigns that gained traction.\n - Hands-on experience building or shipping products with Claude or Codex.\n - Experience building with iMessage or WhatsApp agents, or developing conversational AI applications.\n - Experience running in-person events or online campaigns and actively creating or engaging on social platforms.\n - Ability to explain technical product features and developer work through clear, engaging stories.\n - Interest in AI and developer tools, with strong creative judgment and experience creating multimedia content.\nCOMPENSATION & BENEFITS\nSalary: $4,000. Visa spo",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:13Z",
-  "updated": "2026-12-09T20:14:13Z"
+  "updated": "2026-12-09T20:30:45Z",
+  "note": "submit did not confirm: no submit button found"
  },
  {
   "key": "ab:c1ebecce-7e6a-4b7e-83f1-ccdf9e381c46",
-  "status": "ready",
+  "status": "needs_you",
   "company": "Clera",
   "title": "Founder Associate Intern",
   "location": "San Francisco",
@@ -739,7 +750,8 @@
   "jd": "ABOUT THE ROLE\nWork directly with a small founding team at an AI-powered talent and recruiting startup. You will help connect candidates with relevant opportunities at venture-backed startups and support a high-quality candidate experience.\nWHAT YOU'LL DO\n - Manage candidate workflows and help ensure candidates receive a thoughtful, responsive experience.\n - Connect candidates with relevant roles and startup hiring teams.\n - Take ownership of operational initiatives that improve candidate matching and recruiting workflows.\n - Identify opportunities to automate processes and make day-to-day operations more efficient.\nWHAT WE'RE LOOKING FOR\n - At least three months of internship experience and a record of delivering in a fast-paced environment such as a startup, consulting, sales, or venture capital.\n - Evidence of strong academic performance, selective educational experience, substantial projects, or meaningful GitHub contributions.\n - Prior experience in recruiting, talent acquisition, candidate relationships, workflow automation, or process improvement is helpful.\n - Familiarity with venture-backed startups and their hiring practices is a plus.\n - Willingness to relocate to San Francisco, live and work in a shared team environment, and commit to six-day work weeks for the internship.\nCOMPENSATION & BENEFITS\nVisa sponsorship is available.\nLOCATION\nOn-site in San Francisco, California, in a shared living and working environment.",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:21Z",
-  "updated": "2026-12-09T20:14:21Z"
+  "updated": "2026-12-09T20:30:53Z",
+  "note": "submit did not confirm: no submit button found"
  },
  {
   "key": "ab:5bcfc047-a593-407d-8c3b-c63f07f85edc",
@@ -856,5 +868,32 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:16:06Z",
   "updated": "2026-12-09T20:16:06Z"
+ },
+ {
+  "key": "gh:5448733008",
+  "status": "ready",
+  "company": "Anthropic",
+  "title": "GTM Support & Automation Analyst",
+  "location": "San Francisco, CA | New York City, NY; Seattle, WA",
+  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5448733008",
+  "apply_url": "https://job-boards.greenhouse.io/anthropic/jobs/5448733008",
+  "ats": "greenhouse",
+  "board": "anthropic",
+  "country": "",
+  "tier": 1,
+  "geo": "US",
+  "family": "gtm",
+  "level": "entry",
+  "priority": 2,
+  "score": 88,
+  "posted": 1796766512.0,
+  "resume": "out/Ahson_Noaman_Resume_Anthropic_GTM_Support_Automation_Analyst.pdf",
+  "city": "San Francisco, CA",
+  "graduation": "Dec 2027",
+  "notes": [
+   "posting mentions sponsorship: check the work authorization answer"
+  ],
+  "jd": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n About the role\n GTM Systems runs the platform Anthropic's sales, partner and deal teams work in every day. It spans Salesforce, quoting, contract, billing and routing tools, Slack, and our own internal AI tools. Hundreds of requests reach us each week. Most of them are the same handful of problems showing up in new places.\n We're hiring a GTM Support & Automation Analyst to work directly with the field and fix those problems at the source. This is a builder's role. You'll take a share of the support load, find the patterns in it, and build the fixes. Some fixes are a flow or a validation rule. Some are a Slack workflow. More and more are Claude agents that do the work end to end, with a person approving the step that matters.\n You'll also take on problems that don't come with a spec. Someone on the team will bring you a pain point. You figure out what's actually broken and ship something that makes it go away.\n Responsibilities\n Be the first systems contact for sellers, deal desk and order management. Own a support rotation for their requests. Resolve what you can fast. Route the rest with enough context that nobody has to ask again.\n Treat ",
+  "built": "2026-12-09T20:26"
  }
 ]

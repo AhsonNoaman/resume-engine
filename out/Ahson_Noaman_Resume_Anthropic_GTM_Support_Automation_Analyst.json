@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anthropic_GTM_Support_Automation_Analyst.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anthropic_GTM_Support_Automation_Analyst.tex",
+ "company": "Anthropic",
+ "title": "GTM Support & Automation Analyst",
+ "city": "San Francisco, CA",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_lead",
+   "g_size",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_llm",
+   "u_results",
+   "u_courier",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 551,
+ "angle": "",
+ "ok": true
+}

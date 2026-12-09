@@ -2,6 +2,7 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09T20:26 | ready | Anthropic | GTM Support & Automation Analyst | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Anthropic_GTM_Support_Automation_Analyst.pdf) | [link](https://job-boards.greenhouse.io/anthropic/jobs/5448733008) |
 | 2026-12-09T20:07 | ready | Sprucestreetcomp | Winter 2026–2027 Campaign Finance and Operations Intern | Washington, DC | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Sprucestreetcomp_Winter_2026_2027_Campaign_Finance_and_Operations_Intern.pdf) | [link](https://jobs.lever.co/sprucestreetcomp/018f833b-9621-4fd3-a958-4f1e2fc91b5a) |
 | 2026-12-09T20:07 | ready | Mistral.Ai | AI Deployment Strategist, Physics, Palo Alto | Palo Alto, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Mistral_Ai_AI_Deployment_Strategist_Physics_Palo_Alto.pdf) | [link](https://jobs.ashbyhq.com/mistral.ai/196d6d6c-94fc-4bea-af95-0f410da90ff7) |
 | 2026-12-09T20:07 | ready | MongoDB | 2027 - Finance Intern, San Francisco | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_MongoDB_2027_Finance_Intern_San_Francisco.pdf) | [link](https://www.mongodb.com/careers/job/?gh_jid=8462946) |
