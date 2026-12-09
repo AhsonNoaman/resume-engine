@@ -481,7 +481,7 @@ def test_verify_code_step(monkeypatch):
     typed in, submit pressed again, and the confirmation seen. Nothing counts as pressed until the code is in."""
     from engine.apply import verify
     asked = []
-    monkeypatch.setattr(verify, "fetch", lambda company, since, email_addr="", length=8, log=print: (asked.append((company, email_addr, length)) or ("AB12CD34", "inbox")))
+    monkeypatch.setattr(verify, "fetch", lambda company, since, email_addr="", length=8, log=print, **kw: (asked.append((company, email_addr, length)) or ("AB12CD34", "inbox")))
     a, page = opened(VERIFY)
     a._row = {"company": "Test Co"}
     fs = by_id(a.fields(page))
