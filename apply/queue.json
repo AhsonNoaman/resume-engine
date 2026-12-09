@@ -483,11 +483,12 @@
   "built": "2026-12-09T19:01",
   "updated": "2026-12-09T20:27:43Z",
   "rehearsed": "2026-12-09T19:39:03Z",
-  "note": "submit did not confirm: no confirmation"
+  "note": "submit did not confirm: no confirmation; the button WAS pressed: check your email for a confirmation before applying again",
+  "submit_pressed": "2026-12-09T20:27:43Z"
  },
  {
   "key": "lv:493f191c-7e8b-4b07-b8f7-400baa7a793c",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Cfsenergy",
   "title": "Intern - Business Strategy - Summer 2027",
   "location": "Devens, MA",
@@ -514,11 +515,11 @@
   "built": "2026-12-09T19:01",
   "updated": "2026-12-09T20:30:37Z",
   "rehearsed": "2026-12-09T19:46:23Z",
-  "note": "questions I could not answer: Please tell us what interested you to apply to CFS"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "gh:8974927002",
-  "status": "needs_you",
+  "status": "ready",
   "company": "SpaceX",
   "title": "Business Operations Analyst (SpaceXSI)",
   "location": "Austin, TX",
@@ -544,7 +545,7 @@
   "built": "2026-12-09T19:01",
   "updated": "2026-12-09T20:31:53Z",
   "rehearsed": "2026-12-09T19:47:22Z",
-  "note": "questions I could not answer: Are you legally authorized to work in the United States?; Citizenship Status; Location (City)"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "gh:5505828008",
@@ -575,7 +576,7 @@
  },
  {
   "key": "gh:5290872007",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Lucid Motors",
   "title": "Supply Chain Intern - Business Operations, Summer 2027",
   "location": "Southfield, MI",
@@ -601,11 +602,11 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:09:48Z",
   "updated": "2026-12-09T20:27:00Z",
-  "note": "questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "gh:5290803007",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Lucid Motors",
   "title": "Intern, AI Strategy and Governance, Summer 2027",
   "location": "Newark, CA",
@@ -632,11 +633,11 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:11:26Z",
   "updated": "2026-12-09T20:28:31Z",
-  "note": "questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "gh:5290807007",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Lucid Motors",
   "title": "Intern, AI Strategy and Value Realization, Summer 2027",
   "location": "Newark, CA",
@@ -663,11 +664,11 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:13:04Z",
   "updated": "2026-12-09T20:29:19Z",
-  "note": "questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "gh:4544828009",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Bevi",
   "title": "Associate Product Manager - Hardware",
   "location": "Boston",
@@ -691,11 +692,11 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:04Z",
   "updated": "2026-12-09T20:29:44Z",
-  "note": "questions I could not answer: Please confirm you've reviewed the salary information in the job posting."
+  "note": "fixed rules; trying again"
  },
  {
   "key": "ab:9e1b00ac-d455-4711-9073-7d502daadd46",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Clera",
   "title": "GTM Intern",
   "location": "San Francisco",
@@ -721,11 +722,11 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:13Z",
   "updated": "2026-12-09T20:30:45Z",
-  "note": "submit did not confirm: no submit button found"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "ab:c1ebecce-7e6a-4b7e-83f1-ccdf9e381c46",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Clera",
   "title": "Founder Associate Intern",
   "location": "San Francisco",
@@ -751,7 +752,7 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:21Z",
   "updated": "2026-12-09T20:30:53Z",
-  "note": "submit did not confirm: no submit button found"
+  "note": "fixed rules; trying again"
  },
  {
   "key": "ab:5bcfc047-a593-407d-8c3b-c63f07f85edc",
