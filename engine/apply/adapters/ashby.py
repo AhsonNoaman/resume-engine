@@ -15,7 +15,7 @@ import time
 
 from ..forms import match_option
 from .base import Field, OpenResult, SubmitResult
-from .greenhouse import CTRL_SEL, UPLOAD_STATE_JS, Greenhouse
+from .greenhouse import BLOCK_JS, CTRL_SEL, UPLOAD_STATE_JS, Greenhouse
 
 UUID = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
 FORM_SELS = ('.ashby-application-form-container form', 'form:has(.ashby-application-form-field-entry)',
@@ -334,10 +334,15 @@ class Ashby(Greenhouse):
                 break
             page.wait_for_timeout(250)
         target = inputs.nth(res)
+        blk = target.evaluate_handle(BLOCK_JS)
+        handle = target.element_handle(timeout=5000)   # the element itself, in case the form replaces the input
         target.set_input_files(path)
         end = time.time() + 20
         while time.time() < end:
-            st = target.evaluate(UPLOAD_STATE_JS, name)
+            try:
+                st = handle.evaluate(UPLOAD_STATE_JS, name)
+            except Exception:  # noqa: BLE001
+                st = self._upload_state(page, blk, name)
             if not st["busy"] and (st["shown"] or (st["files"] and time.time() > end - 18)):
                 return
             page.wait_for_timeout(250)

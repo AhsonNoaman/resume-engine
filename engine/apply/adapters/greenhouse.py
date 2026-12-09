@@ -238,7 +238,7 @@ UPLOAD_STATE_JS = r"""(el, name) => {
     blk = n; if ((n.innerText || '').includes(name)) break;
   }
   const t = blk.innerText || '';
-  return { files: el.files ? el.files.length : 0, shown: t.includes(name),
+  return { files: el.files ? el.files.length : 0, shown: t.includes(name) || t.includes(name.slice(0, 24)),
            busy: !!blk.querySelector('[aria-busy="true"], [class*="uploading"], [class*="is-loading"]') || /\buploading\b|\bprocessing\b/i.test(t) };
 }"""
 
@@ -252,7 +252,7 @@ BLOCK_JS = r"""el => {   // the block around a file input (same walk as UPLOAD_S
 
 BLOCK_STATE_JS = r"""(blk, name) => {
   const t = blk.innerText || '', inp = blk.querySelector('input[type="file"]');
-  return { files: inp && inp.files ? inp.files.length : 0, shown: t.includes(name),
+  return { files: inp && inp.files ? inp.files.length : 0, shown: t.includes(name) || t.includes(name.slice(0, 24)),
            busy: !!blk.querySelector('[aria-busy="true"], [class*="uploading"], [class*="is-loading"]') || /\buploading\b|\bprocessing\b/i.test(t) };
 }"""
 
@@ -552,7 +552,7 @@ class Greenhouse(Adapter):
             f.locator.fill("")
             f.locator.press_sequentially(typed, delay=20)
         for _ in range(3):
-            opts = self._stable_options(page, 4000)   # the live location field fetches its suggestions from a geocoder
+            opts = self._stable_options(page, 8000)   # the live location field fetches its suggestions from a geocoder; GitHub's runners are slow
             pick = (match_option(value, opts) or match_option(typed, opts)) if opts else None
             if not pick:
                 return None
@@ -627,12 +627,14 @@ class Greenhouse(Adapter):
             cands = cands or [i for i, d in enumerate(descs) if "cover" not in d]
             if len(cands) >= 1:
                 chosen = cands[0]
-        blk = None
+        blk = handle = None
         if chosen is not None:
             try:   # the live Greenhouse form swaps the input for the file name once attached: keep its block to judge by
                 blk = inputs.nth(chosen).evaluate_handle(BLOCK_JS)
+                # and the element itself: once it is gone, "the nth file input" would be the cover-letter input
+                handle = inputs.nth(chosen).element_handle(timeout=5000)
             except Exception:  # noqa: BLE001
-                blk = None
+                blk = handle = None
             inputs.nth(chosen).set_input_files(path)
         else:   # the input is created on demand: go through the file chooser of the Attach / Upload button
             btn = scope.get_by_role("button", name=re.compile(r"attach|upload|choose file|browse", re.I)).first
@@ -640,14 +642,12 @@ class Greenhouse(Adapter):
                 btn.click()
             fc.value.set_files(path)
         name = os.path.basename(path)
-        target = inputs.nth(chosen) if chosen is not None else None
         t0 = time.time()
         while time.time() < t0 + 20:   # busy / file name: judged in the resume block only, not the whole page (consent text says "processing")
             st = None
-            if target is not None:
+            if handle is not None:
                 try:
-                    if target.count():
-                        st = target.evaluate(UPLOAD_STATE_JS, name, timeout=2000)
+                    st = handle.evaluate(UPLOAD_STATE_JS, name)
                 except Exception:  # noqa: BLE001  (the input was replaced by the file name: judge the block instead)
                     st = None
             if st is None:
@@ -666,7 +666,7 @@ class Greenhouse(Adapter):
             except Exception:  # noqa: BLE001
                 pass
         shown = page.evaluate("""n => [...document.querySelectorAll('[class*="upload"], [class*="resume"], [class*="attach"], [class*="file"]')]
-            .some(b => b.getClientRects().length && (b.innerText || '').includes(n))""", name)
+            .some(b => b.getClientRects().length && ((b.innerText || '').includes(n) || (b.innerText || '').includes(n.slice(0, 24))))""", name)
         return {"files": 0, "shown": bool(shown), "busy": False}
 
     # ------------------------------------------------------------------ captcha, submit, errors

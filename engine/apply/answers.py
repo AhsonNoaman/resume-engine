@@ -192,6 +192,8 @@ def _is_education_date(f: Field) -> bool:
 
 def _school(ctx: Context, f: Field) -> Answer:
     school = ctx.val("education", "school")
+    if f.kind == "combobox":   # a typeahead (Greenhouse's school picker): the fill types the name and picks the match
+        return Answer(school, "rule")
     if f.options:
         o = match_option(school, f.options)
         if o:
@@ -215,14 +217,46 @@ def _degree(ctx: Context, f: Field) -> Answer:
 
 
 def _gpa(ctx: Context, f: Field) -> Answer:
+    label = f.label.lower()
+    if re.search(r"graduate|master|doctor|phd|mba|law school|medical", label) and not re.search(r"undergrad", label):
+        for alt in ("N/A", "Not applicable", "Not Applicable", "None"):   # no graduate degree
+            o = match_option(alt, f.options) if f.options else None
+            if o:
+                return Answer(o, "rule")
+        return Answer(None, "skip", "no graduate degree")
     if not f.required:
         return Answer(None, "skip", "GPA only when required")
-    if re.search(r"4\.0|/\s*4|four", f.label.lower()):
-        v = ctx.val("education", "gpa_4")
-        return Answer(v, "rule") if v and v != "SET_ME" else Answer(None, "set_me" if v == "SET_ME" else "unknown",
-                                                                  "form wants a 4.0-scale GPA")
+    v4 = ctx.val("education", "gpa_4")
+    if f.options or re.search(r"4\.0|/\s*4|four", label):
+        # a dropdown of ranges ("3.5 - 4.0") or an explicit 4.0 scale: only the 4.0-scale value fits
+        if not v4 or v4 == "SET_ME":
+            return Answer(None, "set_me" if v4 == "SET_ME" else "unknown", "form wants a 4.0-scale GPA (education.gpa_4)")
+        if not f.options:
+            return Answer(v4, "rule")
+        try:
+            g = float(v4)
+        except ValueError:
+            return Answer(None, "unknown", "education.gpa_4 is not a number")
+        for opt in f.options:
+            nums = [float(x) for x in re.findall(r"\d\.\d+|\d", opt)]
+            if len(nums) >= 2 and min(nums) <= g <= max(nums):
+                return Answer(opt, "rule")
+            if len(nums) == 1 and re.search(r"\+|above|higher|or more|and up", opt.lower()) and g >= nums[0]:
+                return Answer(opt, "rule")
+        return Answer(None, "unknown", "no GPA range fits")
     v = ctx.val("education", "gpa")
     return Answer(v, "rule") if v and v != "SET_ME" else Answer(None, "unknown")
+
+
+def _work_setting(ctx: Context, f: Field) -> Answer:
+    v = ctx.val("location", "work_setting")
+    a = _yesno(ctx, f, v)
+    if a.value is None and v and v != "SET_ME" and f.options and re.search(r"no preference|any|flexible|open", v, re.I):
+        # "Can you be onsite?" / "Are you willing to work hybrid?": open to anything means yes
+        o = match_option("Yes", f.options)
+        if o and re.search(r"\b(can|able|willing|comfortable|available|require|must)\b", f.label, re.I):
+            return Answer(o, "rule")
+    return a
 
 
 def _in_address(ctx: Context, f: Field) -> bool:
@@ -361,7 +395,13 @@ def _consent(ctx: Context, f: Field) -> Answer:
         return Answer(False, "rule") if f.kind == "checkbox" else _yesno(ctx, f, "No")
     if f.kind == "checkbox":
         return Answer(True, "rule")
-    return _yesno(ctx, f, "Yes")
+    a = _yesno(ctx, f, "Yes")
+    if a.value is None and f.options:   # "I have read and agree to the Applicant Privacy Notice"
+        pos = [o for o in f.options if re.search(r"agree|accept|acknowledge|consent|have read|i confirm|yes", o, re.I)
+               and not re.search(r"do not|don't|decline|disagree", o, re.I)]
+        if len(pos) == 1 or (pos and len(f.options) == 1):
+            return Answer(pos[0], "rule")
+    return a
 
 
 def _phone(ctx: Context, f: Field) -> Answer:
@@ -431,7 +471,7 @@ RULES: list[tuple[str, object]] = [
      r"working from|based out of|work location|^where will you", _location),   # "Where do you plan on working from (for payroll tax purposes)?"
     (r"^city|current (city|location)|where (are you|do you) (currently )?(located|live|based|reside)|your location|^location", _location),
     (r"relocat", lambda c, f: _yesno(c, f, c.val("location", "willing_to_relocate"))),
-    (r"remote|hybrid|on-?site|in[- ]office|work (setting|arrangement|preference)|commute|work from", lambda c, f: _yesno(c, f, c.val("location", "work_setting"))),
+    (r"remote|hybrid|on-?site|in[- ]office|work (setting|arrangement|preference)|commute|work from", _work_setting),
     # education (the enrolled question first: it mentions 'degree' and 'university' too)
     (r"currently (a )?(student|enrolled)|enrolled|student status|are you a student|full[- ]time student", lambda c, f: _yesno(c, f, "Yes")),
     (r"school|university|college|institution|alma mater", _school),
