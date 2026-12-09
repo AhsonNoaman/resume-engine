@@ -40,7 +40,7 @@ education:
   graduation_default: "Dec 2027"      # the queue row carries the date printed on that company's resume; this is the fallback
   year_of_study: "3rd year"
   gpa: "8.53"                         # Laurier 12-point scale; typed only when a form requires a GPA
-  gpa_4: SET_ME                       # some forms want a 4.0 scale; leave SET_ME and those stop for you
+  gpa_4: "3.5"                        # the 4.0-scale GPA some US forms ask for
 
 availability:
   start_date: "2027-05-03"            # earliest start for a Summer 2027 role (ISO date)
