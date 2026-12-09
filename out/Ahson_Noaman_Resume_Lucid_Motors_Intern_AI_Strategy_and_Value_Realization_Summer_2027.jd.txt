@@ -1,0 +1,50 @@
+About Lucid 
+ At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   
+ We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. 
+ As an AI Strategy and Value Realization intern, you will help Lucid prove and grow the value of its AI investments in 2027. Working with the Enterprise AI Strategy team and partnering across Finance, HR, IT, Legal, and the business, you will help establish how Lucid measures AI value and ROI, and how we transform the way our workforce works with AI.   
+ You must possess a strong business and analytical foundation and solid technical acumen in AI, including how generative AI, large language models and AI agents work, and where they create value, cost and risk. Our ideal candidate is a structured, numbers-driven thinker, and clear communicator who is curious about how AI is changing the way companies operate and create or capture value.   
+ You will present your work and recommendations to Digital AI leadership at the end of the internship.   
+ Role and Responsibilities 
+ Help design Lucid's AI value and ROI framework: value categories, KPI and baseline definitions, prioritization scoring, stage-gate funding criteria, and value reporting for leadership.   
+ Build business cases and ROI/TCO models for priority AI use cases and investments, including build-versus-buy and scale-or-retire recommendations.   
+ Define requirements, evaluation criteria and pilot success metrics for an enterprise AI ROI platform and help roll it out with business and IT partners.   
+ Build value dashboards and reports that track AI adoption, proficiency, spend, and realized value across the AI portfolio.   
+ Partner with the AI Center of Excellence to build value tracking into how AI initiatives are approved, measured, and scaled.   
+ Conduct AI workflow audits with business teams: interview stakeholders, map processes and decision points, and quantify where AI and agents can save time, reduce risk, or improve quality.   
+ Shape the AI workforce transformation strategy, including AI proficiency assessments, role-based learning paths, the AI champions network, and adoption and proficiency metrics.   
+ Research AI market trends, peer practices and value benchmarks, and turn findings into executive briefings, one-pagers and narratives.   
+ Must Have Skills 
+ Strong business acumen and structured problem solving   
+ Financial and value analysis (ROI, TCO, NPV/payback, sensitivity and scenario analysis)   
+ Solid technical acumen in AI   
+ Data analysis and KPI design   
+ Hands-on, everyday use of AI tools for research, analysis, and content creation   
+ Excellent executive communication   
+ Comfort working with cross-functional stakeholders and managing several workstreams in a fast-moving, ambiguous environment   
+ Nice to Have Skills 
+ Change management, organizational design, people analytics or learning and development experience   
+ Prior strategy, management consulting, corporate finance or corporate development experience   
+ Experience building simple AI agents or automations with low-code tools (e.g., Microsoft Copilot Studio, Power Automate) or basic Python   
+ Familiarity with AI governance and responsible AI (e.g., NIST AI RMF, EU AI Act)   
+ Interest in electric vehicles, automotive or advanced manufacturing   
+ Education 
+ Field(s) of study : Business Administration (MBA, strategy, finance or technology focus), Business Analytics, Information Management & Systems, Management Science & Engineering, Economics, or Organizational Behavior; coursework or projects in AI/ML strongly preferred   
+ Currently enrolled in an MBA, or a Master's in Business Analytics, Information Management & Systems or Management Science & Engineering  program at an accredited university 
+ Proof of enrollment in current or into next program (MS, PhD) 
+ Program Information   
+ Timing : May- August, or June-September pending class schedules.   
+ Duration of Internship : Our internship program is 12 weeks; the end date is flexible based on individual needs.   
+ Work Location & Environment : This position will be in Newark, CA, and is fully in-person. You must be prepared to start onsite for your first day of employment. The working environment will be a mix of lab & office work.   
+ Compensation : Student compensation is based on location and current degree level, non-negotiable ranging from $53 to $72 (subject to changes).   
+ Relocation : May be provided on a case-to-case basis.   
+ Housing/Transportation : You must provide your own living arrangements and transportation in the local area.   
+ Background Check : All offers of employment are contingent on clearing a background check.   
+ Drug Screening : All offers of employment are contingent on passing a drug screen.   
+ Medical benefits : Dental, vision, and medical on day 1 for all interns working full-time.   
+ Visa Sponsorship : Lucid may but is not obligated to sponsor foreign national employees requiring company sponsorship for U.S employment authorization.   
+ At Lucid, we don’t just welcome diversity - we celebrate it! Lucid Motors is proud to be an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, national or ethnic origin, age, religion, disability, sexual orientation, gender, gender identity and expression, marital status, and any other characteristic protected under applicable State or Federal laws and regulations.
+ Compensation & Benefits:   Lucid offers a comprehensive and competitive  benefits package  including medical, dental, and vision insurance; life and disability coverage; paid time off; paid holidays, paid sick leave; and a 401(k) retirement plan. Hourly/non-exempt employees accrue up to 120 hours paid time off, and salaried/exempt employee accrue up to 160 hours paid time off.  Eligible employees may also participate in Lucid’s equity program and/or a discretionary annual cash incentive program. Incentive and equity awards, if applicable, are determined based on individual performance, role scope, market considerations, and overall company results, in accordance with the terms of the applicable plans.   
+ Equal Opportunity: At Lucid, we believe diversity strengthens everything we build. Lucid Motors is proud to be an equal opportunity employer and is committed to providing an inclusive workplace for all. We consider all qualified applicants without regard to race, color, national or ethnic origin, age, religion, disability, sexual orientation, gender, gender identity or expression, marital status, or any other characteristic protected by applicable state or federal laws and regulations.   
+ Accessibility:  Lucid Motors is committed to providing reasonable accommodations for qualified individuals with disabilities. If you need any accommodation to participate in the application process, please contact us at  TA-Operations <@> lucidmotors.com . This email address is designated solely for accommodation requests and is not monitored for job applications or resume submissions. To be considered for employment, all applications must be submitted through the Lucid Motors Careers website. 
+ Candidate Data Privacy:  By submitting your application, you understand and agree that your personal data will be processed in accordance with our  Candidate Privacy Notice .   
+ To all recruitment agencies: Lucid Motors does not accept agency resumes. Please do not forward resumes to Lucid Motors. Lucid Motors is not responsible for any fees related to unsolicited resumes.

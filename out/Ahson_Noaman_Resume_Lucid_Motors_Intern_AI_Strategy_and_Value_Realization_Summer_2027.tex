@@ -1,0 +1,177 @@
+%-------------------------
+% Resume in LaTeX
+% Based on Jake's Resume (Jake Gutierrez), MIT License
+% https://github.com/jakegut/resume
+% Lucid Motors, Intern, AI Strategy and Value Realization, Summer 2027, Newark, CA
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+% Take the dollar sign from the main Computer Modern fonts (the classic LaTeX
+% definition), so no bitmap companion font ends up in the PDF.
+\makeatletter
+\DeclareTextCommand{\textdollar}{OT1}{\hmode@bgroup
+  \ifdim\fontdimen\@ne\font>\z@\slshape\else\upshape\fi\char`\$\egroup}
+\makeatother
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Ahson Noaman} \\ \vspace{1pt}
+    \small Newark, CA $|$ 647-619-8912 $|$ \href{mailto:ahsonnoaman@gmail.com}{\underline{ahsonnoaman@gmail.com}} $|$
+    \href{https://linkedin.com/in/ahson-noaman}{\underline{linkedin.com/in/ahson-noaman}}
+\end{center}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {1Password}{Remote, Canada}
+      {Finance Operations Intern}{Jan 2027 - Apr 2027}
+      \resumeItemListStart
+        \resumeItem{Winter 2027 term on the Finance Operations team: accounts payable (vendor invoices, corporate card transactions), accounts receivable (customer billing, deposit reporting), and AI automation of finance workflows.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Gemini}{New York, NY}
+      {Product Manager Intern}{Sep 2026 - Dec 2026}
+      \resumeItemListStart
+        \resumeItem{Led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the 6 to 9 month roadmap, and led the daily standup for an 8-person team.}
+        \resumeItem{Sized a negative-balance book of about \$165M in Databricks SQL: \$9.2M/yr in losses after \$7.6M/yr recovered, six months of outcomes by balance band, and a \$3.8M/yr upside that made the case to rebuild the recovery service.}
+        \resumeItem{Found that 75\% of unrecovered dollars sat in a balance band recovering under 3\%, compared two collections agencies on fees and licensing, and proposed a 1,000-account pilot judged on net recovery.}
+        \resumeItem{Owned requirements and design for stock rewards on the Gemini Credit Card, its second-largest revenue driver: helped pitch it on market demand for equities and aligned Legal, Compliance, Marketing, and the partner bank.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Uber}{Toronto, ON}
+      {Strategy \& Operations Intern}{May 2026 - Aug 2026}
+      \resumeItemListStart
+        \resumeItem{Sized a government mobility market of about \$1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership.}
+        \resumeItem{Found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating rider counts), rebuilt it in SQL on true signup geography, and reset where the spend should go.}
+        \resumeItem{Given an open mandate to find government funding Uber Canada was missing, found the real problem (accounts owned from the US with no Canada point person) and proposed the fix to leadership.}
+        \resumeItem{Launched Reserve Airport Pickup at Billy Bishop Toronto with Product Ops: set up the pickup geofence, ran the test plan, and cleared regulatory checks with legal and airport operations.}
+        \resumeItem{Automated four recurring dashboards with scheduled SQL, including a weekly product-level P\&L and a competitor-normalized pricing index, covering ETAs, competitive score by city, EBITDA, and market size.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Books Beyond}{Kitchener, ON}
+      {Finance \& Operations Analyst}{May 2025 - Aug 2025}
+      \resumeItemListStart
+        \resumeItem{Reconciled three years of fragmented financial records, clearing every open break and \$4,000 in exposure.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+%-----------LEADERSHIP-----------
+\section{Leadership}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Waterloo Blockchain and Dorm (backed by Collab+Currency)}{Waterloo, ON}
+      {Director of Finance; Head of Investments, \$130K AUM}{Jan 2026 - Present}
+      \resumeItemListStart
+        \resumeItem{Allocate capital for a \$130K student fund backed by a \$550M+ venture firm: pitched its highest-gaining assets and most of its current holdings, write the investment memos, and lead treasury across fiat and digital assets.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Wilfrid Laurier University}{Waterloo, ON}
+      {Bachelor of Business Administration, Minor in Computer Science}{Expected Dec 2027}
+      \resumeItemListStart
+        \resumeItem{Coursework: Business Decision Models, Managerial Statistics, Operations Management, Strategic Management. 1st Place, Waymo x Uber Market Expansion Case; Xlerate Case Competition Finalist.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+%-----------SKILLS-----------
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Strategy and Operations}{: Market sizing, opportunity scoring, process mapping, launch operations, A/B testing} \\
+     \textbf{Finance}{: Financial modeling (DCF, comparable companies, sensitivity analysis), forecasting, P\&L and KPI reporting} \\
+     \textbf{Data and Tools}{: SQL (Databricks), Excel (Power Query, PivotTables), Python, Looker, Tableau, Datadog, Figma} \\
+     \textbf{AI}{: Claude Code and Cursor daily for analysis and reporting; built an LLM research tool for Uber sales teams}
+    }}
+ \end{itemize}
+
+\par\typeout{RESUMEFILL:\the\pagetotal:\the\pagegoal}
+\end{document}

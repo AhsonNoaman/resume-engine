@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Mistral_Ai_AI_Deployment_Strategist_Physics_Palo_Alto.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Mistral_Ai_AI_Deployment_Strategist_Physics_Palo_Alto.tex",
+ "company": "Mistral.Ai",
+ "title": "AI Deployment Strategist, Physics, Palo Alto",
+ "city": "Palo Alto, CA",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_lead",
+   "g_size",
+   "g_launch",
+   "g_stock_design"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_courier",
+   "u_model",
+   "u_llm",
+   "u_airport"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 554,
+ "angle": "",
+ "ok": true
+}

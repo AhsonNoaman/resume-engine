@@ -1,0 +1,51 @@
+About Lucid 
+ At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   
+ We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. 
+ As an AI Strategy and Governance intern, you will help Lucid stand up its official AI governance program in 2027. Working with the Enterprise AI Strategy team and partnering across IT, Cybersecurity, Legal, Privacy, Finance, HR, and the business, you will help define how Lucid adopts AI responsibly and at scale: the principles we stand for, the bodies that make decisions, and the processes and tools that keep AI use visible, safe, and aligned with our values and strategy.   
+ You must possess a strong business and analytical foundation and solid technical acumen in AI, including how generative AI, large language models, and AI agents are built, evaluated, and deployed, and the risks they introduce. Our ideal candidate brings a business, policy, and information-management lens, enjoys turning ambiguity into clear structures and decisions, and is curious about how companies govern emerging AI technologies.   
+ You will present your work and recommendations to Digital AI leadership at the end of the internship.   
+ Role and Responsibilities  
+ Help draft Lucid's responsible AI values and principles and turn them into practical policies, standards, automated insights, guidelines and playbooks benchmarked against leading frameworks and regulations.   
+ Help launch AI Centers of Excellence and other governing bodies and support meeting cadences, decision logs and action tracking.   
+ Stand up the enterprise AI inventory: define the data model and taxonomy, consolidate existing sources, and set up the process that keeps it current.   
+ Develop an AI risk-tiering approach and map the intake, review and approval workflow across IT, Cybersecurity, Legal, Privacy and Finance, identifying steps that can be simplified or automated with AI agents.   
+ Define governance requirements for AI agents and automated workflows, including human oversight, access and data controls, monitoring, and stage-gate criteria for moving from pilot to production.   
+ Build the 2027 AI governance roadmap with milestones and 30/60/90-day deliverables, and define governance metrics (e.g., inventory coverage, review cycle time, policy adoption) for leadership reporting.   
+ Support responsible-use enablement: employee guidance, FAQs and training content that explain Lucid's AI principles and policies in plain language.   
+ Research AI regulation, industry standards and peer governance practices, and turn findings into executive briefings, one-pagers and recommendations.   
+ Must Have Skills 
+ Strong business acumen and structured and collaborative problem solving   
+ Solid technical acumen in AI    
+ Working knowledge of, or strong interest in, AI governance, risk management, and AI regulations   
+ Operating model and process design: RACI, decision rights, workflows and SOPs   
+ Information management skills   
+ Hands-on, everyday use of AI tools    
+ Excellent written and executive communication   
+ Nice to Have Skills 
+ Familiarity with AI governance frameworks and regulation (e.g., NIST AI RMF, ISO/IEC 42001, EU AI Act) and with privacy and data protection practices   
+ Coursework or experience in technology policy, risk, compliance, privacy, audit or IT governance   
+ Prior strategy, management consulting, policy or technology risk internship experience   
+ Low-code workflow automation or agent building (e.g., Microsoft Power Automate, Copilot Studio) or basic Python   
+ Power BI or Tableau dashboards, and basic SQL   
+ Interest in electric vehicles, automotive or advanced manufacturing   
+ Education 
+ Field(s) of study : Business Administration (MBA, technology or strategy focus), Information Management & Systems, Information Systems / MIS, Technology Policy, Management Science & Engineering; coursework or projects in AI/ML, AI ethics or technology policy strongly preferred     
+ Currently enrolled in an MBA, or a Master's in Information Management & Systems , Information Systems or Technology Policy program at an accredited university 
+ Proof of enrollment in current or into next program (MS, PhD) 
+ Program Information   
+ Timing : May- August, or June-September pending class schedules.   
+ Duration of Internship : Our internship program is 12 weeks; the end date is flexible based on individual needs.   
+ Work Location & Environment : This position will be in Newark, CA, and is fully in-person. You must be prepared to start onsite for your first day of employment. The working environment will be a mix of lab & office work.   
+ Compensation : Student compensation is based on location and current degree level, non-negotiable ranging from $53 to $72 (subject to changes).   
+ Relocation : May be provided on a case-to-case basis.   
+ Housing/Transportation : You must provide your own living arrangements and transportation in the local area.   
+ Background Check : All offers of employment are contingent on clearing a background check.   
+ Drug Screening : All offers of employment are contingent on passing a drug screen.   
+ Medical benefits : Dental, vision, and medical on day 1 for all interns working full-time.   
+ Visa Sponsorship : Lucid may but is not obligated to sponsor foreign national employees requiring company sponsorship for U.S employment authorization.   
+ At Lucid, we don’t just welcome diversity - we celebrate it! Lucid Motors is proud to be an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, national or ethnic origin, age, religion, disability, sexual orientation, gender, gender identity and expression, marital status, and any other characteristic protected under applicable State or Federal laws and regulations.
+ Compensation & Benefits:   Lucid offers a comprehensive and competitive  benefits package  including medical, dental, and vision insurance; life and disability coverage; paid time off; paid holidays, paid sick leave; and a 401(k) retirement plan. Hourly/non-exempt employees accrue up to 120 hours paid time off, and salaried/exempt employee accrue up to 160 hours paid time off.  Eligible employees may also participate in Lucid’s equity program and/or a discretionary annual cash incentive program. Incentive and equity awards, if applicable, are determined based on individual performance, role scope, market considerations, and overall company results, in accordance with the terms of the applicable plans.   
+ Equal Opportunity: At Lucid, we believe diversity strengthens everything we build. Lucid Motors is proud to be an equal opportunity employer and is committed to providing an inclusive workplace for all. We consider all qualified applicants without regard to race, color, national or ethnic origin, age, religion, disability, sexual orientation, gender, gender identity or expression, marital status, or any other characteristic protected by applicable state or federal laws and regulations.   
+ Accessibility:  Lucid Motors is committed to providing reasonable accommodations for qualified individuals with disabilities. If you need any accommodation to participate in the application process, please contact us at  TA-Operations <@> lucidmotors.com . This email address is designated solely for accommodation requests and is not monitored for job applications or resume submissions. To be considered for employment, all applications must be submitted through the Lucid Motors Careers website. 
+ Candidate Data Privacy:  By submitting your application, you understand and agree that your personal data will be processed in accordance with our  Candidate Privacy Notice .   
+ To all recruitment agencies: Lucid Motors does not accept agency resumes. Please do not forward resumes to Lucid Motors. Lucid Motors is not responsible for any fees related to unsolicited resumes.
