@@ -442,7 +442,7 @@
  },
  {
   "key": "gh:8457673",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Smartsheet",
   "title": "Product Management Intern - AI Experiences Team",
   "location": "Bellevue, WA",
@@ -466,7 +466,7 @@
   "built": "2026-12-09T18:48",
   "updated": "2026-12-09T22:43:36Z",
   "rehearsed": "2026-12-09T19:47:55Z",
-  "note": "submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, enter the 8-character code to confirm you're a human.: invalid"
+  "note": "a stale code from another company's mail was typed; the reader is fixed"
  },
  {
   "key": "gh:5308393007",
@@ -531,7 +531,7 @@
  },
  {
   "key": "gh:8974927002",
-  "status": "needs_you",
+  "status": "ready",
   "company": "SpaceX",
   "title": "Business Operations Analyst (SpaceXSI)",
   "location": "Austin, TX",
@@ -557,7 +557,7 @@
   "built": "2026-12-09T19:01",
   "updated": "2026-12-09T22:41:58Z",
   "rehearsed": "2026-12-09T19:47:22Z",
-  "note": "submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, enter the 8-character code to confirm you're a human.: invalid"
+  "note": "a stale code from another company's mail was typed; the reader is fixed"
  },
  {
   "key": "gh:5505828008",
@@ -680,7 +680,7 @@
  },
  {
   "key": "gh:4544828009",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Bevi",
   "title": "Associate Product Manager - Hardware",
   "location": "Boston",
@@ -704,7 +704,7 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:14:04Z",
   "updated": "2026-12-09T22:41:01Z",
-  "note": "submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, enter the 8-character code to confirm you're a human.: invalid"
+  "note": "a stale code from another company's mail was typed; the reader is fixed"
  },
  {
   "key": "ab:9e1b00ac-d455-4711-9073-7d502daadd46",
@@ -798,7 +798,7 @@
  },
  {
   "key": "gh:8462946",
-  "status": "needs_you",
+  "status": "ready",
   "company": "MongoDB",
   "title": "2027 - Finance Intern, San Francisco",
   "location": "San Francisco",
@@ -824,7 +824,7 @@
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:15:03Z",
   "updated": "2026-12-09T22:43:00Z",
-  "note": "submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, enter the 8-character code to confirm you're a human.: invalid"
+  "note": "a stale code from another company's mail was typed; the reader is fixed"
  },
  {
   "key": "ab:196d6d6c-94fc-4bea-af95-0f410da90ff7",
@@ -888,7 +888,7 @@
  },
  {
   "key": "gh:5448733008",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Anthropic",
   "title": "GTM Support & Automation Analyst",
   "location": "San Francisco, CA | New York City, NY; Seattle, WA",
@@ -912,12 +912,12 @@
   ],
   "jd": "About Anthropic \n Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\n About the role\n GTM Systems runs the platform Anthropic's sales, partner and deal teams work in every day. It spans Salesforce, quoting, contract, billing and routing tools, Slack, and our own internal AI tools. Hundreds of requests reach us each week. Most of them are the same handful of problems showing up in new places.\n We're hiring a GTM Support & Automation Analyst to work directly with the field and fix those problems at the source. This is a builder's role. You'll take a share of the support load, find the patterns in it, and build the fixes. Some fixes are a flow or a validation rule. Some are a Slack workflow. More and more are Claude agents that do the work end to end, with a person approving the step that matters.\n You'll also take on problems that don't come with a spec. Someone on the team will bring you a pain point. You figure out what's actually broken and ship something that makes it go away.\n Responsibilities\n Be the first systems contact for sellers, deal desk and order management. Own a support rotation for their requests. Resolve what you can fast. Route the rest with enough context that nobody has to ask again.\n Treat ",
   "built": "2026-12-09T20:26",
-  "note": "submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, enter the 8-character code to confirm you're a human.: invalid",
+  "note": "a stale code from another company's mail was typed; the reader is fixed",
   "updated": "2026-12-09T22:42:21Z"
  },
  {
   "key": "gh:8468672",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Navan",
   "title": "Revenue Operations Analyst",
   "location": "New York, NY",
@@ -939,7 +939,7 @@
   "notes": [],
   "jd": "About the Role \n Navan is seeking a Revenue Operations Analyst to turn travel and expense data into business cases for prospects and customers. This role supports Sales, Account Management, and Business Partners globally and combines rigorous Excel analysis, AI tooling, and deck creation and presentations.\n What You’ll Do: \n Support Sales and Account Management with Business Value Assessments (BVAs), spend validation, margin analysis, pricing, and analysis for new deals and existing customers.\n The Business Value Assessment (BVA) is a deep travel analytics exercise in which we develop customer-ready presentations and present findings directly to prospects, and explain recommendations and respond to questions about the analysis.\n Use OpenAI tools to build, test, and improve the BVA while validating outputs against source data within OpenAI\n Use Excel extensively to clean and reconcile large datasets, model savings and deal economics, and document assumptions for the BVA\n Partner with Business Systems and Data to put reliable analytical workflows into use across regions.\n Support pricing and margin analysis for new deals.\n What We’re Looking For: \n Required: Extensive hands-on Excel use in prior roles, including advanced formulas, pivot tables, data reconciliation, and scenario modeling.\n Required: Ability to present findings and recommendations directly to prospects, explain the analysis clearly, and respond confidently to questions.\n Required: Ability to create clear, custome",
   "built": "2026-12-09T21:17",
-  "note": "submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, enter the 8-character code to confirm you're a human.: invalid",
+  "note": "a stale code from another company's mail was typed; the reader is fixed",
   "updated": "2026-12-09T22:40:34Z"
  },
  {
