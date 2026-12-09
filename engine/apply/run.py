@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, ledger, notify, policy
+from . import adapters, brain, ledger, notify, policy, writer
 from .answers import Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
@@ -183,6 +183,15 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             # a SET_ME value that slipped through a rule stops the application like any other
             if a.source != "set_me" and "SET_ME" in str(a.value or ""):
                 a.value, a.source = None, "set_me"
+        if policy.may_draft_freetext(answers):
+            # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank
+            for f, a in decided:
+                if a.source == "unknown" and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
+                        and (f.required or writer.kind_of(f.label)):
+                    text = writer.draft(f.label, row, answers)
+                    if text:
+                        a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
+                        drafts_used.append(f.id)
         if (answers.get("policy") or {}).get("assume_defaults", True):
             # the last resort for a required Yes/No question nobody could answer: the answer he has given every
             # time ("No" to anything disqualifying, "Yes" to ability and willingness), marked so he sees it
@@ -243,6 +252,13 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
                          ", ".join(entry["blocked_on"]) + ". Fill those lines; the next run picks this one up again.")
             return entry
         if unresolved:
+            broken = [f for f in unresolved if any(a.note.startswith("fill failed") for g, a in decided if g is f)]
+            if broken and len(broken) == len(unresolved) and where == "cloud" and adapter.name != "generic":
+                # every open field has an answer; the cloud browser could not put it in (a typeahead the runner cannot
+                # geocode): your own computer, with your own Chrome and IP, takes it
+                entry.update(status="needs_local", note=entry["note"] + "fields the cloud browser could not fill: " +
+                             "; ".join(f.label[:60] for f in broken[:4]) + "; your computer can do this one")
+                return entry
             entry.update(status="needs_you", note=entry["note"] + "questions I could not answer: " +
                          "; ".join(f.label[:80] for f in unresolved[:5]))
             return entry

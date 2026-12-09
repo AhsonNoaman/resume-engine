@@ -109,7 +109,7 @@ def result_message(row: dict, status: str, note: str, answered: list[dict], wher
     drafted = [a for a in answered if a.get("source") in ("llm", "draft")]
     if drafted:
         lines.append("")
-        lines.append("<b>Answers Claude chose</b>")
+        lines.append("<b>Written and chosen answers</b> (Claude, or the bank when Claude is off)")
         for a in drafted:   # every answer Claude chose, in full: this is what you correct answers.yaml from
             v = str(a.get("value") or "")
             lines.append(f"• {esc(a.get('label')[:100])} → {esc(v[:600])}")

@@ -326,6 +326,32 @@ def test_assumed_answers():
     assert A.assume_default("HISTORY WITH ANDURIL", yn) == "No" and A.assume_default("Are you open to a hybrid schedule?", yn) == "Yes"
     assert A.assume_default("What is your favourite colour?", yn) is None and A.assume_default("Do you have a visa?", ["A", "B"]) is None
     assert ask("Are you a U.S. citizen?").source == "protected"   # never assumed
+    a = ask("Are you interested in an Intern position (3 months) or a Co-op position (4 or more months)?", "select", ["Intern (3 months)", "Co-op (4+ months)"])
+    assert a.value == "Intern (3 months)" and a.source == "assumed"
+    assert ask("How would you rate your overall familiarity with AI tools?", "select", ["Beginner", "Intermediate", "Advanced", "Expert"]).value == "Advanced"
+    assert ask("On a scale of 1-5, how comfortable are you with SQL?", "select", ["1", "2", "3", "4", "5"]).value == "4"
+
+
+def test_writer_drafts():
+    """The built-in writer: a bank-only paragraph under the word limit for every common question type, nothing
+    for questions it cannot frame."""
+    from engine.apply import writer, brain
+    from engine import build as B
+    bank = B.load_bank()
+    r = {"company": "Acme Robotics", "title": "Intern - Business Strategy - Summer 2027", "family": "strategy_ops",
+         "graduation": "Dec 2027", "city": "Austin, TX"}
+    for q, kind in [("Please tell us what interested you to apply to Acme", "why"), ("Tell us about yourself", "about"),
+                    ("Tell us about a time you made a meaningful impact for a customer", "achievement"), ("Why should we hire you?", "fit"),
+                    ("What are your career goals?", "goals"), ("Describe your experience with data analysis", "experience")]:
+        assert writer.kind_of(q) == kind, q
+        d = writer.draft(q, r, ANS, bank)
+        assert 40 <= len(d.split()) <= 150, (q, len(d.split()))
+        assert B.fact_check(d, bank) == [] and not brain.banned_in(d), q
+        assert "Acme Robotics" in d or kind in ("achievement", "experience"), q
+    assert len(writer.draft("In 100 words or less, why this role?", r, ANS, bank).split()) <= 100
+    assert writer.draft("Anything else?", r, ANS, bank) == "" and writer.draft("LinkedIn URL", r, ANS, bank) == ""
+    assert writer._role("Intern - Business Strategy - Summer 2027") == "Business Strategy Intern"
+    assert writer._role("Product Management Intern (2027) - Austin, TX") == "Product Management Intern"
 
 
 def main():
