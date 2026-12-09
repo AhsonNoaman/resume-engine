@@ -188,8 +188,13 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         set_me = [f for f, a in decided if a.source == "set_me" and (f.required or f.kind in ("text", "select", "combobox"))]
 
         # fill
+        attached = None   # the resume: a form without a usable file input is finished by a person, not a crash
         if getattr(adapter, "upload_first", True):
-            adapter.upload_resume(page, str(resume))
+            try:
+                adapter.upload_resume(page, str(resume))
+                attached = True
+            except Exception as e:  # noqa: BLE001
+                attached = f"{type(e).__name__}: {str(e)[:120]}"
         filled = 0
         for f, a in decided:
             if f.kind == "file":
@@ -204,7 +209,11 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
                 if f.required:
                     unresolved.append(f)
         if not getattr(adapter, "upload_first", True):
-            adapter.upload_resume(page, str(resume))
+            try:
+                adapter.upload_resume(page, str(resume))
+                attached = True
+            except Exception as e:  # noqa: BLE001
+                attached = f"{type(e).__name__}: {str(e)[:120]}"
 
         entry["answers"] = [{"id": f.id, "label": f.label[:160], "required": f.required, "source": a.source,
                              "value": ("***" if MASK.search(f.label) and a.value else
@@ -212,6 +221,9 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
                              "note": a.note} for f, a in decided if f.kind != "file"]
         entry["shots"].append(masked_shot(page, key, "filled", decided))
 
+        if attached is not True:
+            entry.update(status="needs_you", note=entry["note"] + f"the resume could not be attached ({attached}); attach it and submit yourself")
+            return entry
         if set_me:
             entry["blocked_on"] = sorted(set(ctx.set_me_hits))
             entry.update(status="needs_you", note=entry["note"] + "answers.yaml still says SET_ME for: " +
@@ -375,7 +387,7 @@ def main(argv=None) -> int:
                 notify.send(notify.result_message(row, entry["status"], entry["note"], entry.get("answers", []), args.where),
                             photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"),
                             silent=entry["status"] in ("closed", "capped"))
-    return 1 if failures else 0
+    return 1 if failures and failures == len(rows) else 0   # red only when nothing could be processed at all
 
 
 if __name__ == "__main__":

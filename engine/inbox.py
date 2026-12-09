@@ -82,8 +82,12 @@ def wants_resume(d: dict, job: dict, found: float, floor: int) -> bool:
     return False
 
 
+AUTO_ATS = ("greenhouse", "lever", "ashby")   # systems the apply step can submit to itself
+
+
 def pending(hits: list[dict], known: set[str], floor: int, hours: float, limit: int) -> list[dict]:
-    """Jobs (newest first) that still need a resume."""
+    """Jobs that still need a resume: P1 before P2, then systems the apply step can submit to itself,
+    then the newest posting. The limit cuts the tail, never the strongest matches."""
     cutoff, seen, out = time.time() - hours * 3600, set(), []
     for h in reversed(hits):
         job, d = h.get("job") or {}, h.get("decision") or {}
@@ -98,9 +102,9 @@ def pending(hits: list[dict], known: set[str], floor: int, hours: float, limit: 
                                                "url", "posted")},
                     **{k: d.get(k) for k in ("family", "level", "priority", "priority_fresh", "late", "tier",
                                              "geo", "score")}})
-        if len(out) >= limit:
-            break
-    return out
+    out.sort(key=lambda j: (int(j.get("priority_fresh") or j.get("priority") or 3), 0 if (j.get("ats") or "") in AUTO_ATS else 1,
+                            -(j.get("posted") or 0)))
+    return out[:limit]
 
 
 def known_keys() -> set[str]:
