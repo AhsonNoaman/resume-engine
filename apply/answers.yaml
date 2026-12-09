@@ -75,7 +75,9 @@ policy:
   never_submit_companies: [Stripe, Ramp, Figure, Palantir, Coinbase, Robinhood, Uber, Kalshi, Polymarket]
   freetext: auto                      # auto = Claude drafts open answers (max 150 words, facts only) and they are sent to you
                                       # review = any open question stops the application for you
-  notes_block_submit: true            # a posting flagged by the resume step (MBA, clearance, other grad year) stops for you
+  notes_block_submit: false           # a posting flagged by the resume step (MBA, clearance, other grad year) is still submitted; the flag is in Telegram
+  assume_defaults: true               # a required Yes/No question no rule and no Claude answer could settle gets the assumed answer
+                                      # (No to anything disqualifying, Yes to ability and willingness), marked "assumed" in Telegram
   unknown_forms: fill                 # systems with no adapter (Workday, iCIMS, a company's own form): fill = fill what
                                       # can be filled, screenshot, never submit (needs_you) | skip = do not open them
   daily_limit: 30

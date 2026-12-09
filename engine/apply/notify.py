@@ -113,6 +113,12 @@ def result_message(row: dict, status: str, note: str, answered: list[dict], wher
         for a in drafted:   # every answer Claude chose, in full: this is what you correct answers.yaml from
             v = str(a.get("value") or "")
             lines.append(f"• {esc(a.get('label')[:100])} → {esc(v[:600])}")
+    assumed = [a for a in answered if a.get("source") == "assumed"]
+    if assumed:
+        lines.append("")
+        lines.append("<b>Assumed (correct answers.yaml if wrong)</b>")
+        for a in assumed:
+            lines.append(f"• {esc(str(a.get('label') or '')[:100])} → {esc(str(a.get('value') or ''))[:80]}")
     missing = [a for a in answered if a.get("source") in ("unknown", "set_me") and a.get("required")]
     if missing:
         lines.append("")

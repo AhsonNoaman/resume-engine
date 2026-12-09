@@ -151,6 +151,9 @@ def test_policy():
     d = policy.precheck(row(company="Coinbase"), ANS, led, today)
     assert not d.proceed and d.status_if_blocked == "capped", d
     d = policy.precheck(row(notes=["posting asks for an MBA"]), ANS, led, today)
+    assert d.proceed and d.submit, d          # notes_block_submit is false: a flagged posting is still submitted
+    strict = {**ANS, "policy": {**ANS["policy"], "notes_block_submit": True}}
+    d = policy.precheck(row(notes=["posting asks for an MBA"]), strict, led, today)
     assert d.proceed and not d.submit, d
     d = policy.precheck(row(status="check"), ANS, led, today)
     assert d.proceed and not d.submit, d
@@ -301,6 +304,28 @@ def test_protected_questions_and_set_me():
     assert brain.banned_in("I led the Consumer Operations team") and brain.banned_in("the incoming intern")
     assert not brain.banned_in("Sized a book of about $165M in Databricks SQL")
     assert brain.clean_freetext("Sized the book \u2014 about $165M \u2014 in SQL.") == "Sized the book, about $165M, in SQL."
+
+
+def test_assumed_answers():
+    """The standard eligibility questions get the answers he gives every time; the last-resort assumption only
+    touches a Yes/No choice and never a protected question."""
+    ctx = A.Context(ANS, row(location="Austin, TX", country="US", city="Austin, TX"))
+    yn = ["Yes", "No"]
+    def ask(label, kind="select", options=yn, req=True):
+        return A.answer(Field(id="q", label=label, kind=kind, options=list(options or []), required=req), ctx)
+    for label in ("Have you ever been employed by Anduril or any company that Anduril has acquired?", "SpaceX Employment History",
+                  "Do you know anyone who works at Smartsheet?", "CONFLICT OF INTEREST", "Have you ever been convicted of a felony?",
+                  "Are you a current or former government official?", "Are you currently employed by a competitor?"):
+        assert ask(label).value == "No", label
+    for label in ("Can you perform all of the essential functions of this role with or without reasonable accommodation?",
+                  "If hired, would you have a reliable means of transportation to and from work?", "Are you able to commit to the full program?",
+                  "Are you willing to work weekends?", "Are you available to start in May 2027?"):
+        assert ask(label).value == "Yes", label
+    assert ask("SAT Score", "text", None).value == "N/A" and ask("ACT Score", "text", None, req=False).source == "skip"
+    assert ask("GRE Score", "select", ["N/A", "300-310"]).value == "N/A"
+    assert A.assume_default("HISTORY WITH ANDURIL", yn) == "No" and A.assume_default("Are you open to a hybrid schedule?", yn) == "Yes"
+    assert A.assume_default("What is your favourite colour?", yn) is None and A.assume_default("Do you have a visa?", ["A", "B"]) is None
+    assert ask("Are you a U.S. citizen?").source == "protected"   # never assumed
 
 
 def main():

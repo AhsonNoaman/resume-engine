@@ -553,6 +553,10 @@ class Greenhouse(Adapter):
             f.locator.press_sequentially(typed, delay=20)
         for _ in range(3):
             opts = self._stable_options(page, 8000)   # the live location field fetches its suggestions from a geocoder; GitHub's runners are slow
+            if not opts and f.raw.get('is_input'):
+                page.wait_for_timeout(1500)
+                f.locator.press('End'); f.locator.press('Backspace'); f.locator.press_sequentially(typed[-1], delay=50)   # nudge the typeahead once more
+                opts = self._stable_options(page, 8000)
             pick = (match_option(value, opts) or match_option(typed, opts)) if opts else None
             if not pick:
                 return None
