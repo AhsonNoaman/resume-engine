@@ -1,0 +1,32 @@
+name: tests
+
+# Runs the engine's tests when its code changes. The pipeline's own commits touch
+# only apply/ and out/, so they never start this (and it costs no browser or TeX).
+
+on:
+  push:
+    paths: ["engine/**", "tests/**", "requirements.txt", "bank.yaml", "prompts/**", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: A browser for the adapter tests (the runner's own Chrome; Playwright's Chromium when it is missing)
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then echo "APPLY_CHROMIUM=/usr/bin/google-chrome" >> "$GITHUB_ENV";
+          else python -m playwright install --with-deps chromium; echo "APPLY_CHROMIUM=" >> "$GITHUB_ENV"; fi
+      - run: |
+          set -e
+          for t in tests/test_*.py; do NO_AI=1 python "$t"; done
+      - run: python -m compileall -q engine

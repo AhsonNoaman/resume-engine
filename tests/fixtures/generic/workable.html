@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Intern - Test Co</title>
+<!--
+  Fixture modeled on apply.workable.com/<company>/j/<shortcode>/apply/ (2025): a header with the company logo, the job
+  title in h1[data-ui="job-title"], tabs "Overview / Application", then form[data-ui="application-form"] with sections
+  "Personal information" (Firstname, Lastname, Email, Headline, Phone, Address), "Profile" (Resume: a drag-and-drop area
+  "Upload a file or drag and drop here" whose input[type=file] is visually hidden; Summary textarea; Cover letter),
+  "Details" (custom yes/no questions rendered as role=radiogroup with visually hidden radio inputs and styled labels),
+  a GDPR consent checkbox and the "Submit application" button. Required fields carry a trailing "*" in an
+  aria-hidden span and aria-required on the input. Elsewhere on the page: a footer newsletter <form> (email + Subscribe)
+  that must be ignored, a cookie banner, a honeypot input. Client-side validation writes div.error-text[role=alert]
+  "Required" next to each empty required field; the fake submit handler replaces the form with "Thank you for
+  applying" and sets the hash to #/success. With #multistep in the URL the form ends in a "Next" button instead of the
+  submit button (a multi-step wizard).
+-->
+<style>
+  body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1f2933; background: #fff; }
+  .wk-header { display: flex; align-items: center; padding: 16px 32px; border-bottom: 1px solid #e5e7eb; }
+  .wk-header .logo { font-weight: 700; font-size: 18px; }
+  .wk-tabs { display: flex; gap: 24px; padding: 0 32px; border-bottom: 1px solid #e5e7eb; }
+  .wk-tabs a { padding: 12px 0; color: #4b5563; text-decoration: none; }
+  .wk-tabs a[aria-selected="true"] { color: #111827; border-bottom: 2px solid #00756a; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 32px 80px; }
+  h1[data-ui="job-title"] { font-size: 28px; margin: 8px 0 4px; }
+  .job-meta { color: #6b7280; margin: 0 0 24px; }
+  .styles--section h2 { font-size: 18px; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; }
+  .styles--field { margin-bottom: 20px; }
+  .styles--field > label, .styles--field .styles--label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .styles--field input[type="text"], .styles--field input[type="email"], .styles--field input[type="tel"], .styles--field textarea {
+    box-sizing: border-box; width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #d1d5db; border-radius: 4px; }
+  .styles--field textarea { min-height: 120px; }
+  .styles--required { color: #b91c1c; margin-left: 2px; }
+  .styles--optional { color: #6b7280; font-weight: 400; font-size: 13px; }
+  .error-text { color: #b91c1c; font-size: 13px; margin-top: 4px; }
+  .error-text:empty { display: none; }
+  .styles--field.has-error input, .styles--field.has-error textarea, .styles--field.has-error .dropzone { border-color: #b91c1c; }
+  .dropzone { position: relative; border: 2px dashed #cbd5e1; border-radius: 6px; padding: 24px; text-align: center; color: #4b5563; }
+  .dropzone input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .dropzone .file-name { margin-top: 8px; font-weight: 500; color: #111827; }
+  .dropzone .link { color: #00756a; text-decoration: underline; cursor: pointer; background: none; border: 0; font: inherit; }
+  .radio-group { display: flex; gap: 12px; }
+  .radio-option { position: relative; }
+  .radio-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .radio-option label { display: inline-block; padding: 8px 20px; border: 1px solid #d1d5db; border-radius: 4px; cursor: pointer; }
+  .radio-option input:checked + label { background: #00756a; color: #fff; border-color: #00756a; }
+  .consent { display: flex; gap: 8px; align-items: flex-start; }
+  .consent label { font-size: 14px; }
+  .wk-btn { font: inherit; padding: 12px 24px; border-radius: 4px; border: 0; background: #00756a; color: #fff; cursor: pointer; }
+  .wk-btn:disabled { opacity: .6; }
+  .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; background: #111827; color: #fff; padding: 16px 32px; display: flex; gap: 16px; align-items: center; z-index: 30; }
+  .cookie-banner p { flex: 1; margin: 0; }
+  footer { border-top: 1px solid #e5e7eb; padding: 24px 32px 120px; background: #f9fafb; }
+  .newsletter { display: flex; gap: 8px; align-items: flex-end; max-width: 520px; }
+  .newsletter label { display: block; font-size: 13px; margin-bottom: 4px; }
+  .newsletter input { padding: 8px 10px; width: 260px; }
+</style>
+</head>
+<body>
+<header class="wk-header"><span class="logo">Test Co</span></header>
+<nav class="wk-tabs" role="tablist">
+  <a href="#" role="tab" aria-selected="false">Overview</a>
+  <a href="#" role="tab" aria-selected="true">Application</a>
+</nav>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookies">
+  <p>This website uses cookies to ensure you get the best experience. Read our cookie policy.</p>
+  <button type="button" class="wk-btn" id="cookie-decline">Decline</button>
+  <button type="button" class="wk-btn" id="cookie-accept">Accept</button>
+</div>
+
+<main>
+  <h1 data-ui="job-title">Strategy Intern</h1>
+  <p class="job-meta" data-ui="job-location">Toronto, Ontario, Canada &middot; Internship &middot; Hybrid</p>
+
+  <form data-ui="application-form" id="application-form" novalidate>
+    <div class="honeypot" aria-hidden="true"><label for="hp-company">Company website</label><input type="text" id="hp-company" name="company_website" tabindex="-1" autocomplete="off"></div>
+
+    <section class="styles--section">
+      <h2>Personal information</h2>
+      <div class="styles--field">
+        <label for="firstname">Firstname<span class="styles--required" aria-hidden="true">*</span></label>
+        <input type="text" id="firstname" name="firstname" data-ui="firstname" aria-required="true">
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field">
+        <label for="lastname">Lastname<span class="styles--required" aria-hidden="true">*</span></label>
+        <input type="text" id="lastname" name="lastname" data-ui="lastname" aria-required="true">
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field">
+        <label for="email">Email<span class="styles--required" aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" data-ui="email" aria-required="true">
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field">
+        <label for="headline">Headline <span class="styles--optional">(Optional)</span></label>
+        <input type="text" id="headline" name="headline" data-ui="headline">
+      </div>
+      <div class="styles--field">
+        <label for="phone">Phone<span class="styles--required" aria-hidden="true">*</span></label>
+        <input type="tel" id="phone" name="phone" data-ui="phone" aria-required="true">
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field">
+        <label for="address">Address <span class="styles--optional">(Optional)</span></label>
+        <input type="text" id="address" name="address" data-ui="address">
+      </div>
+    </section>
+
+    <section class="styles--section">
+      <h2>Profile</h2>
+      <div class="styles--field" data-ui="resume-field">
+        <label for="resume">Resume<span class="styles--required" aria-hidden="true">*</span></label>
+        <div class="dropzone" data-ui="resume-dropzone">
+          <input type="file" id="resume" name="resume" data-ui="resume" accept=".pdf,.doc,.docx,.odt,.rtf" aria-required="true">
+          <span><button type="button" class="link" data-for="resume">Upload a file</button> or drag and drop here</span>
+          <div class="file-name" id="resume-name" hidden></div>
+        </div>
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field">
+        <label for="summary">Summary <span class="styles--optional">(Optional)</span></label>
+        <textarea id="summary" name="summary" data-ui="summary"></textarea>
+      </div>
+      <div class="styles--field" data-ui="cover-letter-field">
+        <label for="cover_letter">Cover letter <span class="styles--optional">(Optional)</span></label>
+        <div class="dropzone">
+          <input type="file" id="cover_letter" name="cover_letter" data-ui="cover_letter" accept=".pdf,.doc,.docx">
+          <span><button type="button" class="link" data-for="cover_letter">Upload a file</button> or drag and drop here</span>
+          <div class="file-name" id="cover_letter-name" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="styles--section">
+      <h2>Details</h2>
+      <div class="styles--field" data-ui="QA_1001">
+        <span class="styles--label" id="qa1001-label">Are you legally authorized to work in Canada?<span class="styles--required" aria-hidden="true">*</span></span>
+        <div class="radio-group" role="radiogroup" aria-labelledby="qa1001-label" aria-required="true">
+          <div class="radio-option"><input type="radio" id="QA_1001_true" name="QA_1001" value="true"><label for="QA_1001_true">Yes</label></div>
+          <div class="radio-option"><input type="radio" id="QA_1001_false" name="QA_1001" value="false"><label for="QA_1001_false">No</label></div>
+        </div>
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field" data-ui="QA_1002">
+        <span class="styles--label" id="qa1002-label">Will you now or in the future require visa sponsorship?<span class="styles--required" aria-hidden="true">*</span></span>
+        <div class="radio-group" role="radiogroup" aria-labelledby="qa1002-label" aria-required="true">
+          <div class="radio-option"><input type="radio" id="QA_1002_true" name="QA_1002" value="true"><label for="QA_1002_true">Yes</label></div>
+          <div class="radio-option"><input type="radio" id="QA_1002_false" name="QA_1002" value="false"><label for="QA_1002_false">No</label></div>
+        </div>
+        <div class="error-text" role="alert"></div>
+      </div>
+      <div class="styles--field" data-ui="QA_1003">
+        <span class="styles--label" id="qa1003-label">Are you available for a 4-month term starting May 2027? <span class="styles--optional">(Optional)</span></span>
+        <div class="radio-group" role="radiogroup" aria-labelledby="qa1003-label">
+          <div class="radio-option"><input type="radio" id="QA_1003_true" name="QA_1003" value="true"><label for="QA_1003_true">Yes</label></div>
+          <div class="radio-option"><input type="radio" id="QA_1003_false" name="QA_1003" value="false"><label for="QA_1003_false">No</label></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="styles--field consent" data-ui="gdpr">
+      <input type="checkbox" id="gdpr" name="gdpr" aria-required="true">
+      <label for="gdpr">I have read and accept the privacy notice and consent to Test Co processing my data.<span class="styles--required" aria-hidden="true">*</span></label>
+      <div class="error-text" role="alert"></div>
+    </div>
+
+    <div class="form-actions" id="actions">
+      <button type="submit" class="wk-btn" data-ui="apply-button">Submit application</button>
+    </div>
+  </form>
+  <div id="success" data-ui="application-success" hidden>
+    <h2>Thank you for applying</h2>
+    <p>Your application was submitted to Test Co. We will be in touch.</p>
+  </div>
+</main>
+
+<footer>
+  <form class="newsletter" id="newsletter" action="#">
+    <div><label for="newsletter-email">Get new jobs by email</label><input type="email" id="newsletter-email" name="newsletter_email" placeholder="you@example.com" required></div>
+    <button type="submit" class="wk-btn">Subscribe</button>
+  </form>
+  <p>Powered by Workable</p>
+</footer>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const form = $('application-form');
+  if (location.hash.includes('multistep')) $('actions').innerHTML = '<button type="button" class="wk-btn" id="next-step">Next</button>';
+  if (location.hash.includes('captcha')) {
+    const f = document.createElement('iframe');
+    f.title = 'reCAPTCHA'; f.src = 'about:blank#recaptcha/api2/anchor'; f.width = 304; f.height = 78;
+    $('actions').before(f);
+  }
+  $('cookie-accept').addEventListener('click', () => $('cookie-banner').remove());
+  $('cookie-decline').addEventListener('click', () => $('cookie-banner').remove());
+  $('newsletter').addEventListener('submit', e => { e.preventDefault(); document.body.dataset.newsletter = 'sent'; });
+  document.querySelectorAll('.dropzone .link').forEach(b => b.addEventListener('click', () => $(b.dataset.for).click()));
+  ['resume', 'cover_letter'].forEach(id => $(id).addEventListener('change', () => {
+    const f = $(id).files[0], n = $(id + '-name'); n.textContent = f ? f.name : ''; n.hidden = !f; clear($(id));
+  }));
+  const fieldOf = el => el.closest('.styles--field');
+  function setErr(el, msg) { const f = fieldOf(el); f.classList.add('has-error'); f.querySelector('.error-text').textContent = msg; }
+  function clear(el) { const f = fieldOf(el); if (!f) return; f.classList.remove('has-error'); const m = f.querySelector('.error-text'); if (m) m.textContent = ''; }
+  form.addEventListener('input', e => clear(e.target));
+  form.addEventListener('change', e => clear(e.target));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let bad = 0;
+    for (const el of form.querySelectorAll('input[aria-required="true"], textarea[aria-required="true"]')) {
+      const empty = el.type === 'file' ? !el.files.length : el.type === 'checkbox' ? !el.checked : !el.value.trim();
+      if (empty) { setErr(el, 'Required'); bad++; }
+    }
+    for (const g of form.querySelectorAll('[role="radiogroup"][aria-required="true"]'))
+      if (!g.querySelector('input:checked')) { setErr(g, 'Required'); bad++; }
+    if (bad) return;
+    form.querySelector('[data-ui="apply-button"]').disabled = true;
+    setTimeout(() => { form.remove(); $('success').hidden = false; location.hash = '#/success'; }, 400);
+  });
+})();
+</script>
+</body>
+</html>

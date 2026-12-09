@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Intern - Test Co | SmartRecruiters</title>
+<!--
+  Fixture modeled on jobs.smartrecruiters.com/<Company>/<id>-<slug>/apply (one-page apply form, 2025): the job header
+  (h1.job-title, company, location), the description, then section#apply with form#application-form.apply-form:
+  first/last name, email, phone, a Location typeahead (role=combobox + ul[role=listbox] > li[role=option]), Resume/CV
+  and Cover letter uploads behind "Upload" buttons in front of display:none file inputs, LinkedIn, "Message to hiring
+  manager", screening questions (native selects, a radio group, a checkbox group, a textarea, graduation month/year,
+  school, how did you hear), a Country select, the "Voluntary Self-Identification" block (gender, hispanic, veteran,
+  disability), a privacy consent checkbox, a "Save for later" button and the "Apply" submit button.
+  Extras for the generic code paths: a header search form (role=search) and a Sign in link outside the form, a cookie
+  dialog with an Accept all button, an offscreen aria-hidden honeypot, an invisible reCAPTCHA badge (never a captcha)
+  and a visible "I'm not a robot" widget that only appears with #captcha in the URL, client-side required validation
+  that writes p.error-message[role=alert] "This field is required" and aria-invalid, and a fake submit handler that
+  replaces the form with the thank-you text and moves the hash to #/thank-you.
+-->
+<style>
+  body { margin: 0; font-family: "Open Sans", Arial, sans-serif; color: #2b2b2b; background: #f5f6f7; }
+  .sr-header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #e1e4e8; }
+  .sr-logo { font-weight: 700; color: #1a73e8; text-decoration: none; margin-right: auto; }
+  .sr-search input { padding: 6px 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cookie-consent { position: fixed; bottom: 0; left: 0; right: 0; background: #1f2933; color: #fff; padding: 16px 24px; display: flex; gap: 12px; align-items: center; z-index: 50; }
+  .cookie-consent p { margin: 0; flex: 1; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  .job-header, .job-description, .apply { background: #fff; border: 1px solid #e1e4e8; border-radius: 6px; padding: 24px; margin-bottom: 20px; }
+  .job-title { font-size: 26px; margin: 0 0 8px; }
+  .job-meta { color: #5f6b7a; margin: 0; }
+  .required { color: #d93025; }
+  .required-hint { color: #5f6b7a; font-size: 13px; }
+  .form-field { margin: 0 0 20px; padding: 0; border: 0; min-inline-size: 0; }
+  .form-field > label, .form-field legend, .form-field .field-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .form-field input[type="text"], .form-field input[type="email"], .form-field input[type="tel"], .form-field input[type="url"],
+  .form-field select, .form-field textarea { box-sizing: border-box; width: 100%; padding: 9px 10px; font: inherit; font-size: 15px;
+    border: 1px solid #b9c0c8; border-radius: 4px; background: #fff; }
+  .form-field textarea { min-height: 110px; }
+  .form-field.has-error input, .form-field.has-error select, .form-field.has-error textarea { border-color: #d93025; }
+  .error-message { color: #d93025; font-size: 13px; margin: 4px 0 0; min-height: 0; }
+  .error-message:empty { display: none; }
+  .field-hint { color: #5f6b7a; font-size: 13px; margin: 4px 0 0; }
+  .typeahead { position: relative; }
+  .typeahead ul { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 4px 0; list-style: none; background: #fff;
+    border: 1px solid #b9c0c8; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.12); z-index: 20; }
+  .typeahead li { padding: 8px 10px; cursor: pointer; }
+  .typeahead li:hover { background: #eef3fb; }
+  .upload { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .upload-input { display: none; }
+  .upload-hint { color: #5f6b7a; font-size: 13px; }
+  .upload-name { font-size: 14px; }
+  .choice { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .choice label { font-weight: 400; }
+  .agreement { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .agreement label { font-weight: 400; flex: 1; }
+  .screening h3, .self-identification h2 { font-size: 18px; margin: 28px 0 12px; }
+  .eeo-intro { color: #5f6b7a; font-size: 13px; }
+  .btn { font: inherit; padding: 10px 18px; border-radius: 4px; border: 1px solid #1a73e8; cursor: pointer; background: #fff; color: #1a73e8; text-decoration: none; }
+  .btn-primary { background: #1a73e8; color: #fff; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+  .hp { position: absolute; left: -9999px; top: 0; }
+  .grecaptcha-badge { position: fixed; right: 0; bottom: 90px; width: 256px; height: 60px; background: #fff; border: 1px solid #ccc; font-size: 11px; padding: 8px; box-sizing: border-box; }
+  .g-recaptcha { display: none; }
+  .g-recaptcha.is-visible { display: flex; align-items: center; width: 304px; height: 78px; border: 1px solid #d3d3d3; border-radius: 3px; background: #f9f9f9; margin: 12px 0; padding: 0 12px; box-sizing: border-box; }
+  .thank-you h2 { margin-top: 0; }
+</style>
+</head>
+<body>
+<header class="sr-header">
+  <a class="sr-logo" href="#">Test Co Careers</a>
+  <form class="sr-search" role="search" action="#">
+    <label for="job-search" class="sr-only">Search jobs</label>
+    <input type="search" id="job-search" name="q" placeholder="Search jobs">
+    <button type="submit">Search</button>
+  </form>
+  <a class="btn sr-signin" href="#">Sign in</a>
+</header>
+
+<div id="cookie-banner" class="cookie-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use cookies to improve your experience on this site. By continuing you consent to our cookie policy.</p>
+  <button type="button" class="btn" id="cookie-settings">Manage settings</button>
+  <button type="button" class="btn btn-primary" id="cookie-accept">Accept all</button>
+</div>
+
+<main>
+  <section class="job-header">
+    <h1 class="job-title">Strategy Intern</h1>
+    <p class="job-meta"><span class="company-name">Test Co</span> &middot; Toronto, ON, Canada &middot; Internship &middot; Hybrid</p>
+  </section>
+  <section class="job-description">
+    <h2>Job description</h2>
+    <p>Test Co is looking for a Strategy Intern to support the corporate strategy team for a 4-month term.
+      You will build models, research markets and present recommendations to leadership.</p>
+    <p>Thank you for your interest in Test Co. We review every application.</p>
+  </section>
+
+  <section class="apply" id="apply">
+    <h2 class="apply-title">Apply for this job</h2>
+    <p class="required-hint"><span class="required">*</span> Required field</p>
+    <form id="application-form" class="apply-form" action="#" method="post" novalidate>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <div class="form-field">
+        <label for="first-name">First name <span class="required">*</span></label>
+        <input type="text" id="first-name" name="firstName" autocomplete="given-name" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+      <div class="form-field">
+        <label for="last-name">Last name <span class="required">*</span></label>
+        <input type="text" id="last-name" name="lastName" autocomplete="family-name" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+      <div class="form-field">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+      <div class="form-field">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <p class="error-message" role="alert"></p>
+      </div>
+      <div class="form-field location-field">
+        <label for="location">Location <span class="required">*</span></label>
+        <div class="typeahead">
+          <input type="text" id="location" name="location" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                 aria-controls="location-listbox" autocomplete="off" placeholder="City, Region, Country" required>
+          <ul id="location-listbox" role="listbox" hidden></ul>
+        </div>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="form-field upload-field" id="resume-field">
+        <label for="resume">Resume/CV <span class="required">*</span></label>
+        <div class="upload">
+          <button type="button" class="btn" data-upload="resume">Upload resume</button>
+          <span class="upload-hint">PDF, DOC or DOCX up to 10 MB</span>
+          <input type="file" id="resume" name="resume" class="upload-input" accept=".pdf,.doc,.docx" required>
+          <div class="upload-name" id="resume-name" hidden></div>
+        </div>
+        <p class="error-message" role="alert"></p>
+      </div>
+      <div class="form-field upload-field" id="cover-letter-field">
+        <label for="cover-letter">Cover letter</label>
+        <div class="upload">
+          <button type="button" class="btn" data-upload="cover-letter">Upload cover letter</button>
+          <span class="upload-hint">Optional</span>
+          <input type="file" id="cover-letter" name="coverLetter" class="upload-input" accept=".pdf,.doc,.docx">
+          <div class="upload-name" id="cover-letter-name" hidden></div>
+        </div>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="form-field">
+        <label for="linkedin">LinkedIn profile</label>
+        <input type="url" id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/...">
+        <p class="error-message" role="alert"></p>
+      </div>
+      <div class="form-field">
+        <label for="message">Message to hiring manager</label>
+        <textarea id="message" name="message"></textarea>
+        <p class="field-hint">Optional. A few sentences are plenty.</p>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <section class="screening">
+        <h3>Screening questions</h3>
+        <div class="form-field">
+          <label for="q-enrolled">Are you currently enrolled in a degree program? <span class="required">*</span></label>
+          <select id="q-enrolled" name="enrolled" required>
+            <option value="">Select...</option><option>Yes</option><option>No</option>
+          </select>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="q-why">Why do you want to work at Test Co?</label>
+          <textarea id="q-why" name="why"></textarea>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <fieldset class="form-field choice-group" id="arrangements-field">
+          <legend>Which work arrangements are you open to? <span class="required">*</span></legend>
+          <div class="choice"><input type="checkbox" id="arr-remote" name="arrangements[]" value="remote"><label for="arr-remote">Remote</label></div>
+          <div class="choice"><input type="checkbox" id="arr-hybrid" name="arrangements[]" value="hybrid"><label for="arr-hybrid">Hybrid</label></div>
+          <div class="choice"><input type="checkbox" id="arr-onsite" name="arrangements[]" value="onsite"><label for="arr-onsite">On-site</label></div>
+          <p class="error-message" role="alert"></p>
+        </fieldset>
+        <fieldset class="form-field choice-group" id="work-authorization-field">
+          <legend>Are you legally authorized to work in Canada? <span class="required">*</span></legend>
+          <div class="choice"><input type="radio" id="auth-yes" name="work_authorization" value="yes" required><label for="auth-yes">Yes</label></div>
+          <div class="choice"><input type="radio" id="auth-no" name="work_authorization" value="no" required><label for="auth-no">No</label></div>
+          <p class="error-message" role="alert"></p>
+        </fieldset>
+        <div class="form-field">
+          <label for="q-sponsorship">Will you now or in the future require sponsorship for employment visa status? <span class="required">*</span></label>
+          <select id="q-sponsorship" name="sponsorship" required>
+            <option value="">Select...</option><option>Yes</option><option>No</option>
+          </select>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="grad-month">Expected graduation month <span class="required">*</span></label>
+          <select id="grad-month" name="gradMonth" required>
+            <option value="">Select...</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option>
+            <option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="grad-year">Expected graduation year <span class="required">*</span></label>
+          <select id="grad-year" name="gradYear" required>
+            <option value="">Select...</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option>
+          </select>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="school">School / University <span class="required">*</span></label>
+          <input type="text" id="school" name="school" required>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="source">How did you hear about this job?</label>
+          <select id="source" name="source">
+            <option value="">Select...</option><option>LinkedIn</option><option>Company careers page</option><option>Referral</option>
+            <option>University career centre</option><option>Other</option>
+          </select>
+          <p class="error-message" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="country">Country <span class="required">*</span></label>
+          <select id="country" name="country" required>
+            <option value="">Select...</option><option>Canada</option><option>United States</option><option>United Kingdom</option><option>Other</option>
+          </select>
+          <p class="error-message" role="alert"></p>
+        </div>
+      </section>
+
+      <section id="eeo" class="self-identification">
+        <h2>Voluntary Self-Identification</h2>
+        <p class="eeo-intro">Completing this section is voluntary and will not affect your application.</p>
+        <div class="form-field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender"><option value="">Select...</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Decline to self-identify</option></select>
+        </div>
+        <div class="form-field">
+          <label for="hispanic">Are you Hispanic or Latino?</label>
+          <select id="hispanic" name="hispanic"><option value="">Select...</option><option>Yes</option><option>No</option><option>Decline to self-identify</option></select>
+        </div>
+        <div class="form-field">
+          <label for="veteran">Veteran status</label>
+          <select id="veteran" name="veteran"><option value="">Select...</option><option>I am not a protected veteran</option>
+            <option>I identify as one or more of the classifications of a protected veteran</option><option>I don't wish to answer</option></select>
+        </div>
+        <div class="form-field">
+          <label for="disability">Disability status</label>
+          <select id="disability" name="disability"><option value="">Select...</option><option>Yes, I have a disability</option>
+            <option>No, I don't have a disability</option><option>I don't wish to answer</option></select>
+        </div>
+      </section>
+
+      <div class="form-field agreement" id="consent-field">
+        <input type="checkbox" id="privacy-consent" name="privacyConsent" required>
+        <label for="privacy-consent">I agree to the processing of my personal data in accordance with the Privacy Policy. <span class="required">*</span></label>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="g-recaptcha" id="recaptcha-widget" data-sitekey="test-site-key">
+        <input type="checkbox" id="robot-check" aria-label="robot check"> <span>I'm not a robot</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn" id="save-later">Save for later</button>
+        <button type="submit" class="btn btn-primary" id="apply-button">Apply</button>
+      </div>
+    </form>
+    <div class="thank-you" id="thank-you" hidden>
+      <h2>Thank you for applying!</h2>
+      <p>Your application has been submitted. The Test Co hiring team will review it and get back to you.</p>
+    </div>
+  </section>
+</main>
+
+<div class="grecaptcha-badge" data-style="bottomright" aria-hidden="true">protected by reCAPTCHA</div>
+
+<script>
+(function () {
+  const form = document.getElementById('application-form');
+  const $ = id => document.getElementById(id);
+  if (location.hash.includes('captcha')) $('recaptcha-widget').classList.add('is-visible');
+  else $('recaptcha-widget').remove();
+  $('cookie-accept').addEventListener('click', () => $('cookie-banner').remove());
+  $('save-later').addEventListener('click', () => {});
+
+  // Upload buttons open the hidden file inputs; the chosen file name shows next to them.
+  document.querySelectorAll('[data-upload]').forEach(b => b.addEventListener('click', () => $(b.dataset.upload).click()));
+  ['resume', 'cover-letter'].forEach(id => $(id).addEventListener('change', () => {
+    const f = $(id).files[0], n = $(id + '-name');
+    n.textContent = f ? f.name : ''; n.hidden = !f;
+    clearError($(id));
+  }));
+
+  // Location typeahead
+  const CITIES = ['Toronto, ON, Canada', 'Toronto, OH, United States', 'Ottawa, ON, Canada', 'Montreal, QC, Canada',
+                  'Vancouver, BC, Canada', 'Waterloo, ON, Canada', 'New York, NY, United States'];
+  const loc = $('location'), list = $('location-listbox');
+  function showList() {
+    const q = loc.value.trim().toLowerCase();
+    const hits = CITIES.filter(c => !q || c.toLowerCase().includes(q.split(',')[0].trim()));
+    list.innerHTML = '';
+    hits.forEach((c, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = 'location-opt-' + i; li.textContent = c;
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); loc.value = c; loc.dataset.picked = c; hideList(); clearError(loc); });
+      list.appendChild(li);
+    });
+    list.hidden = !hits.length; loc.setAttribute('aria-expanded', String(!!hits.length));
+  }
+  function hideList() { list.hidden = true; loc.setAttribute('aria-expanded', 'false'); }
+  loc.addEventListener('input', () => { delete loc.dataset.picked; showList(); });
+  loc.addEventListener('focus', () => setTimeout(showList, 50));
+  loc.addEventListener('keydown', e => { if (e.key === 'Escape') hideList(); });
+  loc.addEventListener('blur', () => setTimeout(hideList, 150));
+
+  function fieldOf(el) { return el.closest('.form-field'); }
+  function setError(el, msg) {
+    const f = fieldOf(el); f.classList.add('has-error');
+    f.querySelector('.error-message').textContent = msg;
+    el.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(el) {
+    const f = fieldOf(el); if (!f) return;
+    f.classList.remove('has-error'); const m = f.querySelector('.error-message'); if (m) m.textContent = '';
+    f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+  }
+  form.addEventListener('input', e => clearError(e.target));
+  form.addEventListener('change', e => clearError(e.target));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let bad = 0;
+    for (const el of form.querySelectorAll('[required]')) {
+      if (el.type === 'radio') {
+        if (!form.querySelector('input[name="' + el.name + '"]:checked')) { setError(el, 'This field is required'); bad++; }
+      } else if (el.type === 'checkbox') {
+        if (!el.checked) { setError(el, 'You must accept the privacy policy to apply'); bad++; }
+      } else if (el.type === 'file') {
+        if (!el.files.length) { setError(el, 'Please upload your resume'); bad++; }
+      } else if (el === loc) {
+        if (!loc.dataset.picked) { setError(el, 'Please choose a location from the list'); bad++; }
+      } else if (!el.value.trim()) { setError(el, 'This field is required'); bad++; }
+    }
+    if (!form.querySelector('input[name="arrangements[]"]:checked')) { setError($('arr-remote'), 'Please choose at least one option'); bad++; }
+    const em = $('email');
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { setError(em, 'Please enter a valid email address'); bad++; }
+    if (bad) return;
+    const btn = $('apply-button'); btn.disabled = true; btn.textContent = 'Submitting...';
+    setTimeout(() => {
+      form.remove();
+      $('thank-you').hidden = false;
+      history.replaceState(null, '', location.pathname + location.search + '#/thank-you');
+    }, 400);
+  });
+})();
+</script>
+</body>
+</html>

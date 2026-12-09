@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Intern @ Test Co</title>
+<!--
+  Fixture modeled on jobs.ashbyhq.com/<org>/<uuid>/application (the hosted React job board, 2025): a left pane with
+  h1.ashby-job-posting-heading and the Overview / Application tabs, the right pane with div.ashby-application-form-container
+  > form. Inside the form: the dashed "Autofill application" box (hidden input#_systemfield_resume[type=file] behind an
+  "Upload file" button; a fake autofill prefills name, email and LinkedIn once a resume is chosen), then one
+  div.ashby-application-form-field-entry per question: label.ashby-application-form-question-title[for=<id>] holding a
+  span.ashby-application-form-required-indicator "*", and the control: input#_systemfield_name / _systemfield_email /
+  _systemfield_phone, the #_systemfield_location typeahead (input[role=combobox], places rendered in a portal outside the
+  form), custom questions with UUID ids: text, textarea (+ div.ashby-application-form-question-description), the custom
+  single-select (input[role=combobox] + ul[role=listbox] > li[role=option] rendered in #ashby-portal, outside the form),
+  Yes/No as a two-button segmented control (button[aria-pressed] "Yes" / "No", no input at all), a radio group, a checkbox
+  group, a date input, a hidden cover-letter file input, the EEO block (section title "Voluntary Self-Identification",
+  custom selects #_systemfield_eeoc_*), a consent checkbox and button.ashby-application-form-submit-button[type=submit].
+  Extras for the generic code paths: a cookie dialog, a display:none honeypot, an invisible reCAPTCHA badge (must not
+  count as a captcha); "#captcha" in the URL hash adds a visible hCaptcha widget. Client-side required validation renders
+  div.ashby-application-form-field-error "This field is required"; the fake submit handler replaces the form with
+  div.ashby-application-form-success "Thank you for applying".
+-->
+<style>
+  body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1f2933; background: #f7f7f8; }
+  .ashby-job-posting-left-pane, .ashby-job-posting-right-pane { max-width: 720px; margin: 0 auto; padding: 24px; }
+  .ashby-job-posting-heading { font-size: 28px; margin: 0 0 8px; }
+  .ashby-job-posting-brief-details { color: #52606d; font-size: 14px; margin-bottom: 12px; }
+  .ashby-job-posting-tabs a { margin-right: 16px; color: #52606d; text-decoration: none; }
+  .ashby-job-posting-tabs a[aria-current] { color: #1f2933; border-bottom: 2px solid #1f2933; }
+  .ashby-application-form-container { background: #fff; border: 1px solid #e4e7eb; border-radius: 8px; padding: 24px; }
+  .ashby-application-form-heading { font-size: 22px; margin: 0 0 16px; }
+  .ashby-application-form-autofill-section { border: 1px dashed #9aa5b1; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+  .ashby-application-form-autofill-section p { font-size: 13px; color: #52606d; margin: 0 0 12px; }
+  .ashby-application-form-section-title { font-size: 16px; margin: 0 0 4px; }
+  .ashby-application-form-section-container { border-top: 1px solid #e4e7eb; margin-top: 24px; padding-top: 16px; }
+  .ashby-application-form-section-container p { font-size: 13px; color: #52606d; }
+  .ashby-application-form-field-entry { margin: 0 0 20px; }
+  .ashby-application-form-question-title { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .ashby-application-form-field-entry--checkbox .ashby-application-form-question-title { display: inline; font-weight: 400; }
+  .ashby-application-form-required-indicator { color: #d64545; margin-left: 2px; }
+  .ashby-application-form-question-description { font-size: 13px; color: #52606d; margin: -2px 0 6px; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea, .ashby-select-input {
+    box-sizing: border-box; width: 100%; border: 1px solid #cbd2d9; border-radius: 6px; padding: 10px 12px; font: inherit; background: #fff; }
+  textarea { min-height: 110px; }
+  .ashby-select { position: relative; }
+  .ashby-select-toggle { position: absolute; right: 6px; top: 8px; border: 0; background: transparent; cursor: pointer; font-size: 14px; }
+  .ashby-select-portal { position: absolute; z-index: 20; }
+  .ashby-select-portal ul { list-style: none; margin: 0; padding: 4px 0; background: #fff; border: 1px solid #cbd2d9; border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08); max-height: 220px; overflow: auto; min-width: 240px; }
+  .ashby-select-portal li { padding: 8px 12px; cursor: pointer; font-size: 14px; }
+  .ashby-select-portal li:hover, .ashby-select-portal li[aria-selected="true"] { background: #eef2ff; }
+  .ashby-application-form-yes-no { display: inline-flex; border: 1px solid #cbd2d9; border-radius: 6px; overflow: hidden; }
+  .ashby-application-form-yes-no-button { font: inherit; padding: 8px 20px; border: 0; background: #fff; cursor: pointer; }
+  .ashby-application-form-yes-no-button + .ashby-application-form-yes-no-button { border-left: 1px solid #cbd2d9; }
+  .ashby-application-form-yes-no-button[aria-pressed="true"] { background: #1f2933; color: #fff; }
+  .ashby-application-form-radio-option, .ashby-application-form-checkbox-option { display: block; font-size: 14px; margin: 4px 0; }
+  .ashby-application-form-file-upload { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ashby-application-form-file-upload-button, .ashby-application-form-submit-button { font: inherit; padding: 10px 18px; border-radius: 6px;
+    border: 1px solid #1f2933; background: #fff; cursor: pointer; }
+  .ashby-application-form-submit-button { background: #1f2933; color: #fff; }
+  .ashby-application-form-submit-button[disabled] { opacity: .6; }
+  .ashby-application-form-file-upload-hint, .ashby-application-form-file-status { font-size: 13px; color: #52606d; }
+  .ashby-application-form-file-name { font-size: 14px; }
+  .ashby-application-form-autofill-notice { font-size: 13px; color: #0b6e4f; margin-top: 8px; }
+  .ashby-application-form-field-error { color: #d64545; font-size: 13px; margin-top: 6px; }
+  .ashby-application-form-field-entry--error input, .ashby-application-form-field-entry--error textarea,
+  .ashby-application-form-field-entry--error .ashby-application-form-yes-no { border-color: #d64545; }
+  .ashby-application-form-success { padding: 24px 0; }
+  .cookie-consent { position: fixed; bottom: 0; left: 0; right: 0; background: #1f2933; color: #fff; padding: 14px 24px; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center; }
+  .cookie-consent button { font: inherit; padding: 8px 14px; border: 0; border-radius: 4px; cursor: pointer; }
+  .grecaptcha-badge { width: 256px; height: 60px; position: fixed; bottom: 14px; right: -186px; overflow: hidden; background: #f9f9f9; }
+  .grecaptcha-badge iframe { width: 256px; height: 60px; border: 0; }
+  .h-captcha { margin: 0 0 16px; }
+  .h-captcha iframe { width: 303px; height: 78px; border: 0; }
+  [hidden] { display: none !important; }
+  footer { text-align: center; color: #9aa5b1; font-size: 12px; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Cookie notice">
+  <span>We use cookies to make this site work and to measure traffic.</span>
+  <span><button type="button" id="cookie-decline">Decline</button> <button type="button" id="cookie-accept">Accept</button></span>
+</div>
+
+<div class="ashby-job-posting-left-pane">
+  <div class="ashby-job-posting-company">Test Co</div>
+  <h1 class="ashby-job-posting-heading">Strategy Intern</h1>
+  <div class="ashby-job-posting-brief-details">Toronto, ON &middot; Strategy &amp; Operations &middot; Internship</div>
+  <nav class="ashby-job-posting-tabs"><a href="#overview">Overview</a><a href="#application" aria-current="page">Application</a></nav>
+</div>
+
+<div class="ashby-job-posting-right-pane">
+<div class="ashby-application-form-container">
+  <h2 class="ashby-application-form-heading">Application</h2>
+  <form id="ashby-application-form" novalidate>
+    <div class="ashby-application-form-field-entry" style="display:none" aria-hidden="true">
+      <label class="ashby-application-form-question-title" for="_ashby_hp">Website</label>
+      <input type="text" id="_ashby_hp" name="_ashby_hp" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="ashby-application-form-autofill-section">
+      <h3 class="ashby-application-form-section-title">Autofill application</h3>
+      <p>Upload your resume to autofill key application fields.</p>
+      <div class="ashby-application-form-field-entry" id="resume-entry">
+        <label class="ashby-application-form-question-title" for="_systemfield_resume">Resume<span class="ashby-application-form-required-indicator">*</span></label>
+        <div class="ashby-application-form-file-upload">
+          <button type="button" class="ashby-application-form-file-upload-button" data-file="_systemfield_resume">Upload file</button>
+          <span class="ashby-application-form-file-upload-hint">or drag and drop here (pdf, doc, docx, txt)</span>
+          <input type="file" id="_systemfield_resume" name="_systemfield_resume" accept=".pdf,.doc,.docx,.txt" style="display:none">
+          <div class="ashby-application-form-file-status" id="_systemfield_resume-status"></div>
+          <div class="ashby-application-form-file-name" id="_systemfield_resume-name" hidden></div>
+        </div>
+        <div class="ashby-application-form-autofill-notice" id="autofill-notice" hidden>Autofilled from your resume. Check the fields below.</div>
+        <div class="ashby-application-form-field-error" hidden></div>
+      </div>
+    </div>
+
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_name">Name<span class="ashby-application-form-required-indicator">*</span></label>
+      <input type="text" id="_systemfield_name" name="_systemfield_name" autocomplete="name" placeholder="Full name">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_email">Email<span class="ashby-application-form-required-indicator">*</span></label>
+      <input type="email" id="_systemfield_email" name="_systemfield_email" autocomplete="email">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_phone">Phone</label>
+      <input type="tel" id="_systemfield_phone" name="_systemfield_phone" autocomplete="tel">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry" data-ashby-select="_systemfield_location" data-async="true"
+         data-options="Toronto, Ontario, Canada|Toronto, Ohio, United States|Vancouver, British Columbia, Canada|Waterloo, Ontario, Canada|Montreal, Quebec, Canada|New York, New York, United States|Ottawa, Ontario, Canada">
+      <label class="ashby-application-form-question-title" for="_systemfield_location">Location</label>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e01">LinkedIn Profile</label>
+      <input type="text" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e01" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e01" autocomplete="url" placeholder="https://linkedin.com/in/">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div class="ashby-application-form-field-entry" data-ashby-select="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e02" data-options="Yes|No">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e02">Are you currently enrolled in a degree program?<span class="ashby-application-form-required-indicator">*</span></label>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e03">Anything else you would like us to know?</label>
+      <div class="ashby-application-form-question-description">A few sentences are plenty.</div>
+      <textarea id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e03" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e03"></textarea>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e04-title">Which work arrangements are you open to?<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="ashby-application-form-checkbox-group" role="group" aria-labelledby="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e04-title">
+        <label class="ashby-application-form-checkbox-option"><input type="checkbox" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e04" value="Remote"> Remote</label>
+        <label class="ashby-application-form-checkbox-option"><input type="checkbox" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e04" value="Hybrid"> Hybrid</label>
+        <label class="ashby-application-form-checkbox-option"><input type="checkbox" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e04" value="On-site"> On-site</label>
+        <label class="ashby-application-form-checkbox-option"><input type="checkbox" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e04" value="No preference"> No preference</label>
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e05">Are you legally authorized to work in Canada?<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="ashby-application-form-yes-no" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e05" role="group">
+        <button type="button" class="ashby-application-form-yes-no-button" aria-pressed="false" data-value="true">Yes</button>
+        <button type="button" class="ashby-application-form-yes-no-button" aria-pressed="false" data-value="false">No</button>
+        <input type="hidden" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e05" value="">
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e06">Will you now or in the future require sponsorship for employment visa status?<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="ashby-application-form-yes-no" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e06" role="group">
+        <button type="button" class="ashby-application-form-yes-no-button" aria-pressed="false" data-value="true">Yes</button>
+        <button type="button" class="ashby-application-form-yes-no-button" aria-pressed="false" data-value="false">No</button>
+        <input type="hidden" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e06" value="">
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e11-title">Are you able to start in May 2027?<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="ashby-application-form-radio-group" role="radiogroup" aria-labelledby="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e11-title">
+        <label class="ashby-application-form-radio-option"><input type="radio" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e11" value="yes"> Yes</label>
+        <label class="ashby-application-form-radio-option"><input type="radio" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e11" value="no"> No</label>
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry" data-ashby-select="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e07"
+         data-options="January|February|March|April|May|June|July|August|September|October|November|December">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e07">Expected graduation month<span class="ashby-application-form-required-indicator">*</span></label>
+    </div>
+    <div class="ashby-application-form-field-entry" data-ashby-select="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e08" data-options="2025|2026|2027|2028|2029">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e08">Expected graduation year<span class="ashby-application-form-required-indicator">*</span></label>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e12">Available start date</label>
+      <input type="date" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e12" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e12">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e09">School<span class="ashby-application-form-required-indicator">*</span></label>
+      <input type="text" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e09" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e09" autocomplete="organization">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div class="ashby-application-form-field-entry" data-ashby-select="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e10"
+         data-options="LinkedIn|Company careers page|Referral|University career centre|Other">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e10">How did you hear about this job?</label>
+    </div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e13">Cover Letter</label>
+      <div class="ashby-application-form-file-upload">
+        <button type="button" class="ashby-application-form-file-upload-button" data-file="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e13">Upload file</button>
+        <span class="ashby-application-form-file-upload-hint">or drag and drop here</span>
+        <input type="file" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e13" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e13" accept=".pdf,.doc,.docx,.txt" style="display:none">
+        <div class="ashby-application-form-file-status" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e13-status"></div>
+        <div class="ashby-application-form-file-name" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e13-name" hidden></div>
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div class="ashby-application-form-section-container">
+      <h2 class="ashby-application-form-section-title">Voluntary Self-Identification</h2>
+      <p>Test Co is an equal opportunity employer. Completing this section is voluntary and has no effect on your application.</p>
+      <div class="ashby-application-form-field-entry" data-ashby-select="_systemfield_eeoc_gender" data-options="Male|Female|Non-binary|Decline to self-identify">
+        <label class="ashby-application-form-question-title" for="_systemfield_eeoc_gender">Gender</label>
+      </div>
+      <div class="ashby-application-form-field-entry" data-ashby-select="_systemfield_eeoc_hispanic" data-options="Yes|No|Decline to self-identify">
+        <label class="ashby-application-form-question-title" for="_systemfield_eeoc_hispanic">Are you Hispanic/Latino?</label>
+      </div>
+      <div class="ashby-application-form-field-entry" data-ashby-select="_systemfield_eeoc_veteran"
+           data-options="I am not a protected veteran|I identify as one or more of the classifications of a protected veteran|I don't wish to answer">
+        <label class="ashby-application-form-question-title" for="_systemfield_eeoc_veteran">Veteran Status</label>
+      </div>
+      <div class="ashby-application-form-field-entry" data-ashby-select="_systemfield_eeoc_disability"
+           data-options="Yes, I have a disability, or have had one in the past|No, I do not have a disability and have not had one in the past|I don't wish to answer">
+        <label class="ashby-application-form-question-title" for="_systemfield_eeoc_disability">Disability Status</label>
+      </div>
+    </div>
+
+    <div class="ashby-application-form-field-entry ashby-application-form-field-entry--checkbox">
+      <input type="checkbox" id="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e14" name="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e14">
+      <label class="ashby-application-form-question-title" for="5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e14">I consent to Test Co storing my application data for up to 12 months.<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <button type="submit" class="ashby-application-form-submit-button">Submit Application</button>
+  </form>
+</div>
+</div>
+
+<div class="grecaptcha-badge" data-style="bottomright">
+  <div class="grecaptcha-logo"><iframe title="reCAPTCHA" src="data:text/html,recaptcha anchor" role="presentation" name="a-badge"></iframe></div>
+</div>
+<footer>Powered by Ashby</footer>
+
+<script>
+(function () {
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  // ---- cookie dialog
+  const banner = document.getElementById('cookie-consent');
+  banner.querySelectorAll('button').forEach(b => b.addEventListener('click', () => banner.remove()));
+
+  // ---- custom select (modeled on Ashby's combobox): the input filters, the options live in a portal outside the form.
+  // data-async entries (the location typeahead) only list places once two characters are typed (prefix match).
+  const portal = el('div', 'ashby-select-portal'); portal.id = 'ashby-portal'; document.body.appendChild(portal);
+  let openSelect = null;
+  document.querySelectorAll('[data-ashby-select]').forEach(entry => {
+    const id = entry.dataset.ashbySelect, isAsync = entry.dataset.async === 'true', options = entry.dataset.options.split('|');
+    entry.insertAdjacentHTML('beforeend',
+      '<div class="ashby-select"><input type="text" id="' + id + '" class="ashby-select-input" role="combobox" aria-haspopup="listbox" ' +
+      'aria-expanded="false" aria-controls="' + id + '-listbox" aria-autocomplete="list" autocomplete="off" placeholder="' +
+      (isAsync ? 'Start typing...' : 'Select...') + '">' +
+      (isAsync ? '' : '<button type="button" class="ashby-select-toggle" aria-label="Open" tabindex="-1">&#9662;</button>') +
+      '<input type="hidden" name="' + id + '" value=""></div><div class="ashby-application-form-field-error" hidden></div>');
+    const input = entry.querySelector('.ashby-select-input'), hidden = entry.querySelector('input[type=hidden]');
+    const toggle = entry.querySelector('.ashby-select-toggle');
+    let selected = '', list = null;
+    const api = { close: restore => close(restore), get value() { return selected; }, set(v) { choose(v); } };
+    function matches(q) {
+      if (isAsync) return q.length >= 2 ? options.filter(o => o.toLowerCase().startsWith(q)) : [];
+      return q ? options.filter(o => o.toLowerCase().includes(q)) : options.slice();
+    }
+    function close(restore) {
+      if (list) { list.remove(); list = null; }
+      input.setAttribute('aria-expanded', 'false');
+      if (restore !== false) input.value = selected;
+      if (openSelect === api) openSelect = null;
+    }
+    function render() {
+      const q = input.value.trim().toLowerCase(), hits = matches(q);
+      if (!hits.length) return close(false);
+      if (!list) {
+        if (openSelect && openSelect !== api) openSelect.close();
+        list = el('ul'); list.id = id + '-listbox'; list.setAttribute('role', 'listbox');
+        const r = input.getBoundingClientRect();
+        portal.style.left = (r.left + scrollX) + 'px'; portal.style.top = (r.bottom + scrollY + 4) + 'px';
+        portal.appendChild(list); input.setAttribute('aria-expanded', 'true'); openSelect = api;
+      }
+      list.innerHTML = '';
+      hits.forEach(o => {
+        const li = el('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(o === selected)); li.textContent = o;
+        li.addEventListener('mousedown', ev => ev.preventDefault());   // keep focus on the input
+        li.addEventListener('click', () => choose(o));
+        list.appendChild(li);
+      });
+    }
+    function choose(o) {
+      selected = o; hidden.value = o; input.value = o; input.dataset.selected = o; close();
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+    input.addEventListener('mousedown', () => { if (!list && !isAsync) { input.value = ''; render(); } });
+    if (toggle) toggle.addEventListener('mousedown', ev => { ev.preventDefault(); if (list) close(); else { input.value = ''; render(); input.focus(); } });
+    input.addEventListener('input', () => { if (input.value !== selected) input.dataset.selected = ''; if (list || input.value) render(); else close(false); });
+    input.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') { close(); ev.stopPropagation(); }
+      if (ev.key === 'Enter') { ev.preventDefault(); const first = list && list.querySelector('li'); if (first) choose(first.textContent); }
+    });
+    input.addEventListener('blur', () => close());
+    entry.__select = api;
+  });
+
+  // ---- Yes / No segmented control: two buttons, aria-pressed carries the state, a hidden input carries the value
+  document.querySelectorAll('.ashby-application-form-yes-no').forEach(group => {
+    const hidden = group.querySelector('input[type=hidden]');
+    group.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      hidden.value = b.dataset.value;
+    }));
+  });
+
+  // ---- file uploads: the button opens the hidden input; a short "Uploading" state; then the file name.
+  // The resume upload also autofills name / email / LinkedIn, like the real page's resume parser.
+  document.querySelectorAll('[data-file]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.file).click()));
+  document.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', () => {
+    const status = document.getElementById(inp.id + '-status'), fn = document.getElementById(inp.id + '-name');
+    const box = inp.closest('.ashby-application-form-file-upload');
+    if (!inp.files.length) return;
+    status.textContent = 'Uploading…'; fn.hidden = true; box.classList.add('ashby-application-form-file-upload--uploading');
+    setTimeout(() => {
+      status.textContent = ''; box.classList.remove('ashby-application-form-file-upload--uploading');
+      fn.innerHTML = '<span class="ashby-application-form-file-name-text"></span> <button type="button" aria-label="Remove file">&times;</button>';
+      fn.firstChild.textContent = inp.files[0].name; fn.hidden = false;
+      fn.querySelector('button').addEventListener('click', () => { inp.value = ''; fn.hidden = true; });
+      if (inp.id === '_systemfield_resume') {
+        const set = (id, v) => { const c = document.getElementById(id); if (c && !c.value) { c.value = v; c.dispatchEvent(new Event('input', {bubbles: true})); } };
+        set('_systemfield_name', 'Resume Applicant'); set('_systemfield_email', 'resume.parsed@example.com');
+        set('5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e01', 'https://www.linkedin.com/in/resume-parsed');
+        document.getElementById('autofill-notice').hidden = false;
+      }
+    }, 500);
+  }));
+
+  // ---- submit: client-side required validation per field entry, then the success panel replaces the form
+  const form = document.getElementById('ashby-application-form'), container = document.querySelector('.ashby-application-form-container');
+  const ENTRY = '.ashby-application-form-field-entry';
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    form.querySelectorAll(ENTRY + '--error').forEach(w => w.classList.remove('ashby-application-form-field-entry--error'));
+    form.querySelectorAll('.ashby-application-form-field-error').forEach(e => { e.hidden = true; e.textContent = ''; });
+    form.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+    const bad = [];
+    const flag = (entry, msg) => {
+      entry.classList.add('ashby-application-form-field-entry--error');
+      const err = entry.querySelector('.ashby-application-form-field-error'); err.textContent = msg || 'This field is required'; err.hidden = false;
+      const ctl = entry.querySelector('input:not([type=hidden]), textarea, [role=group], [role=radiogroup]');
+      if (ctl) ctl.setAttribute('aria-invalid', 'true');
+      bad.push(entry);
+    };
+    form.querySelectorAll(ENTRY).forEach(entry => {
+      if (entry.getAttribute('aria-hidden') === 'true') return;
+      const required = !!entry.querySelector('.ashby-application-form-required-indicator');
+      const file = entry.querySelector('input[type=file]'), sel = entry.dataset.ashbySelect, yn = entry.querySelector('.ashby-application-form-yes-no');
+      const radios = entry.querySelectorAll('input[type=radio]'), checks = entry.querySelectorAll('input[type=checkbox]');
+      const text = entry.querySelector('input[type=text], input[type=email], input[type=tel], input[type=date], textarea');
+      let empty;
+      if (file) empty = !file.files.length;
+      else if (sel) empty = !entry.__select.value;
+      else if (yn) empty = !yn.querySelector('input[type=hidden]').value;
+      else if (radios.length) empty = ![...radios].some(r => r.checked);
+      else if (checks.length) empty = ![...checks].some(c => c.checked);
+      else empty = !(text && text.value.trim());
+      if (required && empty) return flag(entry);
+      if (text && text.type === 'email' && text.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text.value)) flag(entry, 'Please enter a valid email address');
+    });
+    if (bad.length) { bad[0].scrollIntoView(); return; }
+    const btn = form.querySelector('.ashby-application-form-submit-button'); btn.disabled = true; btn.textContent = 'Submitting…';
+    setTimeout(() => {
+      container.innerHTML = '<div class="ashby-application-form-success"><h2>Thank you for applying</h2>' +
+        '<p>Your application has been submitted. Test Co will review it and get back to you.</p></div>';
+    }, 300);
+  });
+
+  // ---- "#captcha" in the hash: a visible hCaptcha checkbox widget above the submit button (the badge above is invisible)
+  if (/captcha/.test(location.hash)) {
+    const w = el('div', 'h-captcha'); w.setAttribute('data-sitekey', '10000000-ffff-ffff-ffff-000000000001');
+    w.innerHTML = '<iframe src="data:text/html,hcaptcha checkbox" title="Widget containing checkbox for hCaptcha security challenge"></iframe>';
+    form.insertBefore(w, form.querySelector('.ashby-application-form-submit-button'));
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strategy Intern | Careers at Test Co</title>
+<!--
+  Skeptic variant for the Generic adapter: a company's own careers form (BambooHR / custom-site style) that differs
+  from smartrecruiters.html and workable.html. Hash flags (comma separated in location.hash):
+    #captcha=visible   visible reCAPTCHA checkbox iframe (otherwise only the invisible .grecaptcha-badge)
+    #cookie=now        cookie banner shown at load (default: appears 1.5 s after load, like an async OneTrust script)
+    #cookie=off        no cookie banner
+    #modal=1           the cookie banner comes with a full-viewport dark overlay (OneTrust dark filter)
+    #divform=1         the application is a <div> (SPA style), the only <form>s are site search and the newsletter
+    #errbanner=thanks  on a failed submit the top banner starts with "Thank you for your interest" (seen on real sites)
+-->
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; color: #222; }
+  header.site { background: #0b2545; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; }
+  header.site input { padding: 4px; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 24px 220px; }
+  .field { margin: 14px 0; }
+  .field > label, .q-text { display: block; font-weight: 600; margin-bottom: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], input[type=month], select, textarea { width: 100%; padding: 7px; box-sizing: border-box; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .hp { opacity: 0; height: 1px; }
+  .typeahead { position: relative; }
+  .typeahead ul { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #bbb; list-style: none; margin: 0; padding: 0; z-index: 5; }
+  .typeahead li { padding: 6px; cursor: pointer; }
+  .typeahead li:hover { background: #eef; }
+  .upload-box { border: 2px dashed #9aa; padding: 12px; }
+  .upload-box input[type=file] { display: none; }
+  .error-message { color: #b00020; font-size: 13px; margin-top: 4px; }
+  #form-alert { background: #fde8e8; color: #b00020; padding: 10px; display: none; }
+  .yn label { font-weight: normal; margin-right: 16px; }
+  #onetrust-banner-sdk { position: fixed; left: 0; right: 0; bottom: 0; height: 170px; background: #1d1d1d; color: #fff; padding: 20px; z-index: 9999; }
+  #onetrust-banner-sdk button { margin: 6px; padding: 8px 16px; }
+  .grecaptcha-badge { position: fixed; bottom: 14px; right: -186px; width: 256px; height: 60px; box-shadow: 0 0 5px gray; }
+  footer { background: #eee; padding: 20px 24px; }
+  .btn-primary { background: #0b6; color: #fff; padding: 10px 26px; border: 0; font-size: 16px; }
+  .btn-li { background: #0a66c2; color: #fff; padding: 8px 18px; border: 0; }
+</style>
+</head>
+<body>
+<header class="site">
+  <span>Test Co Careers</span>
+  <form role="search" action="#" id="site-search"><input type="search" name="q" placeholder="Search jobs"><button>Search</button></form>
+</header>
+<main>
+  <h1 class="job-title">Strategy Intern</h1>
+  <p>Toronto, ON &middot; Internship &middot; 8 months. Thank you for considering a career at Test Co.</p>
+  <div id="form-alert" role="alert"></div>
+  <form id="careers-apply" class="apply-form" action="#" method="post" novalidate>
+    <div class="import-bar">
+      <span>Save time:</span>
+      <button type="button" class="btn-li" id="li-import" onclick="window.__liClicked=(window.__liClicked||0)+1">Apply with LinkedIn</button>
+    </div>
+
+    <div class="field">
+      <label for="cand-email">Email address <span class="muted">(we reply here)</span>   </label>
+      <input type="email" id="cand-email" name="candidate[email]" aria-required="true" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="cand-name">  Full legal name   </label>
+      <input type="text" id="cand-name" name="candidate[name]" aria-required="true">
+    </div>
+    <div class="field">
+      <label for="cand-phone">Phone <span class="hint">(mobile preferred)</span>
+      </label>
+      <input type="tel" id="cand-phone" name="candidate[phone]">
+    </div>
+    <div class="field">
+      <label for="cand-loc" id="cand-loc-label">Current location</label>
+      <div class="typeahead">
+        <input type="text" id="cand-loc" name="candidate[location]" role="combobox" aria-autocomplete="list" aria-expanded="false"
+               aria-controls="cand-loc-list" aria-required="true" autocomplete="off" placeholder="Start typing a city">
+        <ul id="cand-loc-list" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cand-li">LinkedIn profile</label>
+      <input type="url" id="cand-li" name="candidate[linkedin]" placeholder="https://linkedin.com/in/...">
+    </div>
+
+    <div class="field upload">
+      <div class="upload-title">Supporting documents</div>
+      <p class="help">Portfolio, transcript or writing sample. Please do not attach your resume again here.</p>
+      <div class="upload-box">
+        <input type="file" id="fu-a" name="attachments[]" multiple>
+        <button type="button" onclick="document.getElementById('fu-a').click()">Add files</button>
+        <span class="file-names" id="fu-a-names"></span>
+      </div>
+    </div>
+    <div class="field upload">
+      <div class="upload-title">CV / Resume</div>
+      <div class="upload-box">
+        <input type="file" id="fu-b" name="attachments[]" aria-required="true">
+        <button type="button" onclick="document.getElementById('fu-b').click()">Upload</button>
+        <span class="file-names" id="fu-b-names"></span>
+      </div>
+    </div>
+
+    <div class="field q">
+      <span class="q-text" id="q-auth-ca">Are you authorized to work in Canada?</span>
+      <div class="yn" role="radiogroup" aria-labelledby="q-auth-ca" aria-required="true">
+        <label><input type="radio" name="q_101" value="1"> Yes</label>
+        <label><input type="radio" name="q_101" value="0"> No</label>
+      </div>
+    </div>
+    <div class="field q">
+      <span class="q-text" id="q-auth-us">Are you authorized to work in the United States?</span>
+      <div class="yn" role="radiogroup" aria-labelledby="q-auth-us" aria-required="true">
+        <label><input type="radio" name="q_102" value="1"> Yes</label>
+        <label><input type="radio" name="q_102" value="0"> No</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="q_103">Will you now or in the future require sponsorship for employment visa status?</label>
+      <select id="q_103" name="q_103" aria-required="true">
+        <option value="">-- Select --</option><option value="1">Yes</option><option value="0">No</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="q_104">How many years of relevant work experience do you have?</label>
+      <input type="number" id="q_104" name="q_104" min="0" max="50">
+    </div>
+    <fieldset class="field">
+      <legend>Which practice areas interest you? (select all that apply)</legend>
+      <label><input type="checkbox" name="q_105[]" value="ops"> Operations</label>
+      <label><input type="checkbox" name="q_105[]" value="fin"> Finance</label>
+      <label><input type="checkbox" name="q_105[]" value="growth"> Growth</label>
+    </fieldset>
+    <div class="field">
+      <label for="q_106">Why are you interested in this role? <span aria-hidden="true">*</span></label>
+      <textarea id="q_106" name="q_106" rows="4" aria-required="true"></textarea>
+    </div>
+    <div class="field">
+      <label for="q_107">Expected graduation</label>
+      <input type="month" id="q_107" name="q_107" aria-required="true">
+    </div>
+    <div class="field">
+      <label for="q_108">School / University</label>
+      <input type="text" id="q_108" name="q_108" aria-required="true">
+    </div>
+    <div class="field">
+      <label for="q_109">How did you hear about us?</label>
+      <select id="q_109" name="q_109">
+        <option value="">Please select</option><option>Job board</option><option>LinkedIn</option><option>Referral</option><option>Career fair</option><option>Other</option>
+      </select>
+    </div>
+
+    <!-- honeypots -->
+    <div class="field hp"><label for="hp-fax">Fax</label><input type="text" id="hp-fax" name="fax" disabled tabindex="-1"></div>
+    <div class="sr-only"><label for="hp-web">Website</label><input type="text" id="hp-web" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <section class="diversity-survey">
+      <h3>Voluntary Self-Identification</h3>
+      <p>Completing this section is optional and will not affect your application.</p>
+      <div class="field"><label for="d1">Gender</label>
+        <select id="d1" name="survey_1"><option value="">Select...</option><option>Male</option><option>Female</option><option>Non-binary</option><option>I don't wish to answer</option></select></div>
+      <fieldset class="field"><legend>Are you Hispanic or Latino?</legend>
+        <label><input type="radio" name="survey_2" value="y"> Yes</label>
+        <label><input type="radio" name="survey_2" value="n"> No</label>
+        <label><input type="radio" name="survey_2" value="d"> I don't wish to answer</label></fieldset>
+      <div class="field"><label for="d3">Veteran status</label>
+        <select id="d3" name="survey_3"><option value="">Select...</option><option>I am a protected veteran</option><option>I am not a protected veteran</option><option>I don't wish to answer</option></select></div>
+      <div class="field"><label for="d4">Disability status</label>
+        <select id="d4" name="survey_4"><option value="">Select...</option><option>Yes, I have a disability</option><option>No, I do not have a disability</option><option>I don't wish to answer</option></select></div>
+    </section>
+
+    <div class="field consent-row">
+      <input type="checkbox" id="privacy" name="privacy" aria-required="true">
+      <label for="privacy">I have read and accept the candidate privacy notice.</label>
+    </div>
+    <div class="actions">
+      <button type="button" id="save-draft">Save for later</button>
+      <button class="btn-primary" id="send">Send application</button>
+    </div>
+  </form>
+</main>
+<footer>
+  <form class="newsletter-signup" id="news" action="#">
+    <label for="news-email">Get new jobs by email</label>
+    <input type="email" id="news-email" name="email" required placeholder="you@example.com">
+    <label for="news-freq">Frequency</label>
+    <select id="news-freq" name="freq"><option>Weekly</option><option>Daily</option></select>
+    <label><input type="checkbox" name="news_ok"> Send me marketing too</label>
+    <button type="submit">Subscribe</button>
+  </form>
+  <p>&copy; Test Co</p>
+</footer>
+<script>
+(function () {
+  const flags = Object.fromEntries(location.hash.replace(/^#/, '').split(',').filter(Boolean).map(s => s.split('=')));
+  const $ = id => document.getElementById(id);
+
+  // captcha: invisible v3 badge always; visible checkbox iframe only on #captcha=visible
+  const badge = document.createElement('div');
+  badge.className = 'grecaptcha-badge'; badge.setAttribute('data-style', 'bottomright');
+  badge.innerHTML = '<div class="grecaptcha-logo"><iframe title="reCAPTCHA" src="about:blank#recaptcha-invisible-anchor" width="256" height="60"></iframe></div>';
+  document.body.appendChild(badge);
+  if (flags.captcha === 'visible') {
+    const box = document.createElement('div');
+    box.className = 'field captcha-row';
+    box.innerHTML = '<div><iframe title="reCAPTCHA" src="about:blank#https://www.google.com/recaptcha/api2/anchor?k=test&size=normal" ' +
+      'width="304" height="78" style="border:1px solid #ccc"></iframe></div>';
+    document.querySelector('.actions').before(box);
+  }
+
+  // cookie banner (OneTrust markup), async by default
+  function banner() {
+    const b = document.createElement('div');
+    b.id = 'onetrust-banner-sdk'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Cookie banner');
+    b.innerHTML = '<p id="onetrust-policy-text">We use cookies to improve your experience. See our cookie policy.</p>' +
+      '<button id="onetrust-pc-btn-handler">Cookie Settings</button><button id="onetrust-accept-btn-handler">Accept All Cookies</button>';
+    document.body.appendChild(b);
+    let dark = null;
+    if (flags.modal) {   // OneTrust "dark filter": a full-viewport overlay that swallows every click until a choice is made
+      dark = document.createElement('div'); dark.className = 'onetrust-pc-dark-filter';
+      dark.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998';
+      document.body.appendChild(dark);
+    }
+    $('onetrust-accept-btn-handler').onclick = () => { b.remove(); if (dark) dark.remove(); };
+  }
+  if (flags.cookie === 'now') banner(); else if (flags.cookie !== 'off') setTimeout(banner, 1500);
+
+  // SPA variant: the application is not a <form>
+  if (flags.divform) {
+    const f = $('careers-apply'), d = document.createElement('div');
+    d.id = f.id; d.className = f.className;
+    while (f.firstChild) d.appendChild(f.firstChild);
+    f.replaceWith(d);
+  }
+
+  // typeahead: options exist only after typing two characters (fetched after a short delay)
+  const CITIES = ['Toronto, ON, Canada', 'Toronto, OH, United States', 'Ottawa, ON, Canada', 'Montreal, QC, Canada', 'Vancouver, BC, Canada', 'New York, NY, United States'];
+  const loc = $('cand-loc'), list = $('cand-loc-list');
+  let timer = null;
+  loc.addEventListener('input', () => {
+    loc.dataset.selected = '';
+    clearTimeout(timer);
+    list.innerHTML = ''; list.hidden = true; loc.setAttribute('aria-expanded', 'false');
+    const q = loc.value.trim().toLowerCase();
+    if (q.length < 2) return;
+    timer = setTimeout(() => {
+      const hits = CITIES.filter(c => c.toLowerCase().includes(q));
+      list.innerHTML = hits.map((c, i) => '<li role="option" id="cand-loc-opt-' + i + '">' + c + '</li>').join('');
+      list.hidden = !hits.length; loc.setAttribute('aria-expanded', String(!!hits.length));
+    }, 250);
+  });
+  list.addEventListener('mousedown', e => {
+    const li = e.target.closest('[role="option"]'); if (!li) return;
+    e.preventDefault();
+    loc.value = li.textContent; loc.dataset.selected = '1';
+    list.hidden = true; list.innerHTML = ''; loc.setAttribute('aria-expanded', 'false');
+  });
+  loc.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
+  loc.addEventListener('keydown', e => { if (e.key === 'Escape') { list.hidden = true; } });
+
+  // uploads show the file name
+  for (const id of ['fu-a', 'fu-b'])
+    $(id).addEventListener('change', () => { $(id + '-names').textContent = [...$(id).files].map(f => f.name).join(', '); });
+
+  // validation + fake submit
+  function err(fieldEl, msg) {
+    const e = document.createElement('div'); e.className = 'error-message'; e.textContent = msg;
+    fieldEl.appendChild(e);
+  }
+  function submitApp(ev) {
+    if (ev) ev.preventDefault();
+    const form = $('careers-apply');
+    form.querySelectorAll('.error-message').forEach(e => e.remove());
+    form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+    let n = 0;
+    for (const c of form.querySelectorAll('input[aria-required="true"]:not([type=checkbox]):not([type=file]), select[aria-required="true"], textarea[aria-required="true"]')) {
+      if (!c.value.trim()) { c.setAttribute('aria-invalid', 'true'); err(c.closest('.field'), 'This field is required.'); n++; }
+    }
+    if (loc.value.trim() && !loc.dataset.selected) { loc.setAttribute('aria-invalid', 'true'); err(loc.closest('.field'), 'Please choose a location from the list.'); n++; }
+    for (const g of form.querySelectorAll('[role="radiogroup"][aria-required="true"]'))
+      if (!g.querySelector('input:checked')) { err(g.closest('.field'), 'Please answer this question.'); n++; }
+    if (!$('fu-b').files.length) { err($('fu-b').closest('.field'), 'Please upload your CV.'); n++; }
+    if (!$('privacy').checked) { err($('privacy').closest('.field'), 'You must accept the privacy notice to continue.'); n++; }
+    if ($('hp-web').value) { n++; }   // bot: silently reject
+    const alert = $('form-alert');
+    if (n) {
+      alert.textContent = (flags.errbanner === 'thanks' ? 'Thank you for your interest! ' : '') +
+        'There ' + (n === 1 ? 'is 1 problem' : 'are ' + n + ' problems') + ' with your application. Please review the highlighted fields.';
+      alert.style.display = 'block';
+      return;
+    }
+    alert.style.display = 'none';
+    setTimeout(() => {
+      const done = document.createElement('div');
+      done.className = 'application-confirmation';
+      done.innerHTML = '<h2>Thank you for applying!</h2><p>Your application has been submitted. We will be in touch.</p>';
+      form.replaceWith(done);
+    }, 600);
+  }
+  const app = $('careers-apply');
+  if (app.tagName === 'FORM') app.addEventListener('submit', submitApp);
+  else $('send').addEventListener('click', submitApp);
+  $('news').addEventListener('submit', e => { e.preventDefault(); $('news').innerHTML = '<p>Thank you for subscribing!</p>'; });
+  $('site-search').addEventListener('submit', e => e.preventDefault());
+})();
+</script>
+</body>
+</html>

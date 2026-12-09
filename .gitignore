@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+.env
+.venv/
+apply/shots/
+tests/.tmp/
+apply/logs/
