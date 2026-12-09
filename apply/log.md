@@ -4,6 +4,15 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-09 22:43 | needs_you | Smartsheet | [Product Management Intern - AI Experiences Team](https://job-boards.greenhouse.io/smartsheetjobads/jobs/8457673) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
+| 2026-12-09 22:43 | needs_you | MongoDB | [2027 - Finance Intern, San Francisco](https://www.mongodb.com/careers/job/?gh_jid=8462946) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
+| 2026-12-09 22:42 | needs_you | Anthropic | [GTM Support & Automation Analyst](https://job-boards.greenhouse.io/anthropic/jobs/5448733008) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
+| 2026-12-09 22:41 | needs_you | SpaceX | [Business Operations Analyst (SpaceXSI)](https://boards.greenhouse.io/spacex/jobs/8974927002?gh_jid=8974927002) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
+| 2026-12-09 22:41 | needs_you | Bevi | [Associate Product Manager - Hardware](https://job-boards.greenhouse.io/bevicareers/jobs/4544828009) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
+| 2026-12-09 22:40 | needs_you | Navan | [Revenue Operations Analyst](https://navan.com/careers/openings?gh_jid=8468672) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
+| 2026-12-09 22:39 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
+| 2026-12-09 22:39 | deferred | Lucid Motors | [Intern, AI Strategy and Governance, Summer 2027](https://lucidmotors.com/careers/search/5290803007?gh_jid=5290803007) | cloud | already applied to Lucid Motors today |
+| 2026-12-09 22:39 | submitted | Anduril Industries | [Operations Associate, Corporate Technology (Rotational Program)](https://boards.greenhouse.io/andurilindustries/jobs/5308393007?gh_jid=5308393007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to |
 | 2026-12-09 22:35 | needs_you | Smartsheet | [Product Management Intern - AI Experiences Team](https://job-boards.greenhouse.io/smartsheetjobads/jobs/8457673) | cloud | verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSW |
 | 2026-12-09 22:35 | needs_you | MongoDB | [2027 - Finance Intern, San Francisco](https://www.mongodb.com/careers/job/?gh_jid=8462946) | cloud | verification code: the board e-mailed a 8-character code to ahsonnoaman@gmail.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PASSW |
 | 2026-12-09 22:34 | needs_you | Anthropic | [GTM Support & Automation Analyst](https://job-boards.greenhouse.io/anthropic/jobs/5448733008) | cloud | verification code: the board e-mailed a 8-character code to arbdemands@anthropic.com and it could not be read (no inbox credentials (GMAIL_USER and GMAIL_APP_PA |
@@ -56,6 +65,18 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-09T22:43 MongoDB: 2027 - Finance Intern, San Francisco (needs_you)</summary>
+
+- Why are you interested in this role at MongoDB?: The finance work at MongoDB is where I want to spend Summer 2027: the Finance Intern, San Francisco role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery servi
+
+</details>
+
+<details><summary>2026-12-09T22:42 Anthropic: GTM Support & Automation Analyst (needs_you)</summary>
+
+- Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
+
+</details>
 
 <details><summary>2026-12-09T22:35 MongoDB: 2027 - Finance Intern, San Francisco (needs_you)</summary>
 
