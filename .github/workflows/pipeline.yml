@@ -9,7 +9,7 @@ on:
   repository_dispatch:
     types: [job-hit]
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "23 */2 * * *"   # the sweep: every two hours it reads the watcher's hits (within minutes with DISPATCH_TOKEN)
   workflow_dispatch:
     inputs:
       url:
@@ -62,7 +62,7 @@ jobs:
       APPLY_MODEL: ${{ vars.APPLY_MODEL }}
       APPLY_CHANNEL: ${{ vars.APPLY_CHANNEL || 'chrome' }}        # the runner's own Chrome; "chromium" downloads Playwright's
       APPLY_ENABLED: ${{ vars.APPLY_ENABLED || 'true' }}          # "false" = build resumes only (the old behaviour)
-      APPLY_DRY_RUN: ${{ vars.APPLY_DRY_RUN || 'false' }}         # "true" = never submit anything, record nothing
+      APPLY_DRY_RUN: ${{ vars.APPLY_DRY_RUN || 'true' }}          # rehearse until the variable says "false": never submit, record nothing
       APPLY_LIMIT: ${{ vars.APPLY_LIMIT || '12' }}
       NO_AI: ${{ vars.NO_AI }}
     steps:
@@ -94,21 +94,12 @@ jobs:
           echo "work=$work" >> "$GITHUB_OUTPUT"
           echo "inbox: $n new job(s), $waiting row(s) already waiting, tailor=$tailor work=$work"
 
-      - name: TeX Live (cached between runs)
+      - name: TeX Live (the three Ubuntu packages that hold every file the template uses)
         if: steps.inbox.outputs.tailor == 'true' && inputs.step != 'apply only'
-        uses: teatimeguest/setup-texlive-action@v3
-        with:
-          packages: >-
-            scheme-basic
-            babel-english
-            enumitem
-            fancyhdr
-            marvosym
-            preprint
-            titlesec
-            tools
-            graphics
-            hyperref
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-extra texlive-fonts-recommended >/dev/null \
+            || { sleep 5; sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-extra texlive-fonts-recommended >/dev/null; }
 
       - name: PDF tools and a LaTeX self-check
         if: steps.inbox.outputs.tailor == 'true' && inputs.step != 'apply only'

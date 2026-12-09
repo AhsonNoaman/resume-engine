@@ -14,7 +14,7 @@
 
 ## Three lines of defence
 
-1. **The cloud** (GitHub Actions, every dispatch and every six hours): Greenhouse, Lever and Ashby forms are
+1. **The cloud** (GitHub Actions, every dispatch and every two hours): Greenhouse, Lever and Ashby forms are
    filled and submitted when policy allows. Other systems are filled as far as possible and left for you.
 2. **Your Mac** (`bash apply/local.sh`, scheduled by `install-local.sh`): takes `needs_local` rows (a CAPTCHA
    showed up) in your own Chrome, pausing for you to solve it.
