@@ -244,7 +244,9 @@ def _gpa(ctx: Context, f: Field) -> Answer:
             if len(nums) == 1 and re.search(r"\+|above|higher|or more|and up", opt.lower()) and g >= nums[0]:
                 return Answer(opt, "rule")
         return Answer(None, "unknown", "no GPA range fits")
-    v = ctx.val("education", "gpa")
+    v = ctx.val("education", "gpa")   # a required free-text GPA box: the 4.0-scale figure, which is what forms expect
+    if v4 and v4 != "SET_ME":
+        return Answer(v4, "rule")
     return Answer(v, "rule") if v and v != "SET_ME" else Answer(None, "unknown")
 
 
