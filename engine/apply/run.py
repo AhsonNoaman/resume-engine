@@ -222,7 +222,12 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         entry["shots"].append(masked_shot(page, key, "filled", decided))
 
         if attached is not True:
-            entry.update(status="needs_you", note=entry["note"] + f"the resume could not be attached ({attached}); attach it and submit yourself")
+            if where == "cloud" and adapter.name != "generic":
+                # a system with an adapter, but the cloud browser could not attach the file (an upload that the site
+                # refuses from a datacenter, a slow runner): your own computer, with your own Chrome and IP, takes it
+                entry.update(status="needs_local", note=entry["note"] + f"the resume could not be attached from the cloud ({attached}); your computer can do this one")
+            else:
+                entry.update(status="needs_you", note=entry["note"] + f"the resume could not be attached ({attached}); attach it and submit yourself")
             return entry
         if set_me:
             entry["blocked_on"] = sorted(set(ctx.set_me_hits))

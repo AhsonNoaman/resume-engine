@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import os
 import re
+import time
 
 import requests
 
@@ -13,8 +14,17 @@ def _creds():
 
 
 def _post(token: str, method: str, timeout: int = 30, **kw) -> bool:
-    r = requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=timeout, **kw)
-    return r.status_code == 200
+    for attempt in (1, 2):   # one retry: a dropped connection is not a reason to lose the message
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=timeout, **kw)
+            return r.status_code == 200
+        except requests.RequestException:
+            if attempt == 2:
+                raise
+            time.sleep(3)
+            if "files" in kw:   # a file handle cannot be re-read: let the caller fall back to text
+                raise
+    return False
 
 
 def _chunks(text: str, limit: int = 3900) -> list[str]:
