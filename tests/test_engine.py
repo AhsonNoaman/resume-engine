@@ -270,12 +270,14 @@ def test_education_dates_and_enrolled():
     assert ask("Do you consent to the processing of your data?", "radio", ["Yes", "No"], id="c4").value == "Yes"
     sms = ["Yes - I consent to receiving SMS text messages", "No - I do not consent to receiving SMS text messages"]
     f = Field(id="smsConsent", label="SMS", kind="radio", options=sms, required=True)
-    assert A.answer(f, ctx).value == sms[1]
+    assert A.answer(f, ctx).value == sms[0]   # texts about the application are welcome (recruiters reach him faster)
     f = Field(id="waConsent", label="WhatsApp", kind="radio", options=["Yes - I consent", "No - I do not consent"], required=True)
+    assert A.answer(f, ctx).value == "Yes - I consent"
+    f = Field(id="mk", label="SMS marketing messages about new openings", kind="radio", options=["Yes - I consent", "No - I do not consent"], required=True)
     assert A.answer(f, ctx).value == "No - I do not consent"
     assert ask("Phone", "tel", id="p1").value and ask("Current phone", id="p2").value
-    assert ask("On a scale of 1-10, how confident are you in handling live customer conversations over the phone?", "number", id="p3").source == "unknown"
-    assert ask("This role is primarily phone-based. Are you comfortable with that?", "radio", ["Yes", "No"], id="p4").source == "unknown"
+    assert ask("On a scale of 1-10, how confident are you in handling live customer conversations over the phone?", "number", id="p3").value != ANS["identity"]["phone"]
+    assert ask("This role is primarily phone-based. Are you comfortable with that?", "radio", ["Yes", "No"], id="p4").value != ANS["identity"]["phone"]
     assert ask("Where do you plan on working from (for payroll tax purposes)?", "combobox", id="loc").source in ("rule", "set_me")
     assert ask("First Name", "radio", ["Alpha", "Beta"], id="odd").source == "unknown"
 
@@ -325,13 +327,13 @@ def test_assumed_answers():
     # the same answers worded as sentences
     assert ask("Are you a current contractor for Lucid, or any of its entities?", "select", ["I am", "I am not"]).value == "I am not"
     assert ask("Have you previously worked for Lucid, or any of its entities, as a contractor?", "radio", ["Yes", "No, I have not"]).value == "No, I have not"
-    assert ask("Would you like to receive communications via SMS and/or WhatsApp to the number provided?", "radio", ["Opt in", "Opt out"]).value == "Opt out"
+    assert ask("Would you like to receive communications via SMS and/or WhatsApp to the number provided?", "radio", ["Opt in", "Opt out"]).value == "Opt in"
     assert ask("Are you able to work weekends?", "select", ["I am", "I am not"]).value == "I am"
     assert A.assume_default("Any history with this company?", ["Currently", "Previously", "Never"]) == "Never"
     assert forms.match_option("No", ["I agree", "I do not agree"]) == "I do not agree" and forms.match_option("Yes", ["I agree", "I do not agree"]) == "I agree"
     assert forms.match_option("Yes", ["Opt in", "Opt out"]) == "Opt in" and forms.match_option("No", ["Option A", "Option B"]) is None
-    a = ask("Would you like to receive communications via SMS and/or WhatsApp to the number provided? Message and data rates may apply. You can also reach us via email at jobs@lucid.com.", "radio", ["Yes", "No"])
-    assert a.value == "No", a
+    a = ask("Would you like to receive communications via SMS and/or WhatsApp to the phone number provided? Message and data rates may apply. You can also reach us via email at jobs@lucid.com.", "radio", ["Yes", "No"])
+    assert a.value == "Yes" and a.source == "rule", a
     assert ask("Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities?", "select", ["Yes", "No", "I don't wish to answer"]).value == "I don't wish to answer"
     assert ask("Chosen Name", "text", None).value == ANS["identity"].get("preferred_name") or ask("Chosen Name", "text", None).value == ANS["identity"]["first_name"]
     assert ask("How did you hear about Bevi?", "select", ["LinkedIn", "Indeed", "Referral", "Other"]).value == "LinkedIn"
@@ -339,7 +341,37 @@ def test_assumed_answers():
     assert ask("Major", "text", None).value == ANS["education"]["major"]
     assert ask("GRE Score", "select", ["N/A", "300-310"]).value == "N/A"
     assert A.assume_default("HISTORY WITH ANDURIL", yn) == "No" and A.assume_default("Are you open to a hybrid schedule?", yn) == "Yes"
-    assert A.assume_default("What is your favourite colour?", yn) is None and A.assume_default("Do you have a visa?", ["A", "B"]) is None
+    assert A.assume_default("What is your favourite colour?", yn) == "Yes" and A.assume_default("Do you have a visa?", ["A", "B"]) is None
+    assert A.assume_default("Have you ever been terminated from a job?", yn) == "No" and A.assume_default("Have you read the job description?", yn) == "Yes"
+    assert A.assume_default("Do you have a valid driver's license?", yn) == "Yes" and A.assume_default("Were you referred by an employee?", yn) == "No"
+    # the live SpaceX form (Dec 2026): sentence options, a citizenship picker, a worded authorization question
+    hist = ["I have never worked for SpaceX, SpaceXAI/SI, xAI, X, or Twitter", "I am a former SpaceX, SpaceXAI/SI, xAI, X, or Twitter employee",
+            "I am a current SpaceX employee", "I am a current or former SpaceX, SpaceXAI/SI, xAI, X, or Twitter Intern",
+            "I am currently working or have worked at a SpaceX, SpaceXAI/SI, xAI, X, or Twitter facility for another employer (i.e. contracted by a third-party employer)"]
+    assert ask("SpaceX & SpaceXAI/SI Employment History", "combobox", hist).value == hist[0]
+    auth = ["I am authorized to work in the United States for any employer", "I am authorized to work in the United States for my present employer only",
+            "I require sponsorship to work in the United States", "I am not authorized to work in the United States", "My status to work in the United States is unknown"]
+    assert ask("Are you legally authorized to work in the United States?", "combobox", auth).value == auth[0]
+    cit = ["(a) U.S. citizen or national of the United States", "(b) U.S. lawful permanent resident", "(c) Refugee under 8 U.S.C. 1157",
+           "(d) Asylee under 8 U.S.C. 1158", "(e) Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program", "(f) Other (please explain)"]
+    assert ask("Citizenship Status", "combobox", cit).value == cit[0]
+    assert ask("U.K. WORK AUTHORIZATION - Anduril has a legal responsibility to ensure that all its employees have the right to work in the UK. Do you have the right to work in the UK?").value == "No"
+    assert ask("Do you hold a STEM Degree?").value == "No"
+    assert ask("Please confirm you've reviewed the salary information in the job posting.").value == "Yes"
+    assert ask("Active Security Clearance(s)", "multiselect", ["Top Secret", "Secret", "Never held a clearance", "Do not wish to disclose"]).value == "Never held a clearance"
+    # the last resort: anything required gets an answer that keeps the application moving, never a protected question
+    la = lambda label, kind="select", options=None: A.assume_any(ctx, Field(id="q", label=label, kind=kind, options=list(options or []), required=True))
+    assert la("Which office would you prefer?", "select", ["New York", "Austin", "Remote"]).value == "Austin"
+    assert la("Which term are you applying for?", "select", ["Fall 2026", "Summer 2027", "Winter 2027"]).value == "Summer 2027"
+    assert la("Years of relevant experience", "select", ["5+ years", "2-4 years", "Less than 2 years"]).value == "Less than 2 years"
+    assert la("What is your T-shirt size?", "select", ["S", "M", "L"]).value == "S"
+    assert la("Please specify", "text").value == "N/A" and la("Hours per week you can work", "number").value == "40"
+    assert la("I certify that the information above is accurate", "checkbox").value is True
+    assert la("Earliest start", "date").value == ANS["availability"]["start_date"]
+    assert la("Are you legally authorized to work in Germany?") is None
+    assert forms.match_place("Austin, TX", ["Austin, Texas, United States", "Austintown, Ohio, United States", "Austin, Minnesota, United States"]) == "Austin, Texas, United States"
+    assert forms.match_place("Toronto, ON", ["Toronto, Ohio, United States", "Toronto, Ontario, Canada"]) == "Toronto, Ontario, Canada"
+    assert forms.match_place("Springfield", ["Springfield, Illinois, United States", "Springfield, Missouri, United States"]) == "Springfield, Illinois, United States"
     assert ask("Are you a U.S. citizen?").value == "Yes"           # from identity.citizenship, never assumed
     assert ask("Are you a Canadian citizen?").value == "No"
     assert ask("The following question is asked for the purpose of ensuring compliance with U.S. export control laws. Are you a U.S. person (citizen, permanent resident, asylee or refugee)?").value == "Yes"
@@ -392,3 +424,31 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def test_apply_one_never_stops_on_a_question(monkeypatch):
+    """A required question no rule knows gets an assumed answer, a required open box gets a draft, a required
+    'Please specify' gets N/A, and the application reaches the submit step (here: a rehearsal, 'filled')."""
+    from playwright.sync_api import sync_playwright
+    from engine.apply import run as R
+    monkeypatch.setenv("NO_AI", "1")
+    monkeypatch.setenv("APPLY_FORCE_ADAPTER", "greenhouse")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "")
+    pdf = ROOT / "out" / "test.pdf"
+    if not pdf.exists():
+        pdf.parent.mkdir(parents=True, exist_ok=True)
+        pdf.write_bytes(b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+                        b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
+    url = (ROOT / "tests" / "fixtures" / "greenhouse" / "assume.html").as_uri()
+    row = {"key": "test:assume", "url": url, "apply_url": url, "company": "Test Co", "title": "Strategy Intern, Summer 2027",
+           "city": "Toronto, ON", "country": "CA", "graduation": "Dec 2027", "resume": "out/test.pdf", "status": "ready", "ats": "greenhouse"}
+    with sync_playwright() as pw:
+        entry = R.apply_one(pw, row, ANS, "cloud", dry_run=True, led=[])
+    by_label = {a["label"]: a for a in entry["answers"]}
+    assert entry["status"] == "filled", entry
+    fan = by_label["Are you a fan of our cold brew?"]
+    assert fan["source"] == "assumed" and fan["value"] in ("I am a fan", "I am not a fan"), fan
+    assert by_label["Describe your ideal workspace"]["source"] == "draft" and len(by_label["Describe your ideal workspace"]["value"]) > 40
+    assert by_label["Please specify"]["value"] == "N/A"
+    assert by_label["Are you legally authorized to work in Canada?"]["source"] == "rule"
+    assert "questions I could not answer" not in entry["note"]

@@ -28,6 +28,28 @@ def is_no(v) -> bool:
     return str(v).strip().lower() in ("no", "n", "false")
 
 
+NEG_RX = re.compile(r"^(no\b|nope\b|not\b|never\b|none\b|neither\b|n$|false$)|"
+                    r"\b(i (do not|don't|have not|haven't|am not|did not|didn't|was not|wasn't|would not|wouldn't|will not|won't|"
+                    r"cannot|can't|have never|never|am no longer|no longer)|never (been|worked|held|had|applied)|not (currently|a|an|been|yet)\b|"
+                    r"opt[- ]out|decline|disagree|unsubscribe|not applicable|n/a|none of the above|not interested)\b", re.I)
+POS_RX = re.compile(r"^(yes\b|y$|true$|yep\b|yeah\b)|"
+                    r"\b(i (do|have|am|did|was|would|will|can|agree|consent|accept|acknowledge|confirm|understand|certify|currently)\b(?! not)|"
+                    r"opt[- ]in|agree|accept|acknowledge|consent|confirm|certify|currently\b|i'?m (a |an |currently))", re.I)
+
+
+def polarity(option: str) -> str | None:
+    """'yes' or 'no' for an option worded as a sentence ("I have never worked at...", "Yes, I am"), None when unclear.
+    Negation wins: "I have never" is a no although it starts with "I have"."""
+    o = (option or "").strip()
+    if not o:
+        return None
+    if NEG_RX.search(o):
+        return "no"
+    if POS_RX.search(o):
+        return "yes"
+    return None
+
+
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
           "november", "december"]
 
@@ -54,26 +76,25 @@ def match_option(value, options: list[str]) -> str | None:
             no = norm(o)
             if no in (nv[:3], str(i), f"{i:02d}") or no.startswith((nv[:3] + " ", f"{i:02d} ", f"{i} ")):
                 return o
-    # yes / no families
-    if nv in ("yes", "y", "true"):
-        for o in options:
-            if norm(o).startswith("yes") or norm(o) in ("y", "true"):
-                return o
-    if nv in ("no", "n", "false"):
-        for o in options:
-            if norm(o) == "no" or norm(o).startswith("no ") or norm(o).startswith("no,") or norm(o) in ("n", "false"):
-                return o
-    # the same two answers worded as sentences: "I have not", "Never", "Opt out", "I do not agree" / "I have", "Opt in", "I agree"
+    # yes / no families: the plain words first, then the same two answers worded as sentences ("I have not", "Never",
+    # "Opt out", "I do not agree" / "I have", "Opt in", "I agree"). A Yes/No value is never matched by containment or
+    # fuzziness against sentence options: that is how "No" once picked "I am currently working or have worked at...".
     if nv in ("yes", "y", "true", "no", "n", "false"):
-        want_no = nv in ("no", "n", "false")
-        NO_RX = re.compile(r"^(no\b|not\b|never\b|none\b|neither\b|i (do not|don't|have not|haven't|am not|did not|was not|would not|wouldn't)\b|"
-                           r"opt out|decline|disagree|i do not (agree|consent|wish)|unsubscribe|not applicable|n/a$)", re.I)
-        YES_RX = re.compile(r"^(yes\b|y$|true$|i (do|have|am|did|was|would|agree|consent|accept|acknowledge|confirm)\b(?! not)|"
-                            r"opt in|agree|accept|acknowledge|consent|confirm|currently\b|i'?m (a |an |currently))", re.I)
-        rx = NO_RX if want_no else YES_RX
-        hits = [o for o in options if rx.search(o.strip())]
-        if len(hits) == 1 or (hits and len(options) == 2):
+        want = "no" if nv in ("no", "n", "false") else "yes"
+        for o in options:
+            no = norm(o)
+            if want == "yes" and (no.startswith("yes") or no in ("y", "true")):
+                return o
+            if want == "no" and (no == "no" or no.startswith("no ") or no.startswith("no,") or no in ("n", "false")):
+                return o
+        pol = [(o, polarity(o)) for o in options]
+        hits = [o for o, pl in pol if pl == want]
+        if hits:
             return hits[0]
+        others = [o for o, pl in pol if pl and pl != want]
+        if len(options) == 2 and len(others) == 1:   # two answers, one clearly the opposite: the other one
+            return next(o for o in options if o != others[0])
+        return None
     # decline / prefer not to say
     if any(w in v.lower() for w in DECLINE_WORDS):
         for o in options:
@@ -90,6 +111,40 @@ def match_option(value, options: list[str]) -> str | None:
     # fuzzy
     best = max(options, key=lambda o: similarity(o, v))
     return best if similarity(best, v) >= 0.82 else None
+
+
+REGION_NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
+                "CT": "Connecticut", "DE": "Delaware", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
+                "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+                "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+                "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+                "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York", "NC": "North Carolina",
+                "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania",
+                "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas",
+                "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
+                "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia", "ON": "Ontario", "BC": "British Columbia",
+                "QC": "Quebec", "AB": "Alberta", "MB": "Manitoba", "SK": "Saskatchewan", "NS": "Nova Scotia",
+                "NB": "New Brunswick"}
+
+
+def match_place(value: str, options: list[str]) -> str | None:
+    """'Austin, TX' against a geocoder's suggestions ('Austin, Texas, United States', 'Austin, Minnesota, ...'):
+    the suggestion for that city in that state, else that city in the US or Canada, else the first with that city."""
+    m = re.match(r"^\s*([^,]+?)\s*(?:,\s*([A-Za-z .]+?))?\s*(?:,\s*(.+))?$", value or "")
+    if not m or not options:
+        return None
+    city, region = m.group(1).strip(), (m.group(2) or "").strip()
+    region_full = REGION_NAMES.get(region.upper(), region)
+    nc = norm(city)
+    cands = [o for o in options if norm(o) == nc or norm(o).startswith(nc + " ")]
+    if not cands:
+        return None
+    if region_full:
+        exact = [o for o in cands if norm(region_full) in norm(o)]
+        if exact:
+            return exact[0]
+    here = [o for o in cands if re.search(r"united states|canada", o, re.I)]
+    return (here or cands)[0]
 
 
 def pick_country(country: str, options: list[str]) -> str | None:

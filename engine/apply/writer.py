@@ -110,11 +110,14 @@ def kind_of(label: str) -> str | None:
     return None
 
 
-def draft(label: str, row: dict, answers: dict | None = None, bank: dict | None = None, posting: str = "") -> str:
-    """A written answer for a free-text question, or '' when the question is not one the frames fit."""
+def draft(label: str, row: dict, answers: dict | None = None, bank: dict | None = None, posting: str = "", force: bool = False) -> str:
+    """A written answer for a free-text question, or '' when the question is not one the frames fit
+    (with force=True the general frame is used for any question: a required box must not stay empty)."""
     bank = bank or _bank()
     answers = answers or {}
     kind = kind_of(label) or ("other" if (len(label) > 25 and ("?" in label or re.search(r"tell us|describe|explain|share", label, re.I))) else None)
+    if not kind and force:
+        kind = "other"
     if not kind:
         return ""
     company = (row.get("company") or "your company").strip()

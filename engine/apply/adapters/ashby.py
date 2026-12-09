@@ -377,9 +377,22 @@ class Ashby(Greenhouse):
         return super().submit(page, dry_run)
 
     def _submit_button(self, page, root):
-        scope = root if root is not None else page
-        loc = scope.locator('button.ashby-application-form-submit-button, button[class*="submit-button"][type="submit"]')
+        # The live page (Dec 2026) keeps "Submit Application" outside the form container, as a sibling; the Yes / No
+        # answer options and "Upload file" are also <button type="submit">, so the text decides, page-wide.
+        loc = page.locator('button.ashby-application-form-submit-button, button[class*="submitButton"], '
+                           'button[class*="submit-button"], button[type="submit"]')
+        fallback = None
         for i in range(loc.count()):
-            if loc.nth(i).is_visible():
-                return loc.nth(i)
-        return super()._submit_button(page, root)
+            b = loc.nth(i)
+            try:
+                if not b.is_visible():
+                    continue
+                text, cls = (b.inner_text() or "").strip(), (b.get_attribute("class") or "")
+            except Exception:  # noqa: BLE001
+                continue
+            if re.search(r"yesno-option|upload|_option_", cls, re.I) or re.search(r"^(yes|no|upload)\b|cancel|log ?in|sign ?in", text, re.I):
+                continue
+            if re.search(r"submit", text, re.I) or re.search(r"submit-?button", cls, re.I):
+                return b
+            fallback = fallback or (b if re.search(r"apply", text, re.I) else None)
+        return fallback or super()._submit_button(page, root)

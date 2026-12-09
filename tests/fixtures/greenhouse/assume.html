@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application for Strategy Intern at Test Co</title>
+<!--
+  Fixture modeled on job-boards.greenhouse.io/<board>/jobs/<id> (the hosted React job board, late 2024/2025):
+  header h1.section-header with the title, the description, then h2 "Apply for this job" and form#application-form.
+  Same ids as the real page: #first_name #last_name #email #phone, the #candidate-location typeahead
+  (role=combobox + ul[role=listbox] > li[role=option]), file blocks with an Attach / Enter manually button pair in
+  front of a display:none input#resume / input#cover_letter, custom questions as label[for=question_<id>] +
+  input / textarea / a react-select (div.select__control > input#question_<id>[role=combobox], menu rendered as
+  div.select__menu > div.select__option, chips .select__multi-value for multi), the education row (school--0,
+  degree--0, discipline--0 react-selects and start/end month/year inputs), the "Voluntary Self-Identification"
+  block with #gender #hispanic_ethnicity #veteran_status #disability_status, a demographic question, a consent
+  checkbox and button[type=submit] "Submit application".
+  Extras for the generic code paths: a cookie dialog, a page search box outside the form, a display:none honeypot,
+  an invisible reCAPTCHA badge plus a hidden challenge frame (neither may count as a captcha), client-side required
+  validation that renders div.field-error[role=alert] "This field is required", and a fake submit handler that
+  replaces the form with the confirmation and moves the hash to a /confirmation URL.
+-->
+<style>
+  body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #262626; background: #fff; }
+  .job__header, .job__description, .application { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .job__header { padding-top: 32px; }
+  .job-search { float: right; }
+  .section-header--large { font-size: 28px; margin: 8px 0; }
+  .job__location, .job__department { color: #5c5c5c; font-size: 14px; }
+  .application { border-top: 1px solid #e6e6e6; margin-top: 32px; padding-top: 24px; }
+  .application--required-label { font-size: 13px; color: #5c5c5c; }
+  .required { color: #cf2a27; margin-left: 2px; }
+  .input-wrapper, .textarea-wrapper, .select-wrapper, .file-upload, .checkbox-wrapper, .location-input,
+  .date-wrapper { margin: 0 0 22px; }
+  label, .file-upload__label, .date-wrapper__label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .checkbox-wrapper label { display: inline; font-weight: 400; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea, .select__control {
+    box-sizing: border-box; width: 100%; border: 1px solid #b0b0b0; border-radius: 4px; padding: 10px 12px;
+    font-size: 15px; font-family: inherit; background: #fff; }
+  textarea { min-height: 120px; }
+  .date-wrapper input { width: 120px; margin-right: 8px; }
+  .helper-text { font-size: 13px; color: #5c5c5c; margin: 6px 0 0; }
+  .field-error { display: none; color: #cf2a27; font-size: 13px; margin-top: 6px; }
+  .input-wrapper--error .field-error, .select-wrapper--error .field-error, .file-upload--error .field-error,
+  .checkbox-wrapper--error .field-error, .textarea-wrapper--error .field-error, .location-input--error .field-error { display: block; }
+  .input-wrapper--error input, .input-wrapper--error textarea, .select-wrapper--error .select__control { border-color: #cf2a27; }
+  .btn { font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 20px; border: 1px solid #262626; background: #fff; cursor: pointer; margin: 0 8px 8px 0; }
+  .btn--primary { background: #262626; color: #fff; }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .file-upload__input { display: none; }
+  .file-upload__filename { font-size: 14px; margin: 6px 0; }
+  .file-upload__filename[hidden] { display: none; }
+  .file-upload__status { font-size: 13px; color: #5c5c5c; }
+  .select__container, .location-input { position: relative; }
+  .select__control { display: flex; align-items: center; cursor: default; min-height: 42px; padding: 4px 12px; }
+  .select__value-container { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .select__placeholder { color: #808080; }
+  .select__single-value { color: #262626; }
+  .select__multi-value { display: inline-flex; align-items: center; background: #e6e6e6; border-radius: 3px; font-size: 13px; }
+  .select__multi-value__label { padding: 3px 6px; }
+  .select__multi-value__remove { padding: 0 6px; cursor: pointer; }
+  .select__input-container { flex: 1; min-width: 20px; }
+  .select__input { border: 0 !important; padding: 0 !important; outline: 0; width: 100%; background: transparent; font: inherit; }
+  .select__menu, [role="listbox"].location-listbox { position: absolute; left: 0; right: 0; z-index: 10; background: #fff;
+    border: 1px solid #b0b0b0; border-radius: 4px; margin: 4px 0 0; padding: 4px 0; list-style: none; max-height: 220px; overflow: auto; }
+  .select__option, .location-listbox li { padding: 8px 12px; cursor: pointer; font-size: 15px; }
+  .select__option--is-focused, .select__option:hover, .location-listbox li:hover { background: #ebf3ff; }
+  [hidden] { display: none !important; }
+  .eeoc { border-top: 1px solid #e6e6e6; padding-top: 16px; margin-top: 24px; }
+  .eeoc p, .demographic p { font-size: 13px; color: #5c5c5c; }
+  .hp-field { display: none; }
+  .grecaptcha-badge { width: 256px; height: 60px; position: fixed; bottom: 14px; right: -186px; box-shadow: gray 0 0 5px;
+    border-radius: 2px; overflow: hidden; background: #f9f9f9; font-size: 10px; }
+  .grecaptcha-badge iframe { width: 256px; height: 60px; border: 0; }
+  .recaptcha-challenge { visibility: hidden; position: absolute; top: 0; left: 0; }
+  .recaptcha-challenge iframe { width: 400px; height: 580px; border: 0; }
+  .recaptcha-challenge.recaptcha-challenge--open { visibility: visible; position: fixed; top: 10%; left: 30%; z-index: 100; background: #fff; }
+  .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; color: #fff; padding: 16px 24px; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center; }
+  .cookie-banner button { font: inherit; padding: 8px 14px; border: 0; border-radius: 3px; cursor: pointer; margin-left: 8px; }
+  #application_confirmation { padding: 24px 0 64px; }
+  footer { text-align: center; color: #999; font-size: 12px; padding: 32px; }
+</style>
+</head>
+<body>
+<div id="onetrust-banner-sdk" class="cookie-banner" role="dialog" aria-label="Cookie banner">
+  <span>This site uses cookies to deliver its services and to analyse traffic.</span>
+  <span><button id="onetrust-reject-all-handler">Reject All</button><button id="onetrust-accept-btn-handler">Accept All Cookies</button></span>
+</div>
+
+<div class="job__header">
+  <div class="job-search" role="search"><input type="search" id="job-search" aria-label="Search jobs" placeholder="Search jobs"></div>
+  <div class="job__company">Test Co</div>
+  <h1 class="section-header section-header--large font-primary">Strategy Intern</h1>
+  <div class="job__location">Toronto, ON</div>
+  <div class="job__department">Strategy &amp; Operations</div>
+</div>
+
+<div class="job__description body">
+  <p>Test Co is looking for a Strategy Intern to join the Strategy &amp; Operations team for Summer 2027.</p>
+  <p>You will search for growth opportunities, build models and present to leadership.</p>
+</div>
+
+<div id="application" class="application">
+  <h2 class="section-header section-header--large font-primary">Apply for this job</h2>
+  <p class="application--required-label"><span class="required">*</span> indicates a required field</p>
+
+  <form id="application-form" novalidate>
+    <div class="hp-field"><label for="website_url">Website</label><input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off"></div>
+
+    <div class="input-wrapper">
+      <label for="first_name">First Name<span class="required">*</span></label>
+      <input type="text" id="first_name" name="first_name" aria-required="true" autocomplete="given-name">
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="input-wrapper">
+      <label for="last_name">Last Name<span class="required">*</span></label>
+      <input type="text" id="last_name" name="last_name" aria-required="true" autocomplete="family-name">
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="input-wrapper">
+      <label for="email">Email<span class="required">*</span></label>
+      <input type="email" id="email" name="email" aria-required="true" autocomplete="email">
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="input-wrapper">
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel">
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="location-input">
+      <label for="candidate-location">Location (City)<span class="required">*</span></label>
+      <input type="text" id="candidate-location" name="candidate-location" role="combobox" aria-autocomplete="list"
+             aria-expanded="false" aria-controls="candidate-location-listbox" aria-required="true" autocomplete="off">
+      <ul id="candidate-location-listbox" class="location-listbox" role="listbox" hidden></ul>
+      <div class="field-error" role="alert"></div>
+    </div>
+
+    <div class="file-upload" id="resume-block">
+      <label for="resume" class="file-upload__label">Resume/CV<span class="required">*</span></label>
+      <div class="file-upload__buttons">
+        <button type="button" class="btn" data-attach="resume">Attach</button>
+        <button type="button" class="btn">Dropbox</button>
+        <button type="button" class="btn">Google Drive</button>
+        <button type="button" class="btn" data-manual="resume">Enter manually</button>
+      </div>
+      <input type="file" id="resume" name="resume" class="file-upload__input" accept=".pdf,.doc,.docx,.txt,.rtf" aria-required="true">
+      <div class="file-upload__status" id="resume-status"></div>
+      <div class="file-upload__filename" id="resume-filename" hidden></div>
+      <p class="helper-text">Accepted file types: pdf, doc, docx, txt, rtf</p>
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="file-upload" id="cover-letter-block">
+      <div class="file-upload__label">Cover Letter</div>
+      <div class="file-upload__buttons">
+        <button type="button" class="btn" data-attach="cover_letter">Attach</button>
+        <button type="button" class="btn">Dropbox</button>
+        <button type="button" class="btn">Google Drive</button>
+        <button type="button" class="btn" data-manual="cover_letter">Enter manually</button>
+      </div>
+      <input type="file" id="cover_letter" name="cover_letter" class="file-upload__input" accept=".pdf,.doc,.docx,.txt,.rtf">
+      <div class="file-upload__status" id="cover_letter-status"></div>
+      <div class="file-upload__filename" id="cover_letter-filename" hidden></div>
+      <p class="helper-text">Accepted file types: pdf, doc, docx, txt, rtf</p>
+    </div>
+
+    <div class="input-wrapper">
+      <label for="question_10000001">LinkedIn Profile</label>
+      <input type="text" id="question_10000001" name="question_10000001" autocomplete="url">
+      <div class="field-error" role="alert"></div>
+    </div>
+
+    <div class="select-wrapper" data-select="question_10000002" data-options="I am a fan|I am not a fan|I have never tried it" data-required="true">
+      <label for="question_10000002">Are you a fan of our cold brew?<span class="required">*</span></label>
+    </div>
+    <div class="textarea-wrapper">
+      <label for="question_10000003">Describe your ideal workspace<span class="required">*</span></label>
+      <textarea id="question_10000003" name="question_10000003" aria-required="true"></textarea>
+      <p class="helper-text">A few sentences are plenty.</p>
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="input-wrapper">
+      <label for="question_10000011">Please specify<span class="required">*</span></label>
+      <input type="text" id="question_10000011" name="question_10000011" aria-required="true">
+      <div class="field-error" role="alert"></div>
+    </div>
+    <div class="select-wrapper" data-select="question_10000004" data-options="Remote|Hybrid|On-site|No preference" data-multi="true" data-required="true">
+      <label for="question_10000004">Which work arrangements are you open to? (Select all that apply)<span class="required">*</span></label>
+    </div>
+    <div class="select-wrapper" data-select="question_10000005" data-options="Yes|No" data-required="true">
+      <label for="question_10000005">Are you legally authorized to work in Canada?<span class="required">*</span></label>
+    </div>
+    <div class="select-wrapper" data-select="question_10000006" data-options="Yes|No" data-required="true">
+      <label for="question_10000006">Will you now or in the future require sponsorship for employment visa status?<span class="required">*</span></label>
+    </div>
+    <div class="select-wrapper" data-select="question_10000007" data-required="true"
+         data-options="January|February|March|April|May|June|July|August|September|October|November|December">
+      <label for="question_10000007">Expected graduation month<span class="required">*</span></label>
+    </div>
+    <div class="select-wrapper" data-select="question_10000008" data-options="2025|2026|2027|2028|2029" data-required="true">
+      <label for="question_10000008">Expected graduation year<span class="required">*</span></label>
+    </div>
+    <div class="select-wrapper" data-select="question_10000009" data-options="LinkedIn|Company careers page|Referral|University career centre|Other">
+      <label for="question_10000009">How did you hear about this job?</label>
+    </div>
+
+    <div class="education">
+      <h3 class="section-header">Education</h3>
+      <div class="education-row" data-index="0">
+        <div class="select-wrapper" data-select="school--0" data-async="true" data-required="true"
+             data-options="University of Toronto|Wilfrid Laurier University|University of Waterloo|Western University|York University|Other">
+          <label for="school--0">School<span class="required">*</span></label>
+        </div>
+        <div class="select-wrapper" data-select="degree--0" data-options="High School|Associate's Degree|Bachelor's Degree|Master's Degree|Doctorate|Other">
+          <label for="degree--0">Degree</label>
+        </div>
+        <div class="select-wrapper" data-select="discipline--0" data-options="Accounting|Business Administration|Computer Science|Economics|Finance|Other">
+          <label for="discipline--0">Discipline</label>
+        </div>
+        <div class="date-wrapper">
+          <div class="date-wrapper__label">Start Date</div>
+          <input type="text" id="start-month--0" name="start-month--0" placeholder="MM" aria-label="Start Date Month" autocomplete="off">
+          <input type="text" id="start-year--0" name="start-year--0" placeholder="YYYY" aria-label="Start Date Year" autocomplete="off">
+        </div>
+        <div class="date-wrapper">
+          <div class="date-wrapper__label">End Date</div>
+          <input type="text" id="end-month--0" name="end-month--0" placeholder="MM" aria-label="End Date Month" autocomplete="off">
+          <input type="text" id="end-year--0" name="end-year--0" placeholder="YYYY" aria-label="End Date Year" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div id="eeoc" class="eeoc">
+      <h2 class="section-header">Voluntary Self-Identification</h2>
+      <p>For government reporting purposes, we ask candidates to respond to the below self-identification survey.
+         Completion of the form is entirely voluntary. Whatever your decision, it will not be considered in the hiring process.</p>
+      <div class="select-wrapper" data-select="gender" data-options="Male|Female|Decline To Self Identify">
+        <label for="gender">Gender</label>
+      </div>
+      <div class="select-wrapper" data-select="hispanic_ethnicity" data-options="Yes|No|Decline To Self Identify">
+        <label for="hispanic_ethnicity">Are you Hispanic/Latino?</label>
+      </div>
+      <div class="select-wrapper" data-select="veteran_status"
+           data-options="I am not a protected veteran|I identify as one or more of the classifications of a protected veteran|I don't wish to answer">
+        <label for="veteran_status">Veteran Status</label>
+      </div>
+      <div class="select-wrapper" data-select="disability_status"
+           data-options="Yes, I have a disability, or have had one in the past|No, I do not have a disability and have not had one in the past|I do not want to answer">
+        <label for="disability_status">Disability Status</label>
+      </div>
+    </div>
+
+    <div class="demographic">
+      <h2 class="section-header">Demographic Questions</h2>
+      <p>These questions are optional and help us understand who applies to Test Co.</p>
+      <div class="select-wrapper" data-select="demographic_question_55501" data-options="Yes|No|I don't wish to answer">
+        <label for="demographic_question_55501">Do you identify as a member of the 2SLGBTQ+ community?</label>
+      </div>
+    </div>
+
+    <div class="checkbox-wrapper" id="consent-block">
+      <input type="checkbox" id="question_10000010" name="question_10000010" aria-required="true">
+      <label for="question_10000010">I consent to Test Co storing my application data for up to 12 months.<span class="required">*</span></label>
+      <div class="field-error" role="alert"></div>
+    </div>
+
+    <button type="submit" class="btn btn--primary" id="submit-application">Submit application</button>
+  </form>
+</div>
+
+<div class="grecaptcha-badge" data-style="bottomright">
+  <div class="grecaptcha-logo"><iframe title="reCAPTCHA" src="data:text/html,recaptcha anchor" role="presentation" name="a-badge"></iframe></div>
+</div>
+<div class="recaptcha-challenge" id="recaptcha-challenge">
+  <iframe title="recaptcha challenge expires in two minutes" src="data:text/html,recaptcha bframe" name="c-challenge"></iframe>
+</div>
+<footer>Powered by Greenhouse</footer>
+
+<script>
+(function () {
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  // ---- cookie banner
+  const banner = document.getElementById('onetrust-banner-sdk');
+  banner.querySelectorAll('button').forEach(b => b.addEventListener('click', () => banner.remove()));
+
+  // ---- react-select look-alike: built from the declarative [data-select] wrappers
+  document.querySelectorAll('[data-select]').forEach(wrap => {
+    const id = wrap.dataset.select, multi = wrap.dataset.multi === 'true', isAsync = wrap.dataset.async === 'true';
+    const options = wrap.dataset.options.split('|'), required = wrap.dataset.required === 'true';
+    wrap.insertAdjacentHTML('beforeend',
+      '<div class="select__container"><div class="select__control">' +
+      '<div class="select__value-container' + (multi ? ' select__value-container--is-multi' : '') + '">' +
+      '<div class="select__placeholder">' + (isAsync ? 'Select or type...' : 'Select...') + '</div>' +
+      '<div class="select__input-container"><input type="text" id="' + id + '" class="select__input" role="combobox" ' +
+      'aria-autocomplete="list" aria-expanded="false" aria-haspopup="true" autocomplete="off"' + (required ? ' aria-required="true"' : '') + '></div></div>' +
+      '<div class="select__indicators"><div class="select__indicator select__dropdown-indicator" aria-hidden="true">&#9662;</div></div>' +
+      '</div></div><input type="hidden" name="' + id + '" value=""><div class="field-error" role="alert"></div>');
+    const container = wrap.querySelector('.select__container'), control = wrap.querySelector('.select__control');
+    const vc = wrap.querySelector('.select__value-container'), input = wrap.querySelector('.select__input');
+    const hidden = wrap.querySelector('input[type=hidden]'), placeholder = wrap.querySelector('.select__placeholder');
+    let values = [], menu = null;
+    function render() {
+      hidden.value = multi ? JSON.stringify(values) : (values[0] || '');
+      vc.querySelectorAll('.select__single-value, .select__multi-value').forEach(e => e.remove());
+      if (multi) values.forEach(v => {
+        const chip = el('div', 'select__multi-value');
+        chip.innerHTML = '<div class="select__multi-value__label"></div><div class="select__multi-value__remove" role="button">&times;</div>';
+        chip.firstChild.textContent = v;
+        chip.lastChild.setAttribute('aria-label', 'Remove ' + v);
+        chip.lastChild.addEventListener('click', ev => { ev.stopPropagation(); values = values.filter(x => x !== v); render(); });
+        vc.insertBefore(chip, placeholder);
+      });
+      else if (values.length) { const sv = el('div', 'select__single-value'); sv.textContent = values[0]; vc.insertBefore(sv, placeholder); }
+      placeholder.hidden = values.length > 0 || input.value.length > 0;
+    }
+    function fillMenu() {
+      if (!menu) return;
+      const list = menu.firstChild; list.innerHTML = '';
+      const q = input.value.trim().toLowerCase();
+      let opts = options.filter(o => !multi || !values.includes(o));
+      if (isAsync) opts = q ? opts.filter(o => o.toLowerCase().includes(q)) : [];
+      else if (q) opts = opts.filter(o => o.toLowerCase().includes(q));
+      if (!opts.length) {
+        const n = el('div', 'select__menu-notice select__menu-notice--no-options');
+        n.textContent = (isAsync && !q) ? 'Type to search' : 'No options';
+        list.appendChild(n); return;
+      }
+      opts.forEach(o => {
+        const d = el('div', 'select__option'); d.setAttribute('role', 'option'); d.setAttribute('tabindex', '-1');
+        d.setAttribute('aria-selected', String(values.includes(o))); d.textContent = o;
+        d.addEventListener('click', () => choose(o));
+        list.appendChild(d);
+      });
+    }
+    function openMenu() {
+      if (menu) return;
+      menu = el('div', 'select__menu'); menu.innerHTML = '<div class="select__menu-list" role="listbox"></div>';
+      menu.addEventListener('mousedown', ev => ev.preventDefault());   // keep focus on the input, like react-select
+      container.appendChild(menu); input.setAttribute('aria-expanded', 'true'); fillMenu();
+    }
+    function closeMenu() {
+      if (menu) { menu.remove(); menu = null; }
+      input.setAttribute('aria-expanded', 'false'); input.value = ''; placeholder.hidden = values.length > 0;
+    }
+    function choose(o) {
+      if (multi) { if (!values.includes(o)) values.push(o); } else values = [o];
+      input.value = ''; render(); if (multi) fillMenu(); else closeMenu();
+    }
+    control.addEventListener('mousedown', ev => {
+      if (ev.target.closest('.select__multi-value__remove')) return;
+      ev.preventDefault(); input.focus();
+      if (menu && ev.target.closest('.select__dropdown-indicator')) closeMenu(); else openMenu();
+    });
+    input.addEventListener('input', () => { placeholder.hidden = true; if (!menu) openMenu(); else fillMenu(); });
+    input.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') { closeMenu(); ev.stopPropagation(); }
+      if (ev.key === 'Enter') { ev.preventDefault(); const first = menu && menu.querySelector('.select__option'); if (first) choose(first.textContent); }
+      if (ev.key === 'Backspace' && !input.value && multi && values.length) { values.pop(); render(); }
+    });
+    input.addEventListener('blur', closeMenu);
+    wrap.__select = { get values() { return values.slice(); }, set(vs) { values = vs.slice(); render(); } };
+  });
+
+  // ---- location typeahead (#candidate-location): results come from a service on the real page
+  const CITIES = ['Toronto, Ontario, Canada', 'Toronto, Ohio, United States', 'Vancouver, British Columbia, Canada',
+                  'Waterloo, Ontario, Canada', 'Montreal, Quebec, Canada', 'New York, New York, United States', 'Ottawa, Ontario, Canada'];
+  const locInput = document.getElementById('candidate-location'), locList = document.getElementById('candidate-location-listbox');
+  function locClose() { locList.hidden = true; locList.innerHTML = ''; locInput.setAttribute('aria-expanded', 'false'); }
+  locInput.addEventListener('input', () => {
+    locInput.dataset.selected = '';
+    const q = locInput.value.trim().toLowerCase();
+    const hits = q.length >= 2 ? CITIES.filter(c => c.split(',')[0].toLowerCase().startsWith(q)) : [];   // city-name prefix only
+    locList.innerHTML = '';
+    if (!hits.length) return locClose();
+    hits.forEach(c => { const li = el('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); li.textContent = c;
+      li.addEventListener('mousedown', ev => ev.preventDefault());
+      li.addEventListener('click', () => { locInput.value = c; locInput.dataset.selected = c; locClose(); });
+      locList.appendChild(li); });
+    locList.hidden = false; locInput.setAttribute('aria-expanded', 'true');
+  });
+  locInput.addEventListener('keydown', ev => { if (ev.key === 'Escape') locClose(); });
+  locInput.addEventListener('blur', locClose);
+
+  // ---- file uploads: Attach opens the hidden input; a short "Uploading" state; then the file name with a remove button
+  document.querySelectorAll('[data-attach]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.attach).click()));
+  document.querySelectorAll('[data-manual]').forEach(b => b.addEventListener('click', () => {
+    const block = b.closest('.file-upload');
+    if (!block.querySelector('textarea')) {
+      const ta = el('textarea'); ta.id = b.dataset.manual + '_text'; ta.name = ta.id; ta.setAttribute('aria-label', 'Enter ' + b.dataset.manual.replace('_', ' ') + ' manually');
+      block.insertBefore(ta, block.querySelector('.helper-text'));
+    }
+  }));
+  document.querySelectorAll('.file-upload__input').forEach(inp => inp.addEventListener('change', () => {
+    const status = document.getElementById(inp.id + '-status'), fn = document.getElementById(inp.id + '-filename');
+    if (!inp.files.length) return;
+    status.textContent = 'Uploading…'; fn.hidden = true; inp.closest('.file-upload').classList.add('file-upload--uploading');
+    setTimeout(() => {
+      status.textContent = ''; inp.closest('.file-upload').classList.remove('file-upload--uploading');
+      fn.innerHTML = '<span class="file-upload__name"></span> <button type="button" class="file-upload__remove" aria-label="Remove file">&times;</button>';
+      fn.firstChild.textContent = inp.files[0].name; fn.hidden = false;
+      fn.querySelector('button').addEventListener('click', () => { inp.value = ''; fn.hidden = true; });
+    }, 600);
+  }));
+
+  // ---- submit: client-side required validation, then the confirmation replaces the form
+  const form = document.getElementById('application-form');
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    form.querySelectorAll('[class*="--error"]').forEach(w => w.className = w.className.replace(/\S+--error/g, '').trim());
+    form.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+    const bad = [];
+    const flag = (wrap, msg) => {
+      wrap.classList.add(wrap.classList[0] + '--error');
+      wrap.querySelector('.field-error').textContent = msg || 'This field is required';
+      const ctl = wrap.querySelector('input:not([type=hidden]), textarea');
+      if (ctl) ctl.setAttribute('aria-invalid', 'true');
+      bad.push(wrap);
+    };
+    form.querySelectorAll('.input-wrapper, .textarea-wrapper').forEach(w => {
+      const c = w.querySelector('input, textarea');
+      if (c.getAttribute('aria-required') === 'true' && !c.value.trim()) return flag(w);
+      if (c.type === 'email' && c.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.value)) flag(w, 'Please enter a valid email address');
+    });
+    if (!locInput.value.trim()) flag(locInput.closest('.location-input'));
+    else if (!locInput.dataset.selected) flag(locInput.closest('.location-input'), 'Please select a location from the list');
+    form.querySelectorAll('[data-select]').forEach(w => {
+      if (w.dataset.required === 'true' && !w.__select.values.length) flag(w);
+    });
+    if (!document.getElementById('resume').files.length) flag(document.getElementById('resume-block'));
+    if (!document.getElementById('question_10000010').checked) flag(document.getElementById('consent-block'));
+    if (bad.length) { bad[0].scrollIntoView(); return; }
+    const btn = document.getElementById('submit-application'); btn.disabled = true; btn.textContent = 'Submitting…';
+    setTimeout(() => {
+      document.getElementById('application').innerHTML =
+        '<div id="application_confirmation" class="application-confirmation">' +
+        '<h2 class="section-header section-header--large font-primary">Thank you for applying</h2>' +
+        '<p>Your application has been submitted. We will review it and get back to you.</p></div>';
+      location.hash = '#/confirmation';
+    }, 300);
+  });
+})();
+</script>
+</body>
+</html>
