@@ -27,7 +27,7 @@ fill the application in a browser, submit it when the rules allow, and tell you 
    upload the PDF, screenshot, submit if policy allows, log, update the queue, Telegram.
 4. Commit `out/` and `apply/`; screenshots go to the run's artifacts for 14 days.
 
-It runs on each dispatch and every six hours (the sweep). Minutes: about 3 per application.
+It runs on each dispatch and every two hours (the sweep). Minutes: about 3 per application.
 
 ## Statuses in `apply/queue.json`
 
