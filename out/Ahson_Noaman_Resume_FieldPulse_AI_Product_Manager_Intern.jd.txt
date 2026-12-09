@@ -1,0 +1,33 @@
+AI Product Manager Internship 
+ AI Product Manager Internship 
+ FieldPulse builds field service software for the trades, including plumbers, electricians, HVAC techs, and contractors. Our platform helps their teams book jobs, send estimates, finish the work, and get paid faster, all in one place. Trusted by thousands of businesses globally, FieldPulse pairs cutting-edge technology with a customer-first mindset to support the people who keep our world running. We’re growing fast, and we’d love for you to help us build what’s next. 
+ In this role: AI isn't one team's side project here. It runs through our products and how every department works, and you'll be in the middle of both. 
+ In our products: Maverick, the AI assistant built right into FieldPulse, helps contractors get work done just by asking, and you'll be part of building it. Operator AI answers calls and books jobs for businesses across the trades. 
+ In what you ship: Interns here push code to production. You'll build with AI tools like Claude Code, ship your work, and watch real people use it. 
+ Across the company: Teams from Sales and Customer Success to Marketing use AI every day, and you'll help them do more with it through internal AI tools and agents. 
+ Where You'll Work:  
+ In-office at our headquarters in Dallas, TX. 
+ You’ll be right in the heart of the action, surrounded by a team of passionate, high-energy individuals who thrive in a collaborative, fast-paced environment. 
+ Duration: Summer 2027 (approx. May–August) 
+ What You'll Do:  
+ Build and ship features and improvements to production using AI-assisted development tools like Claude Code, then track how they perform with real users. 
+ Work across Maverick, Operator AI, and our AI agents for the trades, helping shape what we build next. 
+ Test and evaluate our AI agents, building scenarios that show where they work well and where they need to improve. 
+ Support prompt and configuration work, tracking how changes affect quality and outcomes. 
+ Help teams across FieldPulse get more out of AI, from internal AI tools to small agents and automations for everyday work. 
+ Monitor and report on adoption, usage, and quality across our AI products. 
+ Translate complex AI concepts and findings into clear, plain language for customer success, marketing, sales, and leadership. 
+ Collaborate with Engineering, Design, Customer Success, and Marketing in weekly syncs and planning sessions. 
+ What We're Looking For: 
+ Current student pursuing a degree in Computer Science, Information Systems, Business, or a related field. 
+ You build with AI: hands-on experience with LLMs, prompt engineering, and AI-assisted coding tools (e.g., Claude Code, Cursor). 
+ Comfortable reading and writing code: basic Python or JavaScript/TypeScript, plus enough SQL to pull the data you need. 
+ Strong analytical skills: you can dig into data, spot patterns, and draw conclusions. 
+ Clear communicator who can explain AI to non-technical audiences, in writing and in person. 
+ Organized, self-directed, and comfortable in a fast-paced, collaborative environment. 
+ Apply now 
+ Product
+ Dallas, TX
+ Share on:
+ Apply now 
+ Terms of service Privacy Cookies Powered by Rippling

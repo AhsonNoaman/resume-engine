@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Viking_Forest_Products_Business_Analytics_Intern_Trading_Operations.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Viking_Forest_Products_Business_Analytics_Intern_Trading_Operations.tex",
+ "company": "Viking Forest Products",
+ "title": "Business Analytics Intern - Trading Operations",
+ "city": "Eden Prairie, MN",
+ "graduation": "Dec 2027",
+ "family": "markets",
+ "pages": 1,
+ "fill": 0.974,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_policy",
+   "g_collections",
+   "g_admin"
+  ],
+  "uber": [
+   "u_dash",
+   "u_model",
+   "u_llm",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud",
+   "a_auto"
+  ]
+ },
+ "skills": [
+  "Markets",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 511,
+ "angle": "",
+ "ok": true
+}
