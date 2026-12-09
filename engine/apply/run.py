@@ -24,7 +24,7 @@ import traceback
 from pathlib import Path
 
 from . import adapters, brain, ledger, notify, policy
-from .answers import Answer, Context, is_protected, load_answers, plan
+from .answers import Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
 ROOT = ledger.ROOT
@@ -183,6 +183,14 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             # a SET_ME value that slipped through a rule stops the application like any other
             if a.source != "set_me" and "SET_ME" in str(a.value or ""):
                 a.value, a.source = None, "set_me"
+        if (answers.get("policy") or {}).get("assume_defaults", True):
+            # the last resort for a required Yes/No question nobody could answer: the answer he has given every
+            # time ("No" to anything disqualifying, "Yes" to ability and willingness), marked so he sees it
+            for f, a in decided:
+                if f.required and a.source == "unknown" and a.value in (None, "") and f.options:
+                    v = assume_default(f.label, f.options)
+                    if v:
+                        a.value, a.source, a.note = v, "assumed", "assumed, no rule and no Claude answer"
         unresolved += [f for f, a in decided if f.required and a.source in ("protected", "unknown") and f not in unresolved
                        and a.value in (None, "")]
         set_me = [f for f, a in decided if a.source == "set_me" and (f.required or f.kind in ("text", "select", "combobox"))]

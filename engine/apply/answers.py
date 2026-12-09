@@ -259,6 +259,38 @@ def _work_setting(ctx: Context, f: Field) -> Answer:
     return a
 
 
+def _test_score(ctx: Context, f: Field) -> Answer:
+    """SAT / ACT / GRE: not taken. 'N/A' where a form insists, nothing where it does not."""
+    if f.options:
+        for alt in ("N/A", "Not applicable", "Did not take", "None", "Prefer not to say"):
+            o = match_option(alt, f.options)
+            if o:
+                return Answer(o, "rule")
+        return Answer(None, "unknown", "no 'not taken' option")
+    return Answer("N/A", "rule") if f.required and f.kind in ("text", "textarea") else Answer(None, "skip", "test not taken")
+
+
+NEGATIVE_RE = re.compile(r"employ|work(ed)? (for|at|with)|relat|famil|friend|conflict|government|official|convict|criminal|sanction|"
+                         r"debar|restrict|agreement|compet|interest in|history|charged|disciplin|terminat|fired|dismiss|debt|bankrupt|"
+                         r"lawsuit|investigat|revoked|suspend", re.I)
+POSITIVE_RE = re.compile(r"\b(able|willing|can|could|available|comfortable|commit|interested|open to|agree|confirm|understand|aware|"
+                         r"ok|okay|accept|prepared|ready|flexible)\b", re.I)
+
+
+def assume_default(label: str, options: list[str]) -> str | None:
+    """The answer a person who has never been disqualified by any of these questions gives: No to anything that
+    would disqualify, Yes to anything about ability or willingness. Only for a Yes/No choice; never for work status
+    or an address (those are protected before this is reached)."""
+    yes, no = match_option("Yes", options), match_option("No", options)
+    if not (yes and no):
+        return None
+    if NEGATIVE_RE.search(label):
+        return no
+    if POSITIVE_RE.search(label):
+        return yes
+    return None
+
+
 def _in_address(ctx: Context, f: Field) -> bool:
     """A City / State / Country field that belongs to the street address the form also asks for."""
     return ctx.address_block and (bool(re.match(r"^(city|town|state|province|country|state/province)\b", f.label.strip(), re.I))
@@ -351,6 +383,8 @@ def _employed_here(ctx: Context, f: Field) -> Answer:
 
 
 def _start_date(ctx: Context, f: Field) -> Answer:
+    if f.options and match_option("Yes", f.options) and match_option("No", f.options):
+        return _yesno(ctx, f, "Yes")   # "Are you available to start in May 2027?": yes
     if _is_education_date(f):
         lab = f.label.lower()
         return _edu_start(ctx, f, "year" if re.search(r"year|yyyy", lab) else "month" if re.search(r"month|\bmm\b", lab) else "both")
@@ -487,7 +521,22 @@ RULES: list[tuple[str, object]] = [
     # standard questions
     (r"how did you (hear|find|learn)|^source|referr?al source|where did you (hear|see|find)|lead source", _heard),
     (r"referr?ed by|referrer|employee referral|who referred", lambda c, f: Answer(c.val("standard", "referred_by") or None, "rule" if c.val("standard", "referred_by") else "skip")),
-    (r"previously (worked|been employed|employed)|former employee|ever worked (for|at|with)|worked (here|at this company)|current or former", _employed_here),
+    (r"previously (worked|been employed|employed)|former (employee|intern|contractor)|ever (been )?(worked|employed) (for|at|with|by)|"
+     r"worked (here|at this company)|current or former|employment history|history with|been employed by", _employed_here),
+    (r"know anyone|friends? or famil|relatives? (who |that )?(work|employ)|related to (an |any |a )?(employee|anyone|someone)|family member|"
+     r"conflict of interest|relationship with (an |any )?(employee|director)|spouse|immediate family", lambda c, f: _yesno(c, f, "No")),
+    (r"government (official|employee|relations|position)|politically exposed|public official|foreign official|state[- ]owned|fcpa|anti-?bribery|"
+     r"elected office|political (party|office)", lambda c, f: _yesno(c, f, "No")),
+    (r"convict|criminal|felony|misdemeanou?r|pending charges|offen[cs]e|arrest", lambda c, f: _yesno(c, f, "No")),
+    (r"sanction|debarred|restricted part|denied part|excluded part|person of interest|export control list|watch ?list", lambda c, f: _yesno(c, f, "No")),
+    (r"currently (work|employed) (for|by|at|with) a competitor|competitor", lambda c, f: _yesno(c, f, "No")),
+    (r"essential functions|reasonable accommodation|physical (requirements|demands)|able to perform", lambda c, f: _yesno(c, f, "Yes")),
+    (r"reliable (means of )?transportation|own transportation|commute to|able to travel|can you travel|willing to travel", lambda c, f: _yesno(c, f, "Yes")),
+    (r"(willing|able|available|comfortable|prepared|commit|can you|could you|are you open)\b.{0,80}\b(work|start|attend|relocate|overtime|weekend|shift|"
+     r"onsite|on-site|in[- ]person|full[- ]time|part[- ]time|program|term|hours|schedule|training|travel|location|office|hybrid|duration|dates)",
+     lambda c, f: _yesno(c, f, "Yes")),
+    (r"(sat|act|gre|gmat|lsat|mcat)\b.{0,30}score|standardized test", _test_score),
+    (r"currently employed|employment status|are you (currently )?working", lambda c, f: _yesno(c, f, "Yes") if f.options else Answer(None, "skip")),
     (r"previously applied|applied (to|with|for) .* before|applied before", lambda c, f: _yesno(c, f, c.val("standard", "previously_applied"))),
     (r"current (employer|company|organi[sz]ation)|^company$|^employer$|most recent (employer|company)", lambda c, f: _text(c.current_company())),
     (r"current (title|role|position|job title)|^title$|^job title|most recent (title|role)", lambda c, f: _text(c.current_title())),
