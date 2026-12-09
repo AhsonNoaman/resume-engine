@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strategy Intern (Summer 2027) @ Northwind Labs</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  ._siteHeader_1a2b3_1 { padding: 8px 24px; background: #f4f4f8; }
+  ._layout_9xk2p_3 { max-width: 760px; margin: 0 auto; padding: 16px 24px 40px; }
+  .ashby-application-form-field-entry { margin: 14px 0; }
+  .ashby-application-form-question-title { display: block; font-weight: 600; margin-bottom: 4px; }
+  .ashby-application-form-field-error { color: #c00; font-size: 13px; margin-top: 4px; }
+  ._visuallyHidden_q8w7e_1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+                             clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  ._yesno_4f1c2_9 { display: inline-flex; gap: 0; }
+  ._yesno_4f1c2_9 button { padding: 6px 18px; border: 1px solid #888; background: #fff; }
+  ._yesno_4f1c2_9 button[aria-pressed="true"] { background: #4b3fd8; color: #fff; }
+  ._select_7h3j1_2 { min-width: 260px; text-align: left; padding: 6px; border: 1px solid #888; background: #fff; }
+  ._popover_2k9d0_5 { position: absolute; background: #fff; border: 1px solid #888; list-style: none; margin: 0; padding: 0;
+                      z-index: 50; min-width: 260px; }
+  ._popover_2k9d0_5 li { padding: 6px 10px; cursor: pointer; }
+  ._popover_2k9d0_5 li:hover { background: #eee; }
+  ._autofillBox_3m1p0_8 { border: 2px dashed #aaa; padding: 16px; margin: 12px 0 20px; }
+  ._autofill-success_8xk2p_14 { color: #0a7a2f; margin-top: 6px; }
+  #cookie-consent-banner { position: fixed; left: 0; right: 0; bottom: 0; height: 150px; background: #222; color: #fff;
+                           z-index: 9999; padding: 16px 24px; box-sizing: border-box; }
+  #cookie-consent-banner button { margin-right: 8px; padding: 8px 14px; }
+  .grecaptcha-badge { position: fixed; right: 0; bottom: 14px; width: 256px; height: 60px; box-shadow: 0 0 5px gray; z-index: 2; }
+</style>
+</head>
+<body>
+<!-- the company's own site header, with a newsletter signup form that is NOT the application -->
+<header class="_siteHeader_1a2b3_1">
+  <form class="newsletter-signup" action="/newsletter" method="post" onsubmit="event.preventDefault(); this.querySelector('p').hidden = false;">
+    <label for="newsletter-email">Get Northwind job alerts</label>
+    <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required>
+    <label><input type="checkbox" name="weekly" checked> Weekly digest</label>
+    <button type="submit">Subscribe</button>
+    <p class="newsletter-success" hidden>Thanks for subscribing!</p>
+  </form>
+</header>
+
+<div class="_layout_9xk2p_3">
+  <h1 class="ashby-job-posting-heading">Strategy Intern (Summer 2027)</h1>
+  <div class="_tabs_5t6y7_1"><a href="#overview">Overview</a> | <a href="#application" aria-current="page">Application</a></div>
+  <div class="_description_1q2w3_4">
+    <p>You will help the strategy team size markets for our natural language processing products and support
+       the quarterly planning cycle. Toronto hybrid, 4 months.</p>
+  </div>
+
+  <div class="ashby-application-form-container">
+   <form class="_form_8c3d2_1" novalidate>
+    <h2 class="_heading_4j5k6_2">Application</h2>
+
+    <!-- Autofill box: hidden input, no id; shows a CSS-module "success" line after parsing -->
+    <div class="_autofillBox_3m1p0_8">
+      <div class="_title_3m1p0_12">Autofill application</div>
+      <p>Upload your resume to autofill</p>
+      <input type="file" accept=".pdf,.doc,.docx" style="display:none" class="_autofillInput_3m1p0_20">
+      <button type="button" class="_uploadButton_3m1p0_22" onclick="this.previousElementSibling.click()">Upload file</button>
+      <div class="_autofill-success_8xk2p_14" hidden></div>
+    </div>
+
+    <!-- order differs from the main fixture: email first -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_email">Email<span class="ashby-application-form-required-indicator">*</span></label>
+      <input id="_systemfield_email" name="_systemfield_email" type="email" placeholder="hello@example.com">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- required expressed only as aria-required (no asterisk) -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_name">Full legal name</label>
+      <input id="_systemfield_name" name="_systemfield_name" type="text" aria-required="true">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- label with trailing whitespace and a nested span -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="a1b2c3d4-0000-4000-8000-000000000001">
+          Preferred first name   <span class="_hint_2b3c4_1">(optional)</span>
+      </label>
+      <input id="a1b2c3d4-0000-4000-8000-000000000001" type="text">
+    </div>
+
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_phone">Phone number</label>
+      <input id="_systemfield_phone" name="_systemfield_phone" type="tel" aria-required="true">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- honeypot 1: disabled -->
+    <div class="ashby-application-form-field-entry" style="display:block">
+      <label class="ashby-application-form-question-title" for="company_website_hp">Company website</label>
+      <input id="company_website_hp" name="company_website" type="text" disabled tabindex="-1" autocomplete="off">
+    </div>
+    <!-- honeypot 2: visually hidden (sr-only pattern), not display:none -->
+    <div class="_visuallyHidden_q8w7e_1" aria-hidden="false">
+      <label for="fax_hp">Fax number</label>
+      <input id="fax_hp" name="fax_number" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <!-- location typeahead: listbox only after typing, in a portal at the end of body -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_location">Location<span class="ashby-application-form-required-indicator">*</span></label>
+      <input id="_systemfield_location" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+             data-source="places" placeholder="Start typing...">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="b7e1c0de-1111-4111-8111-000000000002">LinkedIn Profile</label>
+      <input id="b7e1c0de-1111-4111-8111-000000000002" type="url" placeholder="https://linkedin.com/in/...">
+    </div>
+
+    <!-- the real Resume field (separate from the autofill box), hidden input behind a button -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="_systemfield_resume">Resume<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="_fileUpload_6g7h8_1">
+        <input id="_systemfield_resume" name="_systemfield_resume" type="file" style="display:none" accept=".pdf">
+        <button type="button" onclick="document.getElementById('_systemfield_resume').click()">Upload File</button>
+        <span class="_fileName_6g7h8_9"></span>
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- two Yes/No segmented controls sharing most words; answering Yes to Canada reveals a follow-up group -->
+    <div class="ashby-application-form-field-entry" id="q-ca-entry">
+      <label class="ashby-application-form-question-title">Are you authorized to work in Canada?<span class="ashby-application-form-required-indicator">*</span></label>
+      <div class="_yesno_4f1c2_9" data-q="ca"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+    <div id="followup-slot"></div>
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title">Are you authorized to work in the United States?</label>
+      <div class="_yesno_4f1c2_9" data-q="us" aria-required="true"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- sponsorship as a radio group this time -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title">Will you now or in the future require visa sponsorship?<span class="ashby-application-form-required-indicator">*</span></label>
+      <div role="radiogroup" class="_radioGroup_0p9o8_1">
+        <span><input type="radio" id="spons-yes" name="c3d4e5f6-2222-4222-8222-000000000003" value="Yes"><label for="spons-yes">Yes</label></span>
+        <span><input type="radio" id="spons-no" name="c3d4e5f6-2222-4222-8222-000000000003" value="No"><label for="spons-no">No</label></span>
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- custom select: button combobox, options portal rendered on click, required only via aria-required -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" id="hear-label" for="d4e5f6a7-3333-4333-8333-000000000004">How did you hear about this opportunity?</label>
+      <button type="button" id="d4e5f6a7-3333-4333-8333-000000000004" class="_select_7h3j1_2" role="combobox" aria-haspopup="listbox"
+              aria-expanded="false" aria-required="true" data-options="LinkedIn|Company website|Employee referral|University career centre|Other">Select...</button>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- school: search-as-you-type, no options until typed -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="e5f6a7b8-4444-4444-8444-000000000005">School<span class="ashby-application-form-required-indicator">*</span></label>
+      <input id="e5f6a7b8-4444-4444-8444-000000000005" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" data-source="schools">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="f6a7b8c9-5555-4555-8555-000000000006">Expected graduation date<span class="ashby-application-form-required-indicator">*</span></label>
+      <input id="f6a7b8c9-5555-4555-8555-000000000006" type="date">
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <!-- multi-select checkboxes, required only through aria-required on the group -->
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title">Which teams would you like to be considered for?</label>
+      <div role="group" aria-required="true" class="_checkboxGroup_1z2x3_4">
+        <span><input type="checkbox" id="team-strategy" name="a7b8c9d0-6666-4666-8666-000000000007" value="Strategy"><label for="team-strategy">Strategy</label></span>
+        <span><input type="checkbox" id="team-ops" name="a7b8c9d0-6666-4666-8666-000000000007" value="Operations"><label for="team-ops">Operations</label></span>
+        <span><input type="checkbox" id="team-fin" name="a7b8c9d0-6666-4666-8666-000000000007" value="Finance"><label for="team-fin">Finance</label></span>
+        <span><input type="checkbox" id="team-prod" name="a7b8c9d0-6666-4666-8666-000000000007" value="Product"><label for="team-prod">Product</label></span>
+      </div>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="b8c9d0e1-7777-4777-8777-000000000008">Tell us about a time you changed someone's mind with data.<span class="ashby-application-form-required-indicator">*</span></label>
+      <textarea id="b8c9d0e1-7777-4777-8777-000000000008" rows="5"></textarea>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div class="ashby-application-form-field-entry">
+      <label class="ashby-application-form-question-title" for="c9d0e1f2-8888-4888-8888-000000000009">Cover Letter</label>
+      <div class="_fileUpload_6g7h8_1">
+        <input id="c9d0e1f2-8888-4888-8888-000000000009" type="file" style="display:none">
+        <button type="button" onclick="document.getElementById('c9d0e1f2-8888-4888-8888-000000000009').click()">Upload File</button>
+        <span class="_fileName_6g7h8_9"></span>
+      </div>
+    </div>
+
+    <!-- EEO: a section container; hispanic as a Yes/No segmented control, the rest custom selects -->
+    <div class="ashby-application-form-section-container _eeo_5r4e3_1">
+      <h3 class="ashby-application-form-section-header">U.S. Equal Employment Opportunity Information</h3>
+      <p class="_description_7u8i9_1">Completion is voluntary and will not affect your application.</p>
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title" for="eeo-gender">Gender</label>
+        <button type="button" id="eeo-gender" class="_select_7h3j1_2" role="combobox" aria-haspopup="listbox" aria-expanded="false"
+                data-options="Male|Female|Non-binary|Decline to self-identify">Select...</button>
+      </div>
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title">Are you Hispanic/Latino?</label>
+        <div class="_yesno_4f1c2_9" data-q="hisp"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Decline to self-identify</button></div>
+      </div>
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title" for="eeo-veteran">Veteran Status</label>
+        <button type="button" id="eeo-veteran" class="_select_7h3j1_2" role="combobox" aria-haspopup="listbox" aria-expanded="false"
+                data-options="I am a protected veteran|I am not a protected veteran|I don't wish to answer">Select...</button>
+      </div>
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title" for="eeo-disability">Disability Status</label>
+        <button type="button" id="eeo-disability" class="_select_7h3j1_2" role="combobox" aria-haspopup="listbox" aria-expanded="false"
+                data-options="Yes, I have a disability|No, I do not have a disability|I do not want to answer">Select...</button>
+      </div>
+    </div>
+
+    <div class="ashby-application-form-field-entry" id="consent-entry">
+      <span class="_checkboxRow_2w3e4_1">
+        <input type="checkbox" id="consent-box" name="d0e1f2a3-9999-4999-8999-000000000010">
+        <label for="consent-box">I agree to Northwind Labs storing my data per the candidate privacy notice<span class="ashby-application-form-required-indicator">*</span></label>
+      </span>
+      <div class="ashby-application-form-field-error" hidden></div>
+    </div>
+
+    <div id="captcha-slot"></div>
+    <button type="submit" class="ashby-application-form-submit-button _primary_9i8u7_1">Submit Application</button>
+   </form>
+  </div>
+</div>
+
+<div id="cookie-consent-banner" role="dialog" aria-label="Cookie consent">
+  <p>We use cookies to improve your experience and to analyse traffic. See our cookie policy.</p>
+  <button type="button" onclick="document.getElementById('cookie-consent-banner').remove()">Allow all cookies</button>
+  <button type="button" onclick="document.getElementById('cookie-consent-banner').remove()">Necessary only</button>
+</div>
+
+<script>
+(() => {
+  const form = document.querySelector('.ashby-application-form-container form');
+  const SOURCES = {
+    places: ['Toronto, Ontario, Canada', 'Toronto, Ohio, United States', 'Waterloo, Ontario, Canada', 'Vancouver, British Columbia, Canada'],
+    schools: ['Wilfrid Laurier University', 'University of Waterloo', 'University of Toronto', 'Toronto Metropolitan University'],
+  };
+  // captcha: visible checkbox iframe only with #captcha=visible, otherwise the invisible v3 badge
+  if (/captcha=visible/.test(location.hash)) {
+    document.getElementById('captcha-slot').innerHTML = '<div class="g-recaptcha"><iframe title="reCAPTCHA" width="304" height="78" ' +
+      'src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Lc_fake&size=normal" style="border:0"></iframe></div>';
+  } else {
+    const b = document.createElement('div');
+    b.className = 'grecaptcha-badge'; b.setAttribute('data-style', 'bottomright');
+    b.innerHTML = '<div class="grecaptcha-logo"><iframe title="reCAPTCHA" width="256" height="60" ' +
+      'src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Lc_fake&size=invisible"></iframe></div>';
+    document.body.appendChild(b);
+  }
+  // portal listbox
+  let menu = null, owner = null;
+  const closeMenu = () => { if (menu) menu.remove(); menu = null; if (owner) owner.setAttribute('aria-expanded', 'false'); owner = null; };
+  const openMenu = (el, opts, onPick) => {
+    closeMenu();
+    if (!opts.length) return;
+    owner = el; el.setAttribute('aria-expanded', 'true');
+    menu = document.createElement('ul'); menu.className = '_popover_2k9d0_5'; menu.setAttribute('role', 'listbox');
+    const r = el.getBoundingClientRect();
+    menu.style.left = (r.left + scrollX) + 'px'; menu.style.top = (r.bottom + scrollY) + 'px';
+    opts.forEach(o => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o;
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); onPick(o); closeMenu(); }); menu.appendChild(li); });
+    document.body.appendChild(menu);
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('mousedown', e => { if (menu && !menu.contains(e.target) && e.target !== owner) closeMenu(); });
+  // button selects
+  form.querySelectorAll('button[role="combobox"]').forEach(btn => btn.addEventListener('click', () => {
+    if (owner === btn) return closeMenu();
+    openMenu(btn, btn.dataset.options.split('|'), o => { btn.textContent = o; btn.dataset.value = o; });
+  }));
+  // typeaheads: options appear only after typing at least 2 characters
+  form.querySelectorAll('input[role="combobox"]').forEach(inp => inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    if (q.length < 2) return closeMenu();
+    const hits = SOURCES[inp.dataset.source].filter(o => o.toLowerCase().includes(q));
+    openMenu(inp, hits, o => { inp.value = o; inp.dataset.value = o; });
+  }));
+  // yes/no segmented controls; Canada=Yes reveals a follow-up Yes/No right after it
+  const followup = () => '<div class="ashby-application-form-field-entry" id="q-ca-followup">' +
+    '<label class="ashby-application-form-question-title">Are you a Canadian citizen or permanent resident?</label>' +
+    '<div class="_yesno_4f1c2_9" data-q="ca2"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div></div>';
+  form.addEventListener('click', e => {
+    const b = e.target.closest('._yesno_4f1c2_9 button');
+    if (!b) return;
+    const g = b.parentElement;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (g.dataset.q === 'ca') document.getElementById('followup-slot').innerHTML = b.textContent === 'Yes' ? followup() : '';
+  });
+  // file inputs: show the file name; the autofill box parses and prefills, then shows a "success" line
+  form.querySelectorAll('input[type="file"]').forEach(inp => inp.addEventListener('change', () => {
+    const n = inp.files.length ? inp.files[0].name : '';
+    const span = inp.parentElement.querySelector('._fileName_6g7h8_9');
+    if (span) span.textContent = n;
+    if (inp.classList.contains('_autofillInput_3m1p0_20') && n) {
+      const ok = inp.parentElement.querySelector('._autofill-success_8xk2p_14');
+      ok.textContent = 'Autofilled from ' + n + '. Please review your answers.'; ok.hidden = false;
+      const nm = document.getElementById('_systemfield_name'); if (!nm.value) nm.value = 'Parsed Name';
+    }
+  }));
+  // validation and fake submit
+  const setErr = (entry, msg) => { const e = entry.querySelector('.ashby-application-form-field-error'); if (e) { e.textContent = msg; e.hidden = !msg; } };
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    form.querySelectorAll('.ashby-application-form-field-error').forEach(e => { e.hidden = true; e.textContent = ''; });
+    let bad = 0;
+    const need = (el, ok) => { if (!ok) { bad++; setErr(el.closest('.ashby-application-form-field-entry'), 'This field is required'); } };
+    ['_systemfield_email', '_systemfield_name', '_systemfield_phone', '_systemfield_location',
+     'e5f6a7b8-4444-4444-8444-000000000005', 'f6a7b8c9-5555-4555-8555-000000000006', 'b8c9d0e1-7777-4777-8777-000000000008']
+      .forEach(id => { const el = document.getElementById(id); need(el, el.value.trim() !== ''); });
+    const res = document.getElementById('_systemfield_resume'); need(res, res.files.length > 0);
+    const hear = document.getElementById('d4e5f6a7-3333-4333-8333-000000000004'); need(hear, !!hear.dataset.value);
+    ['ca', 'us'].forEach(q => { const g = form.querySelector('[data-q="' + q + '"]'); need(g, !!g.querySelector('[aria-pressed="true"]')); });
+    const sp = form.querySelector('input[name="c3d4e5f6-2222-4222-8222-000000000003"]'); need(sp, !!form.querySelector('input[name="c3d4e5f6-2222-4222-8222-000000000003"]:checked'));
+    const consent = document.getElementById('consent-box');
+    if (!consent.checked) { bad++; setErr(document.getElementById('consent-entry'), 'You must agree to the privacy notice to continue'); }
+    if (bad) return;
+    const c = document.querySelector('.ashby-application-form-container');
+    c.innerHTML = '<div class="ashby-application-form-success-container"><h2>Application submitted!</h2>' +
+      '<p>Thank you for applying to Northwind Labs. We will be in touch.</p></div>';
+  });
+})();
+</script>
+</body>
+</html>

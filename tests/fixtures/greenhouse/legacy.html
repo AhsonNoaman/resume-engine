@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Application for Strategy Intern at Test Co</title>
+<!--
+  Fixture modeled on the legacy boards.greenhouse.io/<board>/jobs/<id> (and embed/job_app) server-rendered form:
+  h1.app-title, form#application_form, div.field > label[for] + control, span.asterisk required markers,
+  job_application[first_name] style names, custom questions as job_application[answers_attributes][N][...] with plain
+  <select> elements (placeholder option "--" / "Select..."), a select2-enhanced degree select (the <select> is hidden and a
+  span.select2-container stands in), #eeoc_fields with job_application[gender] etc., input#submit_app[type=submit].
+  Extras for the generic code paths (not on real legacy boards): a radio group, a checkbox group, a type=date input, an
+  invisible reCAPTCHA (zero size: must not count), validation text in div.field-error-msg, confirmation #application_confirmation.
+-->
+<style>
+  body { font-family: Arial, sans-serif; color: #333; margin: 0; }
+  #app_body { max-width: 700px; margin: 0 auto; padding: 24px; }
+  .field { margin: 0 0 18px; }
+  label, legend { display: block; font-weight: bold; margin-bottom: 4px; }
+  fieldset label { display: inline-block; font-weight: normal; margin-right: 12px; }
+  fieldset { border: 0; padding: 0; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea { width: 100%; box-sizing: border-box; padding: 6px; }
+  .asterisk { color: #c00; }
+  .select2-hidden-accessible { display: none; }
+  .select2-container { display: block; border: 1px solid #aaa; padding: 6px; background: #fff; }
+  .field-error-msg { display: none; color: #c00; font-size: 13px; }
+  .field.error .field-error-msg { display: block; }
+  #resume, #cover_letter { display: none; }
+  .g-recaptcha { width: 0; height: 0; }
+</style>
+</head>
+<body>
+<div id="app_body">
+  <div id="header"><h1 class="app-title">Strategy Intern</h1><span class="company-name">at Test Co</span><div class="location">Toronto, ON</div></div>
+  <div id="content"><p>Test Co is looking for a Strategy Intern for Summer 2027.</p></div>
+  <div id="application" class="application">
+    <h2>Apply for this Job</h2>
+    <span class="required-text"><span class="asterisk">*</span> Required</span>
+    <form id="application_form" action="#" method="post" enctype="multipart/form-data" novalidate>
+      <div class="field"><label for="first_name">First Name <span class="asterisk">*</span></label><input type="text" id="first_name" name="job_application[first_name]" required></div>
+      <div class="field"><label for="last_name">Last Name <span class="asterisk">*</span></label><input type="text" id="last_name" name="job_application[last_name]" required></div>
+      <div class="field"><label for="email">Email <span class="asterisk">*</span></label><input type="email" id="email" name="job_application[email]" required></div>
+      <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="job_application[phone]"></div>
+      <div class="field"><label for="job_application_location">Location (City)</label><input type="text" id="job_application_location" name="job_application[location]" autocomplete="off"></div>
+      <div class="field">
+        <label for="resume">Resume/CV <span class="asterisk">*</span></label>
+        <div class="attach-or-paste" data-field="resume">
+          <span class="link-container"><a href="#" class="attach link" data-for="resume">Attach</a>, <a href="#" class="link">Dropbox</a>, <a href="#" class="link">Google Drive</a>, or <a href="#" class="link paste">enter manually</a></span>
+          <input type="file" id="resume" name="job_application[resume]" data-field="resume" accept=".pdf,.doc,.docx,.txt,.rtf">
+          <div id="resume_filename" class="filename" hidden></div>
+        </div>
+        <div class="field-error-msg">This field is required</div>
+      </div>
+      <div class="field">
+        <label for="cover_letter">Cover Letter</label>
+        <div class="attach-or-paste" data-field="cover_letter">
+          <span class="link-container"><a href="#" class="attach link" data-for="cover_letter">Attach</a>, <a href="#" class="link">Dropbox</a>, <a href="#" class="link">Google Drive</a>, or <a href="#" class="link paste">enter manually</a></span>
+          <input type="file" id="cover_letter" name="job_application[cover_letter]" data-field="cover_letter">
+          <div id="cover_letter_filename" class="filename" hidden></div>
+        </div>
+      </div>
+      <div class="field"><label for="job_application_answers_attributes_0_text_value">LinkedIn Profile</label><input type="text" id="job_application_answers_attributes_0_text_value" name="job_application[answers_attributes][0][text_value]"></div>
+      <div class="field"><label for="job_application_answers_attributes_1_boolean_value">Are you legally authorized to work in Canada? <span class="asterisk">*</span></label>
+        <select id="job_application_answers_attributes_1_boolean_value" name="job_application[answers_attributes][1][boolean_value]" required><option value="">--</option><option value="1">Yes</option><option value="0">No</option></select></div>
+      <div class="field"><label for="job_application_answers_attributes_2_boolean_value">Will you now or in the future require sponsorship for employment visa status? <span class="asterisk">*</span></label>
+        <select id="job_application_answers_attributes_2_boolean_value" name="job_application[answers_attributes][2][boolean_value]" required><option value="">--</option><option value="1">Yes</option><option value="0">No</option></select></div>
+      <div class="field"><label for="job_application_answers_attributes_3_answer_selected_options_attributes_0_question_option_id">Expected graduation year</label>
+        <select id="job_application_answers_attributes_3_answer_selected_options_attributes_0_question_option_id" name="job_application[answers_attributes][3][answer_selected_options_attributes][0][question_option_id]">
+          <option value="">Select...</option><option value="11">2026</option><option value="12">2027</option><option value="13">2028</option></select></div>
+      <div class="field"><label for="job_application_answers_attributes_4_text_value">Why Test Co?</label><textarea id="job_application_answers_attributes_4_text_value" name="job_application[answers_attributes][4][text_value]"></textarea></div>
+      <div class="field"><label for="job_application_answers_attributes_5_answer_selected_options_attributes_0_question_option_id">How did you hear about this job?</label>
+        <select id="job_application_answers_attributes_5_answer_selected_options_attributes_0_question_option_id" name="job_application[answers_attributes][5][answer_selected_options_attributes][0][question_option_id]">
+          <option value="">Please select</option><option value="21">LinkedIn</option><option value="22">Company careers page</option><option value="23">Other</option></select></div>
+      <fieldset class="field"><legend>Are you able to start in May 2027? <span class="asterisk">*</span></legend>
+        <label><input type="radio" name="job_application[answers_attributes][6][boolean_value]" value="1" required> Yes</label>
+        <label><input type="radio" name="job_application[answers_attributes][6][boolean_value]" value="0"> No</label>
+        <div class="field-error-msg">This field is required</div></fieldset>
+      <fieldset class="field"><legend>Which terms are you available for?</legend>
+        <ul style="list-style:none;padding:0;margin:0">
+          <li><label><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="31"> Summer 2027</label></li>
+          <li><label><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="32"> Fall 2027</label></li>
+          <li><label><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="33"> Winter 2028</label></li>
+        </ul></fieldset>
+      <div class="field"><label for="job_application_answers_attributes_8_date_value">Earliest start date</label><input type="date" id="job_application_answers_attributes_8_date_value" name="job_application[answers_attributes][8][date_value]"></div>
+      <div id="education_section">
+        <h3>Education</h3>
+        <div class="field"><label for="education_degree_0">Degree</label>
+          <select id="education_degree_0" name="job_application[educations][][degree_id]" class="select2-hidden-accessible" tabindex="-1" aria-hidden="true">
+            <option value="">Select a degree</option><option value="1">Bachelor's Degree</option><option value="2">Master's Degree</option><option value="3">Other</option></select>
+          <span class="select2 select2-container"><span class="select2-selection" role="combobox" aria-haspopup="true" aria-expanded="false"><span class="select2-selection__rendered" id="select2-education_degree_0-container">Select a degree</span></span></span>
+        </div>
+      </div>
+      <div id="eeoc_fields">
+        <h3>Voluntary Self-Identification</h3>
+        <p>Completion of the form is entirely voluntary.</p>
+        <div class="field"><label for="job_application_gender">Gender</label><select id="job_application_gender" name="job_application[gender]"><option value="">Please select</option><option value="1">Male</option><option value="2">Female</option><option value="3">Decline To Self Identify</option></select></div>
+        <div class="field"><label for="job_application_hispanic_ethnicity">Are you Hispanic/Latino?</label><select id="job_application_hispanic_ethnicity" name="job_application[hispanic_ethnicity]"><option value="">Please select</option><option value="1">Yes</option><option value="0">No</option><option value="3">Decline To Self Identify</option></select></div>
+        <div class="field"><label for="job_application_veteran_status">Veteran Status</label><select id="job_application_veteran_status" name="job_application[veteran_status]"><option value="">Please select</option><option value="1">I am not a protected veteran</option><option value="2">I identify as one or more of the classifications of a protected veteran</option><option value="3">I don't wish to answer</option></select></div>
+        <div class="field"><label for="job_application_disability_status">Disability Status</label><select id="job_application_disability_status" name="job_application[disability_status]"><option value="">Please select</option><option value="1">Yes, I have a disability, or have had one in the past</option><option value="2">No, I do not have a disability and have not had one in the past</option><option value="3">I do not want to answer</option></select></div>
+      </div>
+      <div class="g-recaptcha" data-sitekey="6Lc-fixture" data-size="invisible"></div>
+      <div id="submit_buttons"><input type="submit" id="submit_app" value="Submit Application" class="button button--primary"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  document.querySelectorAll('a.attach').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.dataset.for).click(); }));
+  document.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', () => {
+    const fn = document.getElementById(inp.id + '_filename'); if (!inp.files.length) return;
+    fn.textContent = inp.files[0].name; fn.hidden = false;
+  }));
+  const degree = document.getElementById('education_degree_0'), rendered = document.getElementById('select2-education_degree_0-container');
+  degree.addEventListener('change', () => { rendered.textContent = degree.options[degree.selectedIndex].text; });
+  const form = document.getElementById('application_form');
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    form.querySelectorAll('.field.error').forEach(f => f.classList.remove('error'));
+    form.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+    let bad = 0;
+    const flag = (field, ctl) => { field.classList.add('error'); if (!field.querySelector('.field-error-msg')) { const d = document.createElement('div'); d.className = 'field-error-msg'; d.textContent = 'This field is required'; field.appendChild(d); } if (ctl) ctl.setAttribute('aria-invalid', 'true'); bad++; };
+    form.querySelectorAll('input[required], select[required], textarea[required]').forEach(c => {
+      if (c.type === 'radio') { if (!form.querySelector('input[name="' + c.name + '"]:checked')) flag(c.closest('.field'), c); }
+      else if (!c.value.trim()) flag(c.closest('.field'), c);
+    });
+    if (!document.getElementById('resume').files.length) flag(document.getElementById('resume').closest('.field'), document.getElementById('resume'));
+    if (bad) return;
+    document.getElementById('application').innerHTML = '<div id="application_confirmation"><h1>Thank you for applying</h1><p>Your application has been submitted.</p></div>';
+  });
+})();
+</script>
+</body>
+</html>

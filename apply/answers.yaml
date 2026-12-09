@@ -1,0 +1,90 @@
+# Answers the apply step types into application forms. Short, form-ready values only.
+# SET_ME lines are yours: until they are filled, any application that needs one
+# stops with status needs_you and a Telegram message telling you which line.
+
+identity:
+  first_name: Ahson
+  last_name: Noaman
+  preferred_name: Ahson
+  email: ahsonnoaman@gmail.com        # the only email ever used; never register a second account
+  phone: "647-619-8912"
+  phone_country_code: "+1"
+  linkedin: https://linkedin.com/in/ahson-noaman
+  website: https://ahsonnoaman.vercel.app
+  github: https://github.com/AhsonNoaman
+  pronouns: ""                        # blank = the question is left unanswered
+
+location:
+  current_city: POSTING               # POSTING = the posting's city (you are open to relocating anywhere; the resume header says the same)
+  country: POSTING                    # POSTING = the posting's country: Canada for a Canadian posting, United States for a US one
+  street_address: "20 River Road, Apt 9P"   # typed only when a form will not submit without a street address
+  address_city: "New York, NY"        # the city, state and postal code that belong to that street address (the real one)
+  address_country: "United States"
+  postal_code: "10044"                # typed only when a form requires it
+  willing_to_relocate: "Yes"
+  work_setting: "No preference"       # answer for onsite / hybrid / remote questions (matched to the options offered)
+
+work_authorization:
+  # What you can stand behind at the offer stage. The engine never infers these from a posting.
+  canada: {authorized: "Yes", needs_sponsorship: "No"}
+  us: {authorized: "Yes", needs_sponsorship: SET_ME}   # sponsorship: your call, Yes or No; US forms that ask stop until it is set
+  other: {authorized: "No", needs_sponsorship: "Yes"}
+
+education:
+  school: Wilfrid Laurier University
+  degree_level: "Bachelor's"
+  degree: Bachelor of Business Administration
+  major: Business Administration
+  minor: Computer Science
+  start: "2023-09"
+  graduation_default: "Dec 2027"      # the queue row carries the date printed on that company's resume; this is the fallback
+  year_of_study: "3rd year"
+  gpa: "8.53"                         # Laurier 12-point scale; typed only when a form requires a GPA
+  gpa_4: SET_ME                       # some forms want a 4.0 scale; leave SET_ME and those stop for you
+
+availability:
+  start_date: "2027-05-03"            # earliest start for a Summer 2027 role (ISO date)
+  terms: ["Summer 2027", "Fall 2027"]
+
+standard:
+  how_did_you_hear: "Company careers page"
+  referred_by: ""
+  previously_applied: "No"
+  previously_employed_here: {Uber: "Yes", Gemini: "Yes", 1Password: "Yes", default: "No"}
+  current:                            # what to put for "current employer" on the day you apply
+    timeline:
+      - {until: "2026-12-18", company: Gemini, title: Product Manager Intern}
+      - {company: Wilfrid Laurier University, title: Student (BBA)}
+    default_company: Wilfrid Laurier University
+    default_title: Student
+  years_of_experience: "1"            # internships since 2022, about a year full-time equivalent
+  over_18: "Yes"
+  background_check_consent: "Yes"
+  salary_expectation: ""              # blank = left empty when optional; required salary fields stop for you
+
+self_identification:
+  default: "Decline to self-identify"
+  gender: "Decline to self-identify"
+  hispanic_latino: "Decline to self-identify"
+  race_ethnicity: "Decline to self-identify"
+  veteran: "I am not a protected veteran"
+  disability: "I do not want to answer"
+
+policy:
+  auto_submit: all                    # none = never press submit | unknown = only companies the watcher does not tier-list | all
+  never_submit_companies: [Stripe, Ramp, Figure, Palantir, Coinbase, Robinhood, Uber, Kalshi, Polymarket]
+  freetext: auto                      # auto = Claude drafts open answers (max 150 words, facts only) and they are sent to you
+                                      # review = any open question stops the application for you
+  notes_block_submit: true            # a posting flagged by the resume step (MBA, clearance, other grad year) stops for you
+  unknown_forms: fill                 # systems with no adapter (Workday, iCIMS, a company's own form): fill = fill what
+                                      # can be filled, screenshot, never submit (needs_you) | skip = do not open them
+  daily_limit: 30
+  one_per_company_per_day: true
+  cooldown_days_same_role: 180
+  caps:                               # known application limits, enforced from apply/log.jsonl
+    Coinbase: {max: 3, per_days: 180, blocked_until: "2027-04-01", note: "3 per 6 months, all used"}
+    Robinhood: {max: 3, per_days: 90}
+    Zipline: {max: 3, per_days: 30}
+    TikTok: {max: 2, per_days: 30}
+    IMC: {max: 1, per_days: 365}
+    Optiver: {max: 1, per_days: 365}

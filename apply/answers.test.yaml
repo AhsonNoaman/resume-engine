@@ -1,0 +1,28 @@
+# Fake identity for dry runs against real forms (nothing is ever submitted with it).
+identity: {first_name: Test, last_name: Applicant, preferred_name: Test, email: test.applicant.dryrun@example.com,
+           phone: "555-010-0100", phone_country_code: "+1", linkedin: https://linkedin.com/in/test-applicant-dryrun,
+           website: https://example.com, github: "", pronouns: ""}
+location: {current_city: "Toronto, ON", country: Canada, street_address: SET_ME, postal_code: SET_ME,
+           willing_to_relocate: "Yes", work_setting: "No preference"}
+work_authorization:
+  canada: {authorized: "Yes", needs_sponsorship: "No"}
+  us: {authorized: "No", needs_sponsorship: "Yes"}
+  other: {authorized: "No", needs_sponsorship: "Yes"}
+education: {school: Wilfrid Laurier University, degree_level: "Bachelor's", degree: Bachelor of Business Administration,
+            major: Business Administration, minor: Computer Science, start: "2023-09", graduation_default: "Dec 2027",
+            year_of_study: "3rd year", gpa: "8.53", gpa_4: SET_ME}
+availability: {start_date: "2027-05-03", terms: ["Summer 2027"]}
+standard:
+  how_did_you_hear: "Company careers page"
+  referred_by: ""
+  previously_applied: "No"
+  previously_employed_here: {default: "No"}
+  current: {timeline: [{company: Example University, title: Student}], default_company: Example University, default_title: Student}
+  years_of_experience: "1"
+  over_18: "Yes"
+  background_check_consent: "Yes"
+  salary_expectation: ""
+self_identification: {default: "Decline to self-identify", gender: "Decline to self-identify", hispanic_latino: "Decline to self-identify",
+                      race_ethnicity: "Decline to self-identify", veteran: "I am not a protected veteran", disability: "I do not want to answer"}
+policy: {auto_submit: none, never_submit_companies: [], freetext: review, notes_block_submit: true, daily_limit: 30, unknown_forms: fill,
+         one_per_company_per_day: false, cooldown_days_same_role: 0, caps: {}}

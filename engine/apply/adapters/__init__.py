@@ -1,0 +1,44 @@
+"""One adapter per applicant-tracking system. pick() chooses by URL and ats."""
+from __future__ import annotations
+
+import os
+import re
+
+from . import ashby, greenhouse, lever
+
+ADAPTERS = [greenhouse.Greenhouse, lever.Lever, ashby.Ashby]
+try:  # the generic adapter never matches by itself; the runner opts in via policy.unknown_forms
+    from . import generic
+    ADAPTERS.append(generic.Generic)
+except ImportError:  # pragma: no cover
+    generic = None
+
+
+def fallback():
+    """The generic adapter for systems nobody wrote one for, or None when it is not available."""
+    return generic.Generic() if generic is not None else None
+
+
+def pick(row: dict):
+    """Return an adapter instance for this queue row, or None when no adapter
+    knows the system (Workday, SmartRecruiters, custom career sites)."""
+    url, ats = (row.get("apply_url") or row.get("url") or "").lower(), (row.get("ats") or "").lower()
+    forced = os.environ.get("APPLY_FORCE_ADAPTER", "").lower()   # tests against local fixture files
+    if forced:
+        for cls in ADAPTERS:
+            if cls.name == forced:
+                return cls()
+    for cls in ADAPTERS:
+        if cls.matches(url, ats):
+            return cls()
+    return None
+
+
+def system_name(row: dict) -> str:
+    url = (row.get("apply_url") or row.get("url") or "").lower()
+    for name, pat in (("greenhouse", r"greenhouse\.io"), ("lever", r"lever\.co"), ("ashby", r"ashbyhq\.com"),
+                      ("workday", r"myworkday(jobs|site)\.com"), ("smartrecruiters", r"smartrecruiters\.com"),
+                      ("workable", r"workable\.com"), ("icims", r"icims\.com"), ("bamboohr", r"bamboohr\.com")):
+        if re.search(pat, url):
+            return name
+    return row.get("ats") or "unknown"

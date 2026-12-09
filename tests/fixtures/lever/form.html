@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Co - Strategy Intern</title>
+<!--
+  Fixture modeled on jobs.lever.co/<company>/<uuid>/apply (the classic server-rendered Lever form).
+  Same ids / classes / names as the real page: div.application-page > div.section-wrapper.application-form >
+  form#application-form[action="/<company>/<uuid>/apply"], h4 "Submit your application",
+  li.application-question > div.application-label (span.required-label "✱") + div.application-field,
+  input#resume-upload-input[name=resume] hidden behind a styled label button plus a .filename span,
+  input[name=name|email|phone|org], input#location-input[name=location] typeahead with
+  div.dropdown-container > ul.dropdown-results > li, the Links block (urls[LinkedIn] ...),
+  li.application-question.custom-question with cards[<cardUuid>][fieldN] controls (text, select whose first
+  option is "Select...", ul > li > label > input radio/checkbox, number, date, textarea), textarea[name=comments],
+  the "U.S. Equal Employment Opportunity information" h4 with eeo[gender|race|veteran|disability] selects,
+  the consent[marketing] checkbox and button#btn-submit.postings-btn.template-btn-submit "Submit application".
+  Behaviour: the resume upload shows "Uploading..." then the file name and autofills the EMPTY contact fields
+  (Lever parses the resume); the location typeahead lists cities as you type and accepts plain text too;
+  required controls carry `required`, so the browser blocks the post and the page shows "This field is required"
+  under each empty one; a valid submit swaps in the confirmation and moves the URL to /<company>/<uuid>/thanks.
+  Extras to exercise the adapter: a display:none honeypot, a cookie banner, an invisible reCAPTCHA badge (must
+  NOT count as a captcha); ?captcha=1 (or #captcha) adds a visible hCaptcha widget above the submit button.
+  eeo[hispanic] is not on real Lever boards (ethnicity is a Race option there); it is here to exercise the eeo rule.
+-->
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; color: #333; background: #f7f7f7; }
+  .main-header { background: #fff; border-bottom: 1px solid #e5e5e5; padding: 14px 24px; font-weight: 700; }
+  .page-centered { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  .section-wrapper { background: #fff; margin: 20px 0; padding: 24px 0; }
+  .posting-headline h2 { margin: 0 0 8px; font-size: 26px; }
+  .posting-categories { color: #777; font-size: 14px; }
+  .posting-category { display: inline-block; margin-right: 12px; }
+  .application-form ul { list-style: none; margin: 0; padding: 0; }
+  .application-question { margin: 0 0 20px; }
+  .application-label { font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+  .required-label { color: #d0021b; margin-left: 3px; font-size: 12px; }
+  .application-field input[type="text"], .application-field input[type="email"], .application-field input[type="tel"],
+  .application-field input[type="number"], .application-field input[type="date"], .application-field select,
+  .application-field textarea { box-sizing: border-box; width: 100%; padding: 8px 10px; border: 1px solid #c9c9c9;
+    border-radius: 3px; font-size: 14px; background: #fff; margin-bottom: 6px; }
+  .application-field textarea { min-height: 110px; }
+  .application-question.invalid input, .application-question.invalid select, .application-question.invalid textarea { border-color: #d0021b; }
+  .error-message { display: none; color: #d0021b; font-size: 13px; margin-top: 2px; }
+  .application-question.invalid .error-message { display: block; }
+  .application-additional, .application-question-description { font-size: 13px; color: #666; margin: 4px 0 10px; }
+  .postings-btn { display: inline-block; padding: 10px 18px; border-radius: 3px; cursor: pointer; font-size: 13px;
+    letter-spacing: .5px; text-transform: uppercase; border: 0; }
+  .template-btn-utility { background: #e8e8e8; color: #333; }
+  .template-btn-submit { background: #2f6fed; color: #fff; font-size: 15px; }
+  #resume-upload-input, #cover-letter-upload-input { display: none; }
+  .filename { margin-left: 12px; font-size: 13px; }
+  .resume-upload-status { margin-left: 12px; font-size: 13px; color: #888; }
+  .location-container { position: relative; }
+  .dropdown-container { display: none; position: absolute; z-index: 5; background: #fff; border: 1px solid #c9c9c9;
+    width: 100%; box-sizing: border-box; margin-top: -6px; }
+  .dropdown-container.open { display: block; }
+  .dropdown-results li { padding: 6px 10px; cursor: pointer; }
+  .dropdown-results li:hover { background: #eef3ff; }
+  .application-field ul li label { font-weight: 400; display: inline-flex; align-items: center; gap: 6px; margin: 4px 0; }
+  .hp-field { display: none; }
+  .grecaptcha-badge { position: fixed; bottom: 14px; right: -186px; width: 256px; height: 60px; background: #f9f9f9;
+    box-shadow: gray 0 0 5px; border-radius: 2px; overflow: hidden; font-size: 10px; color: #555; padding: 6px; }
+  .h-captcha { width: 303px; height: 78px; margin: 0 0 16px; }
+  .h-captcha iframe { width: 303px; height: 78px; border: 1px solid #c9c9c9; border-radius: 4px; }
+  .confirmation { padding: 40px 0; }
+  .footer { padding: 20px; text-align: center; color: #999; font-size: 12px; }
+  .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #222; color: #fff; padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+  .cookie-banner button { background: #fff; color: #222; border: 0; padding: 8px 16px; border-radius: 3px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="main-header"><div class="page-centered">Test Co</div></div>
+<div class="application-page">
+  <div class="section-wrapper page-full-width">
+    <div class="section page-centered posting-header">
+      <div class="posting-headline">
+        <h2>Strategy Intern</h2>
+        <div class="posting-categories">
+          <div class="sort-by-time posting-category small-category-label location">Toronto, ON</div>
+          <div class="sort-by-team posting-category small-category-label department">Strategy</div>
+          <div class="sort-by-commitment posting-category small-category-label commitment">Internship</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrapper application-form page-full-width">
+    <form id="application-form" method="post" action="/testco/5c6d7e8f-1234-4abc-9def-0123456789ab/apply" enctype="multipart/form-data" accept-charset="UTF-8">
+
+      <div class="section page-centered application-form">
+        <h4>Submit your application</h4>
+        <ul>
+          <li class="application-question">
+            <div class="application-label">Resume/CV<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <div class="resume-upload-container">
+                <label class="postings-btn template-btn-utility resume-upload-label" for="resume-upload-input">Attach resume/CV</label>
+                <input id="resume-upload-input" type="file" name="resume" accept=".pdf,.doc,.docx,.rtf,.txt,.odt" required>
+                <span class="resume-upload-status"></span>
+                <span class="filename"></span>
+                <div class="error-message">This field is required</div>
+              </div>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Full name<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <input type="text" name="name" required>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Email<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <input type="email" name="email" required>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Current phone</div>
+            <div class="application-field"><input type="tel" name="phone"></div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Current company</div>
+            <div class="application-field"><input type="text" name="org"></div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Current location<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <div class="location-container">
+                <input type="text" name="location" id="location-input" autocomplete="off" placeholder="Current location" required>
+                <input type="hidden" name="selectedLocation" id="selected-location">
+                <div class="dropdown-container"><ul class="dropdown-results"></ul></div>
+              </div>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <!-- honeypot: never shown, never filled -->
+          <li class="application-question hp-field" aria-hidden="true">
+            <div class="application-label">Website</div>
+            <div class="application-field"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Links</div>
+            <div class="application-field">
+              <input type="text" name="urls[LinkedIn]" placeholder="LinkedIn URL">
+              <input type="text" name="urls[Twitter]" placeholder="Twitter URL">
+              <input type="text" name="urls[GitHub]" placeholder="GitHub URL">
+              <input type="text" name="urls[Portfolio]" placeholder="Portfolio URL">
+              <input type="text" name="urls[Other]" placeholder="Other website">
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section page-centered application-form">
+        <ul>
+          <li class="application-question custom-question">
+            <div class="application-label">Are you legally authorized to work in Canada?<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <ul>
+                <li><label><input type="radio" name="cards[0a1b2c3d-1111-4a11-8a11-111111111111][field0]" value="Yes" required>Yes</label></li>
+                <li><label><input type="radio" name="cards[0a1b2c3d-1111-4a11-8a11-111111111111][field0]" value="No" required>No</label></li>
+              </ul>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Will you now or in the future require sponsorship for employment visa status?<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <select name="cards[0a1b2c3d-1111-4a11-8a11-111111111111][field1]" required>
+                <option value="">Select...</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Are you currently enrolled as a full-time student?<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <ul>
+                <li><label><input type="radio" name="cards[0a1b2c3d-2222-4a22-8a22-222222222222][field0]" value="Yes" required>Yes</label></li>
+                <li><label><input type="radio" name="cards[0a1b2c3d-2222-4a22-8a22-222222222222][field0]" value="No" required>No</label></li>
+              </ul>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">School<span class="required-label">✱</span></div>
+            <div class="application-question-description">The school you are currently attending.</div>
+            <div class="application-field">
+              <input type="text" name="cards[0a1b2c3d-2222-4a22-8a22-222222222222][field1]" required>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Graduation month<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <select name="cards[0a1b2c3d-2222-4a22-8a22-222222222222][field2]" required>
+                <option value="">Select...</option>
+                <option>January</option><option>February</option><option>March</option><option>April</option>
+                <option>May</option><option>June</option><option>July</option><option>August</option>
+                <option>September</option><option>October</option><option>November</option><option>December</option>
+              </select>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Graduation year<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <select name="cards[0a1b2c3d-2222-4a22-8a22-222222222222][field3]" required>
+                <option value="">Select...</option>
+                <option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option>
+              </select>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">How many years of relevant work experience do you have?</div>
+            <div class="application-field"><input type="number" name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field0]" min="0" max="60" step="1"></div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Earliest start date</div>
+            <div class="application-field"><input type="date" name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field1]"></div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Which areas are you most interested in? (Select all that apply)</div>
+            <div class="application-field">
+              <ul>
+                <li><label><input type="checkbox" name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field2]" value="Strategy">Strategy</label></li>
+                <li><label><input type="checkbox" name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field2]" value="Operations">Operations</label></li>
+                <li><label><input type="checkbox" name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field2]" value="Finance">Finance</label></li>
+                <li><label><input type="checkbox" name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field2]" value="Product">Product</label></li>
+              </ul>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Why do you want to join Test Co?</div>
+            <div class="application-field"><textarea name="cards[0a1b2c3d-3333-4a33-8a33-333333333333][field3]"></textarea></div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">How did you hear about this role?</div>
+            <div class="application-field">
+              <select name="cards[0a1b2c3d-4444-4a44-8a44-444444444444][field0]">
+                <option value="">Select...</option>
+                <option>LinkedIn</option>
+                <option>Company careers page</option>
+                <option>Referral</option>
+                <option>Job board</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <div class="application-label">Cover letter</div>
+            <div class="application-field">
+              <label class="postings-btn template-btn-utility" for="cover-letter-upload-input">Attach cover letter</label>
+              <input id="cover-letter-upload-input" type="file" name="cards[0a1b2c3d-4444-4a44-8a44-444444444444][field1]" accept=".pdf,.doc,.docx">
+              <span class="filename"></span>
+            </div>
+          </li>
+        </ul>
+        <div class="application-question">
+          <div class="application-label">Additional information</div>
+          <div class="application-field"><textarea name="comments" placeholder="Add a cover letter or anything else you want to share."></textarea></div>
+        </div>
+      </div>
+
+      <div class="section page-centered application-form">
+        <h4>U.S. Equal Employment Opportunity information&nbsp;&nbsp;<span class="eeo-helper">(Completion is voluntary and will not subject you to adverse treatment)</span></h4>
+        <div class="application-additional">Our company values diversity. To ensure that we comply with reporting requirements and to learn more about how we can increase diversity in our candidate pool, we invite you to voluntarily provide demographic information in a confidential survey at the end of this application. Providing this information is optional. It will not be accessible or used in the hiring process, and has no effect on your opportunity for employment.</div>
+        <ul>
+          <li class="application-question">
+            <div class="application-label">Gender</div>
+            <div class="application-field">
+              <select name="eeo[gender]">
+                <option value="">Select...</option>
+                <option>Male</option><option>Female</option><option>Non-binary</option><option>Decline to self identify</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Race</div>
+            <div class="application-field">
+              <select name="eeo[race]">
+                <option value="">Select...</option>
+                <option>Hispanic or Latino</option>
+                <option>White (Not Hispanic or Latino)</option>
+                <option>Black or African American (Not Hispanic or Latino)</option>
+                <option>Asian (Not Hispanic or Latino)</option>
+                <option>American Indian or Alaska Native (Not Hispanic or Latino)</option>
+                <option>Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)</option>
+                <option>Two or More Races (Not Hispanic or Latino)</option>
+                <option>Decline to self identify</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Hispanic/Latino</div>
+            <div class="application-field">
+              <select name="eeo[hispanic]">
+                <option value="">Select...</option>
+                <option>Yes</option><option>No</option><option>Decline to self identify</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Veteran status</div>
+            <div class="application-field">
+              <select name="eeo[veteran]">
+                <option value="">Select...</option>
+                <option>I am not a protected veteran</option>
+                <option>I identify as one or more of the classifications of a protected veteran</option>
+                <option>I don't wish to answer</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question">
+            <div class="application-label">Disability status</div>
+            <div class="application-field">
+              <select name="eeo[disability]">
+                <option value="">Select...</option>
+                <option>Yes, I have a disability (or previously had a disability)</option>
+                <option>No, I don't have a disability</option>
+                <option>I don't wish to answer</option>
+              </select>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section page-centered application-form last-section-apply">
+        <ul>
+          <li class="application-question">
+            <div class="application-label">Privacy consent<span class="required-label">✱</span></div>
+            <div class="application-field">
+              <ul>
+                <li><label><input type="checkbox" name="consent[marketing]" value="true" required>I agree to the <a href="#privacy">privacy policy</a> and consent to Test Co storing and processing my application data.</label></li>
+              </ul>
+              <div class="error-message">This field is required</div>
+            </div>
+          </li>
+        </ul>
+        <!-- invisible reCAPTCHA v3 badge: present on many boards, is NOT a challenge -->
+        <div class="grecaptcha-badge" data-style="bottomright"><div class="grecaptcha-logo">protected by reCAPTCHA</div></div>
+        <button id="btn-submit" type="submit" class="postings-btn template-btn-submit">Submit application</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="footer">Jobs powered by Lever (fixture)</div>
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <span>This site uses cookies to improve your experience.</span>
+  <button type="button" id="cookie-accept">Accept</button>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('application-form');
+  var uuid = '5c6d7e8f-1234-4abc-9def-0123456789ab';
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function questionOf(el) { return el && el.closest ? el.closest('.application-question') : null; }
+  function clearInvalid(el) { var qn = questionOf(el); if (qn) qn.classList.remove('invalid'); }
+
+  // cookie banner
+  q('#cookie-accept').addEventListener('click', function () { q('#cookie-banner').style.display = 'none'; });
+
+  // ?captcha=1 / #captcha: a visible hCaptcha checkbox widget above the submit button (some boards have one)
+  if (/captcha/i.test(location.search + location.hash)) {
+    var hc = document.createElement('div');
+    hc.className = 'h-captcha'; hc.setAttribute('data-sitekey', '10000000-ffff-ffff-ffff-000000000001');
+    hc.innerHTML = '<iframe src="about:blank" title="Widget containing checkbox for hCaptcha security challenge" width="303" height="78"></iframe>';
+    q('.last-section-apply').insertBefore(hc, q('#btn-submit'));
+  }
+
+  // resume: "Uploading..." then the file name; Lever parses the file and autofills the EMPTY contact fields
+  var resume = q('#resume-upload-input');
+  resume.addEventListener('change', function () {
+    var box = resume.closest('.resume-upload-container');
+    var status = q('.resume-upload-status', box), fname = q('.filename', box);
+    fname.textContent = '';
+    if (!resume.files.length) return;
+    box.classList.add('uploading'); status.textContent = 'Uploading...';
+    setTimeout(function () {
+      box.classList.remove('uploading'); status.textContent = '';
+      fname.textContent = resume.files[0].name;
+      var parsed = { name: 'Parsed Candidate', email: 'parsed.candidate@example.com', phone: '416-555-0000', org: 'Parsed Org Inc' };
+      Object.keys(parsed).forEach(function (k) { var el = form.elements[k]; if (el && !el.value) el.value = parsed[k]; });
+      clearInvalid(resume);
+    }, 600);
+  });
+  var cover = q('#cover-letter-upload-input');
+  cover.addEventListener('change', function () {
+    q('.filename', cover.closest('.application-field')).textContent = cover.files.length ? cover.files[0].name : '';
+  });
+
+  // location typeahead: div.dropdown-container > ul.dropdown-results > li (plain text is accepted too)
+  var CITIES = ['Toronto, Ontario, Canada', 'Toronto, Ohio, United States', 'Waterloo, Ontario, Canada',
+                'New York, New York, United States', 'San Francisco, California, United States', 'Vancouver, British Columbia, Canada'];
+  var loc = q('#location-input'), locBox = q('.dropdown-container', loc.parentNode), locList = q('.dropdown-results', locBox), selected = q('#selected-location');
+  function closeLoc() { locBox.classList.remove('open'); locList.innerHTML = ''; }
+  loc.addEventListener('input', function () {
+    selected.value = '';
+    var v = loc.value.trim().toLowerCase();
+    locList.innerHTML = '';
+    if (!v) { closeLoc(); return; }
+    var head = v.split(',')[0].trim();
+    var hits = CITIES.filter(function (c) { return c.toLowerCase().indexOf(head) === 0; });
+    if (!hits.length) { closeLoc(); return; }
+    hits.forEach(function (c) {
+      var li = document.createElement('li');
+      li.textContent = c;
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      li.addEventListener('click', function () { loc.value = c; selected.value = JSON.stringify({ name: c }); closeLoc(); clearInvalid(loc); });
+      locList.appendChild(li);
+    });
+    locBox.classList.add('open');
+  });
+  loc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLoc(); });
+  loc.addEventListener('blur', function () { setTimeout(closeLoc, 150); });
+
+  // native required validation (controls carry `required`): the browser blocks the post and fires `invalid`
+  // per control; the question is marked and "This field is required" shows instead of the native bubble.
+  form.addEventListener('invalid', function (e) { e.preventDefault(); var qn = questionOf(e.target); if (qn) qn.classList.add('invalid'); }, true);
+  ['input', 'change'].forEach(function (ev) {
+    form.addEventListener(ev, function (e) { if (e.target && e.target.validity && e.target.validity.valid) clearInvalid(e.target); }, true);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    var page = q('.application-page');
+    location.hash = '#/testco/' + uuid + '/thanks';
+    page.innerHTML = '<div class="section-wrapper page-full-width"><div class="section page-centered confirmation">' +
+      '<h3>Application submitted!</h3><p>Thank you for applying to Test Co. We will review your application and be in touch.</p></div></div>';
+  });
+})();
+</script>
+</body>
+</html>

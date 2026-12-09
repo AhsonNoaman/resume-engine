@@ -1,0 +1,184 @@
+name: pipeline
+
+# One run = resumes for the new matches, then the applications.
+#   repository_dispatch  the watcher found strong matches (payload + catch-up from its data/hits.jsonl)
+#   schedule             sweep: catch up on matches a dropped run missed, retry rows left waiting
+#   workflow_dispatch    one posting by hand, or "apply only" / "tailor only" / a dry run
+
+on:
+  repository_dispatch:
+    types: [job-hit]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Posting URL (leave empty to only sweep the inbox and the queue)"
+        required: false
+      company:
+        description: "Company (with url)"
+        required: false
+      title:
+        description: "Job title (with url)"
+        required: false
+      location:
+        description: "Location as the posting shows it"
+        required: false
+      family:
+        description: "strategy_ops | product | gtm | risk | markets | consulting | finance | venture | analytics"
+        default: "strategy_ops"
+      step:
+        description: "What to run"
+        type: choice
+        options: ["tailor and apply", "tailor only", "apply only"]
+        default: "tailor and apply"
+      dry_run:
+        description: "Fill and screenshot, never submit, record nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Claude: one of the two. The OAuth token (claude setup-token) uses your subscription.
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      # Optional repository variables (Settings -> Secrets and variables -> Actions -> Variables)
+      WATCHER_REPO: ${{ vars.WATCHER_REPO }}                      # owner/job-watcher; learned from the first dispatch otherwise
+      TAILOR_MIN_PRIORITY: ${{ vars.TAILOR_MIN_PRIORITY || '2' }}  # 1 = only P1 matches get a resume, 2 = P1 and P2
+      TAILOR_MODEL: ${{ vars.TAILOR_MODEL }}
+      APPLY_MODEL: ${{ vars.APPLY_MODEL }}
+      APPLY_CHANNEL: ${{ vars.APPLY_CHANNEL || 'chrome' }}        # the runner's own Chrome; "chromium" downloads Playwright's
+      APPLY_ENABLED: ${{ vars.APPLY_ENABLED || 'true' }}          # "false" = build resumes only (the old behaviour)
+      APPLY_DRY_RUN: ${{ vars.APPLY_DRY_RUN || 'false' }}         # "true" = never submit anything, record nothing
+      APPLY_LIMIT: ${{ vars.APPLY_LIMIT || '12' }}
+      NO_AI: ${{ vars.NO_AI }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -q -r requirements.txt
+
+      - name: Inbox (the dispatch payload plus anything the watcher logged that has no resume yet)
+        id: inbox
+        env:
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          IN_URL: ${{ inputs.url }}
+          IN_STEP: ${{ inputs.step }}
+        run: |
+          if [ "${IN_STEP:-}" = "apply only" ]; then echo "[]" > /tmp/jobs.json
+          else python engine/inbox.py --prune > /tmp/jobs.json; fi
+          n=$(python -c "import json;print(len(json.load(open('/tmp/jobs.json'))))")
+          waiting=$(python -c "import json,pathlib;p=pathlib.Path('apply/queue.json');print(sum(r.get('status') in ('ready','check') for r in (json.loads(p.read_text()) if p.exists() else [])))")
+          echo "jobs=$n" >> "$GITHUB_OUTPUT"
+          echo "waiting=$waiting" >> "$GITHUB_OUTPUT"
+          if [ "$n" != "0" ] || [ -n "${IN_URL:-}" ]; then tailor=true; else tailor=false; fi
+          if [ "$tailor" = "true" ] || [ "$waiting" != "0" ]; then work=true; else work=false; fi
+          echo "tailor=$tailor" >> "$GITHUB_OUTPUT"
+          echo "work=$work" >> "$GITHUB_OUTPUT"
+          echo "inbox: $n new job(s), $waiting row(s) already waiting, tailor=$tailor work=$work"
+
+      - name: TeX Live (cached between runs)
+        if: steps.inbox.outputs.tailor == 'true' && inputs.step != 'apply only'
+        uses: teatimeguest/setup-texlive-action@v3
+        with:
+          packages: >-
+            scheme-basic
+            babel-english
+            enumitem
+            fancyhdr
+            marvosym
+            preprint
+            titlesec
+            tools
+            graphics
+            hyperref
+
+      - name: PDF tools and a LaTeX self-check
+        if: steps.inbox.outputs.tailor == 'true' && inputs.step != 'apply only'
+        run: |
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends poppler-utils \
+            || { sleep 5; sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils; }
+          for f in titlesec.sty marvosym.sty enumitem.sty fullpage.sty fancyhdr.sty tabularx.sty hyperref.sty \
+                   babel.sty english.ldf glyphtounicode.tex latexsym.sty color.sty verbatim.sty; do
+            kpsewhich "$f" >/dev/null || { echo "::error::TeX Live is missing $f"; exit 1; }
+          done
+          pdflatex --version | head -1; pdftotext -v 2>&1 | head -1
+
+      - name: Claude Code CLI (only with the OAuth token and no API key)
+        if: steps.inbox.outputs.work == 'true' && env.CLAUDE_CODE_OAUTH_TOKEN != '' && env.ANTHROPIC_API_KEY == '' && env.NO_AI == ''
+        run: npm install -g --silent @anthropic-ai/claude-code
+
+      - name: Tailor
+        if: steps.inbox.outputs.tailor == 'true' && inputs.step != 'apply only'
+        continue-on-error: true     # a resume that failed a check is queued as "check" and reported, not a crash
+        env:
+          IN_URL: ${{ inputs.url }}
+          IN_COMPANY: ${{ inputs.company }}
+          IN_TITLE: ${{ inputs.title }}
+          IN_LOCATION: ${{ inputs.location }}
+          IN_FAMILY: ${{ inputs.family }}
+        run: |
+          export JOBS_JSON="$(cat /tmp/jobs.json)"
+          if [ -n "${IN_URL:-}" ]; then
+            python engine/tailor.py --url "$IN_URL" --company "$IN_COMPANY" --title "$IN_TITLE" \
+              --location "$IN_LOCATION" --family "${IN_FAMILY:-strategy_ops}"
+          else
+            python engine/tailor.py
+          fi
+
+      - name: Browser (only when not using the runner's Chrome)
+        if: steps.inbox.outputs.work == 'true' && env.APPLY_ENABLED == 'true' && inputs.step != 'tailor only' && env.APPLY_CHANNEL != 'chrome'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Apply
+        if: steps.inbox.outputs.work == 'true' && env.APPLY_ENABLED == 'true' && inputs.step != 'tailor only'
+        env:
+          DRY: ${{ inputs.dry_run == true || env.APPLY_DRY_RUN == 'true' }}
+        run: |
+          flags="--where cloud --limit $APPLY_LIMIT"
+          if [ "$DRY" = "true" ]; then flags="$flags --dry-run"; fi
+          python -m engine.apply.run $flags
+
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ github.run_id }}
+          path: apply/shots/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save resumes, queue and log
+        if: always()
+        run: |
+          git config user.name "resume-engine"
+          git config user.email "resume-engine@users.noreply.github.com"
+          git add -A out apply
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "pipeline: $(date -u +%FT%RZ)"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase --autostash; then :; else
+              python engine/merge_state.py && GIT_EDITOR=true git rebase --continue || { git rebase --abort; continue; }
+            fi
+            git push -q && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not push the queue and log after 4 tries"
+          exit 1

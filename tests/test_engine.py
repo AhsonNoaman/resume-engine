@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Unit tests for the apply engine's logic (no browser, no network).
+
+    python3 tests/test_engine.py          # or: pytest tests/test_engine.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "engine"))
+
+from engine.apply import answers as A, forms, policy  # noqa: E402
+from engine.apply.adapters.base import Field  # noqa: E402
+
+ANS = A.load_answers(ROOT / "apply" / "answers.yaml")
+
+
+def fld(label, kind="text", options=None, required=True, section="main", id=None):
+    return Field(id=id or forms.norm(label)[:30], label=label, kind=kind, required=required,
+                 options=list(options or []), section=section)
+
+
+def row(**kw):
+    base = {"key": "gh:1", "company": "Acme", "title": "Strategy Intern", "location": "Toronto, Canada", "country": "CA",
+            "city": "Toronto, ON", "graduation": "Dec 2027", "status": "ready", "notes": [], "tier": 0, "url": "https://x"}
+    base.update(kw)
+    return base
+
+
+def test_match_option():
+    assert forms.match_option("Yes", ["Yes", "No"]) == "Yes"
+    assert forms.match_option("No", ["Yes", "No", "Prefer not to say"]) == "No"
+    assert forms.match_option("I don't wish to answer", ["Male", "Female", "Decline To Self Identify"]) == "Decline To Self Identify"
+    assert forms.match_option("December", ["Jan", "Feb", "Dec"]) in ("Dec",)
+    assert forms.match_option("Canada", ["United States", "Canada", "Other"]) == "Canada"
+    assert forms.match_option("Toronto", ["Vancouver", "Montreal"]) is None
+    assert forms.parse_month_year("Dec 2027") == (12, 2027)
+    assert forms.parse_month_year("2027-12") == (12, 2027)
+    assert forms.phone_digits("647-619-8912") == "6476198912"
+
+
+def test_rules_canada_posting():
+    ctx = A.Context(ANS, row())
+    checks = {
+        "First Name": "Ahson", "Last Name": "Noaman", "Email": "ahsonnoaman@gmail.com",
+        "Are you legally authorized to work in Canada?": "Yes",
+        "Will you now or in the future require sponsorship for employment visa status in Canada?": "No",
+        "LinkedIn Profile": "https://linkedin.com/in/ahson-noaman",
+        "School": "Wilfrid Laurier University",
+    }
+    for label, want in checks.items():
+        a = A.answer(fld(label), ctx)
+        assert a.value == want, (label, a)
+    a = A.answer(fld("Expected graduation month", "select", ["January", "May", "December"]), ctx)
+    assert a.value == "December", a
+    a = A.answer(fld("Expected graduation year", "select", ["2026", "2027", "2028"]), ctx)
+    assert a.value == "2027", a
+    a = A.answer(fld("Resume/CV", "file"), ctx)
+    assert a.value == "__RESUME__", a
+    a = A.answer(fld("Gender", "select", ["Male", "Female", "Decline To Self Identify"], section="eeo"), ctx)
+    assert "decline" in a.value.lower(), a
+    a = A.answer(fld("Are you a protected veteran?", "select", ["I am a protected veteran", "I am not a protected veteran", "I don't wish to answer"], section="eeo"), ctx)
+    assert a.value == "I am not a protected veteran", a
+
+
+def test_rules_us_posting_stops_on_set_me():
+    ctx = A.Context(ANS, row(location="New York, NY", country="US", city="New York, NY"))
+    a = A.answer(fld("Are you legally authorized to work in the United States?", "select", ["Yes", "No"]), ctx)
+    assert a.source == "set_me", a
+    assert ctx.set_me_hits, "a SET_ME answer must be recorded"
+    a = A.answer(fld("State", "select", ["New York", "Ontario", "Texas"]), ctx)
+    assert a.source in ("set_me", "skip", "unknown", "rule"), a  # never a guessed state
+
+
+def test_rules_never_invent_address():
+    ctx = A.Context(ANS, row())
+    a = A.answer(fld("Street Address"), ctx)
+    assert a.source == "set_me" and not a.value, a
+    a = A.answer(fld("Postal Code"), ctx)
+    assert a.source == "set_me" and not a.value, a
+
+
+def test_heard_and_employed():
+    ctx = A.Context(ANS, row(company="Uber"))
+    a = A.answer(fld("How did you hear about this job?", "select", ["LinkedIn", "Company website", "Referral", "Other"]), ctx)
+    assert a.value == "Company website", a
+    a = A.answer(fld("Have you previously been employed by Uber?", "select", ["Yes", "No"]), ctx)
+    assert a.value == "Yes", a
+    ctx = A.Context(ANS, row(company="Acme"))
+    a = A.answer(fld("Have you ever worked for Acme before?", "radio", ["Yes", "No"]), ctx)
+    assert a.value == "No", a
+
+
+def test_policy():
+    today = dt.date(2026, 12, 9)
+    led = []
+    d = policy.precheck(row(), ANS, led, today)
+    assert d.proceed and d.submit, d
+    d = policy.precheck(row(company="Ramp"), ANS, led, today)
+    assert d.proceed and not d.submit, d
+    d = policy.precheck(row(company="Coinbase"), ANS, led, today)
+    assert not d.proceed and d.status_if_blocked == "capped", d
+    d = policy.precheck(row(notes=["posting asks for an MBA"]), ANS, led, today)
+    assert d.proceed and not d.submit, d
+    d = policy.precheck(row(status="check"), ANS, led, today)
+    assert d.proceed and not d.submit, d
+    led = [{"key": "gh:1", "company": "Acme", "title": "Strategy Intern", "status": "submitted", "at": "2026-12-01T10:00"}]
+    d = policy.precheck(row(), ANS, led, today)
+    assert not d.proceed and d.status_if_blocked == "duplicate", d
+    led = [{"key": f"gh:{i}", "company": f"C{i}", "title": "X", "status": "submitted", "at": "2026-12-09T0%d:00" % (i % 10)} for i in range(30)]
+    d = policy.precheck(row(key="gh:99"), ANS, led, today)
+    assert not d.proceed and d.status_if_blocked == "deferred", d
+
+
+def test_inbox_pending():
+    import inbox
+    now = time.time()
+    hits = [
+        {"job": {"key": "gh:1", "url": "u1"}, "decision": {"priority": 1}, "found": now - 60},
+        {"job": {"key": "gh:2", "url": "u2"}, "decision": {"priority": 3}, "found": now - 60},
+        {"job": {"key": "gh:3", "url": "u3", "posted": now - 10 * 86400}, "decision": {"priority": 3, "late": True, "priority_fresh": 2}, "found": now - 60},
+        {"job": {"key": "gh:4", "url": "u4", "posted": now - 20 * 86400}, "decision": {"priority": 3, "late": True, "priority_fresh": 1}, "found": now - 60},
+        {"job": {"key": "gh:5", "url": "u5"}, "decision": {"priority": 1}, "found": now - 100 * 3600},
+        {"job": {"key": "gh:6", "url": "u6"}, "decision": {"priority": 1}, "found": now - 30},
+    ]
+    keys = [j["key"] for j in inbox.pending(hits, {"gh:6"}, 2, 48, 16)]
+    assert keys == ["gh:3", "gh:1"], keys   # newest first; gh:4 too old to apply late; gh:5 outside the window; gh:6 known
+
+
+def test_tailor_record():
+    import tailor as T
+    with tempfile.TemporaryDirectory() as tmp:
+        T.ROOT = Path(tmp)
+        (T.ROOT / "out").mkdir()
+        (T.ROOT / "apply").mkdir()
+        pdf = T.ROOT / "out" / "A_Resume_Co_Role.pdf"
+        pdf.write_bytes(b"%PDF")
+        rep = {"pdf": str(pdf), "city": "Toronto, ON", "graduation": "Dec 2027", "ok": True, "family": "risk"}
+        job = {"key": "lv:1", "company": "Co", "title": "Role", "url": "https://jobs.lever.co/co/8f3c2a1b-1234-4abc-9def-0123456789ab",
+               "ats": "lever", "country": "CA", "tier": 1, "priority": 1}
+        r = T.record(rep, job, ["note"], jd="JD " * 10)
+        assert r["apply_url"].endswith("/apply") and r["status"] == "ready" and r["jd"].startswith("JD")
+        assert (T.ROOT / "out" / "A_Resume_Co_Role.jd.txt").exists()
+        rows = json.loads((T.ROOT / "apply" / "queue.json").read_text())
+        rows[0]["status"] = "submitted"
+        (T.ROOT / "apply" / "queue.json").write_text(json.dumps(rows))
+        assert T.record(rep, job, [])["status"] == "submitted", "a rebuild never reopens a finished row"
+
+
+def test_ai_refine_rejects_bad_rewrites():
+    """A Claude rewrite only lands when every number is in bank.yaml and no banned
+    word, dash or first-person pronoun appears. Everything else keeps the original."""
+    from engine import build as B, tailor
+    llm = tailor.llm   # the module object tailor actually calls
+    bank = B.load_bank()
+    plan = B.select(bank, "strategy_ops", "", "Acme")
+    rid, bullet = next((r, bl[0]) for r, bl in plan["roles"].items() if r in ("gemini", "uber") and bl)
+    original = bullet["text"]
+    good = "Sized a negative-balance book of about $165M in Databricks SQL and wrote the PRD for the rebuild of the recovery service."
+    fake = {"order": {}, "angle": "ops", "skills": [],
+            "rewrites": {bullet["id"]: "Grew revenue 400% to $12B/yr and led a 50-person team for the niffler launch."}}
+    saved = llm.complete_json
+    try:
+        llm.complete_json = lambda *a, **k: fake
+        out = tailor.ai_refine(bank, plan, {"company": "Acme", "title": "Strategy Intern"}, "")
+        assert out["roles"][rid][0]["text"] == original, "invented numbers and a codename must be rejected"
+        fake["rewrites"] = {bullet["id"]: "Sized the book \u2014 about $165M \u2014 in Databricks SQL and wrote the PRD."}
+        out = tailor.ai_refine(bank, plan, {"company": "Acme", "title": "Strategy Intern"}, "")
+        assert out["roles"][rid][0]["text"] == original, "em dashes must be rejected"
+        fake["rewrites"] = {bullet["id"]: "I sized a negative-balance book of about $165M in Databricks SQL and wrote the PRD."}
+        out = tailor.ai_refine(bank, plan, {"company": "Acme", "title": "Strategy Intern"}, "")
+        assert out["roles"][rid][0]["text"] == original, "first person must be rejected"
+        fake["rewrites"] = {bullet["id"]: good}
+        out = tailor.ai_refine(bank, plan, {"company": "Acme", "title": "Strategy Intern"}, "")
+        assert out["roles"][rid][0]["text"] == good, "a clean rewrite with bank numbers must be used"
+        llm.complete_json = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom"))
+        out = tailor.ai_refine(bank, plan, {"company": "Acme", "title": "Strategy Intern"}, "")
+        assert out is plan, "an LLM failure keeps the rule-based plan"
+    finally:
+        llm.complete_json = saved
+    assert B.fact_check("Recovered $7.6M/yr", bank) == []
+    assert any("not in bank" in p for p in B.fact_check("Recovered $99.9M/yr", bank))
+    assert any("banned" in p for p in B.fact_check("the incoming intern", bank))
+
+
+def test_education_dates_and_enrolled():
+    """Education rows ask for the degree's start date, not the day he can start work; MM inputs get
+    numeric months; 'currently enrolled' is a yes/no question even though it mentions a degree."""
+    ctx = A.Context(ANS, row())
+    def ask(label, kind="text", options=None, id="x", raw=None):
+        return A.answer(Field(id=id, label=label, kind=kind, options=list(options or []), raw=raw or {}), ctx)
+    assert ask("Are you currently enrolled in a degree program?", "select", ["Yes", "No"]).value == "Yes"
+    assert ask("Are you currently enrolled at a university?", "radio", ["Yes", "No"]).value == "Yes"
+    assert ask("Start Date Month", id="start-month--0", raw={"placeholder": "MM"}).value == "09"
+    assert ask("Start Date Year", id="start-year--0", raw={"placeholder": "YYYY"}).value == "2023"
+    assert ask("End Date Month", id="end-month--0", raw={"placeholder": "MM"}).value == "12"
+    assert ask("End Date Year", id="end-year--0").value == "2027"
+    assert ask("Education start date", "select", ["Sep 2023", "Sep 2024"], id="edu_start").value == "Sep 2023"
+    assert ask("Expected graduation month", "select", ["Jan", "Feb", "Dec"]).value == "Dec"
+    assert ask("Graduation month", id="grad_month").value == "December"
+    a = ask("Earliest start date", id="q1")
+    assert a.value == "May 03, 2027" and a.source == "rule"
+    assert ask("When can you start?", "date", id="q2", raw={"type": "date"}).value == "2027-05-03"
+    assert ask("Degree", "select", ["High School", "Bachelor's Degree", "Master's Degree"], id="degree--0").value == "Bachelor's Degree"
+    for label in ("Twitter URL", "Instagram", "X.com profile"):
+        assert ask(label, id="urls").source == "skip", label
+    assert ask("I agree to the privacy policy", "checkbox", id="c1").value is True
+    assert ask("I consent to receive marketing communications from Acme", "checkbox", id="c2").source == "skip"
+    f = Field(id="c3", label="I would like to join the talent community", kind="checkbox", required=True)
+    assert A.answer(f, ctx).value is False
+    assert ask("Do you consent to the processing of your data?", "radio", ["Yes", "No"], id="c4").value == "Yes"
+    sms = ["Yes - I consent to receiving SMS text messages", "No - I do not consent to receiving SMS text messages"]
+    f = Field(id="smsConsent", label="SMS", kind="radio", options=sms, required=True)
+    assert A.answer(f, ctx).value == sms[1]
+    f = Field(id="waConsent", label="WhatsApp", kind="radio", options=["Yes - I consent", "No - I do not consent"], required=True)
+    assert A.answer(f, ctx).value == "No - I do not consent"
+    assert ask("Phone", "tel", id="p1").value and ask("Current phone", id="p2").value
+    assert ask("On a scale of 1-10, how confident are you in handling live customer conversations over the phone?", "number", id="p3").source == "unknown"
+    assert ask("This role is primarily phone-based. Are you comfortable with that?", "radio", ["Yes", "No"], id="p4").source == "unknown"
+    assert ask("Where do you plan on working from (for payroll tax purposes)?", "combobox", id="loc").source in ("rule", "set_me")
+    assert ask("First Name", "radio", ["Alpha", "Beta"], id="odd").source == "unknown"
+
+
+def test_protected_questions_and_set_me():
+    """Work status and address questions are answered by the rules or by nobody; a SET_ME value that a rule
+    pasted stops the application; Claude's text may not carry a banned word."""
+    from engine.apply import brain
+    ctx = A.Context(ANS, row())
+    def ask(label, kind="text", options=None, id="x"):
+        return A.answer(Field(id=id, label=label, kind=kind, options=list(options or [])), ctx)
+    assert ask("Are you a U.S. citizen?", "radio", ["Yes", "No"]).source == "protected"
+    assert ask("Current Address", id="addr").source == "protected"
+    assert ask("Residential address line 1", id="addr1").source == "skip"          # optional: nothing typed
+    assert A.answer(Field(id="addr2", label="Residential address line 1", kind="text", required=True), ctx).source == "set_me"
+    assert ask("Email address", "email", id="em").value == ANS["identity"]["email"]
+    assert ask("Are you legally authorized to work in Canada?", "radio", ["Yes", "No"]).value == "Yes"   # a rule answer stays
+    assert A.is_protected("Will you now or in the future require sponsorship?") and not A.is_protected("LinkedIn URL")
+    set_me = {**ANS, "identity": {**ANS["identity"], "linkedin": "SET_ME", "phone": "SET_ME"}}
+    c2 = A.Context(set_me, row())
+    assert A.answer(Field(id="li", label="LinkedIn Profile", kind="text"), c2).source == "set_me"
+    assert A.answer(Field(id="ph", label="Phone", kind="tel"), c2).source == "set_me"
+    assert A.answer(Field(id="n", label="Full legal name", kind="text"), ctx).value.split()[0] == ANS["identity"]["first_name"]
+    assert A.answer(Field(id="n", label="Your full name", kind="text"), ctx).source == "rule"
+    assert brain.banned_in("I led the Consumer Operations team") and brain.banned_in("the incoming intern")
+    assert not brain.banned_in("Sized a book of about $165M in Databricks SQL")
+    assert brain.clean_freetext("Sized the book \u2014 about $165M \u2014 in SQL.") == "Sized the book, about $165M, in SQL."
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for t in tests:
+        try:
+            t()
+            print(f"ok   {t.__name__}")
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            import traceback
+            print(f"FAIL {t.__name__}: {e}")
+            traceback.print_exc()
+    print(f"{len(tests) - failed}/{len(tests)} passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

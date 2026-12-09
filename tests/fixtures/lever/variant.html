@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind Labs - Strategy Intern (Summer 2027)</title>
+<!-- Variant of the Lever /apply page. Hash flags (comma separated, read by the inline JS):
+     #captcha=visible  visible reCAPTCHA checkbox iframe above the submit button (else only the invisible badge)
+     cookie=onetrust   (default) banner shown at once, button "Accept All Cookies"
+     cookie=cookiebot  Cookiebot dialog, button "Allow all cookies"
+     wall=1            with cookie=cookiebot: the dialog's backdrop covers the whole page until dismissed
+     cookie=late       OneTrust banner injected 2.5 s after load (consent managers load async)
+     cookie=none       no banner
+     intro=thanks      the page intro says "Thank you for your interest in Northwind Labs" (common in Lever intros) -->
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  .main-header { padding: 12px 24px; border-bottom: 1px solid #ddd; }
+  .application-page { max-width: 760px; margin: 0 auto; padding: 24px 24px 160px; }
+  .application-question { list-style: none; margin: 14px 0; }
+  .application-label { font-weight: 600; margin-bottom: 4px; }
+  .application-field input[type=text], .application-field input[type=email], .application-field textarea,
+  .application-field select { width: 100%; padding: 6px; box-sizing: border-box; }
+  .required { color: #e33; margin-left: 4px; }
+  .visually-hidden-honeypot { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .resume-upload-input, #cover-letter-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .postings-btn { padding: 10px 18px; background: #579eee; color: #fff; border: 0; cursor: pointer; }
+  .dropdown-container { position: relative; }
+  .dropdown-results { position: absolute; z-index: 5; background: #fff; border: 1px solid #ccc; margin: 0; padding: 0; width: 100%; }
+  .dropdown-results li { list-style: none; padding: 6px; cursor: pointer; }
+  .dropdown-results li:hover { background: #eef; }
+  .error-message { color: #c00; font-size: 13px; }
+  .cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; height: 150px; background: #222; color: #fff;
+    z-index: 1000; padding: 16px 24px; box-sizing: border-box; }
+  .grecaptcha-badge { position: fixed; bottom: 14px; right: -186px; width: 256px; height: 60px; box-shadow: 0 0 5px gray; }
+  footer { background: #f4f4f4; padding: 20px 24px; }
+</style>
+</head>
+<body>
+<div class="main-header page-full-width section-wrapper">
+  <a class="main-header-logo" href="#">Northwind Labs</a>
+  <form role="search" class="header-search"><input type="search" name="q" placeholder="Search jobs"></form>
+</div>
+<div class="application-page">
+  <div class="posting-headline">
+    <h2>Strategy Intern (Summer 2027)</h2>
+    <div class="posting-categories"><span class="sort-by-location">Toronto, ON</span> / <span>Strategy</span> / <span>Internship</span></div>
+  </div>
+  <p class="intro" id="intro">Please complete the form below. Fields marked ✱ are required.</p>
+  <form id="application-form" method="post" action="/northwind/5c6d7e8f-1234-4abc-9def-0123456789ab/apply" enctype="multipart/form-data">
+    <input type="hidden" name="accountId" value="abc">
+    <input type="hidden" name="selectedLocation" id="selected-location" value="">
+    <!-- disabled honeypot (some boards render one); must never be listed -->
+    <input type="text" name="website_url" class="hp" disabled style="display:block;height:1px;width:1px;border:0">
+    <div class="section application-form">
+      <h4>Submit your application</h4>
+      <ul>
+        <!-- cover letter BEFORE the resume on this board -->
+        <li class="application-question">
+          <label>
+            <div class="application-label">Cover letter</div>
+            <div class="application-field">
+              <a class="postings-btn template-btn-utility visible-resume-upload" onclick="document.getElementById('cover-letter-input').click()">ATTACH COVER LETTER</a>
+              <input type="file" id="cover-letter-input" name="coverLetter">
+              <span class="filename" id="cover-filename"></span>
+            </div>
+          </label>
+        </li>
+        <li class="application-question resume">
+          <label>
+            <div class="application-label">Resume/CV<span class="required">✱</span></div>
+            <div class="application-field">
+              <a class="postings-btn template-btn-utility visible-resume-upload" onclick="document.getElementById('resume-upload-input').click()">ATTACH RESUME/CV</a>
+              <input type="file" id="resume-upload-input" class="resume-upload-input" name="resume" required>
+              <span class="resume-uploading-spinner" style="display:none">Uploading...</span>
+              <span class="filename" id="resume-filename"></span>
+              <span class="resume-upload-success" style="display:none">Success!</span>
+            </div>
+          </label>
+        </li>
+        <li class="application-question">
+          <label>
+            <div class="application-label">Full name<span class="required">✱</span></div>
+            <div class="application-field"><input type="text" name="name" required></div>
+          </label>
+        </li>
+        <li class="application-question">
+          <label>
+            <div class="application-label">Email<span class="required">✱</span></div>
+            <div class="application-field"><input type="email" name="email" required></div>
+          </label>
+        </li>
+        <li class="application-question">
+          <label>
+            <div class="application-label">Phone</div>
+            <div class="application-field"><input type="text" name="phone"></div>
+          </label>
+        </li>
+        <li class="application-question">
+          <label>
+            <div class="application-label">Current location</div>
+            <div class="application-field dropdown-container">
+              <input type="text" name="location" id="location-input" class="location-input" role="combobox"
+                     aria-autocomplete="list" aria-expanded="false" aria-required="true" autocomplete="off">
+              <ul class="dropdown-results" id="location-results" style="display:none"></ul>
+            </div>
+          </label>
+        </li>
+        <li class="application-question">
+          <label>
+            <div class="application-label">Current company</div>
+            <div class="application-field"><input type="text" name="org"></div>
+          </label>
+        </li>
+      </ul>
+    </div>
+    <div class="section links">
+      <h4>Links</h4>
+      <ul>
+        <li class="application-question">
+          <label><div class="application-label">LinkedIn URL</div>
+            <div class="application-field"><input type="text" name="urls[LinkedIn]" placeholder="https://www.linkedin.com/in/yourname"></div></label>
+        </li>
+        <li class="application-question">
+          <label><div class="application-label">GitHub URL</div>
+            <div class="application-field"><input type="text" name="urls[GitHub]" placeholder="https://github.com/yourname"></div></label>
+        </li>
+        <li class="application-question">
+          <label><div class="application-label">Portfolio URL</div>
+            <div class="application-field"><input type="text" name="urls[Portfolio]"></div></label>
+        </li>
+      </ul>
+    </div>
+    <div class="section custom-questions">
+      <h4>Questions from Northwind Labs</h4>
+      <ul>
+        <li class="application-question custom-question">
+          <div class="application-label">Are you authorized to work in the United States?<span class="required">✱</span></div>
+          <div class="application-field">
+            <ul data-qa="multiple-choice">
+              <li><label><input type="radio" name="cards[c1][field0]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li>
+              <li><label><input type="radio" name="cards[c1][field0]" value="No"><span class="application-answer-alternative">No</span></label></li>
+            </ul>
+          </div>
+        </li>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">Are you authorized to work in Canada?</div>
+            <div class="application-field">
+              <select name="cards[c2][field0]" aria-required="true">
+                <option value="">Select...</option><option value="Yes">Yes</option><option value="No">No</option>
+              </select>
+            </div>
+          </label>
+        </li>
+        <li class="application-question custom-question">
+          <div class="application-label">Will you now or in the future require visa sponsorship?<span class="required">✱</span></div>
+          <div class="application-field">
+            <ul data-qa="multiple-choice">
+              <li><label><input type="radio" name="cards[c3][field0]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li>
+              <li><label><input type="radio" name="cards[c3][field0]" value="No"><span class="application-answer-alternative">No</span></label></li>
+            </ul>
+          </div>
+        </li>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">School / University <span class="hint">(as shown on your transcript)</span>   </div>
+            <div class="application-field"><input type="text" name="cards[c4][field0]" aria-required="true"></div>
+          </label>
+        </li>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">Expected graduation month<span class="required">✱</span></div>
+            <div class="application-field">
+              <select name="cards[c5][field0]" required>
+                <option value="">Select...</option><option>January</option><option>April</option><option>May</option>
+                <option>June</option><option>August</option><option>December</option>
+              </select>
+            </div>
+          </label>
+        </li>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">Expected graduation year<span class="required">✱</span></div>
+            <div class="application-field">
+              <select name="cards[c5][field1]" required>
+                <option value="">Select...</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option>
+              </select>
+            </div>
+          </label>
+        </li>
+        <li class="application-question custom-question">
+          <div class="application-label">Which teams interest you? (select all that apply)</div>
+          <div class="application-field">
+            <ul data-qa="checkboxes">
+              <li><label><input type="checkbox" name="cards[c6][field0]" value="Corporate Strategy"><span class="application-answer-alternative">Corporate Strategy</span></label></li>
+              <li><label><input type="checkbox" name="cards[c6][field0]" value="Business Operations"><span class="application-answer-alternative">Business Operations</span></label></li>
+              <li><label><input type="checkbox" name="cards[c6][field0]" value="Finance &amp; Analytics"><span class="application-answer-alternative">Finance &amp; Analytics</span></label></li>
+            </ul>
+          </div>
+        </li>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">Why do you want to join Northwind Labs?<span class="required">✱</span></div>
+            <div class="application-field"><textarea name="cards[c7][field0]" rows="4" required></textarea></div>
+          </label>
+        </li>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">How did you hear about this role?</div>
+            <div class="application-field">
+              <select name="cards[c8][field0]">
+                <option value="">Select...</option><option>Company careers page</option><option>LinkedIn</option>
+                <option>University career centre</option><option>Referral</option><option>Other</option>
+              </select>
+            </div>
+          </label>
+        </li>
+        <!-- visually hidden honeypot (sr-only clip pattern): a bot fills it, a person never sees it -->
+        <li class="application-question visually-hidden-honeypot" aria-label="">
+          <label><div class="application-label">Leave this field blank</div>
+            <div class="application-field"><input type="text" name="hp_confirm_email" tabindex="-1" autocomplete="off"></div></label>
+        </li>
+      </ul>
+    </div>
+    <div class="section additional-information">
+      <h4>Additional information</h4>
+      <textarea name="comments" placeholder="Add a cover letter or anything else you want to share." rows="3"></textarea>
+    </div>
+    <div class="section eeo-section">
+      <h4>U.S. Equal Employment Opportunity information
+        <span class="eeo-subtitle">(Completion is voluntary and will not subject you to adverse treatment)</span></h4>
+      <ul>
+        <li class="application-question">
+          <label><div class="application-label">Gender</div>
+            <div class="application-field"><select name="eeo[gender]">
+              <option value="">Select ...</option><option>Male</option><option>Female</option><option>Decline to self-identify</option>
+            </select></div></label>
+        </li>
+        <li class="application-question">
+          <label><div class="application-label">Race</div>
+            <div class="application-field"><select name="eeo[race]">
+              <option value="">Select ...</option><option>Hispanic or Latino</option><option>White (Not Hispanic or Latino)</option>
+              <option>Black or African American (Not Hispanic or Latino)</option><option>Asian (Not Hispanic or Latino)</option>
+              <option>Two or More Races (Not Hispanic or Latino)</option><option>Decline to self-identify</option>
+            </select></div></label>
+        </li>
+        <li class="application-question">
+          <label><div class="application-label">Veteran status</div>
+            <div class="application-field"><select name="eeo[veteran]">
+              <option value="">Select ...</option><option>I am a veteran</option><option>I am not a veteran</option>
+              <option>Decline to self-identify</option>
+            </select></div></label>
+        </li>
+        <li class="application-question">
+          <div class="application-label">Disability status</div>
+          <div class="application-field"><ul>
+            <li><label><input type="radio" name="eeo[disability]" value="Yes">Yes, I have a disability (or previously had a disability)</label></li>
+            <li><label><input type="radio" name="eeo[disability]" value="No">No, I do not have a disability</label></li>
+            <li><label><input type="radio" name="eeo[disability]" value="Decline">I do not want to answer</label></li>
+          </ul></div>
+        </li>
+      </ul>
+    </div>
+    <div class="section consent">
+      <div class="application-question" id="consent-question">
+        <label class="consent-label"><input type="checkbox" name="consent[marketing]" value="true">
+          I have read and agree to the Northwind Labs candidate privacy notice.</label>
+        <div class="error-message" id="consent-error" style="display:none"></div>
+      </div>
+    </div>
+    <div id="captcha-slot"></div>
+    <div class="section last-section-wrapper">
+      <button type="submit" id="btn-submit" class="postings-btn template-btn-submit hex-color">Submit application</button>
+    </div>
+  </form>
+</div>
+<footer>
+  <form class="newsletter-signup" action="/northwind/subscribe" onsubmit="event.preventDefault(); this.querySelector('.nl-msg').textContent='Subscribed';">
+    <label for="nl-email">Get new Northwind Labs jobs by email</label>
+    <input id="nl-email" type="email" name="email" required placeholder="you@example.com">
+    <select name="frequency"><option>Weekly</option><option>Daily</option></select>
+    <button type="submit">Subscribe</button>
+    <span class="nl-msg"></span>
+  </form>
+  <p>Powered by Lever</p>
+</footer>
+<script>
+(function () {
+  const flags = {};
+  location.hash.replace(/^#/, '').split(',').filter(Boolean).forEach(p => { const [k, v] = p.split('='); flags[k] = v || '1'; });
+  const $ = s => document.querySelector(s);
+  if (flags.intro === 'thanks')
+    $('#intro').textContent = 'Thank you for your interest in Northwind Labs! Please complete the form below. Fields marked ✱ are required.';
+
+  // ---- captcha: a visible reCAPTCHA checkbox frame, or only the invisible v3 badge
+  if (flags.captcha === 'visible') {
+    $('#captcha-slot').innerHTML = '<div class="g-recaptcha" data-sitekey="6Lc-test"><iframe title="reCAPTCHA" width="304" height="78" ' +
+      'src="data:text/html,%3Cp%3Erecaptcha%20anchor%3A%20I%27m%20not%20a%20robot%3C%2Fp%3E" style="border:1px solid #ccc"></iframe></div>';
+  } else {
+    const b = document.createElement('div'); b.className = 'grecaptcha-badge'; b.setAttribute('data-style', 'bottomright');
+    b.innerHTML = '<div class="grecaptcha-logo"><iframe title="reCAPTCHA" width="256" height="60" src="data:text/html,recaptcha%20invisible%20v3"></iframe></div>';
+    document.body.appendChild(b);
+  }
+
+  // ---- cookie banners covering the submit button until dismissed
+  const banner = kind => {
+    const d = document.createElement('div');
+    if (kind === 'cookiebot') {
+      d.id = 'CybotCookiebotDialog'; d.className = 'cookie-banner'; d.setAttribute('role', 'dialog');
+      if (flags.wall) { d.style.top = '0'; d.style.height = 'auto'; d.style.background = 'rgba(0,0,0,.6)'; }   // overlay mode: a backdrop over the page
+      d.innerHTML = '<p>This website uses cookies to improve your experience.</p><button id="CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll">Allow all cookies</button> <button>Use necessary cookies only</button>';
+    } else {
+      d.id = 'onetrust-banner-sdk'; d.className = 'cookie-banner'; d.setAttribute('role', 'dialog');
+      d.innerHTML = '<p>We use cookies to personalise content. See our cookie policy.</p><button id="onetrust-accept-btn-handler">Accept All Cookies</button> <button>Cookies Settings</button>';
+    }
+    d.querySelectorAll('button').forEach(b => b.addEventListener('click', () => d.remove()));
+    document.body.appendChild(d);
+  };
+  const ck = flags.cookie || 'onetrust';
+  if (ck === 'late') setTimeout(() => banner('onetrust'), 2500);
+  else if (ck !== 'none') banner(ck);
+
+  // ---- location typeahead: no options until the applicant types two characters
+  const PLACES = ['Toronto, Ontario, Canada', 'Toronto, Ohio, United States', 'Torrance, California, United States',
+                  'Waterloo, Ontario, Canada', 'Vancouver, British Columbia, Canada'];
+  const loc = $('#location-input'), res = $('#location-results');
+  let timer = null;
+  loc.addEventListener('input', () => {
+    clearTimeout(timer); res.style.display = 'none'; res.innerHTML = ''; $('#selected-location').value = '';
+    const q = loc.value.trim().toLowerCase();
+    if (q.length < 2) return;
+    timer = setTimeout(() => {   // the real one calls a places API; results arrive a moment later
+      const hits = PLACES.filter(p => p.toLowerCase().startsWith(q.split(',')[0].trim()));
+      res.innerHTML = hits.map(h => '<li class="dropdown-location">' + h + '</li>').join('');
+      res.style.display = hits.length ? 'block' : 'none'; loc.setAttribute('aria-expanded', hits.length ? 'true' : 'false');
+    }, 300);
+  });
+  res.addEventListener('mousedown', e => {
+    const li = e.target.closest('li'); if (!li) return;
+    e.preventDefault(); loc.value = li.textContent; $('#selected-location').value = JSON.stringify({name: li.textContent});
+    res.style.display = 'none'; loc.setAttribute('aria-expanded', 'false');
+  });
+  loc.addEventListener('keydown', e => { if (e.key === 'Escape') res.style.display = 'none'; });
+  loc.addEventListener('blur', () => setTimeout(() => { res.style.display = 'none'; }, 150));
+
+  // ---- resume: show the name, "parse" it and autofill name/email/phone/org
+  $('#resume-upload-input').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const spin = $('.resume-uploading-spinner'); spin.style.display = 'inline';
+    setTimeout(() => {
+      spin.style.display = 'none'; $('#resume-filename').textContent = f.name; $('.resume-upload-success').style.display = 'inline';
+      const af = {name: 'Parsed Name', email: 'parsed@example.com', phone: '000', org: 'Parsed Org'};
+      for (const k in af) { const i = document.querySelector('#application-form [name="' + k + '"]'); if (!i.value) i.value = af[k]; }
+    }, 400);
+  });
+  $('#cover-letter-input').addEventListener('change', e => { $('#cover-filename').textContent = e.target.files[0] ? e.target.files[0].name : ''; });
+
+  // ---- submit: the browser blocks `required` misses first; then this handler checks aria-required and consent
+  const form = $('#application-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.querySelectorAll('.error-message.dyn').forEach(x => x.remove());
+    const ce = $('#consent-error'); ce.style.display = 'none'; ce.textContent = '';
+    let bad = 0;
+    for (const c of form.querySelectorAll('[aria-required="true"]')) {
+      if (c.value.trim()) continue;
+      bad++;
+      const m = document.createElement('div'); m.className = 'error-message dyn'; m.textContent = 'This field is required';
+      c.closest('.application-field').appendChild(m);
+    }
+    if (!form.querySelector('[name="consent[marketing]"]').checked) {
+      bad++; ce.textContent = 'Please agree to the candidate privacy notice before submitting.'; ce.style.display = 'block';
+    }
+    if (bad) return;
+    const btn = $('#btn-submit'); btn.disabled = true; btn.textContent = 'Submitting...';
+    setTimeout(() => {
+      $('.application-page').innerHTML = '<div class="section page-centered application-confirmation">' +
+        '<h3>Application submitted!</h3><p>Thanks for applying to Northwind Labs. We will review your application shortly.</p></div>';
+    }, 700);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Apply to the queued postings with a real browser.
+
+    python -m engine.apply.run --where cloud            # GitHub Actions: headless, rows with status ready
+    python -m engine.apply.run --where local            # your computer: your Chrome, rows ready or needs_local
+    python -m engine.apply.run --key gh:123 --dry-run   # fill one posting, screenshot, never submit, record nothing
+    python -m engine.apply.run --url https://jobs.lever.co/x/y --dry-run --answers apply/answers.test.yaml
+
+Per posting: policy check -> open the form -> read every field -> answer from
+answers.yaml -> ask Claude about the rest -> fill -> upload the resume ->
+screenshot -> submit when policy allows -> log, update the queue, Telegram.
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import traceback
+from pathlib import Path
+
+from . import adapters, brain, ledger, notify, policy
+from .answers import Answer, Context, is_protected, load_answers, plan
+from .browser import launch
+
+ROOT = ledger.ROOT
+SHOTS = ROOT / "apply" / "shots"
+MASK = re.compile(r"street|address|postal|zip", re.I)
+
+
+def shot(page, key: str, stage: str) -> str:
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", key)[:60]
+    p = SHOTS / f"{safe}_{stage}.png"
+    try:
+        page.screenshot(path=str(p), full_page=True)
+    except Exception:  # noqa: BLE001
+        return ""
+    return str(p)
+
+
+def masked_shot(page, key: str, stage: str, decided) -> str:
+    """A screenshot with the street address and postal code hidden (the picture goes to Telegram).
+    When a field cannot be hidden there is no picture at all."""
+    hidden = []
+    for f, a in decided or []:
+        if MASK.search(f.label or "") and a.value not in (None, "", False) and f.kind in ("text", "textarea", "select", "combobox", "number"):
+            try:
+                f.locator.first.evaluate("e => { e.dataset.prevStyle = e.getAttribute('style') || ''; e.style.color = 'transparent'; e.style.textShadow = '0 0 9px #000'; }")
+                hidden.append(f)
+            except Exception:  # noqa: BLE001
+                return ""
+    try:
+        return shot(page, key, stage)
+    finally:
+        for f in hidden:
+            try:
+                f.locator.first.evaluate("e => e.setAttribute('style', e.dataset.prevStyle || '')")
+            except Exception:  # noqa: BLE001
+                pass
+
+
+def posting_text(row: dict) -> str:
+    if row.get("jd"):
+        return row["jd"]
+    p = ROOT / "out" / (Path(row.get("resume", "")).stem + ".jd.txt")
+    return p.read_text() if p.exists() else ""
+
+
+def _wait_for_human(page, adapter, minutes: int = 8) -> bool:
+    """Local mode: a CAPTCHA appeared; give the person time to solve it in the headed browser."""
+    notify.send("🧩 A CAPTCHA came up. Solve it in the browser window within 8 minutes and the run continues.")
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        time.sleep(5)
+        try:
+            if not adapter.captcha_present(page):
+                return True
+        except Exception:  # noqa: BLE001
+            return False
+    return False
+
+
+def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, headed: bool | None = None,
+              led: list[dict] | None = None) -> dict:
+    """Returns the ledger entry written (or that would be written in a dry run)."""
+    key = row.get("key") or row.get("url") or f"{row.get('company')}|{row.get('title')}"
+    entry = {"key": key, "company": row.get("company"), "title": row.get("title"), "url": row.get("url"),
+             "where": where, "status": "error", "note": "", "answers": [], "shots": []}
+    led = ledger.read_ledger() if led is None else led
+    decision = policy.precheck(row, answers, led)
+    if not decision.proceed:
+        entry.update(status=decision.status_if_blocked, note="; ".join(decision.reasons))
+        return entry
+    adapter = adapters.pick(row)
+    if adapter is None:
+        # Workday, iCIMS, a company's own form: fill what can be filled with the generic adapter and
+        # leave it for a person (never submitted), or do not open it at all (policy.unknown_forms: skip).
+        sysname = adapters.system_name(row)
+        mode = str((answers.get("policy") or {}).get("unknown_forms") or "fill").lower()
+        adapter = adapters.fallback() if mode == "fill" else None
+        if adapter is None:
+            entry.update(status="needs_you", note=f"no automatic adapter for {sysname}: apply by hand with the PDF above")
+            return entry
+        entry["note"] = f"{sysname} has no adapter: filled with the generic adapter for you to finish; "
+        decision = dataclasses.replace(decision, submit=False, reasons=decision.reasons + [f"no adapter for {sysname}"])
+    resume = ROOT / (row.get("resume") or "")
+    if not row.get("resume") or not resume.exists():
+        entry.update(status="needs_you", note="resume PDF not found; rebuild it with engine/tailor.py")
+        return entry
+
+    ctx = Context(answers, row)
+    browser, context = launch(pw, where, headed if headed is not None else None)
+    page = context.new_page()
+    page.set_default_timeout(20000)
+    try:
+        opened = adapter.open(page, row)
+        if not opened.ok:
+            entry.update(status="closed" if opened.reason in ("closed", "not_found") else "needs_you",
+                         note=f"could not open the form ({opened.reason or 'unknown'})")
+            entry["shots"].append(shot(page, key, "open"))
+            return entry
+        if opened.title and row.get("title") and policy.norm(opened.title) and \
+                policy.norm(row["title"])[:20] not in policy.norm(opened.title) and \
+                policy.norm(opened.title)[:20] not in policy.norm(row["title"]):
+            entry["note"] = f"page title {opened.title!r} differs from the queued title; "
+        if adapter.captcha_present(page) and where != "local":
+            entry.update(status="needs_local", note=entry["note"] + "a CAPTCHA is on the form; your own computer can do this one")
+            return entry
+
+        fields = adapter.fields(page)
+        if not fields:
+            entry.update(status="needs_you", note=entry["note"] + "no form fields found on the page")
+            entry["shots"].append(shot(page, key, "nofields"))
+            return entry
+        decided = plan(fields, ctx)
+
+        # ask Claude about what the rules could not settle
+        open_q = [(f, a) for f, a in decided if a.source == "unknown" and f.kind != "file"]
+        llm = {}
+        if open_q:
+            qs = [{**f.summary(), "help": f.help} for f, _ in open_q]
+            llm = brain.ask(row, qs, answers, posting_text(row))
+        drafts_used, unresolved = [], []
+        for f, a in open_q:
+            got = llm.get(f.id)
+            if not got or got["kind"] == "unsure" or not got["value"]:
+                if f.required:
+                    unresolved.append(f)
+                a.source, a.note = "unknown", (got or {}).get("why", a.note) or a.note
+                continue
+            if got["kind"] == "freetext":
+                if not policy.may_draft_freetext(answers):
+                    a.source, a.note = "unknown", "needs a written answer (policy.freetext is review)"
+                    if f.required:
+                        unresolved.append(f)
+                    continue
+                a.value, a.source = brain.clean_freetext(got["value"]), "draft"
+                drafts_used.append(f.id)
+            else:
+                if f.options:
+                    from .forms import match_option
+                    pick = match_option(got["value"], f.options)
+                    if not pick:
+                        a.source, a.note = "unknown", f"Claude chose {got['value']!r}, not an option"
+                        if f.required:
+                            unresolved.append(f)
+                        continue
+                    got["value"] = pick
+                a.value, a.source, a.note = got["value"], "llm", got.get("why", "")
+        for f, a in decided:
+            # never a Claude answer for work status or an address, whatever the model said (the rules are the only source)
+            if a.source in ("llm", "draft") and is_protected(f.label):
+                a.value, a.source, a.note = None, "protected", "only you answer this one"
+            # nothing Claude wrote may carry a banned word or a dash
+            if a.source in ("llm", "draft") and isinstance(a.value, str) and brain.banned_in(a.value):
+                a.note = f"Claude's text used a banned word ({brain.banned_in(a.value)!r})"
+                a.value, a.source = None, "unknown"
+            # a SET_ME value that slipped through a rule stops the application like any other
+            if a.source != "set_me" and "SET_ME" in str(a.value or ""):
+                a.value, a.source = None, "set_me"
+        unresolved += [f for f, a in decided if f.required and a.source in ("protected", "unknown") and f not in unresolved
+                       and a.value in (None, "")]
+        set_me = [f for f, a in decided if a.source == "set_me" and (f.required or f.kind in ("text", "select", "combobox"))]
+
+        # fill
+        if getattr(adapter, "upload_first", True):
+            adapter.upload_resume(page, str(resume))
+        filled = 0
+        for f, a in decided:
+            if f.kind == "file":
+                continue
+            if a.value in (None, "") or a.source in ("skip", "unknown", "set_me", "protected"):
+                continue
+            try:
+                adapter.fill(page, f, a.value)
+                filled += 1
+            except Exception as e:  # noqa: BLE001
+                a.note = f"fill failed: {type(e).__name__}: {str(e)[:120]}"
+                if f.required:
+                    unresolved.append(f)
+        if not getattr(adapter, "upload_first", True):
+            adapter.upload_resume(page, str(resume))
+
+        entry["answers"] = [{"id": f.id, "label": f.label[:160], "required": f.required, "source": a.source,
+                             "value": ("***" if MASK.search(f.label) and a.value else
+                                       (a.value if isinstance(a.value, (bool, list)) else str(a.value or "")[:400])),
+                             "note": a.note} for f, a in decided if f.kind != "file"]
+        entry["shots"].append(masked_shot(page, key, "filled", decided))
+
+        if set_me:
+            entry["blocked_on"] = sorted(set(ctx.set_me_hits))
+            entry.update(status="needs_you", note=entry["note"] + "answers.yaml still says SET_ME for: " +
+                         ", ".join(entry["blocked_on"]) + ". Fill those lines; the next run picks this one up again.")
+            return entry
+        if unresolved:
+            entry.update(status="needs_you", note=entry["note"] + "questions I could not answer: " +
+                         "; ".join(f.label[:80] for f in unresolved[:5]))
+            return entry
+        if adapter.captcha_present(page):
+            if where == "local":
+                if not _wait_for_human(page, adapter):
+                    entry.update(status="needs_you", note=entry["note"] + "CAPTCHA not solved in time")
+                    return entry
+            else:
+                entry.update(status="needs_local", note=entry["note"] + "a CAPTCHA appeared at submit; your own computer can finish this one")
+                return entry
+        if dry_run:
+            entry.update(status="filled", note=entry["note"] + f"dry run: {filled} fields filled, not submitted")
+            return entry
+        if not decision.submit:
+            entry.update(status="needs_you", note=entry["note"] + "filled but not submitted: " + "; ".join(decision.reasons))
+            return entry
+        result = adapter.submit(page)
+        if result.ok:
+            entry.update(status="submitted", note=entry["note"] + (result.message or "confirmation page seen"))
+            entry["drafts"] = drafts_used
+            entry["shots"].append(masked_shot(page, key, "confirmed", decided))
+        else:
+            errs = adapter.validation_errors(page)
+            if adapter.captcha_present(page) and where != "local":
+                entry.update(status="needs_local", note=entry["note"] + "CAPTCHA blocked the submit; your own computer can finish this one")
+            else:
+                entry.update(status="needs_you", note=entry["note"] + "submit did not confirm: " + (result.message or "; ".join(errs) or "unknown"))
+            entry["shots"].append(masked_shot(page, key, "aftersubmit", decided))
+        return entry
+    except Exception as e:  # noqa: BLE001
+        entry.update(status="error", note=entry["note"] + f"{type(e).__name__}: {str(e)[:200]}")
+        entry["trace"] = traceback.format_exc()[-1500:]
+        try:
+            entry["shots"].append(masked_shot(page, key, "error", locals().get("decided") or []))
+        except Exception:  # noqa: BLE001
+            pass
+        return entry
+    finally:
+        try:
+            browser.close()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def pick_rows(args) -> list[dict]:
+    if args.url:
+        return [{"key": args.key or args.url, "url": args.url, "apply_url": args.url, "company": args.company or "",
+                 "title": args.title or "", "city": args.city or "", "graduation": args.graduation or "",
+                 "resume": args.resume or "", "status": "ready"}]
+    rows = ledger.read_queue()
+    if args.key:
+        return [r for r in rows if r.get("key") == args.key]
+    want = {"cloud": {"ready", "check"}, "local": {"needs_local"}}[args.where]
+    if args.where == "local" and getattr(args, "all", False):
+        want = {"ready", "check", "needs_local"}   # the Mac does the cloud's work too
+    if args.status:
+        want = set(args.status.split(","))
+    rows = [r for r in rows if r.get("status") in want]
+    if args.dry_run:
+        rows = [r for r in rows if not r.get("rehearsed")]  # each row is rehearsed once
+    rows.sort(key=lambda r: (int(r.get("priority") or 3), -(r.get("posted") or 0), r.get("built") or ""))
+    return rows[: args.limit]
+
+
+def reopen_unblocked(answers: dict) -> int:
+    """Rows that stopped on SET_ME lines go back to 'ready' once those lines are filled in."""
+    rows, n = ledger.read_queue(), 0
+    for r in rows:
+        keys = r.get("blocked_on") or []
+        if r.get("status") != "needs_you" or not keys:
+            continue
+        ctx = Context(answers, r)
+        if all(ctx.val(*k.split(".")) != "SET_ME" for k in keys):
+            r.update(status="ready", note="answers.yaml filled in; trying again", updated=ledger.now())
+            r.pop("blocked_on", None)
+            n += 1
+    if n:
+        ledger.write_queue(rows)
+        print(f"[apply] {n} row(s) reopened: their SET_ME lines are filled now", flush=True)
+    return n
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--where", choices=["cloud", "local"], default="cloud")
+    ap.add_argument("--key")
+    ap.add_argument("--url")
+    ap.add_argument("--company")
+    ap.add_argument("--title")
+    ap.add_argument("--city")
+    ap.add_argument("--graduation")
+    ap.add_argument("--resume", help="PDF path relative to the repo root (for --url)")
+    ap.add_argument("--status", help="comma-separated queue statuses to pick up")
+    ap.add_argument("--limit", type=int, default=12)
+    ap.add_argument("--dry-run", action="store_true", help="fill and screenshot, never submit, record nothing")
+    ap.add_argument("--headed", action="store_true")
+    ap.add_argument("--answers", help="alternative answers.yaml (tests)")
+    ap.add_argument("--all", action="store_true", help="local: also take the ready and check rows, not only CAPTCHA leftovers")
+    args = ap.parse_args(argv)
+
+    if args.where == "local":   # the Mac honours the same two switches as the cloud (from .env)
+        if os.environ.get("APPLY_ENABLED", "true").strip().lower() in ("false", "0", "no"):
+            print("[apply] APPLY_ENABLED is false: nothing applied", flush=True)
+            return 0
+        if os.environ.get("APPLY_DRY_RUN", "").strip().lower() in ("true", "1", "yes"):
+            args.dry_run = True
+    answers = load_answers(Path(args.answers)) if args.answers else load_answers()
+    if not args.url:
+        reopen_unblocked(answers)
+    rows = pick_rows(args)
+    if not rows:
+        print("[apply] nothing to do", flush=True)
+        return 0
+    from playwright.sync_api import sync_playwright
+
+    failures = 0
+    with sync_playwright() as pw:
+        led = ledger.read_ledger() + ledger.manual_entries()   # hand-done rows count for caps and duplicates too
+        for row in rows:
+            t = time.time()
+            entry = apply_one(pw, row, answers, args.where, dry_run=args.dry_run, headed=True if args.headed else None, led=led)
+            entry["seconds"] = round(time.time() - t, 1)
+            print(json.dumps({k: v for k, v in entry.items() if k not in ("answers", "trace")}, ensure_ascii=False), flush=True)
+            for a in entry.get("answers", []):
+                print(f"   {a['source']:8} {('*' if a['required'] else ' ')} {a['label'][:70]!r} -> {str(a['value'])[:80]!r} {a['note'][:80]}", flush=True)
+            if entry.get("trace"):
+                print(entry["trace"], flush=True)
+            if entry["status"] == "error" and not args.dry_run and not args.url and row.get("key"):
+                attempts = int(row.get("attempts") or 0) + 1
+                if attempts < 3:   # a flaky page load is not a verdict: try again on a later run, quietly
+                    led.append({"at": ledger.now(), **{k: v for k, v in entry.items() if k != "trace"}})
+                    ledger.append({k: v for k, v in entry.items() if k != "trace"})
+                    ledger.update_queue(row["key"], status="ready", attempts=attempts,
+                                        note=f"attempt {attempts} failed ({entry['note'][:160]}); will try again")
+                    continue
+                entry["note"] = f"gave up after {attempts} attempts: " + entry["note"]
+            if entry["status"] in ("error",):
+                failures += 1
+            if args.dry_run:
+                # A rehearsal: tell the person what would have happened, remember that this row was
+                # rehearsed (so the next dry run moves on), and record nothing else.
+                if not args.url and row.get("key"):
+                    ledger.update_queue(row["key"], rehearsed=ledger.now())
+                notify.send("🧪 REHEARSAL (nothing submitted)\n" +
+                            notify.result_message(row, entry["status"], entry["note"], entry.get("answers", []), args.where),
+                            photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"), silent=True)
+                continue
+            led.append({"at": ledger.now(), **{k: v for k, v in entry.items() if k != "trace"}})
+            ledger.append({k: v for k, v in entry.items() if k != "trace"})
+            if entry["status"] not in ("deferred",):
+                extra = {"blocked_on": entry["blocked_on"]} if entry.get("blocked_on") else {}
+                ledger.update_queue(row.get("key"), status=entry["status"], note=entry["note"][:300], **extra)
+            if entry["status"] not in ("deferred", "duplicate", "skipped"):
+                notify.send(notify.result_message(row, entry["status"], entry["note"], entry.get("answers", []), args.where),
+                            photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"),
+                            silent=entry["status"] in ("closed", "capped"))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
