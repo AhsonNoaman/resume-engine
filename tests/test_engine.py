@@ -287,7 +287,7 @@ def test_protected_questions_and_set_me():
     ctx = A.Context(ANS, row())
     def ask(label, kind="text", options=None, id="x"):
         return A.answer(Field(id=id, label=label, kind=kind, options=list(options or [])), ctx)
-    assert ask("Are you a U.S. citizen?", "radio", ["Yes", "No"]).source == "protected"
+    assert ask("Are you a U.S. citizen?", "radio", ["Yes", "No"]).value == "Yes"   # from identity.citizenship, never Claude
     assert ask("Current Address", id="addr").source == "protected"
     assert ask("Residential address line 1", id="addr1").source == "skip"          # optional: nothing typed
     unset = A.Context(_with(ANS, **{"location.street_address": "SET_ME"}), row())
@@ -325,7 +325,12 @@ def test_assumed_answers():
     assert ask("GRE Score", "select", ["N/A", "300-310"]).value == "N/A"
     assert A.assume_default("HISTORY WITH ANDURIL", yn) == "No" and A.assume_default("Are you open to a hybrid schedule?", yn) == "Yes"
     assert A.assume_default("What is your favourite colour?", yn) is None and A.assume_default("Do you have a visa?", ["A", "B"]) is None
-    assert ask("Are you a U.S. citizen?").source == "protected"   # never assumed
+    assert ask("Are you a U.S. citizen?").value == "Yes"           # from identity.citizenship, never assumed
+    assert ask("Are you a Canadian citizen?").value == "No"
+    assert ask("The following question is asked for the purpose of ensuring compliance with U.S. export control laws. Are you a U.S. person (citizen, permanent resident, asylee or refugee)?").value == "Yes"
+    assert ask("Country of citizenship", "select", ["Canada", "United States of America", "Other"]).value == "United States of America"
+    unset = A.Context(_with(ANS, **{"identity.citizenship": "SET_ME"}), row(country="US"))
+    assert A.answer(Field(id="c", label="Are you a U.S. citizen?", kind="select", options=yn, required=True), unset).source == "set_me"
     a = ask("Are you interested in an Intern position (3 months) or a Co-op position (4 or more months)?", "select", ["Intern (3 months)", "Co-op (4+ months)"])
     assert a.value == "Intern (3 months)" and a.source == "assumed"
     assert ask("How would you rate your overall familiarity with AI tools?", "select", ["Beginner", "Intermediate", "Advanced", "Expert"]).value == "Advanced"

@@ -10,6 +10,7 @@ identity:
   phone: "647-619-8912"
   phone_country_code: "+1"
   linkedin: https://linkedin.com/in/ahson-noaman
+  citizenship: [United States]        # the only source for citizenship and US-person (export control) questions
   website: https://ahsonnoaman.vercel.app
   github: https://github.com/AhsonNoaman
   pronouns: ""                        # blank = the question is left unanswered

@@ -130,6 +130,36 @@ def _yesno(ctx: Context, f: Field, v: str) -> Answer:
     return Answer(v, "rule")
 
 
+def _citizenship(ctx: Context, f: Field) -> Answer:
+    """Citizenship, from identity.citizenship only (a list of countries). A US citizen is a US person for export-control
+    questions; a question about another country's citizenship is No; a country picker gets the first country."""
+    raw = _g(ctx.a, "identity", "citizenship")   # a list of countries (or one string); read raw, val() is for strings
+    if raw == "SET_ME" or not raw:
+        if raw == "SET_ME":
+            ctx.set_me_hits.append("identity.citizenship")
+        return Answer(None, "set_me" if raw == "SET_ME" else "unknown", "citizenship: set identity.citizenship")
+    countries = [str(c).strip() for c in (raw if isinstance(raw, list) else str(raw).split(","))]
+    low = f.label.lower()
+    us = any(c.lower() in ("united states", "usa", "us", "american") for c in countries)
+    ca = any(c.lower() in ("canada", "canadian") for c in countries)
+    if f.options and not (match_option("Yes", f.options) and match_option("No", f.options)):
+        for c in countries:   # "Country of citizenship": the first country that is offered
+            o = pick_country(c, f.options)
+            if o:
+                return Answer(o, "rule")
+        return Answer(None, "unknown", "no option for the citizenship")
+    if re.search(r"\bu\.?s\.?\b|united states|america|u\.?s\.? person|export control|itar|green card", low):
+        return _yesno(ctx, f, "Yes" if us else "No")
+    if re.search(r"canad", low):
+        return _yesno(ctx, f, "Yes" if ca else "No")
+    if re.search(r"dual|other|another|second", low):
+        return _yesno(ctx, f, "Yes" if len(countries) > 1 else "No")
+    if f.options:   # a bare Yes/No citizenship question in the posting's country
+        here = {"US": us, "CA": ca}.get(ctx.country)
+        return _yesno(ctx, f, "Yes" if here else "No") if here is not None else Answer(None, "unknown", "citizenship: which country?")
+    return Answer(", ".join(countries), "rule")
+
+
 def _auth(ctx: Context, f: Field, which: str) -> Answer:
     """Work authorization or sponsorship for the posting's country."""
     label = f.label.lower()
@@ -523,7 +553,7 @@ RULES: list[tuple[str, object]] = [
     (r"sponsor", lambda c, f: _auth(c, f, "needs_sponsorship")),
     (r"visa (status|type|support)|immigration|work permit|require .*visa", lambda c, f: _auth(c, f, "needs_sponsorship")),
     (r"authori[sz]ed|legally (able|eligible|permitted)|eligib(le|ility) to work|right to work|work authorization|lawfully", lambda c, f: _auth(c, f, "authorized")),
-    (r"citizen|permanent resident|green card|national", lambda c, f: Answer(None, "unknown", "citizenship question: answer it yourself")),
+    (r"citizen|permanent resident|green card|national|u\.?s\.? person|export control", _citizenship),
     (r"security clearance|clearance", lambda c, f: _yesno(c, f, "No")),
     # location and address (street before city, country before location)
     (r"street|address line|^address$|mailing address|home address", _address),
