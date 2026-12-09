@@ -50,7 +50,7 @@ def test_match_option():
 def test_rules_canada_posting():
     ctx = A.Context(ANS, row())
     checks = {
-        "First Name": "Ahson", "Last Name": "Noaman", "Email": "ahsonnoaman@gmail.com",
+        "First Name": "Ahson", "Last Name": "Noaman", "Email": ANS["identity"]["email"],
         "Are you legally authorized to work in Canada?": "Yes",
         "Will you now or in the future require sponsorship for employment visa status in Canada?": "No",
         "LinkedIn Profile": "https://linkedin.com/in/ahson-noaman",
