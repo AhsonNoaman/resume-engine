@@ -471,11 +471,14 @@ def _heard(ctx: Context, f: Field) -> Answer:
     if not f.options:
         return Answer(v, "rule") if v else Answer(None, "skip")
     for want in (v, "Company careers page", "Company website", "Careers page", "Career site", "Website", "Job board",
-                 "Job posting", "Search engine", "Online", "Internet", "Other"):
+                 "Job posting", "LinkedIn", "Search engine", "Google", "Online", "Internet", "Social media", "Other"):
         o = match_option(want, f.options) if want else None
         if o:
             return Answer(o, "rule")
-    return Answer(None, "skip" if not f.required else "unknown")
+    o = next((x for x in f.options if re.search(r"other|website|careers|job board|linkedin|online|search", x, re.I)), None)
+    if o:
+        return Answer(o, "rule")
+    return Answer(f.options[-1], "assumed", "assumed: the last option of the list") if f.required else Answer(None, "skip")
 
 
 def _consent(ctx: Context, f: Field) -> Answer:
@@ -536,11 +539,11 @@ RULES: list[tuple[str, object]] = [
     # names
     (r"^(legal )?first name|given name", lambda c, f: _text(c.val("identity", "first_name"))),
     (r"^(legal )?last name|surname|family name", lambda c, f: _text(c.val("identity", "last_name"))),
-    (r"preferred (first )?name|nickname", lambda c, f: _text(c.val("identity", "preferred_name") or c.val("identity", "first_name"))),
+    (r"preferred (first )?name|chosen (first )?name|nickname|what (should|would you like) (we|us) (to )?call you", lambda c, f: _text(c.val("identity", "preferred_name") or c.val("identity", "first_name"))),
     (r"^(full )?(legal )?name$|^(full )?legal name|^your (full )?name|^name \(|^applicant('s)? (full )?name|^candidate name", lambda c, f: _text(f"{c.val('identity', 'first_name')} {c.val('identity', 'last_name')}")),
     (r"pronoun", lambda c, f: Answer(c.val("identity", "pronouns") or None, "rule" if c.val("identity", "pronouns") else "skip")),
     # contact
-    (r"e-?mail", lambda c, f: _text(c.val("identity", "email"))),
+    (r"^(work |personal |preferred |primary |contact |your )?e-?mail( address)?\s*(\*|:|\(.*\))?\s*$|^e-?mail\b.{0,20}$", lambda c, f: _text(c.val("identity", "email"))),
     (r"phone|mobile|telephone|cell", _phone),
     (r"linkedin", lambda c, f: _text(c.val("identity", "linkedin"))),
     (r"github", lambda c, f: Answer(c.val("identity", "github") or None, "rule" if c.val("identity", "github") else "skip")),
@@ -565,11 +568,19 @@ RULES: list[tuple[str, object]] = [
     (r"^city|current (city|location)|where (are you|do you) (currently )?(located|live|based|reside)|your location|^location", _location),
     (r"relocat", lambda c, f: _yesno(c, f, c.val("location", "willing_to_relocate"))),
     (r"remote|hybrid|on-?site|in[- ]office|work (setting|arrangement|preference)|commute|work from", _work_setting),
+    # EEO / demographics
+    (r"hispanic|latin", lambda c, f: _eeo(c, f, "hispanic_latino")),
+    (r"race|ethnic", lambda c, f: _eeo(c, f, "race_ethnicity")),
+    (r"gender|sex\b", lambda c, f: _eeo(c, f, "gender")),
+    (r"veteran|military|armed forces", lambda c, f: _eeo(c, f, "veteran")),
+    (r"disabilit|handicap", lambda c, f: _eeo(c, f, "disability")),
+    (r"sexual orientation|transgender|lgbt", lambda c, f: _eeo(c, f, "default")),
+    (r"first[- ]generation|socio|household income|neurodiver", lambda c, f: _eeo(c, f, "default")),
     # education (the enrolled question first: it mentions 'degree' and 'university' too)
     (r"currently (a )?(student|enrolled)|enrolled|student status|are you a student|full[- ]time student", lambda c, f: _yesno(c, f, "Yes")),
     (r"school|university|college|institution|alma mater", _school),
     (r"degree (type|level)|highest (level of )?education|education level|level of (education|study)|^degree$|degree", _degree),
-    (r"major|field of study|discipline|concentration|program of study|area of study", lambda c, f: _text(c.val("education", "major"))),
+    (r"\bmajor\b(?! life)|field of study|discipline|concentration|program of study|area of study", lambda c, f: _text(c.val("education", "major"))),
     (r"minor", lambda c, f: Answer(c.val("education", "minor") or None, "rule" if c.val("education", "minor") else "skip")),
     (r"gpa|grade point|cgpa|average", _gpa),
     (r"(graduat\w*|completion|end|finish)\w*.*\bmonth|month.*\b(graduat|completion)", lambda c, f: _grad_part(c, f, "month")),
@@ -582,6 +593,8 @@ RULES: list[tuple[str, object]] = [
     (r"referr?ed by|referrer|employee referral|who referred", lambda c, f: Answer(c.val("standard", "referred_by") or None, "rule" if c.val("standard", "referred_by") else "skip")),
     (r"previously (worked|been employed|employed)|former (employee|intern|contractor)|ever (been )?(worked|employed) (for|at|with|by)|"
      r"worked (here|at this company)|current or former|employment history|history with|been employed by", _employed_here),
+    (r"contractor|contract (worker|employee|position)|consultant (for|to|with)|vendor|temporary (worker|employee)|staffing agency|"
+     r"through an agency|intern(ed)? (here|for|with) (us|this company)", lambda c, f: _yesno(c, f, "No")),
     (r"know anyone|friends? or famil|relatives? (who |that )?(work|employ)|related to (an |any |a )?(employee|anyone|someone)|family member|"
      r"conflict of interest|relationship with (an |any )?(employee|director)|spouse|immediate family", lambda c, f: _yesno(c, f, "No")),
     (r"government (official|employee|relations|position)|politically exposed|public official|foreign official|state[- ]owned|fcpa|anti-?bribery|"
@@ -609,17 +622,11 @@ RULES: list[tuple[str, object]] = [
     (r"non-?compete|restrictive covenant|bound by any agreement", lambda c, f: _yesno(c, f, "No")),
     (r"privacy|consent|acknowledge|agree|certif|terms|accurate|i confirm|opt[- ]in|data (retention|processing)|gdpr|keep (my|your) (data|information)|"
      r"marketing|newsletter|job alerts|talent (community|network|pool)|text messag|\bsms\b|texting|whatsapp", _consent),
-    # EEO / demographics
-    (r"hispanic|latin", lambda c, f: _eeo(c, f, "hispanic_latino")),
-    (r"race|ethnic", lambda c, f: _eeo(c, f, "race_ethnicity")),
-    (r"gender|sex\b", lambda c, f: _eeo(c, f, "gender")),
-    (r"veteran|military|armed forces", lambda c, f: _eeo(c, f, "veteran")),
-    (r"disabilit|handicap", lambda c, f: _eeo(c, f, "disability")),
-    (r"sexual orientation|transgender|lgbt", lambda c, f: _eeo(c, f, "default")),
-    (r"first[- ]generation|socio|household income|neurodiver", lambda c, f: _eeo(c, f, "default")),
 ]
 
 _COMPILED = [(re.compile(p, re.I), fn) for p, fn in RULES]
+EEO_PATTERNS = [re.compile(p, re.I) for p in (r"hispanic|latin", r"race|ethnic", r"gender|sex\b", r"veteran|military|armed forces",
+                                              r"disabilit|handicap", r"sexual orientation|transgender|lgbt", r"first[- ]generation|socio|household income|neurodiver")]
 
 # Questions that only answers.yaml may answer: work status and where he lives. They never go to Claude,
 # whatever the rules make of them; a required one without a rule answer stops the application.
@@ -643,7 +650,7 @@ def answer(f: Field, ctx: Context) -> Answer:
     """Rule-based answer for one field. Unknown questions return source='unknown'."""
     label = " ".join((f.label or "").split())
     prot = is_protected(label)
-    if f.section in ("eeo", "demographic") and not any(p.search(label) for p, _ in _COMPILED[-7:]):
+    if f.section in ("eeo", "demographic") and not any(p.search(label) for p in EEO_PATTERNS):
         return _eeo(ctx, f, "default")
     for pat, fn in _COMPILED:
         if pat.search(label):

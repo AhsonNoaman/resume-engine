@@ -322,6 +322,21 @@ def test_assumed_answers():
                   "Are you willing to work weekends?", "Are you available to start in May 2027?"):
         assert ask(label).value == "Yes", label
     assert ask("SAT Score", "text", None).value == "N/A" and ask("ACT Score", "text", None, req=False).source == "skip"
+    # the same answers worded as sentences
+    assert ask("Are you a current contractor for Lucid, or any of its entities?", "select", ["I am", "I am not"]).value == "I am not"
+    assert ask("Have you previously worked for Lucid, or any of its entities, as a contractor?", "radio", ["Yes", "No, I have not"]).value == "No, I have not"
+    assert ask("Would you like to receive communications via SMS and/or WhatsApp to the number provided?", "radio", ["Opt in", "Opt out"]).value == "Opt out"
+    assert ask("Are you able to work weekends?", "select", ["I am", "I am not"]).value == "I am"
+    assert A.assume_default("Any history with this company?", ["Currently", "Previously", "Never"]) == "Never"
+    assert forms.match_option("No", ["I agree", "I do not agree"]) == "I do not agree" and forms.match_option("Yes", ["I agree", "I do not agree"]) == "I agree"
+    assert forms.match_option("Yes", ["Opt in", "Opt out"]) == "Opt in" and forms.match_option("No", ["Option A", "Option B"]) is None
+    a = ask("Would you like to receive communications via SMS and/or WhatsApp to the number provided? Message and data rates may apply. You can also reach us via email at jobs@lucid.com.", "radio", ["Yes", "No"])
+    assert a.value == "No", a
+    assert ask("Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities?", "select", ["Yes", "No", "I don't wish to answer"]).value == "I don't wish to answer"
+    assert ask("Chosen Name", "text", None).value == ANS["identity"].get("preferred_name") or ask("Chosen Name", "text", None).value == ANS["identity"]["first_name"]
+    assert ask("How did you hear about Bevi?", "select", ["LinkedIn", "Indeed", "Referral", "Other"]).value == "LinkedIn"
+    assert ask("Email", "email", None).value == ANS["identity"]["email"] and ask("Work Email Address", "email", None).value == ANS["identity"]["email"]
+    assert ask("Major", "text", None).value == ANS["education"]["major"]
     assert ask("GRE Score", "select", ["N/A", "300-310"]).value == "N/A"
     assert A.assume_default("HISTORY WITH ANDURIL", yn) == "No" and A.assume_default("Are you open to a hybrid schedule?", yn) == "Yes"
     assert A.assume_default("What is your favourite colour?", yn) is None and A.assume_default("Do you have a visa?", ["A", "B"]) is None
