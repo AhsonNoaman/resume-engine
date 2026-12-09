@@ -9,7 +9,7 @@ identity:
   first_name: Ahson
   last_name: Noaman
   preferred_name: Ahson
-  email: resume@example.com        # the only email ever used; never register a second account
+  email: applicant@example.com      # the application e-mail: the inbox the e-mailed verification codes are read from (GMAIL_USER)
   phone: "212-555-0147"
   phone_country_code: "+1"
   linkedin: https://linkedin.com/in/ahson-noaman
