@@ -4,6 +4,14 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-09 22:54 | submitted | Smartsheet | [Product Management Intern - AI Experiences Team](https://job-boards.greenhouse.io/smartsheetjobads/jobs/8457673) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Smartsheet Job Ads Back to |
+| 2026-12-09 22:54 | submitted | MongoDB | [2027 - Finance Intern, San Francisco](https://www.mongodb.com/careers/job/?gh_jid=8462946) | cloud | moved to https://job-boards.greenhouse.io/embed/job_app/confirmation?for=mongodb&token=8462946 |
+| 2026-12-09 22:53 | submitted | Anthropic | [GTM Support & Automation Analyst](https://job-boards.greenhouse.io/anthropic/jobs/5448733008) | cloud | Thank you for applying! Your application has been received. If there is a fit, someone from our Recruiting team will notify you. View more jobs at Anthropic Bac |
+| 2026-12-09 22:52 | submitted | SpaceX | [Business Operations Analyst (SpaceXSI)](https://boards.greenhouse.io/spacex/jobs/8974927002?gh_jid=8974927002) | cloud | Thank you for applying! Our team will review your application and reach out if it's a good match. For more information on SpaceX and our upcoming missions, find |
+| 2026-12-09 22:50 | submitted | Bevi | [Associate Product Manager - Hardware](https://job-boards.greenhouse.io/bevicareers/jobs/4544828009) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will get back to you. View more jobs at Bevi Back to job post (the e-mail |
+| 2026-12-09 22:49 | submitted | Navan | [Revenue Operations Analyst](https://navan.com/careers/openings?gh_jid=8468672) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Navan Back to job post Tra |
+| 2026-12-09 22:48 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
+| 2026-12-09 22:48 | deferred | Lucid Motors | [Intern, AI Strategy and Governance, Summer 2027](https://lucidmotors.com/careers/search/5290803007?gh_jid=5290803007) | cloud | already applied to Lucid Motors today |
 | 2026-12-09 22:43 | needs_you | Smartsheet | [Product Management Intern - AI Experiences Team](https://job-boards.greenhouse.io/smartsheetjobads/jobs/8457673) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
 | 2026-12-09 22:43 | needs_you | MongoDB | [2027 - Finance Intern, San Francisco](https://www.mongodb.com/careers/job/?gh_jid=8462946) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
 | 2026-12-09 22:42 | needs_you | Anthropic | [GTM Support & Automation Analyst](https://job-boards.greenhouse.io/anthropic/jobs/5448733008) | cloud | submit did not confirm: Incorrect security code; Security code: invalid; A verification code was sent to ahson.noaman0@gmail.com. To submit your application, en |
@@ -65,6 +73,18 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-09T22:54 MongoDB: 2027 - Finance Intern, San Francisco (submitted)</summary>
+
+- Why are you interested in this role at MongoDB?: The finance work at MongoDB is where I want to spend Summer 2027: the Finance Intern, San Francisco role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery servi
+
+</details>
+
+<details><summary>2026-12-09T22:53 Anthropic: GTM Support & Automation Analyst (submitted)</summary>
+
+- Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
+
+</details>
 
 <details><summary>2026-12-09T22:43 MongoDB: 2027 - Finance Intern, San Francisco (needs_you)</summary>
 
