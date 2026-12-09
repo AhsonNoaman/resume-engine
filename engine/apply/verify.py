@@ -85,8 +85,23 @@ def _text_of(msg) -> str:
     return re.sub(r"[ \t]+", " ", "\n".join(parts))
 
 
+_used: set[str] = set()   # codes already typed in this run: never typed again (one run presses several forms)
+
+
+def _other_company(subject: str, body: str, company: str) -> bool:
+    """A Greenhouse code mail names its company ('Security code for your application to Navan'): one that names
+    another company is not this form's code, however fresh it is."""
+    if not company:
+        return False
+    m = re.search(r"application (?:to|at|with|for) (.+?)\s*$", subject, re.I) or re.search(r"application (?:to|at|with|for) ([^.\n]{2,60})", body[:400], re.I)
+    if not m:
+        return False
+    named, mine = re.sub(r"[^a-z0-9]", "", m.group(1).lower()), re.sub(r"[^a-z0-9]", "", company.lower())
+    return bool(named and mine and mine[:5] not in named and named[:5] not in mine)
+
+
 def from_inbox(since: float, company: str = "", length: int = 8, timeout: int = 480, poll: int = 15,
-               log=print) -> tuple[str | None, str]:
+               log=print, exclude=()) -> tuple[str | None, str]:
     """Poll the inbox (and the spam folder) for a message newer than `since` that carries a code."""
     user = os.environ.get("GMAIL_USER") or os.environ.get("IMAP_USER") or ""
     password = os.environ.get("GMAIL_APP_PASSWORD") or os.environ.get("IMAP_PASSWORD") or ""
@@ -124,7 +139,7 @@ def from_inbox(since: float, company: str = "", length: int = 8, timeout: int = 
                         when = parsedate_to_datetime(msg.get("Date", "")).timestamp()
                     except Exception:  # noqa: BLE001
                         when = time.time()
-                    if when < since - 180:   # older than the press (three minutes of clock slack)
+                    if when < since - 60:   # older than the press (a minute of clock slack)
                         seen.add(key)
                         continue
                     sender, subject = _decode(msg.get("From", "")), _decode(msg.get("Subject", ""))
@@ -132,7 +147,10 @@ def from_inbox(since: float, company: str = "", length: int = 8, timeout: int = 
                     hinted = SENDER_HINT.search(sender) or SUBJECT_HINT.search(subject)
                     if company and company.lower()[:6] not in (subject + body).lower() and not SENDER_HINT.search(sender):
                         hinted = hinted and re.search(r"verif|code", subject + body[:600], re.I)
-                    codes = codes_in(subject + "\n" + body, length) if hinted else []
+                    if _other_company(subject, body, company):
+                        seen.add(key)
+                        continue
+                    codes = [c for c in (codes_in(subject + "\n" + body, length) if hinted else []) if c not in _used and c not in exclude]
                     seen.add(key)
                     if codes:
                         log(f"[verify] code from {sender[:60]!r} / {subject[:80]!r}")
@@ -195,12 +213,13 @@ def from_telegram(prompt: str, timeout: int = 360, pattern: str = r"^[A-Za-z0-9]
     return None, f"no reply on Telegram within {timeout // 60} minutes"
 
 
-def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log=print) -> tuple[str | None, str]:
+def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log=print, exclude=()) -> tuple[str | None, str]:
     """The code, from the inbox first, then from him on Telegram; (None, why) when neither gives one in time."""
     reasons = []
     if imap_configured():
-        code, how = from_inbox(since, company, length, log=log)
+        code, how = from_inbox(since, company, length, log=log, exclude=exclude)
         if code:
+            _used.add(code)
             return code, how
         reasons.append(how)
     else:
@@ -211,6 +230,7 @@ def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log
                   f"Reply with the code here within 6 minutes and the application goes through.")
         code, how = from_telegram(prompt, log=log)
         if code:
+            _used.add(code)
             return code, how
         _quiet_on_telegram = True
         reasons.append(how)

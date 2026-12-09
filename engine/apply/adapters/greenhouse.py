@@ -789,13 +789,13 @@ class Greenhouse(Adapter):
         except Exception:  # noqa: BLE001
             return None
 
-    def _enter_code(self, page, info: dict, pressed_at: float) -> SubmitResult | None:
+    def _enter_code(self, page, info: dict, pressed_at: float, exclude=()) -> SubmitResult | None:
         """The e-mailed code: read it (inbox, then Telegram), type it into the boxes, press submit again.
         None when it went in (the caller keeps waiting for the confirmation), a SubmitResult when it could not."""
         row = getattr(self, "_row", {}) or {}
         length = int(info.get("length") or 8)
         email_addr = info.get("email") or row.get("email") or os.environ.get("GMAIL_USER") or ""
-        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, email_addr, length)
+        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, email_addr, length, exclude=exclude)
         if not code:
             self._code_pending = True
             return SubmitResult(False, f"verification code: the board e-mailed a {length}-character code to "
@@ -830,10 +830,12 @@ class Greenhouse(Adapter):
             return SubmitResult(False, f"verification code typed, could not press submit again ({type(e).__name__})")
         self._submit_clicked = True
         self._code_entered = f"the e-mailed code was read from the {how} and typed in"
+        self._codes_tried = list(getattr(self, "_codes_tried", [])) + [code]
         return None
 
     def _after_click(self, page, root, url0: str, btn, own: bool, before: set, posted: list) -> SubmitResult:
-        end, gone, t0, pressed_again, code_done = time.time() + 60, 0, time.time(), False, False
+        end, gone, t0, pressed_again, code_done, press_at = time.time() + 60, 0, time.time(), False, False, time.time()
+        self._codes_tried = []
         while time.time() < end:
             page.wait_for_timeout(500)
             if not code_done:
@@ -841,7 +843,7 @@ class Greenhouse(Adapter):
                 if info and info.get("boxes"):
                     code_done = True
                     self._submit_clicked = False   # nothing was submitted yet: the board wants the code first
-                    res = self._enter_code(page, info, t0)
+                    res = self._enter_code(page, info, press_at)
                     if res is not None:
                         return res
                     end, t0, pressed_again, before = time.time() + 60, time.time(), True, set(before) | set(self.validation_errors(page) if own else self._errors(page, True))
@@ -858,6 +860,15 @@ class Greenhouse(Adapter):
                     pass
             try:
                 errs = [e for e in (self.validation_errors(page) if own else self._errors(page, True)) if e not in before and not CONFIRM_RE.search(e)]
+                if errs and code_done and len(self._codes_tried) < 3 and any(re.search(r"(security|verification) code|code.*(incorrect|invalid|wrong|expired)|(incorrect|invalid|wrong|expired).*code", e, re.I) for e in errs):
+                    info = self._verify_prompt(page)
+                    if info and info.get("boxes"):
+                        self._submit_clicked = False
+                        res = self._enter_code(page, info, press_at, exclude=tuple(self._codes_tried))
+                        if res is not None:
+                            return res
+                        end, pressed_again = time.time() + 60, True
+                        continue
                 if errs:
                     return SubmitResult(False, "; ".join(errs)[:300])
                 msg = self._confirmation(page)
