@@ -1,0 +1,64 @@
+Bevi is on a mission to transform how beverages are delivered and consumed. Our connected beverage platform eliminates the need for single-use bottles and cans, making it easy, fun, and sustainable to stay hydrated. As the category leader in IoT-enabled beverage technology, we're building a future where Bevi machines are everywhere people live, work, and connect. We've raised over $160M in venture capital, serve thousands of customers across the US, Canada, UK and Ireland, and we've been rapidly growing year over year, saving over 1 billion bottles from waste. In addition to driving hypergrowth with our current product line, Bevi is heavily investing in new product development.
+ About the Role  
+ We're looking for an Associate Product Manager to join Bevi's hardware product team. You'll be the team's voice of the customer: running user studies, testing prototypes and turning what you learn into clear requirements that engineering, industrial design and marketing can build from. 
+ You'll own real workstreams from your first month and work closely with Hardware Engineering, Industrial Design, Product Research, Operations and Marketing. You'll report to our Senior Product Manager of Hardware. 
+ Your Day to Day  
+ Support a High-Impact Hardware Launch (~70%)  
+ Own defined workstreams on one of Bevi's highest-priority hardware launches, from early testing through market launch. 
+ Create test methodologies quickly and execute them with prototypes, lab tests and small field trials to narrow down options before engineering commits. 
+ Turn research and test results into PRD requirements and user stories with measurable acceptance criteria. 
+ Keep requirements current as testing and engineering surface new information, and make sure engineering, industrial design and marketing build from the same version. 
+ Voice of Customer (part of everything you do)  
+ Plan and run user interviews, usability tests and site visits with customers, end users, installers and distribution partners. 
+ Turn what you hear into clear findings that shape product decisions, working with our Product Research team on study design and synthesis. 
+ Track competitor products and how customers use them. 
+ Broader Hardware Team Support (~30%)  
+ Own small workstreams end to end, such as packaging and shipping requirements or improving how users install and replace a part. 
+ Support other hardware initiatives with research and spec work as needed. ● Improve how the team works through templates, documentation and process fixes.
+ Example projects  
+ Find out why users struggle to install a replaceable part. Prototype alternatives with Industrial Design, test them with users, and write the requirement engineering builds from. 
+ Gather packaging and shipping requirements from operations, logistics partners and marketing, compare the cost of each option, and turn the result into user stories and a PRD. 
+ Requirements  
+ 1-3 years of experience in product management, product operations, UX research, consulting, engineering or a related field. 
+ Some hardware exposure: either an engineering or other technical degree, or work experience with hardware products (for example in product management, engineering, testing or a co-op). You don't need both. 
+ Experience running user interviews, usability tests or experiments, even informally. ● Comfortable analyzing and cutting data to make decisions, and checking that you're measuring the right things. SQL is not required. 
+ A clear writer who can turn messy inputs into simple requirements and slides. ● Organized across several workstreams at once, and able to make progress when the path isn't fully defined. 
+ Excellent communication skills, to both technical and non-technical audiences ● Comfortable talking with customers and partners without a script. 
+ Ability to be in the office at least 3 days per week (Boston, MA). Hands-on testing happens on site. 
+ Nice to have  
+ Both an engineering background and hardware work experience. 
+ Experience writing PRDs or user stories. 
+ How We Work  
+ Bevi's values shape how we build products and how we work together: 
+ Stay humble: Better ideas can come from anywhere, including a customer, an installer or the newest person on the team. You go looking for them and change your mind when the evidence says to. 
+ Own it: You take your workstreams from the first question to the final requirement, act quickly, and follow through without being chased. 
+ Get better every day: You raise the bar with each study, prototype and spec, and share what you learn so the whole team improves. 
+ Care about the mission: You want to help replace single-use bottles and cans, and you care about building products people enjoy using. 
+ Build your AI fluency: Like everyone at Bevi, you're working to grow your AI skills and use them to learn and move faster.
+ #LI-CD1
+ #LI-HYBRID
+ At Bevi, we believe compensation is a powerful tool to attract, retain, and grow talent. Our Compensation Philosophy centers on 5 principles: 
+ Market-driven - We anchor pay decisions in real-time market data 
+ Performance-based - We reward individual impact, not just tenure 
+ Equitable - We ensure fairness across teams, roles, and demographics 
+ Growth-focused - We invest in talent that scales with Bevi 
+ Total Rewards approach - We strategically balance base pay, bonuses, benefits, and equity 
+ The posted compensation range reflects the salary* for this position. Some roles may be eligible for a commission plan or a bonus incentive. All Bevi employees receive equity in the form of stock options. All full-time employees are invited to participate in our Total Rewards plan, which includes health & medical benefits, flexible spending accounts, flexible PTO, and more. Offers to join Bevi are based on a few criteria, including the scope of the role, the candidate's work experience, targeted skills, internal equity of the team, and external market data. 
+ *For Sales roles: The posted range reflects base salary plus commission which is the total potential on target earnings (OTE) for the position. 
+ Pay Range
+ $101,575 — $125,475 USD 
+ Benefits: 
+ Comprehensive medical, dental and vision insurance plans with BlueCross BlueShield, 95% paid by employer
+ 401(k) with company match
+ Flexible PTO plus 12 company holidays, and additional paid days for sick leave, etc 
+ Generous fully paid parental leave for both birth parents and non-birth parents
+ Fully employer paid disability and life insurances
+ Wellness and fitness reimbursements
+ Monthly stipends for cell phone use and commuting costs
+ Onsite snacks, weekly catered lunch, and (of course) unlimited Bevi ... plus composting and terra-cycling, too
+ Happy hours, team-building events, bagel breakfasts, Values awards - and more.
+ A note on AI in our hiring process : We use AI to help synthesize interview notes and surface themes from feedback, keeping our process consistent as we grow. Every application is reviewed by a member of our team, and interviews may be recorded to support note-taking, just let us know if you'd prefer we don't. We'll also ask how you're learning and experimenting with AI in your work. Growing our AI fluency is something every Bevi team member is committed to and invested in.
+ Our commitment to responsible innovation is reflected in our partnership with the  Mass AI Coalition , a collaboration that aligns with our dedication to community-driven progress and the future of technology.
+ We're passionate about supporting career growth and would love to be part of your professional journey. We also know that talent comes in many forms. We value individual accomplishments, specialized knowledge, and genuine passion over simply checking boxes on a requirements list. Whether you're a seasoned expert or an emerging talent, we're looking for people who are ready to build what's next. If any of our open positions interest you, we'd encourage you to apply!  A member of the Bevi Talent team ' recruiting@bevi.co ' will be reaching out about next steps if we would like to move forward. 
+ Accommodations: 
+ Bevi is committed to an inclusive hiring process and we aim to provide accommodations for persons with disabilities. If you need any accommodations for the application or throughout the interview process please contact recruiting@bevi.co .
