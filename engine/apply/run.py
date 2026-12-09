@@ -371,10 +371,19 @@ def reopen_unblocked(answers: dict) -> int:
     e-mailed verification code go back once the inbox can be read (GMAIL_USER + GMAIL_APP_PASSWORD)."""
     rows, n = ledger.read_queue(), 0
     for r in rows:
-        if r.get("status") == "needs_you" and r.get("code_pending") and verify.imap_configured():
-            r.update(status="ready", note="the inbox can be read now; trying again", updated=ledger.now())
-            r.pop("code_pending", None)
-            n += 1
+        if r.get("status") == "needs_you" and r.get("code_pending"):
+            # the inbox can be read now: go. Otherwise ask him again on Telegram, at most once every six hours per row
+            asked = r.get("code_pending") if isinstance(r.get("code_pending"), str) else ""
+            stale = True
+            try:
+                stale = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(asked.replace("Z", "+00:00"))).total_seconds() > 6 * 3600
+            except Exception:  # noqa: BLE001
+                pass
+            if verify.imap_configured() or (verify.telegram_configured() and stale):
+                r.update(status="ready", note="the inbox can be read now; trying again" if verify.imap_configured() else
+                         "asking for the e-mailed code on Telegram again", updated=ledger.now())
+                r.pop("code_pending", None)
+                n += 1
             continue
         keys = r.get("blocked_on") or []
         if r.get("status") != "needs_you" or not keys:

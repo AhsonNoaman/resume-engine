@@ -197,8 +197,9 @@ VERIFY_JS = r"""() => {
                                /code|otp|verif|security/i.test((i.id || '') + ' ' + (i.name || '') + ' ' + (i.getAttribute('aria-label') || '') + ' ' + (i.placeholder || '')));
   document.querySelectorAll('[data-gh-code-box]').forEach(e => e.removeAttribute('data-gh-code-box'));
   boxes.forEach((b, i) => b.setAttribute('data-gh-code-box', String(i)));
-  const after = body.slice(Math.max(0, body.search(/sent to|e-?mailed to/i)));
-  const em = after.match(EMAIL) || body.match(EMAIL);
+  const at = body.search(/verification code (was|has been) (sent|e-?mailed) to/i);
+  const after = at >= 0 ? body.slice(at, at + 160) : '';
+  const em = after.match(EMAIL);   // the applicant's address in that sentence, never an address from the job description
   return {email: em ? em[0] : '', boxes: boxes.length, length: len ? parseInt(len, 10) : 8};
 }"""
 
@@ -793,11 +794,12 @@ class Greenhouse(Adapter):
         None when it went in (the caller keeps waiting for the confirmation), a SubmitResult when it could not."""
         row = getattr(self, "_row", {}) or {}
         length = int(info.get("length") or 8)
-        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, info.get("email") or "", length)
+        email_addr = info.get("email") or row.get("email") or os.environ.get("GMAIL_USER") or ""
+        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, email_addr, length)
         if not code:
             self._code_pending = True
             return SubmitResult(False, f"verification code: the board e-mailed a {length}-character code to "
-                                       f"{info.get('email') or 'him'} and it could not be read ({how})")
+                                       f"{email_addr or 'him'} and it could not be read ({how})")
         boxes = page.locator("[data-gh-code-box]")
         n = boxes.count()
         try:

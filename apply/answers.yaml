@@ -9,7 +9,7 @@ identity:
   first_name: Ahson
   last_name: Noaman
   preferred_name: Ahson
-  email: ahsonnoaman@gmail.com        # the only email ever used; never register a second account
+  email: ahson.noaman0@gmail.com      # the application e-mail: the inbox the e-mailed verification codes are read from (GMAIL_USER)
   phone: "647-619-8912"
   phone_country_code: "+1"
   linkedin: https://linkedin.com/in/ahson-noaman
