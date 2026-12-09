@@ -1,0 +1,24 @@
+About the Role 
+ Navan is seeking a Revenue Operations Analyst to turn travel and expense data into business cases for prospects and customers. This role supports Sales, Account Management, and Business Partners globally and combines rigorous Excel analysis, AI tooling, and deck creation and presentations.
+ What You’ll Do: 
+ Support Sales and Account Management with Business Value Assessments (BVAs), spend validation, margin analysis, pricing, and analysis for new deals and existing customers.
+ The Business Value Assessment (BVA) is a deep travel analytics exercise in which we develop customer-ready presentations and present findings directly to prospects, and explain recommendations and respond to questions about the analysis.
+ Use OpenAI tools to build, test, and improve the BVA while validating outputs against source data within OpenAI
+ Use Excel extensively to clean and reconcile large datasets, model savings and deal economics, and document assumptions for the BVA
+ Partner with Business Systems and Data to put reliable analytical workflows into use across regions.
+ Support pricing and margin analysis for new deals.
+ What We’re Looking For: 
+ Required: Extensive hands-on Excel use in prior roles, including advanced formulas, pivot tables, data reconciliation, and scenario modeling.
+ Required: Ability to present findings and recommendations directly to prospects, explain the analysis clearly, and respond confidently to questions.
+ Required: Ability to create clear, customer- and executive-ready presentations in Google Slides and use data to tell a compelling story.
+ Preferred: Hands-on experience building, testing, and improving AI workflows, skills, or agents in prior roles using OpenAI or Anthropic tools.
+ Experience in revenue operations, business analytics, consulting, finance, economics, or a related field.
+ Ability to learn and use business intelligence tools such as ThoughtSpot to explore data and answer business questions. Prior work experience in MicroStrategy, Lookr, Power BI, or Tableau is a plus
+ The posted pay range represents the anticipated low and high end of the compensation for this position and is subject to change based on business need. To determine a successful candidate’s starting pay, we carefully consider a variety of factors, including primary work location, an evaluation of the candidate’s skills and experience, market demands, and internal parity.
+For roles with on-target-earnings (OTE), the pay range includes both base salary and target incentive compensation. Target incentive compensation for some roles may include a ramping draw period. Compensation is higher for those who exceed targets. Candidates may receive more information from the recruiter.
+ Pay Range
+ $67,500 — $120,000 USD 
+ Navan uses AI-assisted Automated Employment Decision Tool (Metaview) to assist with evaluating resumes against job qualifications for this role. All final decisions are made by human recruiters and hiring managers. 
+ Human oversight:   Metaview does not automatically reject candidates or make final hiring decisions. Our recruiters and hiring managers review all outputs and make the final hiring decision regarding every application.  
+ Your rights: If you prefer to have your application reviewed without AI assistance, you may request a human evaluation by entering your email here . Your decision to do so will not affect how your candidacy is evaluated. 
+ Please refer to our Candidate Privacy Notice for more information about our processing of personal data, and your rights.
