@@ -27,7 +27,7 @@ location:
 work_authorization:
   # What you can stand behind at the offer stage. The engine never infers these from a posting.
   canada: {authorized: "Yes", needs_sponsorship: "No"}
-  us: {authorized: "Yes", needs_sponsorship: SET_ME}   # sponsorship: your call, Yes or No; US forms that ask stop until it is set
+  us: {authorized: "Yes", needs_sponsorship: "No"}
   other: {authorized: "No", needs_sponsorship: "Yes"}
 
 education:

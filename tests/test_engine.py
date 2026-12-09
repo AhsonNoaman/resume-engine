@@ -95,7 +95,7 @@ def test_rules_us_posting_stops_on_set_me():
     # the shipped file: authorized in the US, sponsorship still his call
     ctx = A.Context(ANS, row(location="New York, NY", country="US", city="New York, NY"))
     assert A.answer(fld("Are you legally authorized to work in the United States?", "select", ["Yes", "No"]), ctx).value == "Yes"
-    assert A.answer(fld("Will you now or in the future require sponsorship?", "select", ["Yes", "No"]), ctx).source == "set_me"
+    assert A.answer(fld("Will you now or in the future require sponsorship?", "select", ["Yes", "No"]), ctx).value == "No"
 
 
 def test_rules_never_invent_address():
