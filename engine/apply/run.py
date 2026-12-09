@@ -24,7 +24,7 @@ import traceback
 from pathlib import Path
 
 from . import adapters, brain, ledger, notify, policy, writer
-from .answers import Answer, Context, assume_default, is_protected, load_answers, plan
+from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
 ROOT = ledger.ROOT
@@ -145,19 +145,15 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         if open_q:
             qs = [{**f.summary(), "help": f.help} for f, _ in open_q]
             llm = brain.ask(row, qs, answers, posting_text(row))
-        drafts_used, unresolved = [], []
+        drafts_used = []
         for f, a in open_q:
             got = llm.get(f.id)
             if not got or got["kind"] == "unsure" or not got["value"]:
-                if f.required:
-                    unresolved.append(f)
                 a.source, a.note = "unknown", (got or {}).get("why", a.note) or a.note
                 continue
             if got["kind"] == "freetext":
                 if not policy.may_draft_freetext(answers):
                     a.source, a.note = "unknown", "needs a written answer (policy.freetext is review)"
-                    if f.required:
-                        unresolved.append(f)
                     continue
                 a.value, a.source = brain.clean_freetext(got["value"]), "draft"
                 drafts_used.append(f.id)
@@ -167,8 +163,6 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
                     pick = match_option(got["value"], f.options)
                     if not pick:
                         a.source, a.note = "unknown", f"Claude chose {got['value']!r}, not an option"
-                        if f.required:
-                            unresolved.append(f)
                         continue
                     got["value"] = pick
                 a.value, a.source, a.note = got["value"], "llm", got.get("why", "")
@@ -184,24 +178,27 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             if a.source != "set_me" and "SET_ME" in str(a.value or ""):
                 a.value, a.source = None, "set_me"
         if policy.may_draft_freetext(answers):
-            # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank
+            # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank;
+            # a required box always gets one (the general frame), an optional one only when a frame fits the question
             for f, a in decided:
-                if a.source == "unknown" and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
-                        and (f.required or writer.kind_of(f.label)):
-                    text = writer.draft(f.label, row, answers)
+                if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
+                        and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
+                    text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label)
+                                                                                           or len(f.label) > 40)))
                     if text:
                         a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
                         drafts_used.append(f.id)
         if (answers.get("policy") or {}).get("assume_defaults", True):
-            # the last resort for a required Yes/No question nobody could answer: the answer he has given every
-            # time ("No" to anything disqualifying, "Yes" to ability and willingness), marked so he sees it
+            # the last resort for a required question nobody could answer: the answer that keeps the application
+            # moving ("No" to anything disqualifying, "Yes" to ability, willingness and acknowledgements, the option
+            # closest to the posting for the rest, N/A for a short box), marked "assumed" so he sees it in Telegram
             for f, a in decided:
-                if f.required and a.source == "unknown" and a.value in (None, "") and f.options:
-                    v = assume_default(f.label, f.options)
-                    if v:
-                        a.value, a.source, a.note = v, "assumed", "assumed, no rule and no Claude answer"
-        unresolved += [f for f, a in decided if f.required and a.source in ("protected", "unknown") and f not in unresolved
-                       and a.value in (None, "")]
+                if f.required and a.source in ("unknown", "skip") and a.value in (None, "") and f.kind != "file":
+                    v = assume_any(ctx, f)
+                    if v is not None and v.value not in (None, ""):
+                        a.value, a.source, a.note = v.value, "assumed", v.note or "assumed, no rule and no Claude answer"
+        # what is still open after every pass (an assumed or drafted answer is an answer)
+        unresolved = [f for f, a in decided if f.required and f.kind != "file" and (a.source in ("protected", "unknown") or a.value in (None, ""))]
         set_me = [f for f, a in decided if a.source == "set_me" and (f.required or f.kind in ("text", "select", "combobox"))]
 
         # fill
@@ -287,6 +284,11 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
                 entry.update(status="needs_local", note=entry["note"] + "CAPTCHA blocked the submit; your own computer can finish this one")
             else:
                 entry.update(status="needs_you", note=entry["note"] + "submit did not confirm: " + (result.message or "; ".join(errs) or "unknown"))
+                if not errs and not (result.message or "").startswith(("no submit button", "could not click")):
+                    # the button was pressed and nothing came back in time: it may well have gone through, so no
+                    # machine presses it again; he checks his email (the confirmation) before applying by hand
+                    entry["submit_pressed"] = True
+                    entry["note"] += "; the button WAS pressed: check your email for a confirmation before applying again"
             entry["shots"].append(masked_shot(page, key, "aftersubmit", decided))
         return entry
     except Exception as e:  # noqa: BLE001
@@ -321,6 +323,11 @@ def pick_rows(args) -> list[dict]:
     if args.dry_run:
         rows = [r for r in rows if not r.get("rehearsed")]  # each row is rehearsed once
     rows.sort(key=lambda r: (int(r.get("priority") or 3), -(r.get("posted") or 0), r.get("built") or ""))
+    if args.where == "cloud":
+        # the limit is for the rows a browser will work on; a system with no adapter is handed over without a
+        # browser (see main) and costs nothing, so every one of those goes in this run
+        auto = [r for r in rows if adapters.pick(r) is not None]
+        return auto[: args.limit] + [r for r in rows if adapters.pick(r) is None]
     return rows[: args.limit]
 
 
@@ -375,12 +382,22 @@ def main(argv=None) -> int:
         return 0
     from playwright.sync_api import sync_playwright
 
-    failures = 0
+    failures, digest = 0, []
     with sync_playwright() as pw:
         led = ledger.read_ledger() + ledger.manual_entries()   # hand-done rows count for caps and duplicates too
         for row in rows:
             t = time.time()
-            entry = apply_one(pw, row, answers, args.where, dry_run=args.dry_run, headed=True if args.headed else None, led=led)
+            if args.where == "cloud" and not args.url and adapters.pick(row) is None:
+                # Workday and the other systems without an adapter block datacenter browsers (HTTP 429) or need an
+                # account: no browser is opened in the cloud; the row is his, with the resume PDF already built
+                if args.dry_run:
+                    continue   # nothing to rehearse
+                sysname = adapters.system_name(row)
+                entry = {"key": row.get("key"), "company": row.get("company"), "title": row.get("title"), "url": row.get("url"),
+                         "where": args.where, "status": "needs_you", "answers": [], "shots": [], "seconds": 0,
+                         "note": f"{sysname}: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF"}
+            else:
+                entry = apply_one(pw, row, answers, args.where, dry_run=args.dry_run, headed=True if args.headed else None, led=led)
             entry["seconds"] = round(time.time() - t, 1)
             print(json.dumps({k: v for k, v in entry.items() if k not in ("answers", "trace")}, ensure_ascii=False), flush=True)
             for a in entry.get("answers", []):
@@ -411,11 +428,17 @@ def main(argv=None) -> int:
             ledger.append({k: v for k, v in entry.items() if k != "trace"})
             if entry["status"] not in ("deferred",):
                 extra = {"blocked_on": entry["blocked_on"]} if entry.get("blocked_on") else {}
+                if entry.get("submit_pressed"):
+                    extra["submit_pressed"] = ledger.now()   # never pressed again by a machine
                 ledger.update_queue(row.get("key"), status=entry["status"], note=entry["note"][:300], **extra)
-            if entry["status"] not in ("deferred", "duplicate", "skipped"):
+            if entry["status"] == "submitted" or (args.where == "local" and entry["status"] not in ("deferred", "duplicate", "skipped")):
+                # a submitted application gets its own message with every answer, to look over afterwards
                 notify.send(notify.result_message(row, entry["status"], entry["note"], entry.get("answers", []), args.where),
-                            photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"),
-                            silent=entry["status"] in ("closed", "capped"))
+                            photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"))
+            elif entry["status"] not in ("deferred", "duplicate", "skipped"):
+                digest.append({"row": row, "status": entry["status"], "note": entry["note"]})
+    if digest:
+        notify.send(notify.digest_message(digest, args.where), silent=True)
     return 1 if failures and failures == len(rows) else 0   # red only when nothing could be processed at all
 
 

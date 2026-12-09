@@ -62,7 +62,7 @@ jobs:
       APPLY_MODEL: ${{ vars.APPLY_MODEL }}
       APPLY_CHANNEL: ${{ vars.APPLY_CHANNEL || 'chrome' }}        # the runner's own Chrome; "chromium" downloads Playwright's
       APPLY_ENABLED: ${{ vars.APPLY_ENABLED || 'true' }}          # "false" = build resumes only (the old behaviour)
-      APPLY_DRY_RUN: ${{ vars.APPLY_DRY_RUN || 'true' }}          # rehearse until the variable says "false": never submit, record nothing
+      APPLY_DRY_RUN: ${{ vars.APPLY_DRY_RUN || secrets.APPLY_DRY_RUN || 'false' }}   # live unless the variable (or a secret) says "true": rehearse, never submit
       APPLY_LIMIT: ${{ vars.APPLY_LIMIT || '12' }}
       NO_AI: ${{ vars.NO_AI }}
     steps:

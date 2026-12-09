@@ -1,6 +1,9 @@
 # Answers the apply step types into application forms. Short, form-ready values only.
 # SET_ME lines are yours: until they are filled, any application that needs one
 # stops with status needs_you and a Telegram message telling you which line.
+# Everything else is answered by a rule, by Claude, by the writer (open questions) or, as the last resort,
+# by an assumption that keeps the application moving (policy.assume_defaults): no application stops on a
+# question. Assumed answers are listed in the Telegram message of each submitted application, to look over.
 
 identity:
   first_name: Ahson
@@ -61,7 +64,8 @@ standard:
   years_of_experience: "1"            # internships since 2022, about a year full-time equivalent
   over_18: "Yes"
   background_check_consent: "Yes"
-  salary_expectation: ""              # blank = left empty when optional; required salary fields stop for you
+  salary_expectation: ""              # blank = left empty when optional; a form that insists gets "Negotiable", the lowest
+                                      # range offered, or an entry-level figure (number boxes), marked "assumed" in Telegram
 
 self_identification:
   default: "Decline to self-identify"
@@ -77,10 +81,16 @@ policy:
   freetext: auto                      # auto = Claude drafts open answers (max 150 words, facts only) and they are sent to you
                                       # review = any open question stops the application for you
   notes_block_submit: false           # a posting flagged by the resume step (MBA, clearance, other grad year) is still submitted; the flag is in Telegram
-  assume_defaults: true               # a required Yes/No question no rule and no Claude answer could settle gets the assumed answer
-                                      # (No to anything disqualifying, Yes to ability and willingness), marked "assumed" in Telegram
-  unknown_forms: fill                 # systems with no adapter (Workday, iCIMS, a company's own form): fill = fill what
-                                      # can be filled, screenshot, never submit (needs_you) | skip = do not open them
+  assume_defaults: true               # a required question no rule and no Claude answer could settle gets the assumed answer:
+                                      # No to anything disqualifying or about the past, Yes to ability, willingness and
+                                      # acknowledgements, the option closest to the posting for other pickers, a drafted
+                                      # paragraph for an open box, N/A for a short one; marked "assumed" in Telegram.
+                                      # Never for work status or an address (those come from this file only).
+                                      # Texts about the application (SMS / WhatsApp consent): Yes. Marketing: No.
+  unknown_forms: fill                 # systems with no adapter (Workday, iCIMS, a company's own form) on YOUR computer:
+                                      # fill = fill what can be filled, screenshot, never submit (needs_you) | skip = do not open
+                                      # them. The cloud never opens them (Workday blocks datacenter browsers): the row is handed
+                                      # to you at once, in the run's digest, with the resume PDF already built.
   daily_limit: 30
   one_per_company_per_day: true
   cooldown_days_same_role: 180

@@ -13,7 +13,7 @@ import re
 import time
 from urllib.parse import urlsplit
 
-from ..forms import is_no, is_yes, match_option, norm, parse_month_year
+from ..forms import is_no, is_yes, match_option, match_place, norm, parse_month_year
 from .base import Adapter, Field, OpenResult, SubmitResult
 
 # the same selector enumerates controls in JS (document order) and builds the nth() fallback locators in Python
@@ -557,7 +557,7 @@ class Greenhouse(Adapter):
                 page.wait_for_timeout(1500)
                 f.locator.press('End'); f.locator.press('Backspace'); f.locator.press_sequentially(typed[-1], delay=50)   # nudge the typeahead once more
                 opts = self._stable_options(page, 8000)
-            pick = (match_option(value, opts) or match_option(typed, opts)) if opts else None
+            pick = (match_option(value, opts) or match_option(typed, opts) or match_place(str(value), opts)) if opts else None
             if not pick:
                 return None
             if self._click_option(page, pick) is not False:   # subclasses' versions return None and raise on failure
@@ -570,8 +570,12 @@ class Greenhouse(Adapter):
         typed = want or str(value).strip()
         self._click(page, loc)
         pick = self._try_type(page, f, typed, value)
-        if not pick and " " in typed:   # the typeahead offered nothing for the whole value: try the first word
-            pick = self._try_type(page, f, typed.split()[0].strip(","), value)
+        if not pick and ("," in typed or " " in typed):
+            # the typeahead offered nothing for the whole value ("Austin, TX" gets nothing from the geocoder, "Austin"
+            # gets "Austin, Texas, United States"): the part before the comma, else the first word
+            shorter = typed.split(",")[0].strip() if "," in typed else typed.split()[0]
+            if shorter and shorter != typed:
+                pick = self._try_type(page, f, shorter, value)
         if not pick:
             self._close_menu(page, loc)
             raise RuntimeError(f"{f.label[:60]}: the dropdown offered no option for the answer")
@@ -739,9 +743,19 @@ class Greenhouse(Adapter):
             self._click(page, btn, 10000)
         except Exception as e:  # noqa: BLE001
             return SubmitResult(False, f"could not click the submit button ({type(e).__name__})")
-        end, gone = time.time() + 25, 0
+        end, gone, t0, pressed_again = time.time() + 60, 0, time.time(), False
         while time.time() < end:
             page.wait_for_timeout(500)
+            if not pressed_again and time.time() - t0 > 15:
+                # fifteen quiet seconds with the same enabled button still showing: the first click did not take
+                # (a late banner, a focus steal); Greenhouse disables the button while it submits, so this is safe
+                pressed_again = True
+                try:
+                    if btn.is_visible() and btn.is_enabled() and not self._confirmation(page):
+                        self._dismiss(page)
+                        self._click(page, btn, 5000)
+                except Exception:  # noqa: BLE001
+                    pass
             errs = [e for e in (self.validation_errors(page) if own else self._errors(page, True)) if e not in before and not CONFIRM_RE.search(e)]
             if errs:
                 return SubmitResult(False, "; ".join(errs)[:300])

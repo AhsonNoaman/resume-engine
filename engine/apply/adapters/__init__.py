@@ -36,9 +36,15 @@ def pick(row: dict):
 
 def system_name(row: dict) -> str:
     url = (row.get("apply_url") or row.get("url") or "").lower()
-    for name, pat in (("greenhouse", r"greenhouse\.io"), ("lever", r"lever\.co"), ("ashby", r"ashbyhq\.com"),
+    for name, pat in (("greenhouse", r"greenhouse\.io|gh_jid="), ("lever", r"lever\.co"), ("ashby", r"ashbyhq\.com"),
                       ("workday", r"myworkday(jobs|site)\.com"), ("smartrecruiters", r"smartrecruiters\.com"),
-                      ("workable", r"workable\.com"), ("icims", r"icims\.com"), ("bamboohr", r"bamboohr\.com")):
+                      ("workable", r"workable\.com"), ("icims", r"icims\.com"), ("bamboohr", r"bamboohr\.com"),
+                      ("rippling", r"rippling\.com"), ("jazzhr", r"applytojob\.com"), ("jobvite", r"jobvite\.com"),
+                      ("taleo", r"taleo\.net"), ("successfactors", r"successfactors\.com"), ("breezy", r"breezy\.hr"),
+                      ("recruitee", r"recruitee\.com"), ("teamtailor", r"teamtailor\.com"), ("personio", r"personio\."),
+                      ("adp", r"adp\.com"), ("ultipro", r"ultipro\.com|ukg\.com"), ("paylocity", r"paylocity\.com"),
+                      ("dover", r"dover\.com"), ("wellfound", r"wellfound\.com"), ("pinpoint", r"pinpointhq\.com")):
         if re.search(pat, url):
             return name
-    return row.get("ats") or "unknown"
+    ats = (row.get("ats") or "").lower()
+    return ats if ats and ats not in ("simplify", "unknown", "other", "") else "the company's own site"

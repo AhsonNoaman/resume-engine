@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 from .adapters.base import Field
-from .forms import match_option, month_name, norm, parse_month_year, pick_country, strip_prose
+from .forms import REGION_NAMES, is_yes, match_option, month_name, norm, parse_month_year, pick_country, strip_prose
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -147,6 +147,18 @@ def _citizenship(ctx: Context, f: Field) -> Answer:
             o = pick_country(c, f.options)
             if o:
                 return Answer(o, "rule")
+        # "Citizenship Status": U.S. Citizen or National | U.S. Permanent Resident | Asylee or Refugee | Other
+        want = (r"(u\.?s\.?|united states|american)\b.*\b(citizen|national)" if us else r"canad\w*\b.*\bcitizen" if ca else None)
+        if want:
+            for o in f.options:
+                if re.search(want, o, re.I) and not re.search(r"\bnon|\bnot\b|permanent resident|green card", o, re.I):
+                    return Answer(o, "rule")
+            for o in f.options:   # a plain "Citizen" option on a form for the posting's country
+                if re.search(r"^citizen\b", o.strip(), re.I) and ((us and ctx.country == "US") or (ca and ctx.country == "CA")):
+                    return Answer(o, "rule")
+        for o in f.options:   # none of his countries: the "other" option, if the form has one
+            if re.search(r"\bother\b|none of the above", o, re.I):
+                return Answer(o, "rule")
         return Answer(None, "unknown", "no option for the citizenship")
     if re.search(r"\bu\.?s\.?\b|united states|america|u\.?s\.? person|export control|itar|green card", low):
         return _yesno(ctx, f, "Yes" if us else "No")
@@ -167,12 +179,29 @@ def _auth(ctx: Context, f: Field, which: str) -> Answer:
         country = "CA"
     elif re.search(r"\b(u\.?s\.?a?\b|united states|america)", label):
         country = "US"
+    elif re.search(r"\b(u\.?k\.?|united kingdom|britain|british|england|ireland|germany|france|netherlands|spain|italy|"
+                   r"australia|singapore|india|japan|mexico|brazil|switzerland|sweden|poland|israel|\beu\b|europe)\b", label):
+        country = "OTHER"   # a country he holds no work status in: work_authorization.other
     else:
         country = ctx.country
     if not country:
         return Answer(None, "unknown", "posting country unknown: cannot pick the work-authorization answer")
-    key = "canada" if country == "CA" else "us"
+    key = {"CA": "canada", "US": "us"}.get(country, "other")
     v = ctx.val("work_authorization", key, which)
+    if f.options and v and v != "SET_ME" and not match_option(v, f.options[:0] + [o for o in f.options if norm(o) in ("yes", "no")]):
+        # sentence options: "I am authorized to work ... for any employer" / "I require sponsorship" / "I am not authorized"
+        yes = is_yes(v)
+        if which == "authorized":
+            prefer = (r"any employer|without (restriction|sponsorship|the need)|unrestricted|permanently|citizen|\bauthori[sz]ed\b"
+                      if yes else r"not (legally )?authori[sz]ed|require (a )?(visa|sponsorship)|will require|not eligible")
+            avoid = r"\bnot\b|only|require|unknown|sponsor" if yes else r"\bam authori[sz]ed|any employer|unknown"
+        else:   # needs_sponsorship
+            prefer = (r"\brequire|will need|need (a |an )?(visa|sponsorship)|yes" if yes
+                      else r"(do not|don't|will not|won't|not) (require|need)|no sponsorship|without sponsorship|\bno\b")
+            avoid = r"(do not|don't|will not|won't|not) (require|need)|no sponsorship" if yes else r"^(yes|i (will )?require|i need)|unknown"
+        for o in f.options:
+            if re.search(prefer, o, re.I) and not re.search(avoid, o, re.I):
+                return Answer(o, "rule")
     return _yesno(ctx, f, v)
 
 
@@ -333,7 +362,7 @@ NEGATIVE_RE = re.compile(r"employ|work(ed)? (for|at|with)|relat|famil|friend|con
                          r"debar|restrict|agreement|compet|interest in|history|charged|disciplin|terminat|fired|dismiss|debt|bankrupt|"
                          r"lawsuit|investigat|revoked|suspend", re.I)
 POSITIVE_RE = re.compile(r"\b(able|willing|can|could|available|comfortable|commit|interested|open to|agree|confirm|understand|aware|"
-                         r"ok|okay|accept|prepared|ready|flexible)\b", re.I)
+                         r"ok|okay|accept|prepared|ready|flexible|read|reviewed|seen|familiar with|acknowledge|certif\w*)\b", re.I)
 
 
 def assume_default(label: str, options: list[str]) -> str | None:
@@ -347,7 +376,120 @@ def assume_default(label: str, options: list[str]) -> str | None:
         return no
     if POSITIVE_RE.search(label):
         return yes
-    return None
+    if HISTORY_FORM_RE.search(label.strip()):   # "Have you ever...", "Were you...", "Did you...": nothing in his past
+        return no
+    return yes   # "Do you have...", "Would you...", "Is it okay...": the answer that keeps the application moving
+
+
+PLACEHOLDER_RE = re.compile(r"^(select|choose|please (select|choose)|pick one|none selected|-+|\.\.\.)\b|^\s*$|^-+$", re.I)
+STEM_RE = re.compile(r"engineer|computer|math|statist|physic|chemis|biolog|data science|information systems|science", re.I)
+
+
+def _real_options(options: list[str]) -> list[str]:
+    return [o for o in options if not PLACEHOLDER_RE.match((o or "").strip())]
+
+
+def _pick_option(ctx: Context, low: str, opts: list[str]) -> tuple[str | None, str]:
+    """The option that keeps an application moving for a question with choices that are not Yes/No."""
+    def first(rx: str) -> str | None:
+        return next((o for o in opts if re.search(rx, o, re.I)), None)
+    def smallest_number() -> str | None:
+        nums = [(min(float(x) for x in re.findall(r"\d+(?:\.\d+)?", o)), o) for o in opts if re.search(r"\d", o)]
+        return min(nums)[1] if nums else None
+    title = (ctx.row.get("title") or "")
+    if re.search(r"clearance", low):
+        return first(r"none|never|no\b|not |n/a") or opts[-1], "assumed: no clearance"
+    if re.search(r"pronoun", low):
+        return first(r"prefer not|decline|not to|rather not|not specified") or first(r"^other") or opts[-1], "assumed: not stated"
+    if re.search(r"gender|race|ethnic|veteran|disab|orientation|transgender|hispanic|identif", low):
+        return first(r"decline|prefer not|not to|wish|rather not|not specified|choose not") or opts[-1], "assumed: declined to self-identify"
+    if re.search(r"years?|experience", low):
+        return first(r"less than|under|none|no experience|entry|student|^0\b|0-1|0 - 1") or smallest_number() or opts[0], "assumed: the least experience band"
+    if re.search(r"education|degree|qualification", low):
+        return first(r"bachelor|undergrad|\bbba\b|\bba\b|\bbs\b") or first(r"some college|college|in progress|current") or opts[0], "assumed: a bachelor's in progress"
+    if re.search(r"start|term|season|semester|session|availab|when|cohort|intake|period", low):
+        terms = [str(t) for t in (_g(ctx.a, "availability", "terms") or [])]
+        m = re.search(r"(spring|summer|fall|autumn|winter)\s*(20\d\d)?", title, re.I)
+        wants = ([m.group(0)] if m else []) + terms + ["summer", "earliest|as soon|immediately|flexible|any|no preference"]
+        for w in wants:
+            o = first(re.escape(w) if w not in wants[-1:] else w)
+            if o:
+                return o, "assumed: the term of the posting"
+        return opts[0], "assumed: the first term offered"
+    if re.search(r"office|location|city|site|where|campus|region|country|state", low):
+        city = (ctx.row.get("city") or ctx.row.get("location") or "").split(",")[0].strip()
+        state = REGION_NAMES.get((re.search(r",\s*([A-Z]{2})\b", ctx.row.get("city") or "") or [None, ""])[1], "")
+        return (first(re.escape(city)) if city else None) or (first(re.escape(state)) if state else None) \
+            or first(r"any|no preference|flexible|remote|open|all") or opts[0], "assumed: the posting's location"
+    if re.search(r"shift|schedule|hours|days", low):
+        return first(r"full|day|any|flexible|standard|40") or opts[0], "assumed: a standard schedule"
+    if re.search(r"type of (employment|role|position|work)|employment type|position type|job type|opportunity|role type|looking for|interested in a", low):
+        return first(r"intern") or first(r"full") or opts[0], "assumed: an internship"
+    if re.search(r"language", low):
+        return first(r"english") or opts[0], "assumed: English"
+    if re.search(r"which (role|position|team|track|program|department|area|function|business)|area of interest|interest|function|department|team|track", low):
+        return first(r"strateg|operation|product|financ|analy|risk|market|business|consult|corporate|general") or opts[0], "assumed: the closest area to the posting"
+    if re.search(r"how (long|much)|duration|length", low):
+        return first(r"any|flexible|no preference") or opts[0], "assumed: the first option"
+    return (first(r"^(n/?a|not applicable|none|no preference|any|prefer not to (say|answer)|decline|not sure|unsure|other)$")
+            or first(r"not applicable|none of|no preference|prefer not|decline|n/a") or first(r"^other") or opts[0]), "assumed: the first option that fits"
+
+
+def assume_any(ctx: Context, f: Field) -> Answer | None:
+    """The last resort for a required question that no rule, Claude or the writer answered: the answer that keeps the
+    application moving, chosen by the kind of question and marked 'assumed' so he sees it. Never for work status or an
+    address (those come from answers.yaml only), never for a file."""
+    label = " ".join((f.label or "").split())
+    if is_protected(label) or f.kind == "file":
+        return None
+    low = label.lower()
+    opts = _real_options(f.options or [])
+    if opts and f.kind in ("select", "combobox", "radio", "multiselect", "checkbox"):
+        if match_option("Yes", opts) and match_option("No", opts):
+            return Answer(assume_default(label, opts), "assumed", "assumed, no rule and no Claude answer")
+        v, why = _pick_option(ctx, low, opts)
+        return Answer(v, "assumed", why) if v else None
+    if f.kind == "checkbox":
+        return Answer(True, "assumed", "assumed: box ticked")
+    if f.kind == "date":
+        v = ctx.val("availability", "start_date")
+        return Answer(v, "assumed", "assumed: the earliest start date") if v and v != "SET_ME" else None
+    if f.kind == "number":
+        if re.search(r"year|experience", low):
+            return Answer(str(ctx.val("standard", "years_of_experience") or "1"), "assumed", "assumed: years of experience")
+        if re.search(r"gpa|grade", low):
+            return Answer(str(ctx.val("education", "gpa_4") or ""), "assumed", "assumed: the 4.0-scale GPA")
+        if re.search(r"hours", low):
+            return Answer("40", "assumed", "assumed: full-time hours")
+        if re.search(r"\bage\b|how old", low):
+            return None
+        return Answer("1", "assumed", "assumed: a number the form accepts")
+    full_name = f"{ctx.val('identity', 'first_name')} {ctx.val('identity', 'last_name')}".strip()
+    if re.search(r"url|link|website|portfolio|scholar|profile|handle", low):
+        v = ctx.val("identity", "website") or ctx.val("identity", "linkedin")
+        return Answer(v, "assumed", "assumed: the website") if v and v != "SET_ME" else None
+    if re.search(r"signature|\bsign\b|initials|type your (full )?name|print(ed)? name", low):
+        return Answer(full_name, "assumed", "assumed: the name as a signature")
+    if re.search(r"today|signature date|current date|date signed|^date$", low):
+        return Answer(ctx.today.strftime("%m/%d/%Y"), "assumed", "assumed: today's date")
+    if re.search(r"country code|dial", low):
+        return Answer(str(ctx.val("identity", "phone_country_code") or "+1"), "assumed", "assumed: +1")
+    if re.search(r"hours per week|hours/week|weekly hours", low):
+        return Answer("40", "assumed", "assumed: full-time hours")
+    if re.search(r"notice period", low):
+        return Answer("None", "assumed", "assumed: no notice period")
+    if re.search(r"language", low):
+        return Answer("English", "assumed", "assumed: English")
+    if re.search(r"referr|who (told|sent)|employee name|name of (the )?(employee|person|recruiter)", low):
+        return Answer("N/A", "assumed", "assumed: no referrer")
+    if re.search(r"please specify|if (other|yes|so|applicable|you answered)|elaborate|explain|details|comment|anything else|additional", low):
+        return Answer("N/A", "assumed", "assumed: nothing to add")
+    return Answer("N/A", "assumed", "assumed: no answer applies")   # a short required text nothing fits: the form accepts N/A
+
+
+HISTORY_FORM_RE = re.compile(r"^(have you|has (anyone|any|a )|were you|did you|is anyone|do you know|are you (currently |now |presently )?"
+                             r"(a |an )?(current|former|previous|past|related|employed|subject|party)|do you (currently )?(have|hold) (a |an )?"
+                             r"(active |current )?(security |government )?clearance|are you (currently )?(employed|working) (at|for|by|with))", re.I)
 
 
 def _in_address(ctx: Context, f: Field) -> bool:
@@ -376,18 +518,6 @@ def _country_field(ctx: Context, f: Field) -> Answer:
     return Answer(v, "rule")
 
 
-REGION_NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
-                "CT": "Connecticut", "DE": "Delaware", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
-                "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
-                "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
-                "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
-                "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York", "NC": "North Carolina",
-                "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania",
-                "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas",
-                "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
-                "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia", "ON": "Ontario", "BC": "British Columbia",
-                "QC": "Quebec", "AB": "Alberta", "MB": "Manitoba", "SK": "Saskatchewan", "NS": "Nova Scotia",
-                "NB": "New Brunswick"}
 
 
 def _state(ctx: Context, f: Field) -> Answer:
@@ -460,10 +590,27 @@ def _start_date(ctx: Context, f: Field) -> Answer:
 
 
 def _salary(ctx: Context, f: Field) -> Answer:
+    if f.options and re.search(r"confirm|acknowledge|reviewed|have read|understand|aware|agree", f.label, re.I) \
+            and match_option("Yes", f.options):
+        return _yesno(ctx, f, "Yes")   # "Please confirm you've reviewed the salary information in the job posting"
     if not f.required:
         return Answer(None, "skip", "salary left blank when optional")
     v = ctx.val("standard", "salary_expectation")
-    return Answer(v, "rule") if v else Answer(None, "unknown", "salary is required")
+    if v:
+        return Answer(v, "rule")
+    if f.options:   # a range picker: "negotiable" when offered, else the lowest band (an intern, not a negotiation)
+        for o in f.options:
+            if re.search(r"negotiab|flexible|open|depends|market|prefer not|n/a|not applicable", o, re.I):
+                return Answer(o, "assumed", "assumed: no fixed salary expectation")
+        nums = [(min(float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", o)), o)
+                for o in f.options if re.search(r"\d", o)]
+        if nums:
+            return Answer(min(nums)[1], "assumed", "assumed: the lowest range offered")
+        return Answer(None, "unknown", "salary is required")
+    if f.kind == "number":
+        hourly = re.search(r"hour|hr\b|rate", f.label, re.I)
+        return Answer("25" if hourly else "65000", "assumed", "assumed: an entry-level figure, correct it in answers.yaml (standard.salary_expectation)")
+    return Answer("Negotiable", "assumed", "assumed: no fixed salary expectation (standard.salary_expectation is blank)")
 
 
 def _heard(ctx: Context, f: Field) -> Answer:
@@ -484,8 +631,15 @@ def _heard(ctx: Context, f: Field) -> Answer:
 def _consent(ctx: Context, f: Field) -> Answer:
     """Yes to the privacy policy, terms and accuracy statements an application needs; no to
     marketing, newsletters and job alerts (skipped when optional, 'No' when a form insists)."""
-    if re.search(r"marketing|newsletter|promotional|job alerts|talent (community|network|pool)|future (opportunities|roles)|"
-                 r"keep me (informed|updated)|send me|communications? (from|about)|contact me about|text messag|\bsms\b|texting|whatsapp", f.label, re.I):
+    if re.search(r"text messag|\bsms\b|texting|whatsapp|text me|via text", f.label, re.I) \
+            and not re.search(r"marketing|promotional|newsletter|job alerts|similar jobs|talent (community|network|pool)", f.label, re.I):
+        # recruiters texting him about this application is wanted; a form that insists gets Yes, an optional box stays as it is
+        if not f.required:
+            return Answer(None, "skip", "optional opt-in left as it is")
+        return Answer(True, "rule") if f.kind == "checkbox" else _yesno(ctx, f, "Yes")
+    if re.search(r"marketing|newsletter|promotional|job alerts|similar jobs|talent (community|network|pool)|future (opportunities|roles)|"
+                 r"keep me (informed|updated)|stay up to date|send me|communications? (from|about)|contact me about|subscribe|"
+                 r"job recommendations|career (updates|news)|receive (updates|news|emails)", f.label, re.I):
         if not f.required:
             return Answer(None, "skip", "marketing opt-in left unchecked")
         return Answer(False, "rule") if f.kind == "checkbox" else _yesno(ctx, f, "No")
@@ -502,7 +656,8 @@ def _consent(ctx: Context, f: Field) -> Answer:
 
 def _phone(ctx: Context, f: Field) -> Answer:
     if "?" in f.label or len(f.label) > 45 or f.kind in ("number", "radio", "select", "combobox", "checkbox", "multiselect", "textarea"):
-        return Answer(None, "unknown", "mentions a phone but is not a phone field")   # "...over the phone?" on the live Ramp form
+        # "...over the phone?" (Ramp), "...SMS to the phone number provided?" (Lucid): not the phone field, another rule's
+        return Answer(None, "pass", "mentions a phone but is not a phone field")
     v = ctx.val("identity", "phone")
     cc = ctx.val("identity", "phone_country_code") or "+1"
     if re.search(r"country code|\+1|international", f.label.lower()) or f.kind == "tel" and re.search(r"intl|e\.?164", f.label.lower()):
@@ -579,6 +734,8 @@ RULES: list[tuple[str, object]] = [
     # education (the enrolled question first: it mentions 'degree' and 'university' too)
     (r"currently (a )?(student|enrolled)|enrolled|student status|are you a student|full[- ]time student", lambda c, f: _yesno(c, f, "Yes")),
     (r"school|university|college|institution|alma mater", _school),
+    (r"\bstem\b", lambda c, f: _yesno(c, f, "Yes" if re.search(r"engineer|computer|math|statist|physic|chemis|biolog|data science|"
+                                                                 r"information systems|science", c.val("education", "major") or "", re.I) else "No")),
     (r"degree (type|level)|highest (level of )?education|education level|level of (education|study)|^degree$|degree", _degree),
     (r"\bmajor\b(?! life)|field of study|discipline|concentration|program of study|area of study", lambda c, f: _text(c.val("education", "major"))),
     (r"minor", lambda c, f: Answer(c.val("education", "minor") or None, "rule" if c.val("education", "minor") else "skip")),
@@ -658,6 +815,8 @@ def answer(f: Field, ctx: Context) -> Answer:
                 a = fn(ctx, f)
             except Exception as e:  # noqa: BLE001
                 a = Answer(None, "unknown", f"rule error: {type(e).__name__}: {e}")
+            if a.source == "pass":   # the rule recognised the words but not the question: the next rule may
+                continue
             if a.value == "__RESUME__":
                 return a
             if _has_set_me(a.value):   # a rule that pasted a SET_ME value (a name, the LinkedIn URL...) stops the application too

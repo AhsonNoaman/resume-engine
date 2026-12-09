@@ -126,3 +126,20 @@ def result_message(row: dict, status: str, note: str, answered: list[dict], wher
         for a in missing:
             lines.append(f"• {esc(str(a.get('label') or '')[:120])}" + (f" ({esc(a.get('note'))})" if a.get("note") else ""))
     return "\n".join(lines)
+
+
+def digest_message(items: list[dict], where: str) -> str:
+    """One message for everything in a run that did not go through: what stopped it and the link, nothing more.
+    (The rows that were submitted get their own message, with the answers to look over.)"""
+    head = {"needs_you": "✋ Needs you", "needs_local": "💻 Needs your computer", "closed": "🚫 Closed", "capped": "⏸ Cap reached",
+            "duplicate": "↩️ Already applied", "error": "⚠️ Error", "skipped": "⏭ Skipped", "deferred": "⏳ Deferred"}
+    lines = [f"<b>Not submitted this run ({len(items)})</b> · {esc(where)}"]
+    for it in items:
+        row, status, note = it["row"], it["status"], it.get("note") or ""
+        lines.append("")
+        lines.append(f"{head.get(status, status)} · <b>{esc(row.get('company'))}</b>: {esc(row.get('title'))}")
+        if note:
+            lines.append(esc(note[:300]))
+        if row.get("url"):
+            lines.append(esc(row["url"]))
+    return "\n".join(lines)
