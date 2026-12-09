@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, ledger, notify, policy, writer
+from . import adapters, brain, ledger, notify, policy, verify, writer
 from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
@@ -292,6 +292,12 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             errs = adapter.validation_errors(page)
             if adapter.captcha_present(page) and where != "local":
                 entry.update(status="needs_local", note=entry["note"] + "CAPTCHA blocked the submit; your own computer can finish this one")
+            elif (result.message or "").startswith("verification code"):
+                # the board e-mailed a code and nobody could read it: nothing was submitted. The row waits
+                # (code_pending) until the inbox credentials exist, then goes again by itself
+                entry.update(status="needs_you", code_pending=True,
+                             note=entry["note"] + result.message + ". Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) "
+                                                  "and this row goes again by itself; or reply with the code on Telegram next time it asks.")
             else:
                 entry.update(status="needs_you", note=entry["note"] + "submit did not confirm: " + (result.message or "; ".join(errs) or "unknown"))
                 if not errs and not (result.message or "").startswith(("no submit button", "could not click")):
@@ -361,9 +367,15 @@ def keep_evidence(key: str, shot: str) -> None:
 
 
 def reopen_unblocked(answers: dict) -> int:
-    """Rows that stopped on SET_ME lines go back to 'ready' once those lines are filled in."""
+    """Rows that stopped on SET_ME lines go back to 'ready' once those lines are filled in; rows that stopped on an
+    e-mailed verification code go back once the inbox can be read (GMAIL_USER + GMAIL_APP_PASSWORD)."""
     rows, n = ledger.read_queue(), 0
     for r in rows:
+        if r.get("status") == "needs_you" and r.get("code_pending") and verify.imap_configured():
+            r.update(status="ready", note="the inbox can be read now; trying again", updated=ledger.now())
+            r.pop("code_pending", None)
+            n += 1
+            continue
         keys = r.get("blocked_on") or []
         if r.get("status") != "needs_you" or not keys:
             continue
@@ -464,6 +476,8 @@ def main(argv=None) -> int:
                 extra = {"blocked_on": entry["blocked_on"]} if entry.get("blocked_on") else {}
                 if entry.get("submit_pressed"):
                     extra["submit_pressed"] = ledger.now()   # never pressed again by a machine
+                if entry.get("code_pending"):
+                    extra["code_pending"] = ledger.now()     # goes again by itself once the inbox can be read
                 ledger.update_queue(row.get("key"), status=entry["status"], note=entry["note"][:300], **extra)
             if entry["status"] == "submitted" or (args.where == "local" and entry["status"] not in ("deferred", "duplicate", "skipped")):
                 # a submitted application gets its own message with every answer, to look over afterwards

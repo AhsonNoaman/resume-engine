@@ -55,6 +55,9 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # the e-mailed verification code some boards ask for at submit (Greenhouse):
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}  # read from this inbox over IMAP (a Google app password); else asked for on Telegram
+      IMAP_HOST: ${{ vars.IMAP_HOST }}                       # only for a non-Gmail inbox
       # Optional repository variables (Settings -> Secrets and variables -> Actions -> Variables)
       WATCHER_REPO: ${{ vars.WATCHER_REPO }}                      # owner/job-watcher; learned from the first dispatch otherwise
       TAILOR_MIN_PRIORITY: ${{ vars.TAILOR_MIN_PRIORITY || '2' }}  # 1 = only P1 matches get a resume, 2 = P1 and P2
