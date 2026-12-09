@@ -140,6 +140,7 @@ jobs:
 
       - name: Apply
         if: steps.inbox.outputs.work == 'true' && env.APPLY_ENABLED == 'true' && inputs.step != 'tailor only'
+        continue-on-error: true     # every row's outcome is in Telegram and the queue; one bad page is not a failed run
         env:
           DRY: ${{ inputs.dry_run == true || env.APPLY_DRY_RUN == 'true' }}
         run: |

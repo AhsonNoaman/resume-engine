@@ -174,7 +174,13 @@ def test_inbox_pending():
         {"job": {"key": "gh:6", "url": "u6"}, "decision": {"priority": 1}, "found": now - 30},
     ]
     keys = [j["key"] for j in inbox.pending(hits, {"gh:6"}, 2, 48, 16)]
-    assert keys == ["gh:3", "gh:1"], keys   # newest first; gh:4 too old to apply late; gh:5 outside the window; gh:6 known
+    assert keys == ["gh:1", "gh:3"], keys   # P1 first; gh:4 too old to apply late; gh:5 outside the window; gh:6 known
+    hits = [{"job": {"key": f"x:{i}", "url": f"u{i}", "ats": "workday", "posted": now - i * 3600}, "decision": {"priority": 2}, "found": now - 60}
+            for i in range(20)]
+    hits += [{"job": {"key": "gh:p1", "url": "p1", "ats": "greenhouse", "posted": now - 90000}, "decision": {"priority": 1}, "found": now - 60},
+             {"job": {"key": "lv:p2", "url": "p2", "ats": "lever", "posted": now - 90000}, "decision": {"priority": 2}, "found": now - 60}]
+    keys = [j["key"] for j in inbox.pending(hits, set(), 2, 48, 5)]
+    assert keys[0] == "gh:p1" and keys[1] == "lv:p2" and len(keys) == 5, keys   # the limit cuts the tail, never the strongest
 
 
 def test_tailor_record():
