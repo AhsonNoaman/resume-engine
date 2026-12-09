@@ -71,21 +71,63 @@ def test_rules_canada_posting():
     assert a.value == "I am not a protected veteran", a
 
 
+def _with(answers, **over):
+    """A copy of answers.yaml with some leaves replaced ("work_authorization.us.authorized": "SET_ME")."""
+    import copy
+    a = copy.deepcopy(answers)
+    for path, value in over.items():
+        d = a
+        keys = path.split(".")
+        for k in keys[:-1]:
+            d = d.setdefault(k, {})
+        d[keys[-1]] = value
+    return a
+
+
 def test_rules_us_posting_stops_on_set_me():
-    ctx = A.Context(ANS, row(location="New York, NY", country="US", city="New York, NY"))
+    unset = _with(ANS, **{"work_authorization.us.authorized": "SET_ME", "work_authorization.us.needs_sponsorship": "SET_ME"})
+    ctx = A.Context(unset, row(location="New York, NY", country="US", city="New York, NY"))
     a = A.answer(fld("Are you legally authorized to work in the United States?", "select", ["Yes", "No"]), ctx)
     assert a.source == "set_me", a
     assert ctx.set_me_hits, "a SET_ME answer must be recorded"
     a = A.answer(fld("State", "select", ["New York", "Ontario", "Texas"]), ctx)
     assert a.source in ("set_me", "skip", "unknown", "rule"), a  # never a guessed state
+    # the shipped file: authorized in the US, sponsorship still his call
+    ctx = A.Context(ANS, row(location="New York, NY", country="US", city="New York, NY"))
+    assert A.answer(fld("Are you legally authorized to work in the United States?", "select", ["Yes", "No"]), ctx).value == "Yes"
+    assert A.answer(fld("Will you now or in the future require sponsorship?", "select", ["Yes", "No"]), ctx).source == "set_me"
 
 
 def test_rules_never_invent_address():
-    ctx = A.Context(ANS, row())
+    unset = _with(ANS, **{"location.street_address": "SET_ME", "location.postal_code": "SET_ME"})
+    ctx = A.Context(unset, row())
     a = A.answer(fld("Street Address"), ctx)
     assert a.source == "set_me" and not a.value, a
     a = A.answer(fld("Postal Code"), ctx)
     assert a.source == "set_me" and not a.value, a
+    ctx = A.Context(ANS, row())   # the real address: only when a form insists
+    assert A.answer(fld("Street Address", required=False), ctx).source == "skip"
+    assert A.answer(fld("Street Address", required=True), ctx).value == ANS["location"]["street_address"]
+
+
+def test_location_follows_the_posting():
+    """current_city / country = POSTING: a standalone location question gets the posting's city and country;
+    the City, State and Country that belong to a street address get the real address."""
+    ca = A.Context(ANS, row(location="Toronto, ON", country="CA", city="Toronto, ON"))
+    us = A.Context(ANS, row(location="San Jose, CA", country="US", city="San Jose, CA"))
+    assert A.answer(fld("Location (City)"), ca).value == "Toronto, ON"
+    assert A.answer(fld("Location (City)"), us).value == "San Jose, CA"
+    assert A.answer(fld("Country", "select", ["Canada", "United States", "Other"]), ca).value == "Canada"
+    assert A.answer(fld("Country", "select", ["Canada", "United States", "Other"]), us).value == "United States"
+    assert A.answer(fld("State", "select", ["California", "New York", "Ontario"]), us).value == "California"
+    assert A.answer(fld("Province", "select", ["Ontario", "Quebec"]), ca).value == "Ontario"
+    assert A.answer(fld("State"), us).value == "CA"
+    fields = [fld("Street Address", required=True), fld("City", required=True), fld("State", "select", ["California", "New York"]),
+              fld("Zip Code", required=True), fld("Country", "select", ["Canada", "United States"]), fld("Location (City)")]
+    got = {f.label: a for f, a in A.plan(fields, us)}
+    assert got["Street Address"].value == ANS["location"]["street_address"]
+    assert got["City"].value == "New York, NY" and got["State"].value == "New York" and got["Zip Code"].value == "10044"
+    assert got["Country"].value == "United States" and got["Location (City)"].value == "San Jose, CA"
 
 
 def test_heard_and_employed():
@@ -239,7 +281,8 @@ def test_protected_questions_and_set_me():
     assert ask("Are you a U.S. citizen?", "radio", ["Yes", "No"]).source == "protected"
     assert ask("Current Address", id="addr").source == "protected"
     assert ask("Residential address line 1", id="addr1").source == "skip"          # optional: nothing typed
-    assert A.answer(Field(id="addr2", label="Residential address line 1", kind="text", required=True), ctx).source == "set_me"
+    unset = A.Context(_with(ANS, **{"location.street_address": "SET_ME"}), row())
+    assert A.answer(Field(id="addr2", label="Residential address line 1", kind="text", required=True), unset).source == "set_me"
     assert ask("Email address", "email", id="em").value == ANS["identity"]["email"]
     assert ask("Are you legally authorized to work in Canada?", "radio", ["Yes", "No"]).value == "Yes"   # a rule answer stays
     assert A.is_protected("Will you now or in the future require sponsorship?") and not A.is_protected("LinkedIn URL")
