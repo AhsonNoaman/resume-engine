@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-09 22:57 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
+| 2026-12-09 22:57 | deferred | Lucid Motors | [Intern, AI Strategy and Governance, Summer 2027](https://lucidmotors.com/careers/search/5290803007?gh_jid=5290803007) | cloud | already applied to Lucid Motors today |
 | 2026-12-09 22:54 | submitted | Smartsheet | [Product Management Intern - AI Experiences Team](https://job-boards.greenhouse.io/smartsheetjobads/jobs/8457673) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Smartsheet Job Ads Back to |
 | 2026-12-09 22:54 | submitted | MongoDB | [2027 - Finance Intern, San Francisco](https://www.mongodb.com/careers/job/?gh_jid=8462946) | cloud | moved to https://job-boards.greenhouse.io/embed/job_app/confirmation?for=mongodb&token=8462946 |
 | 2026-12-09 22:53 | submitted | Anthropic | [GTM Support & Automation Analyst](https://job-boards.greenhouse.io/anthropic/jobs/5448733008) | cloud | Thank you for applying! Your application has been received. If there is a fit, someone from our Recruiting team will notify you. View more jobs at Anthropic Bac |
