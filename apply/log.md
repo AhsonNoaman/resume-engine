@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-10 16:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 15:43 | needs_you | Charles IT | [Office Operations Intern](https://apply.workable.com/j/4FDD4BA6DD) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-10 15:43 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 14:43 | needs_you | HP | [Strategy Intern](https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Spring-Texas-United-States-of-America/Strategy-Intern_UNI4673-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
