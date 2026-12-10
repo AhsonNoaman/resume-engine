@@ -1113,5 +1113,32 @@
   "built": "2026-12-10T04:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-10T04:43:09Z"
+ },
+ {
+  "key": "wd:spscommerce:r-001618",
+  "status": "needs_you",
+  "company": "Spscommerce",
+  "title": "Associate Product Manager",
+  "location": "US AR Rogers Office",
+  "url": "https://spscommerce.wd108.myworkdayjobs.com/sps/job/US-AR-Rogers-Office/Associate-Product-Manager_R-001618",
+  "apply_url": "https://spscommerce.wd108.myworkdayjobs.com/sps/job/US-AR-Rogers-Office/Associate-Product-Manager_R-001618",
+  "ats": "workday",
+  "board": "spscommerce|wd108|sps",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1796882380.9064062,
+  "resume": "out/Ahson_Noaman_Resume_Spscommerce_Associate_Product_Manager.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "notes": [],
+  "jd": "Associate Product Manager\nUS AR Rogers Office\n Description: \n SPS Commerce is a leading provider of cloud-based supply chain management solutions, serving a global network of retail trading partners. We foster a collaborative and inclusive work environment where innovation and continuous improvement are highly valued. Join SPS Commerce and be part of a dynamic team that's transforming the global retail supply chain!\n Position Summary: \nJob Summary: An Associate Product Manager develops the near-term product roadmap that integrates market, customer, and SPS business needs. Success is measured by impact to a product’s revenue growth, profitability, and customer retention; and also the ability to influence and align across the organization on the strategy, roadmap, and intended business impact of the roadmap. This role requires broad thinking beyond the technology of a product to also encompass the people and process that differentiate SPS as a market leader. An Associate Product Manager creates this perspective through developing a deep market, prospect, and customer knowledge using appropriate market research tactics and aligning with the higher-level product strategy goals; and developing a deep business knowledge through strong partnerships with sales, customer success, UX and technology. The ability to execute on the roadmap is critical in this role and requires close partnership with UX designers and product owners to ensure requirements are clearly established for success",
+  "built": "2026-12-10T06:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-10T06:43:19Z"
  }
 ]
