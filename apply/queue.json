@@ -1084,5 +1084,34 @@
   "built": "2026-12-10T02:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-10T02:43:01Z"
+ },
+ {
+  "key": "wd:saputo:jr68940",
+  "status": "needs_you",
+  "company": "Saputo",
+  "title": "Intern, Project Management",
+  "location": "Saint-Laurent, QC",
+  "url": "https://saputo.wd5.myworkdayjobs.com/saputo_external_careers/job/Saint-Laurent-QC/Intern--Project-Management_JR68940-1",
+  "apply_url": "https://saputo.wd5.myworkdayjobs.com/saputo_external_careers/job/Saint-Laurent-QC/Intern--Project-Management_JR68940-1",
+  "ats": "workday",
+  "board": "saputo|wd5|saputo_external_careers",
+  "country": "",
+  "tier": 0,
+  "geo": "CA",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 75,
+  "posted": 1796787712.0490708,
+  "resume": "out/Ahson_Noaman_Resume_Saputo_Intern_Project_Management.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-10T04:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-10T04:43:09Z"
  }
 ]
