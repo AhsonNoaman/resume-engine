@@ -2,7 +2,8 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-10T14:43 | ready | HP | Strategy Intern | Spring, TX | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_HP_Strategy_Intern.pdf) | [link](https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Spring-Texas-United-States-of-America/Strategy-Intern_UNI4673-1) |
+| 2026-12-10T15:43 | ready | Charles IT | Office Operations Intern | Middletown, CT | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Charles_IT_Office_Operations_Intern.pdf) | [link](https://apply.workable.com/j/4FDD4BA6DD) |
+| 2026-12-10T14:43 | needs_you | HP | Strategy Intern | Spring, TX | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_HP_Strategy_Intern.pdf) | [link](https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Spring-Texas-United-States-of-America/Strategy-Intern_UNI4673-1) |
 | 2026-12-10T10:43 | needs_you | NC | Museum Operations Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_NC_Museum_Operations_Intern.pdf) | [link](https://nc.wd108.myworkdayjobs.com/nc_careers/job/Museum-Operations-Intern_JR-129783) |
 | 2026-12-10T10:43 | needs_you | NC | DNCR Risk and Resilience Assessment Intern | Wake County, NC | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_NC_DNCR_Risk_and_Resilience_Assessment_Intern.pdf) | [link](https://nc.wd108.myworkdayjobs.com/nc_careers/job/Wake-County-NC/DNCR-Risk-and-Resilience-Assessment-Intern_JR-129676) |
 | 2026-12-10T07:43 | needs_you | Racetrac | Category Management Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Racetrac_Category_Management_Intern.pdf) | [link](https://racetrac.wd5.myworkdayjobs.com/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Category-Management-Intern_R10021051) |

@@ -1252,5 +1252,32 @@
   "built": "2026-12-10T14:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-10T14:43:08Z"
+ },
+ {
+  "key": "wk:4fdd4ba6dd",
+  "status": "needs_you",
+  "company": "Charles IT",
+  "title": "Office Operations Intern",
+  "location": "Middletown, CT, US",
+  "url": "https://apply.workable.com/j/4FDD4BA6DD",
+  "apply_url": "https://apply.workable.com/j/4FDD4BA6DD",
+  "ats": "workable",
+  "board": "",
+  "country": "US",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 75,
+  "posted": 1796827827.0,
+  "resume": "out/Ahson_Noaman_Resume_Charles_IT_Office_Operations_Intern.pdf",
+  "city": "Middletown, CT",
+  "graduation": "Dec 2027",
+  "notes": [],
+  "jd": "Office Operations Intern - Charles IT",
+  "built": "2026-12-10T15:43",
+  "note": "workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-10T15:43:35Z"
  }
 ]
