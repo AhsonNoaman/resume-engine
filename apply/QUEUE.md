@@ -2,7 +2,8 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-10T02:42 | ready | Menasha | Pricing Data Governance Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Menasha_Pricing_Data_Governance_Intern.pdf) | [link](https://menasha.wd12.myworkdayjobs.com/menashacorp/job/Neenah-Wisconsin/Pricing-Data-Governance-Intern_R16565-1) |
+| 2026-12-10T04:43 | ready | Saputo | Intern, Project Management | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Saputo_Intern_Project_Management.pdf) | [link](https://saputo.wd5.myworkdayjobs.com/saputo_external_careers/job/Saint-Laurent-QC/Intern--Project-Management_JR68940-1) |
+| 2026-12-10T02:42 | needs_you | Menasha | Pricing Data Governance Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Menasha_Pricing_Data_Governance_Intern.pdf) | [link](https://menasha.wd12.myworkdayjobs.com/menashacorp/job/Neenah-Wisconsin/Pricing-Data-Governance-Intern_R16565-1) |
 | 2026-12-10T01:43 | needs_you | Constellation Brands | Sales Enablement Product Management Intern | Rochester, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Constellation_Brands_Sales_Enablement_Product_Management_Intern.pdf) | [link](https://cbrands.wd5.myworkdayjobs.com/en-US/CBI_External_Careers/job/Rochester-New-York/Intern--Sales-Enablement-Product-Management_R-41858) |
 | 2026-12-10T01:43 | submitted | Smartsheet | Product Management Intern - Vsactual Team | Bellevue, WA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Smartsheet_Product_Management_Intern_Vsactual_Team.pdf) | [link](https://job-boards.greenhouse.io/smartsheetur/jobs/8471315) |
 | 2026-12-10T00:42 | needs_local | Opusclip | Chief of Staff Intern | Mountain View, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Opusclip_Chief_of_Staff_Intern.pdf) | [link](https://jobs.ashbyhq.com/opusclip/1f7e202a-9558-4ea1-a135-e3d4e1f02f9c) |
