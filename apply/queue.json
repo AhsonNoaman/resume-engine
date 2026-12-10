@@ -618,7 +618,7 @@
  },
  {
   "key": "gh:5290803007",
-  "status": "ready",
+  "status": "submitted",
   "company": "Lucid Motors",
   "title": "Intern, AI Strategy and Governance, Summer 2027",
   "location": "Newark, CA",
@@ -644,8 +644,8 @@
   "jd": "About Lucid \n At Lucid, we are creating exceptional mobility experiences through innovation to drive the world forward. Built on Lucid’s proprietary technology and software-defined vehicle architecture, our award-winning vehicles bring our “Compromise Nothing™” approach to the global automotive market. That means refusing to choose between performance and sustainability, design and engineering, ambition and integrity. In Lucid Air and Lucid Gravity, we have designed and built vehicles that have redefined their segments, combining exceptional range, performance, design, and expansive space in a single experience.   \n We achieve this through deep vertical integration, with design, engineering, and production happening in-house across our global offices and manufacturing facilities. Our teams come from industries around the world, united by a shared commitment to excellence. By refusing to settle, you can help redefine what’s possible and shape the future of mobility. \n As an AI Strategy and Governance intern, you will help Lucid stand up its official AI governance program in 2027. Working with the Enterprise AI Strategy team and partnering across IT, Cybersecurity, Legal, Privacy, Finance, HR, and the business, you will help define how Lucid adopts AI responsibly and at scale: the principles we stand for, the bodies that make decisions, and the processes and tools that keep AI use visible, safe, and aligned with our values and strategy.   \n You must possess a strong business an",
   "built": "2026-12-09T20:07",
   "rehearsed": "2026-12-09T20:11:26Z",
-  "updated": "2026-12-09T21:21:02Z",
-  "note": "the board was waiting for the e-mailed verification code; the engine types it now"
+  "updated": "2026-12-10T00:44:12Z",
+  "note": "Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job post (the e-mailed code was read from the inbox and typed in)"
  },
  {
   "key": "gh:5290807007",
@@ -970,5 +970,34 @@
   "built": "2026-12-09T21:17",
   "note": "smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-09T21:32:07Z"
+ },
+ {
+  "key": "ab:1f7e202a-9558-4ea1-a135-e3d4e1f02f9c",
+  "status": "needs_local",
+  "company": "Opusclip",
+  "title": "Chief of Staff Intern",
+  "location": "Mountain View",
+  "url": "https://jobs.ashbyhq.com/opusclip/1f7e202a-9558-4ea1-a135-e3d4e1f02f9c",
+  "apply_url": "https://jobs.ashbyhq.com/opusclip/1f7e202a-9558-4ea1-a135-e3d4e1f02f9c/application",
+  "ats": "ashby",
+  "board": "opusclip",
+  "country": "United States",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1796859360.155,
+  "resume": "out/Ahson_Noaman_Resume_Opusclip_Chief_of_Staff_Intern.pdf",
+  "city": "Mountain View, CA",
+  "graduation": "Dec 2027",
+  "notes": [
+   "posting mentions a graduate degree"
+  ],
+  "jd": "🎨 OpusClip https://www.opus.pro is the world's No.1 AI video agent, built for authenticity on social media.\nWe envision a world where everyone can authentically share their story through video, with no expertise needed. Within just 18 months of our launch, over 20 million creators and businesses have used OpusClip to enhance their social presence. \nWe have raised $50 million in total funding and are fortunate to have some of the most supportive investors, including SoftBank Vision Fund, DCM Ventures, Millennium New Horizons, Fellows Fund, AI Grant, Jason Lemkin (SaaStr), Samsung Next, GTMfund, Alumni Ventures, and many more. \nCheck out our latest coverage by Business Insider https://www.businessinsider.com/opusclip-softbank-vision-fund-2-funding-valuation-2025-3 featuring our product and funding milestones, and our recognition as one of The Information's 50 Most Promising Startups in 2024. https://www.linkedin.com/posts/yzopus_opusclip-has-been-recognized-by-the-information-activity-7255358200395243520-zhOz/?utm_medium=member_desktop&utm_source=share\nHeadquartered in Mountain View, we are a team of 100 passionate and experienced AI enthusiasts and video experts, driven by our core values: \n - Customer success first\n - Own the outcome\n - Lead with quality and taste\n - Prioritize ruthlessly\nBe a part of this exciting journey with us!\nABOUT THE ROLE\nWe're looking for a highly motivated and entrepreneurial Chief of Staff Intern to join us and work closely with our Chief of Staff,",
+  "built": "2026-12-10T00:42",
+  "note": "CAPTCHA blocked the submit; your own computer can finish this one",
+  "updated": "2026-12-10T00:44:23Z"
  }
 ]
