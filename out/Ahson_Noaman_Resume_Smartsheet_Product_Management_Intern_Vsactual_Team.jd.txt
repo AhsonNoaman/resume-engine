@@ -1,0 +1,30 @@
+Smartsheet is looking for a Product Management Intern to join the vsActual team and help define and build an AI agent for vsActual. Over 12 weeks, you will move from customer and usage evidence to a working prototype and a recommendation for product leadership.
+ About the role 
+ vsActual is an AI-native product from Smartsheet for enterprise strategy across an organization. It turns strategy into one plan, connects that plan to the work teams already do in their existing tools and flags drift between plan and actual while there is still time to act. AI agents handle the legwork, such as gathering and reconciling data and drafting executive summaries, while people make the decisions. 
+ As the PM intern, you will collaborate with engineering, design, user research, and field teams to define an AI agent addressing customer needs in one of four areas: planning, governance, drift, or reporting. You will gain direct customer feedback through the Design Partner Program and complete the internship with a prototype, written recommendation, and portfolio piece. If you are passionate about solving complex AI problems, this role is for you.
+ Internship Details 
+ Location and schedule: This internship is based at our Bellevue, Washington, office. Interns work on-site three days a week and remotely two days a week.
+ Start date: The internship begins in May or June 2027.
+ Duration: The program runs for 12 weeks. 40 hours a week.
+ Compensation: 
+ $40.00 for Product & Technical undergraduate students 
+ $45.00 for Product & Technical Master’s students 
+ Work authorization: Applicants must be legally authorized to work in the US on an ongoing basis. 
+ Summer availability: Interns are expected to be available for the full 12 weeks, so please plan any summer travel or time away accordingly.
+ You Will: 
+ Be a rising senior [will graduate in 2028],  or a recent graduate [class of 2027] in business, computer science, information systems, design, data science or a related field. 
+ Lead one project from start to finish: defining an agent for vsActual in one of its four focus areas, from the initial problem statement through prototype to recommendation.
+ Learn how vsActual customers work today through interviews with design partners and conversations with support, customer success and field teams.
+ Describe how the agent should behave: who it helps, what it takes on, where it stops, and when it passes work to a person.
+ Create example scenarios and a scoring approach to evaluate the agent's quality and trustworthiness.
+ Build a prototype with AI-assisted tools and gather reactions from users and teammates before writing the spec.
+ Write a concise PRD or PRFAQ with success metrics and the evidence behind them.
+ Take part in weekly team reviews and planning, and present your recommendation to product leadership in the final week.
+ You Have: 
+ Rising senior (graduating 2028) or recent graduate (class of 2027) in business, computer science, information systems, design, data science or a related field. Any major is welcome.
+ Real experience using AI tools such as Claude, ChatGPT, or Gemini beyond summaries and lookups (including examples of steering results), or experience building a prototype yourself using tools like Claude Code, Lovable, v0, or Figma Make.
+ Clear writing: the ability to take a fuzzy problem and produce a document a team can act on.
+ Comfort making decisions with incomplete information and adjusting as you learn.
+ The ability to read a spreadsheet or basic SQL query and explain what it shows and what it doesn't.
+ Hands-on experience gathering customer or user feedback, through interviews, surveys or projects.
+ Must be legally eligible to work in the US on an ongoing basis.
