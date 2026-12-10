@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-10 01:44 | needs_you | Constellation Brands | [Sales Enablement Product Management Intern](https://cbrands.wd5.myworkdayjobs.com/en-US/CBI_External_Careers/job/Rochester-New-York/Intern--Sales-Enablement-Product-Management_R-41858) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-10 01:44 | submitted | Smartsheet | [Product Management Intern - Vsactual Team](https://job-boards.greenhouse.io/smartsheetur/jobs/8471315) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Smartsheet (University) Ba |
+| 2026-12-10 01:43 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 00:44 | needs_local | Opusclip | [Chief of Staff Intern](https://jobs.ashbyhq.com/opusclip/1f7e202a-9558-4ea1-a135-e3d4e1f02f9c) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-10 00:44 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 00:44 | submitted | Lucid Motors | [Intern, AI Strategy and Governance, Summer 2027](https://lucidmotors.com/careers/search/5290803007?gh_jid=5290803007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job p |
