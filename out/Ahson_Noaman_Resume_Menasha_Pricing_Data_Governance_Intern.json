@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Menasha_Pricing_Data_Governance_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Menasha_Pricing_Data_Governance_Intern.tex",
+ "company": "Menasha",
+ "title": "Pricing Data Governance Intern",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_courier",
+   "u_results",
+   "u_llm"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 556,
+ "angle": "",
+ "ok": true
+}
