@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-10 12:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 11:41 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 10:43 | needs_you | NC | [Museum Operations Intern](https://nc.wd108.myworkdayjobs.com/nc_careers/job/Museum-Operations-Intern_JR-129783) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-10 10:43 | needs_you | NC | [DNCR Risk and Resilience Assessment Intern](https://nc.wd108.myworkdayjobs.com/nc_careers/job/Wake-County-NC/DNCR-Risk-and-Resilience-Assessment-Intern_JR-129676) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
