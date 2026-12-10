@@ -1140,5 +1140,34 @@
   "built": "2026-12-10T06:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-10T06:43:19Z"
+ },
+ {
+  "key": "wd:racetrac:r10021051",
+  "status": "needs_you",
+  "company": "Racetrac",
+  "title": "Category Management Intern",
+  "location": "200 Galleria Parkway SE Suite 900 Atlanta, GA 30339",
+  "url": "https://racetrac.wd5.myworkdayjobs.com/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Category-Management-Intern_R10021051",
+  "apply_url": "https://racetrac.wd5.myworkdayjobs.com/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Category-Management-Intern_R10021051",
+  "ats": "workday",
+  "board": "racetrac|wd5|ssc",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "gtm",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1796886485.4123085,
+  "resume": "out/Ahson_Noaman_Resume_Racetrac_Category_Management_Intern.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-10T07:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-10T07:43:22Z"
  }
 ]

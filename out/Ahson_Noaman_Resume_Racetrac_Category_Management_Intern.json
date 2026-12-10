@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Racetrac_Category_Management_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Racetrac_Category_Management_Intern.tex",
+ "company": "Racetrac",
+ "title": "Category Management Intern",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.989,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_size",
+   "g_lead",
+   "g_collections_data"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_courier",
+   "u_model",
+   "u_llm",
+   "u_results"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 556,
+ "angle": "",
+ "ok": true
+}
