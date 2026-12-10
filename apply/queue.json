@@ -1223,5 +1223,34 @@
   "built": "2026-12-10T10:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-10T10:43:16Z"
+ },
+ {
+  "key": "wd:hp:uni4673",
+  "status": "needs_you",
+  "company": "HP",
+  "title": "Strategy Intern",
+  "location": "Spring, Texas, United States of America",
+  "url": "https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Spring-Texas-United-States-of-America/Strategy-Intern_UNI4673-1",
+  "apply_url": "https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Spring-Texas-United-States-of-America/Strategy-Intern_UNI4673-1",
+  "ats": "workday",
+  "board": "hp|wd5|externalcareersite",
+  "country": "",
+  "tier": 2,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1796824968.7887797,
+  "resume": "out/Ahson_Noaman_Resume_HP_Strategy_Intern.pdf",
+  "city": "Spring, TX",
+  "graduation": "Dec 2027",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-10T14:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-10T14:43:08Z"
  }
 ]
