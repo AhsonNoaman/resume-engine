@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_NC_DNCR_Risk_and_Resilience_Assessment_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_NC_DNCR_Risk_and_Resilience_Assessment_Intern.tex",
+ "company": "NC",
+ "title": "DNCR Risk and Resilience Assessment Intern",
+ "city": "Wake County, NC",
+ "graduation": "Dec 2027",
+ "family": "risk",
+ "pages": 1,
+ "fill": 0.991,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections",
+   "g_policy",
+   "g_collections_data",
+   "g_lead"
+  ],
+  "uber": [
+   "u_model",
+   "u_capstone",
+   "u_airport",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Risk",
+  "Data and Tools",
+  "AI",
+  "Markets"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 539,
+ "angle": "",
+ "ok": true
+}
