@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-11 20:44 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
+| 2026-12-11 20:44 | needs_you | KIN | [Strategy & Operations Associate (Rotational)](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236/application button visible=Tr |
+| 2026-12-11 20:43 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 19:44 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
 | 2026-12-11 19:44 | submitted | ATOMS Careers page | [Operations Intern](https://job-boards.greenhouse.io/cssmerge/jobs/8980717002) | cloud | Thanks for applying to ATOMS. If there’s a strong match, we’ll be in touch soon. . View more jobs at ATOMS Careers page Back to job post (the e-mailed code was  |
 | 2026-12-11 19:43 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
@@ -165,6 +168,13 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-11T20:44 KIN: Strategy & Operations Associate (Rotational) (needs_you)</summary>
+
+- Describe a tool, automation, or workflow you built with AI that you or others use repeatedly. What problem did it solve,: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+- Describe the hardest ambiguous problem you’ve owned. How did you break it down, what did you recommend, and what was the: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+
+</details>
 
 <details><summary>2026-12-11T01:45 Galaxy: Risk Intern (submitted)</summary>
 

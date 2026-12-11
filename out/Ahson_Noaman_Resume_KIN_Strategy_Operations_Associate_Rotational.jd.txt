@@ -1,0 +1,79 @@
+QUICK SUMMARY
+A hand-picked, CEO-sponsored rotation through Kin's biggest problems across finance, pricing, product, and ops. No insurance experience needed. Just horsepower and drive.
+WHO WE ARE
+Kin makes life simpler, more affordable, and better for homeowners — especially in the places where climate risks, rising costs, and outdated systems make it harder. We start with smarter homeowners insurance and expand to everything homeowners need to thrive.
+Using data, technology, and thoughtful human support, we’re building products that are clear, fair, and help homeowners feel confident — so homeowners aren’t left behind when they need help most.
+Founded in 2016, Kin is a remote-first employer with Kinfolk across more than 35 states. We serve customers in 14 states (and counting). Our disciplined growth, strong customer satisfaction, and focus on long-term sustainability fosters outstanding growth, attracts marquee investors, and earns recognition and accolades, including:
+ - Built In Chicago's Best Places to Work, Midsize Companies (2021-2026)
+ - Forbes' America's Best Startup Employers (2026)
+ - Inc. 5000 Fastest-Growing Private Companies
+ - Forbes’ Fintech 50 (2023-2026)
+ - Great Places to Work Certified (May 2024-May 2027)
+Most importantly, we’re building Kin to be a place where people do meaningful work with real impact — for our customers, our communities, and each other. We're excited to tell you more about how you can contribute to our rapid growth, strong unit economics, profitability, and excellent customer ratings. To learn more about how we work and what we’re building, visit kin.com http://kin.com and see how we work https://www.linkedin.com/company/kin-insurance/life/kin/.
+THE OPPORTUNITY
+We’re looking for a few Strategy & Operations Associates to take on high-impact work on the problems that matter most to Kin’s growth, through a newly reimagined rotational program. You’ll be hand-selected by our CEO and executive team, and you don’t need any insurance experience to be a great fit.
+We created this program because at Kin, we believe how you solve problems matters more than how many years you've spent in one field. Our biggest challenges don't sit neatly within one team, and we don't want our people stuck in silos either. We need sharp, ambitious problem-solvers who can go wherever the business needs them most.
+This isn’t a traditional rotational program. Rather than following a fixed track, it’s built around you, with rotations that follow real projects instead of a set calendar. And as one of the first people in the program, you’ll have a hand in shaping what it becomes.
+Your first project will be matched to your strengths and the business’s biggest needs, whether that’s in finance and FP&A, pricing and risk, product, analytics, marketing, or operations. As each project wraps up, you’ll decide with your manager and our executive team what comes next, whether that’s rotating to a new challenge, staying on to keep building, or putting down roots on a team you love. Over about 18–24 months, you can expect two or three rotations and a fast education in how a growing company really runs.
+Because we hire at more than one level, your title and pay will reflect your experience, whether you’re a couple of years out of school or a few years further along.
+YOUR RESPONSIBILITIES
+ - Own high-priority projects end to end, from framing the question to delivering the result
+ - Build the analyses and models that drive decisions on pricing, growth, product, and operations
+ - Turn findings into clear recommendations and present them to senior leaders up through our CEO
+ - Drive cross-functional work, lining up finance, marketing, product, and operations around one plan
+ - Find broken or manual processes and build better ones, using AI to automate the recurring work
+ - Take on new problem areas as business needs shift and your interests grow
+SUCCESS IN THIS ROLE
+By the end of your first year, you should feel confident in your role, trusted as an owner, and proud of the progress you've helped make.
+ - At least one high-priority project has a measurable result because of your work, and the leaders you worked with want you back
+ - Leaders across Kin see you as the person they can hand a hard problem to
+ - You understand how Kin makes money end to end, and how pricing, marketing, product, and operations connect
+ - You've taken on a second area or a much bigger scope
+WHAT YOU’LL BRING
+ - 1–5 years of experience in consulting, banking, a corporate analyst or rotational program, or a functional role you've outgrown
+ - Advanced Excel or Google Sheets: you build models from scratch without a template
+ - A record of standing out early, through top academic performance, fast promotions, or scope beyond your title
+ - The ability to take an ambiguous question, break it into pieces, and land on a clear recommendation
+ - Clear written and verbal communication with senior leaders
+ - Comfort with frequent change and shifting priorities
+ - A bias for speed: you like to experiment, learn fast, and drive growth.
+ - You're already building with AI, not just asking it questions: At a minimum, you've built a tool, prototype, custom skill, or automation that you or others use more than once, and you can show it to us. You're comfortable having AI work directly on live data through tools like Claude Code, Databricks Genie, or MCP connectors. You're actively working toward the next step, where you hand whole projects to agents with a clear spec and review the outcome, or build agent workflows other people use.
+Bonus points: SQL or Python, or experience with tools in our data stack like Databricks and Looker; insurance, fintech, or startup experience.
+How We Hire
+We believe a great hiring experience should be clear, respectful, and human. We will accept applications for this position until December 30th, 2026. While our recruiting team uses AI tools for efficiency, resumes are still screened by Kin's in-house recruiters, and candidate evaluations and hiring decisions are made by recruiters and hiring teams. Rest assured, real people make real decisions.
+The hiring process and timeline for each role will vary, depending on the position. However, here are some things you can expect from us:
+ - Prompt updates and feedback following interviews
+ - Interviews with recruiters, hiring managers, and members of teams
+ - Skills assessment relevant to the position, if applicable
+ - Genuine, thoughtful human interaction at every step
+How We Support You
+We offer a comprehensive, competitive benefits program, allowing you to choose the benefits that are best for you and your family, starting on the first day of the month following your start date.
+Core Benefits
+ - Competitive salary and company equity through Restricted Stock Units (RSUs), granted as part of our standard compensation package and based on role and level
+ - 401(k) with company match up to 4% of eligible earnings
+ - Multiple medical plan options, plus dental and vision coverage
+ - Company-funded HSA contributions (based on medical plan selection)
+ - Company-paid life insurance and short-term disability
+Health & Wellbeing
+ - A variety of supplemental benefit options, including long-term disability, critical illness, accident, legal, and pet insurance
+ - Access to mental health support and confidential counseling resources
+ - Flexible PTO for exempt employees (most employees take 15–20 days per year), plus 8 company-observed holidays
+ - Paid parental leave, including up to 14 weeks at 100% pay for birthing parents and 8 weeks at 100% pay for non-birthing parents
+Growth & Development
+ - Career mobility and internal growth opportunities across the organization
+ - Professional development budgets for certifications, conferences, and learning available, subject to management approval
+HOW WE WORK
+We don’t just hire for skills. We hire for alignment. Kinfolk bring diverse perspectives, but we’re united by a shared set of values that shape how we work and how we show up for each other and our customers.
+Run through walls, together - Every one of us is responsible for creating the culture we want to work in. High performance. Low drama. Always respectful. We assume the best in each other and challenge ideas, not intentions. We show up, work hard, and play to each other's strengths — because that’s how great teams win.
+Raise the bar. Drop the ego - Attitudes are contagious. Every one of us is responsible for creating the culture we want to work in. High performance. Low drama. Always respectful. Like professional sports teams, we win by working in sync. We show up, work hard, and play to each other’s strengths.
+Act like an owner - We are owners, fully accountable for achieving Kin’s mission. That requires positive, proactive, big-picture thinking well beyond our job descriptions. Ask questions, Take ownership. Do the right thing, even when it‘s hard. Because when Kin thrives, so do you. And so do our customers.
+Operate lean. Deliver more - We build efficiency into everything we do. Each dollar we save gets reinvested to deliver more to our customers: better pricing, more products, and new innovations. We work smarter by relentlessly prioritizing and using technology, including AI, to multiply our impact. Lean is about focus, not deprivation. Lean isn't a limitation — it's our competitive advantage.
+Keep asking ‘What if?’ - We value curiosity. To make insurance better for our customers, we experiment. We embrace insights. And we base decisions on data rather than assumptions. We see setbacks as opportunities for growth and are always learning and improving. Both individually and as a company.
+WHERE WE WORK
+We are a remote-first company with offices in Chicago, IL and St. Petersburg, FL where teams can come together for collaboration.
+For Sales Agents and Customer Service Agents: These roles sit in any of the following 32 states: AL, AZ, CO, FL, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MO, MT, NC, NE, NM, NV, NY, OH, OK, PA, SC, TN, TX, UT, VT, VA, WA, and WI.
+For all other positions, these roles can sit in any of the following 41 states: AL, AR, AZ, CA (exempt only), CO, CT, FL, GA, ID, IL, IN, IA, KS, KY, LA, MA, ME, MD, MI, MN, MO, MT, NC, NE, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VT, VA, WA, and WI. Please only apply if you are able to live and work full-time in one of the states listed above.
+For remote technical positions located in Canada, we are only able to hire individuals who reside in Ontario. Applicants must be able to live and work full-time in Ontario to be considered.
+State locations and specifics are subject to change as our hiring requirements shift.
+EEOC STATEMENT
+Kin is proud to be an Equal Employment Opportunity and Affirmative Action Employer. We don't just accept difference – we honor it, nurture it, and celebrate it. We don’t discriminate based on race, religion, color, national origin, gender (including pregnancy, childbirth, or related medical conditions), sexual orientation, gender identity, gender expression, age, status as a protected veteran, status as an individual with a disability, or other applicable legally protected characteristics. Kin welcomes and encourages applications from people with disabilities. Accommodations are available on request for candidates taking part in all aspects of the selection process. If you require accommodation, please contact us by sending an email to careers@kin.com
