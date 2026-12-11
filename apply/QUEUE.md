@@ -2,8 +2,9 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
+| 2026-12-11T20:43 | ready | KIN | Strategy & Operations Associate (Rotational) | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_KIN_Strategy_Operations_Associate_Rotational.pdf) | [link](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) |
 | 2026-12-11T19:43 | ready | Atoms | Operations Intern | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Atoms_Operations_Intern.pdf) | [link](https://job-boards.greenhouse.io/atoms/jobs/8980716002) |
-| 2026-12-11T19:43 | ready | ATOMS Careers page | Operations Intern | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_ATOMS_Careers_page_Operations_Intern.pdf) | [link](https://job-boards.greenhouse.io/cssmerge/jobs/8980717002) |
+| 2026-12-11T19:43 | submitted | ATOMS Careers page | Operations Intern | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_ATOMS_Careers_page_Operations_Intern.pdf) | [link](https://job-boards.greenhouse.io/cssmerge/jobs/8980717002) |
 | 2026-12-11T17:43 | needs_you | Elevance Health | Commercial Product Development Intern | Atlanta, GA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Elevance_Health_Commercial_Product_Development_Intern.pdf) | [link](https://elevancehealth.wd1.myworkdayjobs.com/ELV-ET/job/GA-ATLANTA-740-W-PEACHTREE-ST-NW/Commercial-Product-Development-Intern--Summer-2027_JR214994) |
 | 2026-12-11T16:43 | needs_local | Cohere | Revenue Operations Analyst, Reporting & Insights | Toronto, ON | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Cohere_Revenue_Operations_Analyst_Reporting_Insights.pdf) | [link](https://jobs.ashbyhq.com/cohere/f483b800-eff5-4f3f-a4e2-3d344b972a29) |
 | 2026-12-11T03:43 | needs_local | Goodie Ai | Growth Marketing Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Goodie_Ai_Growth_Marketing_Intern.pdf) | [link](https://jobs.ashbyhq.com/goodie-ai/e5761c53-41cc-42ee-bf6a-6029b643604a) |
