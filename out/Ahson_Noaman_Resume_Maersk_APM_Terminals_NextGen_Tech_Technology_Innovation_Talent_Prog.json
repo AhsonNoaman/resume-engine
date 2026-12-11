@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Maersk_APM_Terminals_NextGen_Tech_Technology_Innovation_Talent_Prog.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Maersk_APM_Terminals_NextGen_Tech_Technology_Innovation_Talent_Prog.tex",
+ "company": "Maersk",
+ "title": "APM Terminals NextGen Tech - Technology & Innovation Talent Program",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_research"
+  ],
+  "uber": [
+   "u_airport",
+   "u_llm",
+   "u_courier",
+   "u_capstone"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_req"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 537,
+ "angle": "",
+ "ok": true
+}
