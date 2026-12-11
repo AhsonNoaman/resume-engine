@@ -2067,5 +2067,34 @@
   "built": "2026-12-11T16:43",
   "note": "fields the cloud browser could not fill: Location; your computer can do this one",
   "updated": "2026-12-11T16:43:58Z"
+ },
+ {
+  "key": "wd:elevancehealth:jr214994",
+  "status": "needs_you",
+  "company": "Elevance Health",
+  "title": "Commercial Product Development Intern",
+  "location": "Atlanta, GA",
+  "url": "https://elevancehealth.wd1.myworkdayjobs.com/ELV-ET/job/GA-ATLANTA-740-W-PEACHTREE-ST-NW/Commercial-Product-Development-Intern--Summer-2027_JR214994",
+  "apply_url": "https://elevancehealth.wd1.myworkdayjobs.com/ELV-ET/job/GA-ATLANTA-740-W-PEACHTREE-ST-NW/Commercial-Product-Development-Intern--Summer-2027_JR214994",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 85,
+  "posted": 1796947200.0,
+  "resume": "out/Ahson_Noaman_Resume_Elevance_Health_Commercial_Product_Development_Intern.pdf",
+  "city": "Atlanta, GA",
+  "graduation": "Dec 2027",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-11T17:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-11T17:43:07Z"
  }
 ]
