@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-11 00:43 | submitted | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job p |
 | 2026-12-10 23:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 22:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 21:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
