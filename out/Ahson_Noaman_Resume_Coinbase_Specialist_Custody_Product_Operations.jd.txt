@@ -1,0 +1,24 @@
+Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place for complacency. It’s a place to be pushed past your perceived limits and do the best work of your career. If you’re ready to build the future of finance with a championship team who refuse to settle for “good enough,” you belong here. Coinbase is a remote-first, but not remote-only company. Expect to get together quarterly for in-person working sessions.
+ We're hiring a Specialist, Custody Product Operations to help institutional products launch safely and run reliably across Prime Custody, Vault, and asset changes. The Custody Product Operations team keeps Coinbase's custody products running smoothly for institutional clients, with high standards for controls and client experience. You'll own operational readiness for Vault launches and coordinate custody asset migrations and delistings, turning product changes into clear procedures, client communications, and accountable handoffs. You'll partner with Product, Engineering, Prime Client Services, Account Management, Legal, Compliance, and Communications to protect the client experience and build repeatable operating processes.
+ What you'll do: 
+ Own operational readiness for Vault launches: assess client and internal impact, document procedures, coordinate testing and approvals, and support go-live and post-launch monitoring.
+ Drive custody asset migrations, disablements, and delistings with named owners, decision records, required Legal and Compliance checkpoints, and timely, documented client communications.
+ Partner with Product, Engineering, Prime Client Services, Account Management, and Communications to turn complex changes into clear runbooks, training, and support handoffs.
+ Maintain accurate, entity-aware supported-asset information for internal and client-facing teams; investigate gaps and reconcile changes against approved sources.
+ Improve workflows through structured tracking, reusable templates, and carefully reviewed AI or automation that reduces manual effort without weakening controls.
+ Required Skills and Experience: 
+ 2+ years of experience coordinating operational delivery, such as product launches or process changes, across product, engineering, support, and risk partners in a financial services or technology company.
+ Demonstrated experience assessing client impact, writing procedures and client communications, and tracking dependencies and issues through to documented resolution.
+ Working knowledge of institutional digital assets, custody, or asset lifecycle operations, including when to apply controls and when to escalate.
+ Hands-on experience using project trackers, spreadsheets, and operational systems to keep accurate evidence and identify process improvements.
+ Utilizes generative AI responsibly, maintaining human oversight to deliver business-ready outputs and drive measurable improvements in workflow efficiency, cost, and quality.
+ Position ID: P78678 
+ #LI-Remote
+ Pay Transparency Notice: Base salary varies by location (see range below). Total compensation may also include equity and bonus eligibility, and benefits (medical, dental, vision, 401(k)). 
+ Annual base salary range (excluding equity and bonus):
+ $95,030 — $111,800 USD 
+ Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.
+ Equal Opportunity Employer: Coinbase is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, protected veteran status, or genetic information. Applicants with criminal histories will be considered consistent with applicable federal, state, and local laws. 
+ US Applicants: View Employee Rights , Know Your Rights , and E-Verify Notice of Participation. 
+ Accommodations: If you are an individual with a disability who needs a reasonable accommodation, email us your request and contact info at accommodations[at]coinbase.com. Need screen reading technology? Click here to download a free compatible screen reader and view the tutorial . 
+ Data Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice . US applicants: By submitting your application, you agree to Arbitration of Disputes .

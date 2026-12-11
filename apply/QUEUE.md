@@ -2,7 +2,9 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-11T20:43 | ready | KIN | Strategy & Operations Associate (Rotational) | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_KIN_Strategy_Operations_Associate_Rotational.pdf) | [link](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) |
+| 2026-12-11T23:43 | ready | Carvana | Market Operations Leadership Development Program - New Graduate- PHX West | Tolleson, AZ | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Carvana_Market_Operations_Leadership_Development_Program_New_Graduat.pdf) | [link](https://www.carvana.com/careers/apply?gh_jid=8477789) |
+| 2026-12-11T23:43 | ready | Coinbase | Specialist, Custody Product Operations | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Coinbase_Specialist_Custody_Product_Operations.pdf) | [link](https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722) |
+| 2026-12-11T20:43 | needs_you | KIN | Strategy & Operations Associate (Rotational) | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_KIN_Strategy_Operations_Associate_Rotational.pdf) | [link](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) |
 | 2026-12-11T19:43 | ready | Atoms | Operations Intern | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Atoms_Operations_Intern.pdf) | [link](https://job-boards.greenhouse.io/atoms/jobs/8980716002) |
 | 2026-12-11T19:43 | submitted | ATOMS Careers page | Operations Intern | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_ATOMS_Careers_page_Operations_Intern.pdf) | [link](https://job-boards.greenhouse.io/cssmerge/jobs/8980717002) |
 | 2026-12-11T17:43 | needs_you | Elevance Health | Commercial Product Development Intern | Atlanta, GA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Elevance_Health_Commercial_Product_Development_Intern.pdf) | [link](https://elevancehealth.wd1.myworkdayjobs.com/ELV-ET/job/GA-ATLANTA-740-W-PEACHTREE-ST-NW/Commercial-Product-Development-Intern--Summer-2027_JR214994) |

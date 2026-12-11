@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-11 23:44 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
+| 2026-12-11 23:44 | submitted | Carvana | [Market Operations Leadership Development Program - New Graduate- PHX West](https://www.carvana.com/careers/apply?gh_jid=8477789) | cloud | Thank you for applying. Your application was received. We appreciate your interest in Carvana and will reach out should we feel your background and experience i |
+| 2026-12-11 23:43 | capped | Coinbase | [Specialist, Custody Product Operations](https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722) | cloud | Coinbase: blocked until 2027-04-01 (3 per 6 months, all used) |
+| 2026-12-11 23:43 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 22:42 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
 | 2026-12-11 22:42 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 21:42 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |

@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Coinbase_Specialist_Custody_Product_Operations.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Coinbase_Specialist_Custody_Product_Operations.tex",
+ "company": "Coinbase",
+ "title": "Specialist, Custody Product Operations",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.993,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_launch",
+   "g_stock",
+   "g_size"
+  ],
+  "uber": [
+   "u_airport",
+   "u_capstone",
+   "u_model",
+   "u_courier",
+   "u_north"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon",
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 563,
+ "angle": "",
+ "ok": true
+}
