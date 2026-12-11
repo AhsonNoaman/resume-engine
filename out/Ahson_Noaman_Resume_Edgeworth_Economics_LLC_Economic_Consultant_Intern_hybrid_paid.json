@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Edgeworth_Economics_LLC_Economic_Consultant_Intern_hybrid_paid.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Edgeworth_Economics_LLC_Economic_Consultant_Intern_hybrid_paid.tex",
+ "company": "Edgeworth Economics LLC",
+ "title": "Economic Consultant Intern (hybrid - paid)",
+ "city": "Washington, DC",
+ "graduation": "Dec 2027",
+ "family": "consulting",
+ "pages": 1,
+ "fill": 0.995,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_lead",
+   "g_launch",
+   "g_collections"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_dash",
+   "u_airport"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 547,
+ "angle": "",
+ "ok": true
+}
