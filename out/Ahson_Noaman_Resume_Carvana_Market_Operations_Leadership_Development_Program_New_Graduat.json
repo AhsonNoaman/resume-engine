@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Carvana_Market_Operations_Leadership_Development_Program_New_Graduat.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Carvana_Market_Operations_Leadership_Development_Program_New_Graduat.tex",
+ "company": "Carvana",
+ "title": "Market Operations Leadership Development Program - New Graduate- PHX West",
+ "city": "Tolleson, AZ",
+ "graduation": "Dec 2027",
+ "family": "markets",
+ "pages": 1,
+ "fill": 0.991,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_policy",
+   "g_stock",
+   "g_collections"
+  ],
+  "uber": [
+   "u_airport",
+   "u_capstone",
+   "u_model",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Markets",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 533,
+ "angle": "",
+ "ok": true
+}
