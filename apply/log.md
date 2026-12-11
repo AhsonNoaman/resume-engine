@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-11 16:43 | needs_local | Cohere | [Revenue Operations Analyst, Reporting & Insights](https://jobs.ashbyhq.com/cohere/f483b800-eff5-4f3f-a4e2-3d344b972a29) | cloud | fields the cloud browser could not fill: Location; your computer can do this one |
+| 2026-12-11 16:43 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 15:42 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 14:42 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 13:42 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
