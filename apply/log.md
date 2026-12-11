@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-11 21:42 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
+| 2026-12-11 21:42 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 20:44 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
 | 2026-12-11 20:44 | needs_you | KIN | [Strategy & Operations Associate (Rotational)](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236/application button visible=Tr |
 | 2026-12-11 20:43 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
