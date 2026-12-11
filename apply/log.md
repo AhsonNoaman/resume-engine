@@ -4,6 +4,22 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-11 01:45 | needs_you | Twelvenyc | [Product Intern, Retail Kitting](https://twelvenyc.bamboohr.com/careers/205) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Brkthru | [AI & Technology Strategy Intern - Spring 2027](https://recruiting.paylocity.com/recruiting/Jobs/Details/4472930) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Aspirion | [Associate Product Manager](https://recruiting.paylocity.com/recruiting/Jobs/Details/4713960) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Acomb Ostendorf and Associates LLC | [Project Management Intern-MO](https://recruiting.paylocity.com/recruiting/Jobs/Details/4722760) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Travelpro Products, Inc. | [Associate Product Manager- Consumer Products](https://recruiting.paylocity.com/recruiting/Jobs/Details/4581068) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | The Saint Paul Chamber Orchestra Society | [Orchestra Operations Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4722451) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Zebra Technologies | [Product Management Intern - Advanced Data Capture](https://zebra.wd501.myworkdayjobs.com/Zebra_careers/job/Holtsville-New-York/XMLNAME-2027-Summer-Internship--US----Product-Management--Advanced-Data-Capture_JR103648) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Royal Bank of Canada | [Technology & Operations Intern](https://rbc.wd3.myworkdayjobs.com/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer-Student-Opportunities-Technology---Operations---Data-Specialists--4-12-months_R-0000194764) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | UMB | [Data Product Management Intern](https://umb.wd1.myworkdayjobs.com/UMBExternal/job/Kansas-City-MO/Data-Product-Management-Intern_R-9900-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Royal Electric | [Project Management Internship - Summer 2027](https://apply.workable.com/j/4820CC995B) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Clunegc | [Risk Management Intern](https://clunegc.wd12.myworkdayjobs.com/clunegc/job/Chicago-IL/Risk-Management-Intern_JR101630) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Edgeworth Economics LLC | [Economic Consultant Intern (hybrid - paid)](https://recruiting.paylocity.com/recruiting/Jobs/Details/4724636) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Menasha | [Operation Intern](https://menasha.wd12.myworkdayjobs.com/menashacorp/job/Alsip-Illinois/Operation-Intern_R16655) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | needs_you | Sunlife | [Student, Office of the President (Summer 2027)](https://sunlife.wd3.myworkdayjobs.com/campus/job/Toronto-Ontario/Student--Office-of-the-President--Summer-2027-_JR00129685) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-11 01:45 | submitted | Galaxy | [Risk Intern](https://job-boards.greenhouse.io/galaxydigitalservices/jobs/6250062004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. In the meantime, feel free to check out oppo |
+| 2026-12-11 01:44 | deferred | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | already applied to Lucid Motors today |
 | 2026-12-11 00:43 | submitted | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job p |
 | 2026-12-10 23:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
 | 2026-12-10 22:42 | deferred | Lucid Motors | [Intern, AI Strategy and Value Realization, Summer 2027](https://lucidmotors.com/careers/search/5290807007?gh_jid=5290807007) | cloud | already applied to Lucid Motors today |
@@ -115,6 +131,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-11T01:45 Galaxy: Risk Intern (submitted)</summary>
+
+- Why are you interested in Galaxy Digital?: The risk work at Galaxy is where I want to spend Summer 2027: the Risk Intern role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery service. There I also led p
+
+</details>
 
 <details><summary>2026-12-09T22:54 MongoDB: 2027 - Finance Intern, San Francisco (submitted)</summary>
 

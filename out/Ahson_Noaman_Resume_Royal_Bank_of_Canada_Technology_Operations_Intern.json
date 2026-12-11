@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Royal_Bank_of_Canada_Technology_Operations_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Royal_Bank_of_Canada_Technology_Operations_Intern.tex",
+ "company": "Royal Bank of Canada",
+ "title": "Technology & Operations Intern",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_lead",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 559,
+ "angle": "",
+ "ok": true
+}
