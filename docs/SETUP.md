@@ -192,9 +192,33 @@ the application once the code is typed in. The engine reads that code from your 
    and `GMAIL_APP_PASSWORD` = that 16-character password (spaces or not).
    On your Mac, the same two lines in `resume-engine/.env`.
 
-Until those exist the engine asks you for the code on Telegram ("🔐 Smartsheet: ... reply with the code") and
-waits ten minutes; a row whose code nobody could read waits as `needs_you` and goes again by itself once the two
-secrets are set. Nothing is submitted until the code is in, so such a row is never a duplicate.
+Done on Dec 9. If the inbox ever fails to give a code within eight minutes, the engine asks you on Telegram
+("🔐 Smartsheet: ... reply with the code") and waits six minutes; a row whose code nobody could read waits as
+`needs_you` and goes again by itself an hour later. Nothing is submitted until the code is in, so such a row is never a duplicate.
+
+## 8. Ask the bot (nothing to set up)
+
+Type to your Telegram bot. The slash is optional, and a number after a command sets how many days back:
+
+| You type | You get |
+|---|---|
+| `/p1` | P1 matches from the last 7 days, newest first, each with what happened to it |
+| `/p2` | P2 matches from the last 3 days (`p2 7` for a week) |
+| `/recent` | P1 and P2 together, last 2 days |
+| `/applied` | applications submitted, last 7 days |
+| `/todo` | what is waiting for you: no adapter (Workday...), a CAPTCHA, a code nobody could read |
+| `/stats` | counts for today and the week |
+
+Each line starts with what happened: ✅ applied, ✋ needs you, 💻 for your computer (a CAPTCHA), ⏳ waiting for
+the next run, 🆕 just found. The company and role are a link to the posting. The commands are also in the bot's
+`/` menu.
+
+How it works: the watcher's runs follow one another all day, and each one answers your messages while it scans,
+usually within seconds. The statuses come from `applications.csv`, which the resume engine pins at the top of
+the chat and refreshes after every run; its caption is a one-line summary, and tapping it opens the whole table.
+Do not pin other messages in this chat: the bot reads the most recently pinned one. When the engine asks you for
+an e-mailed code ("🔐 ... reply with the code"), the board shows "🔐 Waiting for your code" and the bot pauses for
+up to six minutes, so your reply goes to the engine; anything you asked meanwhile is answered right after.
 
 ## Costs
 

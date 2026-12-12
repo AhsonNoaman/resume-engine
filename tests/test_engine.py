@@ -502,3 +502,118 @@ def test_verification_codes_in_mail():
     assert verify.codes_in("Your verification code is\n\nABCD1234\n\nThank you for applying")[0] == "ABCD1234"
     assert verify.codes_in("SECURITY REQUIRED COMPLETE nothing") == []
     assert verify.codes_in("Subject: Verify your email\n\nUse code 12345678 to continue; reference 87654321")[0] == "12345678"
+
+
+def test_status_board_publish(monkeypatch):
+    """The pinned applications.csv: posted and pinned once, then edited in place; nothing posted when the chat
+    cannot be read; a board that cannot be pinned is taken back and the old one stays."""
+    from engine.apply import board as B
+    rows = [{"key": "gh:1", "priority": 1, "status": "submitted", "company": "Acme, Inc.", "title": 'Ops "Intern"',
+             "city": "New York, NY", "posted": 1797000000, "updated": "2026-12-11T19:44:01Z", "url": "https://x.test/1"},
+            {"key": "gh:2", "priority": 2, "status": "needs_you", "company": "Beta", "title": "PM", "location": "Austin, TX",
+             "built": "2026-12-10T08:00", "url": "https://x.test/2", "note": "workday: no automatic adapter, and the cloud"},
+            {"key": "gh:3", "priority": 2, "status": "needs_you", "company": "Gamma", "title": "PM", "submit_pressed": "2026-12-11",
+             "note": "submit did not confirm: " + "x" * 300 + "; the button WAS pressed"},
+            {"key": "gh:4", "priority": 2, "status": "needs_local", "company": "Delta", "title": "PM",
+             "note": "fields the cloud browser could not fill: Location; your computer can do this one"}]
+    log = [{"key": "gh:gone", "status": "submitted", "company": "Old Co", "title": "Analyst", "url": "https://x.test/g",
+            "at": "2026-11-01T10:00:00Z"}, {"key": "gh:1", "status": "submitted", "at": "2026-12-11T19:44:00Z"}]
+    all_rows = B.rows_for_board(rows, log)
+    assert [r["key"] for r in all_rows] == ["gh:1", "gh:2", "gh:3", "gh:4", "gh:gone"]
+    import csv as _csv, io as _io
+    parsed = {r["key"]: r for r in _csv.DictReader(_io.StringIO(B.build_csv(all_rows)))}
+    assert parsed["gh:1"]["company"] == "Acme, Inc." and parsed["gh:1"]["title"] == 'Ops "Intern"' and parsed["gh:1"]["updated"] == "2026-12-11T19:44"
+    assert parsed["gh:2"]["reason"] == "Workday: apply by hand" and parsed["gh:2"]["city"] == "Austin, TX"
+    assert parsed["gh:3"]["reason"].startswith("submit was pressed") and parsed["gh:4"]["reason"].startswith("a field the cloud")
+    assert parsed["gh:gone"]["status"] == "submitted" and parsed["gh:gone"]["updated"] == "2026-11-01T10:00"
+    assert "1 applied" in B.caption(rows) and "2 need you" in B.caption(rows)
+    calls, pinned, fail_pin = [], {}, []
+    def api(token, method, data=None, files=None, timeout=60):
+        calls.append(method)
+        if method == "getChat":
+            return {"ok": True, "result": {"pinned_message": dict(pinned)} if pinned else {}}
+        if method == "sendDocument":
+            assert files["document"][0] == "applications.csv" and data["disable_notification"] == "true"
+            return {"ok": True, "result": {"message_id": 41 + len([c for c in calls if c == "sendDocument"])}}
+        if method == "pinChatMessage":
+            if fail_pin:
+                return {"ok": False, "description": "Too Many Requests"}
+            pinned.update({"message_id": data["message_id"], "from": {"is_bot": True}, "caption": "x",
+                           "document": {"file_name": "applications.csv", "file_id": "F", "file_unique_id": "U"}})
+        if method == "editMessageMedia":
+            assert data["message_id"] == 42 and '"attach://document"' in data["media"]
+            if fail_pin:
+                return {"ok": False, "description": "Bad Gateway"}
+        return {"ok": True, "result": True}
+    monkeypatch.setattr(B, "_api", api)
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "555")
+    assert B.publish(rows).startswith("posted") and calls == ["getChat", "sendDocument", "pinChatMessage"]
+    calls.clear()
+    assert B.publish(rows).startswith("updated") and calls == ["getChat", "editMessageMedia"]
+    calls.clear()
+    fail_pin.append(1)   # the edit fails, a new board is posted, its pin fails: it is taken back, the old one stays
+    assert B.publish(rows).startswith("failed: pin") and calls[-1] == "deleteMessage" and "unpinChatMessage" not in calls
+    assert pinned["message_id"] == 42
+    calls.clear()
+    fail_pin.clear()
+    # the waiting line goes on and comes off the caption
+    edits = []
+    monkeypatch.setattr(B, "_api", lambda t, m, data=None, files=None, timeout=60: (
+        edits.append((m, data)), {"ok": True, "result": {"pinned_message": dict(pinned)} if m == "getChat" else True})[1])
+    assert B.waiting(True, until=1797000000)
+    assert edits[-1][0] == "editMessageCaption" and B.WAITING in edits[-1][1]["caption"]
+    pinned["caption"] = edits[-1][1]["caption"]
+    assert B.waiting(False) and B.WAITING not in edits[-1][1]["caption"]
+    monkeypatch.setattr(B, "_api", lambda *a, **k: {"ok": False, "description": "Timeout"})
+    assert B.publish(rows).startswith("skipped")
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN")
+    assert B.publish(rows) == "no Telegram bot"
+
+
+def test_telegram_code_reader_never_confirms(monkeypatch):
+    """The engine reads codes from the same Telegram queue as the watcher's bot: never with an offset (that
+    would delete the bot's commands), only replies sent after the ask, never a bot command; it puts the
+    waiting line on the board while it waits and takes it off after."""
+    from engine.apply import verify as V, board as B
+    now = time.time()
+    seen, signals = [], []
+    script = [[{"update_id": 5, "message": {"chat": {"id": 555}, "date": now - 100, "text": "OLD12345"}}],
+              [{"update_id": 5, "message": {"chat": {"id": 555}, "date": now - 100, "text": "OLD12345"}},
+               {"update_id": 6, "message": {"chat": {"id": 555}, "date": now + 1, "text": "applied 30"}},
+               {"update_id": 7, "message": {"chat": {"id": 999}, "date": now + 1, "text": "ZZ99ZZ99"}}],
+              [{"update_id": 8, "message": {"chat": {"id": 555}, "date": now + 2, "text": "Qwertyu1"}}]]
+    def tg(method, **params):
+        seen.append(params)
+        return {"ok": True, "result": script.pop(0) if script else []}
+    monkeypatch.setattr(V, "_tg", tg)
+    monkeypatch.setattr(V.notify, "send", lambda *a, **k: True)
+    monkeypatch.setattr(B, "waiting", lambda on, until=None: (signals.append(on), True)[1])
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "555")
+    code, how = V.from_telegram("ask", timeout=30, poll=0.01)
+    assert (code, how) == ("QWERTYU1", "telegram") and signals == [True, False]
+    assert all("offset" not in p for p in seen)
+    assert [V.code_in(x) for x in ("ab12 cd34", "applied 3", "recent 3d", "Qwertyui", "AB12CD3", "status")] == \
+        ["AB12CD34", None, None, "QWERTYUI", None, None]
+
+
+
+def test_code_ask_needs_the_board_signal(monkeypatch):
+    """No waiting line on a board means the bot could take his reply: post a board and try again, else do not ask."""
+    from engine.apply import verify as V, board as B
+    asked = []
+    monkeypatch.setattr(V, "_tg", lambda method, **p: {"ok": True, "result": []})
+    monkeypatch.setattr(V.notify, "send", lambda *a, **k: (asked.append(1), True)[1])
+    monkeypatch.setattr(B, "waiting", lambda on, until=None: False)
+    monkeypatch.setattr(B, "publish", lambda *a, **k: "failed: x")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "555")
+    code, how = V.from_telegram("ask", timeout=5, poll=0.01)
+    assert code is None and "no pinned board" in how and asked == []
+    signals = []
+    monkeypatch.setattr(B, "waiting", lambda on, until=None: (signals.append(on), True)[1])
+    monkeypatch.setattr(V.notify, "send", lambda *a, **k: False)
+    code, how = V.from_telegram("ask", timeout=5, poll=0.01)
+    assert code is None and "could not be sent" in how and signals == [True, False]
+    assert B.reason({"status": "error"}).startswith("the engine gave up")
