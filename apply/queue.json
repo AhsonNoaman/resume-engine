@@ -2379,5 +2379,34 @@
   "built": "2026-12-12T01:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-12T01:43:33Z"
+ },
+ {
+  "key": "wd:proofpoint:r15116",
+  "status": "needs_you",
+  "company": "Proofpoint",
+  "title": "Technical Program Manager Intern",
+  "location": "Sunnyvale, CA",
+  "url": "https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers/job/Sunnyvale-CA/Technical-Program-Manager-Intern_R15116",
+  "apply_url": "https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers/job/Sunnyvale-CA/Technical-Program-Manager-Intern_R15116",
+  "ats": "workday",
+  "board": "proofpoint|wd5|proofpointcareers",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 75,
+  "posted": 1796972446.8357222,
+  "resume": "out/Ahson_Noaman_Resume_Proofpoint_Technical_Program_Manager_Intern.pdf",
+  "city": "Sunnyvale, CA",
+  "graduation": "Dec 2027",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-12T07:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-12T07:43:03Z"
  }
 ]
