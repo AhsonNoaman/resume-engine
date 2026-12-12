@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Royal_Bank_of_Canada_Product_Manager_Intern_Product_Delivery_and_Growth_Commercia.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Royal_Bank_of_Canada_Product_Manager_Intern_Product_Delivery_and_Growth_Commercia.tex",
+ "company": "Royal Bank of Canada",
+ "title": "Product Manager Intern - Product Delivery and Growth - Commercial Banking",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_research"
+  ],
+  "uber": [
+   "u_airport",
+   "u_llm",
+   "u_courier",
+   "u_capstone"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_req"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 536,
+ "angle": "",
+ "ok": true
+}
