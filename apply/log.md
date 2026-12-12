@@ -4,6 +4,11 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-12 00:46 | needs_you | Barry-Wehmiller | [Market Data and Product Value Intern](https://barrywehmiller.wd1.myworkdayjobs.com/BWCareers/job/Green-Bay-WI/Marketing-Analytics-Intern_R023447) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-12 00:46 | needs_you | TikTok | [AI Product Manager Intern](https://lifeattiktok.com/search/7717548092419442949) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-12 00:46 | submitted | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Atoms Back to job post (th |
+| 2026-12-12 00:45 | submitted | Lucid Motors | [Intern, ADAS Product Benchmarking & Analytics, Summer 2027](https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job p |
+| 2026-12-12 00:44 | needs_local | Pinterest | [Product Manager Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8443069) | cloud | fields the cloud browser could not fill: By June 2028, will you have your Bachelor’s or Master's Degr; your computer can do this one |
 | 2026-12-11 23:44 | deferred | Atoms | [Operations Intern](https://job-boards.greenhouse.io/atoms/jobs/8980716002) | cloud | already applied to Atoms today |
 | 2026-12-11 23:44 | submitted | Carvana | [Market Operations Leadership Development Program - New Graduate- PHX West](https://www.carvana.com/careers/apply?gh_jid=8477789) | cloud | Thank you for applying. Your application was received. We appreciate your interest in Carvana and will reach out should we feel your background and experience i |
 | 2026-12-11 23:43 | capped | Coinbase | [Specialist, Custody Product Operations](https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722) | cloud | Coinbase: blocked until 2027-04-01 (3 per 6 months, all used) |

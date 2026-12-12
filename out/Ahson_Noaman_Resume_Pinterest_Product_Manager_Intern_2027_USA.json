@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Pinterest_Product_Manager_Intern_2027_USA.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Pinterest_Product_Manager_Intern_2027_USA.tex",
+ "company": "Pinterest",
+ "title": "Product Manager Intern 2027 (USA)",
+ "city": "San Francisco, CA",
+ "graduation": "Apr 2028",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_launch"
+  ],
+  "uber": [
+   "u_airport",
+   "u_llm",
+   "u_capstone",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_req"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 536,
+ "angle": "",
+ "ok": true
+}
