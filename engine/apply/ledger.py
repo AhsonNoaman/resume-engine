@@ -108,17 +108,64 @@ def update_queue(key: str, **changes) -> None:
     write_queue(rows)
 
 
+def list_rows(priority: str = "1,2", days: int = 7, status: str = "", company: str = "") -> list[dict]:
+    """Queue rows of these priorities posted (or added) in the last `days`, newest first."""
+    import datetime as dt
+    want = {x.strip() for x in str(priority).split(",") if x.strip()}
+    statuses = {x.strip() for x in status.split(",") if x.strip()}
+    since = dt.datetime.now(dt.timezone.utc).timestamp() - days * 86400 if days else 0
+    out = []
+    for r in read_queue():
+        if want and str(r.get("priority") or "") not in want:
+            continue
+        if statuses and r.get("status") not in statuses:
+            continue
+        if company and company.lower() not in (r.get("company") or "").lower():
+            continue
+        when = r.get("posted") or 0
+        if not when:   # no posting date known: the day the resume was built
+            try:
+                when = dt.datetime.fromisoformat((r.get("built") or "1970-01-01T00:00") + "+00:00").timestamp()
+            except Exception:  # noqa: BLE001
+                when = 0
+        if since and when < since:
+            continue
+        out.append((when, r))
+    out.sort(key=lambda x: -x[0])
+    return [dict(r, _when=w) for w, r in out]
+
+
+def format_rows(rows: list[dict]) -> str:
+    import datetime as dt
+    lines = []
+    for r in rows:
+        day = dt.datetime.fromtimestamp(r["_when"], dt.timezone.utc).strftime("%b %d") if r.get("_when") else "?"
+        lines.append(f"P{r.get('priority')}  {str(r.get('status') or ''):11} {day}  {r.get('company')}: {r.get('title')}"
+                     f"  ({r.get('city') or r.get('location') or ''})\n      {r.get('url')}")
+    return "\n".join(lines) if lines else "nothing matches"
+
+
 def main(argv=None) -> int:
-    """python -m engine.apply.ledger mark <key> submitted|skipped [--note "..."]"""
+    """python -m engine.apply.ledger list [--priority 1,2] [--days 7] [--status submitted,needs_you] [--company x]
+    python -m engine.apply.ledger mark <key> submitted|skipped [--note "..."]"""
     import argparse
-    ap = argparse.ArgumentParser(description=main.__doc__)
+    ap = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    ls = sub.add_parser("list", help="the recent matches: P1 and P2 by default, newest first")
+    ls.add_argument("--priority", default="1,2", help="comma-separated priorities (default 1,2; 'all' for every row)")
+    ls.add_argument("--days", type=int, default=7, help="how far back (default 7; 0 = everything)")
+    ls.add_argument("--status", default="", help="only these statuses, comma-separated (submitted, needs_you, needs_local, ready...)")
+    ls.add_argument("--company", default="", help="only companies whose name contains this")
     m = sub.add_parser("mark", help="record a row you handled yourself")
     m.add_argument("key")
     m.add_argument("status", choices=["submitted", "skipped", "closed", "ready"])
     m.add_argument("--note", default="")
     args = ap.parse_args(argv)
-    if args.cmd == "mark":
+    if args.cmd == "list":
+        rows = list_rows("" if args.priority == "all" else args.priority, args.days, args.status, args.company)
+        print(format_rows(rows))
+        print(f"\n{len(rows)} row(s)")
+    elif args.cmd == "mark":
         if not mark(args.key, args.status, args.note):
             print(f"no queue row with key {args.key!r}")
             return 1
