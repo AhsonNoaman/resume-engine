@@ -15,6 +15,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from email.header import decode_header, make_header
@@ -182,35 +183,76 @@ def _tg(method: str, **params):
 
 _quiet_on_telegram = False   # one unanswered ask per run: the rows after it do not wait on him again
 
+# Words the watcher's bot answers (job-watcher/tools/bot.py): a reply that starts with one is a command to the
+# bot ("applied 3", "recent 3d"), never a code.
+BOT_WORDS = {"p1", "p2", "recent", "list", "applied", "submitted", "todo", "stats", "status", "help", "start", "commands"}
 
-def from_telegram(prompt: str, timeout: int = 360, pattern: str = r"^[A-Za-z0-9]{6,10}$", log=print) -> tuple[str | None, str]:
+
+def _updates() -> list[dict]:
+    """Pending Telegram updates, read without confirming any: the watcher's bot reads the same queue for
+    commands (an offset here would delete them). While we wait, the board's caption tells the bot to stop
+    reading (board.waiting), so a code he sends stays in the queue for us."""
+    try:
+        return _tg("getUpdates", timeout=0).get("result", []) or []
+    except urllib.error.HTTPError as e:
+        if e.code == 409:   # the bot's own poll was running (it had not seen the signal yet): try again
+            return []
+        raise
+
+
+def code_in(text: str, length: int = 8) -> str | None:
+    """The code in a reply ("ab12 cd34", "AB12-CD34", "Qwertyui"), upper-cased; None for anything else."""
+    m = re.match(r"^\s*/?([A-Za-z]+[0-9]?)\b", text or "")
+    if m and m.group(1).lower() in BOT_WORDS:
+        return None
+    t = re.sub(r"[\s\-]", "", text or "")
+    if not re.match(r"^[A-Za-z0-9]{%d}$" % length, t):
+        return None
+    return t.upper()
+
+
+def from_telegram(prompt: str, timeout: int = 360, length: int = 8, log=print, poll: float = 3.0) -> tuple[str | None, str]:
     """Ask on Telegram and wait for a reply that looks like a code (spaces and dashes ignored)."""
     if not telegram_configured():
         return None, "no Telegram bot"
     chat = str(os.environ.get("TELEGRAM_CHAT_ID"))
     try:
-        upd = _tg("getUpdates", timeout=0)
-        offset = max([u["update_id"] for u in upd.get("result", [])] + [-1]) + 1
+        base = max([u["update_id"] for u in _updates()] + [-1])
     except Exception as e:  # noqa: BLE001
         return None, f"Telegram: {type(e).__name__}"
-    notify.send(prompt)
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        try:
-            upd = _tg("getUpdates", offset=offset, timeout=20)
-        except Exception as e:  # noqa: BLE001
-            log(f"[verify] telegram: {type(e).__name__}")
-            time.sleep(5)
-            continue
-        for u in upd.get("result", []):
-            offset = max(offset, u["update_id"] + 1)
-            msg = u.get("message") or u.get("edited_message") or {}
-            if str((msg.get("chat") or {}).get("id")) != chat:
+    from . import board   # the bot stops reading the chat while the board's caption says we are waiting
+    asked = time.time()
+    signalled = board.waiting(True, until=asked + timeout)
+    if not signalled:     # no board to carry the signal: post one, then try again
+        log(f"[verify] board: {board.publish()}")
+        signalled = board.waiting(True, until=asked + timeout)
+    if not signalled:     # the bot would read his reply first: do not ask (the row waits and is tried again)
+        return None, "no pinned board in Telegram to hold the bot back, so no code was asked for there"
+    try:
+        if not notify.send(prompt):
+            return None, "the Telegram ask could not be sent"
+        deadline = asked + timeout
+        while time.time() < deadline:
+            time.sleep(poll)
+            try:
+                ups = _updates()
+            except Exception as e:  # noqa: BLE001
+                log(f"[verify] telegram: {type(e).__name__}")
+                time.sleep(5)
                 continue
-            text = re.sub(r"[\s\-]", "", msg.get("text") or "")
-            if re.match(pattern, text):
-                return text.upper(), "telegram"
-    return None, f"no reply on Telegram within {timeout // 60} minutes"
+            for u in sorted(ups, key=lambda u: u["update_id"]):
+                if u["update_id"] <= base:
+                    continue
+                msg = u.get("message") or u.get("edited_message") or {}
+                if str((msg.get("chat") or {}).get("id")) != chat or (msg.get("edit_date") or msg.get("date") or asked) < asked - 5:
+                    continue
+                code = code_in(msg.get("text") or "", length)
+                if code:
+                    return code, "telegram"
+        return None, f"no reply on Telegram within {timeout // 60} minutes"
+    finally:
+        if signalled:
+            board.waiting(False)
 
 
 def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log=print, exclude=()) -> tuple[str | None, str]:
@@ -226,9 +268,9 @@ def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log
         reasons.append("no inbox credentials (GMAIL_USER and GMAIL_APP_PASSWORD)")
     global _quiet_on_telegram
     if telegram_configured() and not _quiet_on_telegram:
-        prompt = (f"🔐 {company}: the job board e-mailed a {length}-character verification code to {email_addr or 'you'}. "
-                  f"Reply with the code here within 6 minutes and the application goes through.")
-        code, how = from_telegram(prompt, log=log)
+        prompt = (f"🔐 {notify.esc(company)}: the job board e-mailed a {length}-character verification code to "
+                  f"{notify.esc(email_addr or 'you')}. Reply with the code here within 6 minutes and the application goes through.")
+        code, how = from_telegram(prompt, length=length, log=log)
         if code:
             _used.add(code)
             return code, how

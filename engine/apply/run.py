@@ -372,14 +372,15 @@ def reopen_unblocked(answers: dict) -> int:
     rows, n = ledger.read_queue(), 0
     for r in rows:
         if r.get("status") == "needs_you" and r.get("code_pending"):
-            # the inbox can be read now: go. Otherwise ask him again on Telegram, at most once every six hours per row
+            # Try again when the code can be read: from the inbox an hour later (a late e-mail; a broken login
+            # does not make every run press submit and send him another code), else on Telegram six hours later
             asked = r.get("code_pending") if isinstance(r.get("code_pending"), str) else ""
-            stale = True
+            age = 10 ** 9
             try:
-                stale = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(asked.replace("Z", "+00:00"))).total_seconds() > 6 * 3600
+                age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(asked.replace("Z", "+00:00"))).total_seconds()
             except Exception:  # noqa: BLE001
                 pass
-            if verify.imap_configured() or (verify.telegram_configured() and stale):
+            if (verify.imap_configured() and age > 3600) or (verify.telegram_configured() and age > 6 * 3600):
                 r.update(status="ready", note="the inbox can be read now; trying again" if verify.imap_configured() else
                          "asking for the e-mailed code on Telegram again", updated=ledger.now())
                 r.pop("code_pending", None)

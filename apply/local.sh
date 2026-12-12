@@ -50,4 +50,6 @@ if ! git diff --cached --quiet; then
     [ "$i" = 3 ] && echo "[local] push failed three times; the commit stays here and goes out next run"
   done
 fi
+git pull -q --rebase --autostash || merge_or_abort || true   # the newest queue, also when nothing was committed here
+python -m engine.apply.board || true             # the pinned applications.csv the Telegram bot reads
 exit "$status"

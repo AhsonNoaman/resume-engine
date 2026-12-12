@@ -180,6 +180,27 @@ with `code_pending`, and the row goes again by itself once the inbox can be read
 never a duplicate. The first live Ashby submit (Mistral) went through; Lever and some Ashby boards show an hCaptcha
 to the cloud browser at submit, and those rows go to his Mac (`needs_local`).
 
+## Ask the bot (Dec 12)
+
+- `/p1`, `/p2`, `/recent`, `/applied`, `/todo`, `/stats` in Telegram (SETUP.md, section 8). The watcher repo's
+  `tools/bot.py` answers them: each watcher run starts it in the background and stops it at the end, and the runs
+  follow one another, so it listens nearly all the time without any server. Matches come from the watcher's
+  `data/hits.jsonl`; statuses from `applications.csv`, which the engine's new `engine/apply/board.py` pins in the
+  chat after every run (the repositories share no token; the chat is the one place both can reach). Nothing
+  private reaches the watcher's public Actions log: the bot logs to the runner's temp folder and the workflow
+  prints one line of counts.
+- The bot and the engine read one Telegram update queue. The bot confirms each message before it answers it, so
+  no run answers a message twice. The engine's code reader no longer confirms anything (it used to, which would
+  have deleted your commands). While the engine waits for a code you may send on Telegram, it adds a line
+  "🔐 Waiting for your code" to the pinned board, and the bot stops reading the chat until the line is gone (or
+  seven minutes after it was written, if a run died); your commands from those minutes are answered right after.
+  When there is no board to carry that line, the engine does not ask on Telegram at all, so the bot can never take
+  your code. A reply such as "applied 3" or "recent 3d" is a command, never a code; codes are matched at the
+  asked length in any case ("Qwertyu1" counts).
+- A row waiting on an e-mailed code is retried at most once an hour from the inbox (it was every run, which
+  would have pressed submit and sent you a code each time if the inbox login ever broke).
+- `python -m engine.apply.ledger list` prints the same lists on a computer, from the queue.
+
 ## Still yours
 
 - Done at 22:38: `GMAIL_USER` / `GMAIL_APP_PASSWORD` for the alternate inbox (ahson.noaman0@gmail.com), which the
