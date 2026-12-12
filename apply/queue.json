@@ -2408,5 +2408,32 @@
   "built": "2026-12-12T07:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-12T07:43:03Z"
+ },
+ {
+  "key": "url:eljs.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx/job/64207",
+  "status": "needs_you",
+  "company": "Tiffany & Co.",
+  "title": "Digital Product Analytics Intern",
+  "location": "NYC",
+  "url": "https://eljs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/64207",
+  "apply_url": "https://eljs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/64207",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1797062224.0,
+  "resume": "out/Ahson_Noaman_Resume_Tiffany_Co_Digital_Product_Analytics_Intern.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "notes": [],
+  "jd": "Tiffany",
+  "built": "2026-12-12T08:43",
+  "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-12T08:43:15Z"
  }
 ]
