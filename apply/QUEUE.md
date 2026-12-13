@@ -2,6 +2,9 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13T17:42 | ready | Clera | Operations Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Clera_Operations_Intern.pdf) | [link](https://jobs.ashbyhq.com/Clera/027793ae-6421-4eed-b57f-f2a7ff181696) |
+| 2026-12-13T17:42 | ready | Clera | Strategy & Operations Working Student | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Clera_Strategy_Operations_Working_Student.pdf) | [link](https://jobs.ashbyhq.com/Clera/ff8fe624-e8a7-4e88-b326-e4f2fabb4977) |
+| 2026-12-13T17:42 | ready | Clera | Strategic Operations Intern | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Clera_Strategic_Operations_Intern.pdf) | [link](https://jobs.ashbyhq.com/Clera/2156ba17-fcf4-4216-bf3a-f77fa567d427) |
 | 2026-12-13T07:18 | needs_you | Solcoa | Special Projects | Alameda, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Solcoa_Special_Projects.pdf) | [link](https://jobs.ashbyhq.com/solcoa/0c16ed9f-ea82-454b-9d5f-eecaf0b4b0d3) |
 | 2026-12-13T07:18 | needs_you | Prosper AI | GTM Strategy & Operations Associate | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Prosper_AI_GTM_Strategy_Operations_Associate.pdf) | [link](https://jobs.ashbyhq.com/prosper-ai/7ff57a2e-954b-4541-98fd-d93fdb78ec6d) |
 | 2026-12-12T08:43 | needs_you | Tiffany & Co. | Digital Product Analytics Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Tiffany_Co_Digital_Product_Analytics_Intern.pdf) | [link](https://eljs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/64207) |
