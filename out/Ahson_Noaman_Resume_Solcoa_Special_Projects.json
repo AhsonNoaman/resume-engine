@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/user/job-search-automation/resume-engine/out/Ahson_Noaman_Resume_Solcoa_Special_Projects.pdf",
+ "tex": "/home/user/job-search-automation/resume-engine/out/Ahson_Noaman_Resume_Solcoa_Special_Projects.tex",
+ "company": "Solcoa",
+ "title": "Special Projects",
+ "city": "Alameda, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.991,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_problem",
+   "u_results",
+   "u_model",
+   "u_airport"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 577,
+ "angle": "Shows the CEO someone who takes a project nobody owns from open question to result: the no-playbook Uber Canada government-money mandate and the ownership gap behind it, and the Gemini recovery service from business case to launch.",
+ "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+ "ok": true
+}
