@@ -61,7 +61,7 @@ For each question return one of:
 Answer every question id. Return JSON matching the schema and nothing else.
 
 ROLE: {company}: {title} ({location})
-POSTING (excerpt):
+{resume_note}POSTING (excerpt):
 {posting}
 
 STORED ANSWERS (answers.yaml, SET_ME means unknown):
@@ -104,8 +104,12 @@ def _scrub(answers: dict) -> dict:
 
 def build_prompt(row: dict, questions: list[dict], answers: dict, posting: str, max_words: int = 150) -> str:
     exp = (ROOT / "EXPERIENCE.md").read_text() if (ROOT / "EXPERIENCE.md").exists() else ""
+    note = ""
+    if str(row.get("upcoming") or "").startswith("off"):   # the resume left the 1Password term off (build.upcoming_choice)
+        note = ("RESUME NOTE: the resume sent with this application leaves out the upcoming 1Password finance term, "
+                "because for this role it reads as moving away. Do not mention 1Password in any answer.\n")
     return PROMPT.format(
-        max_words=max_words, company=row.get("company", ""), title=row.get("title", ""),
+        max_words=max_words, company=row.get("company", ""), title=row.get("title", ""), resume_note=note,
         location=row.get("city") or row.get("location") or "", posting=(posting or "")[:6000],
         answers=json.dumps(_scrub(answers), ensure_ascii=False, indent=0), experience=exp[:30000],
         questions=_questions_text(questions),

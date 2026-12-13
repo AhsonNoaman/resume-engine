@@ -207,8 +207,9 @@ to the cloud browser at submit, and those rows go to his Mac (`needs_local`).
   toward the job: on for a finance title (finance, accounting, payments, billing, treasury, credit and the like, so
   "Product Manager, Payments" keeps it), off for a product, design, sales, growth, marketing or partnerships title,
   where Gemini PM followed by finance reads as moving away, and otherwise by the kind of role (`upcoming: false` on
-  the product, product marketing, GTM and partnerships presets in `bank.yaml`; strategy and operations, finance,
-  risk, markets, consulting and the rest keep it). The Telegram message says when it was left off and why.
+  the product, product marketing and partnerships presets in `bank.yaml`; strategy and operations, finance,
+  risk, markets, consulting, GTM titles such as pricing, and the rest keep it). Applying to 1Password itself always keeps it,
+  and markets titles keep it even with "Sales" in them (Sales & Trading). The Telegram message says when it was left off and why.
   `rules.upcoming_role: always` or `never` forces it; `build.py --upcoming yes|no` decides for one build.
 - `tailor.py --hold` builds a resume you asked for and queues it as `needs_you` ("resume made on request"): kept in
   `out/`, never applied until `python -m engine.apply.ledger mark <key> ready`.

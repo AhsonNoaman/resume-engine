@@ -71,11 +71,13 @@ TAG_WORDS = {
 # where it reads as moving away from it (a product, design, sales or growth job: Gemini PM, then finance, looks like
 # leaving the field). A finance word in the title wins, so "Product Manager, Payments" keeps it.
 FINANCE_TITLE = re.compile(r"\b(financ\w*|fin\s?ops|accounting|accountants?|fp&a|treasury|controllers?|billing|payments?|"
-                           r"payroll|procure\w*|spend|tax|audit\w*|invest\w*|banking|credit|lending|underwrit\w*|"
-                           r"rev\s?ops|revenue operations|deal desk)\b", re.I)
-AWAY_TITLE = re.compile(r"\b(product|design\w*|ux|ui|user research|gtm|go[- ]to[- ]market|sales|growth|marketing|"
-                        r"partnerships?|business development|biz\s?dev|account (executive|manager)|customer success|"
-                        r"community|brand|communications|content|creative)\b", re.I)
+                           r"payroll|procure\w*|spend|tax|audit\w*|invest(ing|ments?|ors?)?|banking|credit|lending|"
+                           r"underwrit\w*|rev\s?ops|revenue operations|deal desk|pricing|trading|traders?|markets|"
+                           r"securities|equit(y|ies)|fixed income|commodit(y|ies)|derivatives|asset management|"
+                           r"wealth management|capital|product control|valuation|m&a|corporate development)\b", re.I)
+AWAY_TITLE = re.compile(r"\b(product|design(ers?|ing)?|ux|ui|user research|gtm|go[- ]to[- ]market|sales|growth|marketing|"
+                        r"partners?|partnerships?|business development|biz\s?dev|account (executives?|manage\w*)|"
+                        r"customer success|community|brand|communications|content|creative)\b", re.I)
 
 
 # ------------------------------------------------------------------ helpers
@@ -238,24 +240,29 @@ def graduation(bank: dict, company: str) -> str:
 
 
 # ---------------------------------------------------------------- selection
-def upcoming_choice(bank: dict, family: str, title: str = "") -> dict:
+def upcoming_choice(bank: dict, family: str, title: str = "", company: str = "") -> dict:
     """Whether the upcoming role (1Password, a finance term) prints on this resume, and why.
 
-    rules.upcoming_role: "helps" (the default) prints it only where it reads as a step toward the job: always for a
-    finance title, never for a product, design, sales or growth title, otherwise as the family's preset says
-    (`upcoming: false` on product, product_marketing, gtm and partnerships). "always" and "never" do what they say."""
+    rules.upcoming_role: "helps" (the default) prints it only where it reads as a step toward the job: always when
+    applying to that company itself or for a finance or markets title, never for a product, design, sales or growth
+    title, otherwise as the family's preset says (`upcoming: false` on product, product_marketing and partnerships).
+    "always" and "never" do what they say."""
     rules = bank["rules"]
     mode = str(rules.get("upcoming_role", "helps")).lower()
     if rules.get("include_upcoming_role") is False or mode in ("never", "false", "no", "off"):
         return {"show": False, "why": "off: upcoming_role is never"}
     if mode in ("always", "true", "yes", "on"):
         return {"show": True, "why": "on: upcoming_role is always"}
+    for r in bank["roles"]:
+        if r.get("upcoming") and company and company_matches(r["company"], company):
+            return {"show": True, "why": f"on: the application is to {r['company']} itself"}
     if FINANCE_TITLE.search(title or ""):
         return {"show": True, "why": "on: a finance title, so the finance term reads as a step toward it"}
     m = AWAY_TITLE.search(title or "")
     if m:
         word = m.group(0).upper() if len(m.group(0)) <= 3 else m.group(0).lower()   # GTM, UX; product, sales
-        return {"show": False, "why": f"off: a {word} title, where a move to finance reads as moving away"}
+        a = "an" if word[0] in "aeiou" else "a"
+        return {"show": False, "why": f"off: {a} {word} title, where a move to finance reads as moving away"}
     preset = bank["presets"].get(family) or bank["presets"]["strategy_ops"]
     if preset.get("upcoming", True) is False:
         return {"show": False, "why": f"off: {family} roles, where a move to finance reads as moving away"}
@@ -290,7 +297,7 @@ def select(bank: dict, family: str, jd: str = "", company: str = "", title: str 
 
     plan = {"family": family, "roles": {}, "extra": list(preset.get("extra", [])), "skills": list(preset["skills"]),
             "coursework": preset.get("coursework", "default"), "discreet": discreet, "weights": weights,
-            "upcoming": upcoming_choice(bank, family, title)}
+            "upcoming": upcoming_choice(bank, family, title, company)}
     for r in bank["roles"]:
         ranked = sorted(r["bullets"], key=score, reverse=True)
         plan["roles"][r["id"]] = [{"id": b["id"], "score": score(b), "short": b.get("short"),
@@ -569,8 +576,11 @@ def build(job: dict, jd: str = "", out_dir: Path | None = None, bank: dict | Non
     job["city"] = job.get("city") or header_city(bank, job.get("location", ""), job.get("title", ""))
     job["graduation"] = job.get("graduation") or graduation(bank, job.get("company", ""))
     plan = plan or select(bank, job.get("family", "strategy_ops"), jd, job.get("company", ""), job.get("title", ""))
-    if job.get("upcoming") in (True, False):   # a hand build may decide for itself (build.py --upcoming yes|no)
-        plan["upcoming"] = {"show": job["upcoming"], "why": f"{'on' if job['upcoming'] else 'off'}: set by hand"}
+    hand = job.get("upcoming")   # a hand build may decide for itself (build.py --upcoming yes|no, or JOBS_JSON)
+    if isinstance(hand, str):
+        hand = {"yes": True, "true": True, "on": True, "no": False, "false": False, "off": False}.get(hand.strip().lower())
+    if isinstance(hand, bool):
+        plan["upcoming"] = {"show": hand, "why": f"{'on' if hand else 'off'}: set by hand"}
     with tempfile.TemporaryDirectory() as tmp:
         info, counts, src = fit(bank, plan, job, Path(tmp))
         name = f"{slug(bank['person']['name'])}_Resume_{slug(job.get('company', 'Company'))}_{slug(job.get('title', 'Role'))}"
