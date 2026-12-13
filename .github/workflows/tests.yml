@@ -14,7 +14,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25          # the browser adapter tests alone take about 12 minutes on a GitHub runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
