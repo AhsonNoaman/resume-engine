@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/user/job-search-automation/resume-engine/out/Ahson_Noaman_Resume_Prosper_AI_GTM_Strategy_Operations_Associate.pdf",
+ "tex": "/home/user/job-search-automation/resume-engine/out/Ahson_Noaman_Resume_Prosper_AI_GTM_Strategy_Operations_Associate.tex",
+ "company": "Prosper AI",
+ "title": "GTM Strategy & Operations Associate",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.984,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_metrics",
+   "g_stock"
+  ],
+  "uber": [
+   "u_llm",
+   "u_capstone",
+   "u_results",
+   "u_problem",
+   "u_courier",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_gtm",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "AI",
+  "Data and Tools",
+  "Strategy and Operations"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 595,
+ "angle": "Pipeline lens: Uber leads with the LLM tool that surfaced expiring contracts and failed RFPs for sales teams, then sizing, unworked payer spend, a flagged deal and a campaign set up to its brief; Gemini shows an analyst who checks numbers.",
+ "upcoming": "off: a GTM title, where a move to finance reads as moving away",
+ "ok": true
+}

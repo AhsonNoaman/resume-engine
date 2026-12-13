@@ -263,7 +263,7 @@ def record(report: dict, job: dict, notes: list[str], jd: str = "", hold: bool =
         finished = [r for r in rows if r.get("status") not in KEEP_STATUSES]
         drop = {id(r) for r in finished[: len(rows) - QUEUE_KEEP]}
         rows = [r for r in rows if id(r) not in drop]
-    q.write_text(json.dumps(rows, indent=1))
+    q.write_text(json.dumps(rows, indent=1, ensure_ascii=False))   # as ledger.write_queue writes it: no churn between the two
     rows_md = ["# Resumes built", "", "| Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |",
                "|---|---|---|---|---|---|---|---|"]
     for r in reversed(rows[-150:]):
