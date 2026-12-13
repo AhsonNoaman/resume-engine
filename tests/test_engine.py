@@ -264,7 +264,13 @@ def test_upcoming_role_only_where_it_helps():
     assert show("finance", "Finance Operations Intern") and show("strategy_ops", "Strategic Finance Intern")
     assert show("strategy_ops", "Special Projects") and show("strategy_ops", "Chief of Staff Intern")
     assert show("risk", "Risk Strategy Intern") and show("markets", "Trading Operations Intern")
-    assert not show("gtm", "Partner Programs Intern"), "gtm roles default to off"
+    assert not show("partnerships", "Partner Programs Intern") and not show("partnerships", "Alliances Intern")
+    assert show("markets", "Sales & Trading Summer Analyst"), "a markets title keeps it even with Sales in it"
+    assert show("gtm", "Growth Equity Intern") and show("markets", "Designated Market Maker Trading Intern")
+    assert show("gtm", "Pricing Analyst Intern") and show("gtm", "Deployment Strategist Intern")
+    assert show("finance", "Product Control Summer Analyst")
+    assert B.upcoming_choice(bank, "product", "Product Manager Intern", "1Password")["show"], "applying to 1Password itself"
+    assert "an account manager title" in B.upcoming_choice(bank, "gtm", "Account Manager Intern")["why"]
     for mode, want in (("always", True), ("never", False)):
         b = copy.deepcopy(bank)
         b["rules"]["upcoming_role"] = mode
@@ -278,6 +284,11 @@ def test_upcoming_role_only_where_it_helps():
     ops = B.select(bank, "strategy_ops", "", "Solcoa", "Special Projects")
     assert pm["upcoming"]["why"].startswith("off") and ops["upcoming"]["why"].startswith("on")
     assert "onepassword" not in B.start_counts(bank, pm) and B.start_counts(bank, ops)["onepassword"] == 1
+    from engine.apply import brain   # an answer never mentions the job the resume left off
+    q = [{"id": "q1", "label": "Tell us about yourself", "kind": "textarea"}]
+    off = brain.build_prompt({"company": "Pinterest", "title": "PM Intern", "upcoming": pm["upcoming"]["why"]}, q, {}, "")
+    on = brain.build_prompt({"company": "Solcoa", "title": "Special Projects", "upcoming": ops["upcoming"]["why"]}, q, {}, "")
+    assert "Do not mention 1Password" in off and "Do not mention 1Password" not in on
 
 
 def test_education_dates_and_enrolled():

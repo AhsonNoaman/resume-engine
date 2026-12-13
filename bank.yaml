@@ -475,7 +475,6 @@ presets:
     coursework: product
   gtm:
     tags: {gtm: 3, sales_ops: 3, growth: 3, sizing: 2, strategy: 2, experiment: 2, analytics: 1, ai: 1, launch: 1, stakeholder: 1}
-    upcoming: false
     extra: [hottakes]
     skills: [Go-to-Market, Strategy and Operations, Data and Tools, AI]
     coursework: product

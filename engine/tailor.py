@@ -252,7 +252,7 @@ def record(report: dict, job: dict, notes: list[str], jd: str = "", hold: bool =
            "family": report.get("family") or job.get("family"), "level": job.get("level"),
            "priority": job.get("priority"), "score": job.get("score"), "posted": job.get("posted"),
            "resume": f"out/{pdf.name}", "city": report["city"], "graduation": report["graduation"],
-           "notes": notes, "jd": (jd or "")[:1500],
+           "upcoming": report.get("upcoming", ""), "notes": notes, "jd": (jd or "")[:1500],
            "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")}
     if hold:
         row["status"], row["note"] = "needs_you", HOLD_NOTE.format(key=key)
