@@ -19,6 +19,7 @@ Generated from `bank.yaml`. Edit that file, then run `python engine/doc.py`.
 - Gemini. Use the book of about $165M for product, startup and operations roles. Drop it for banks and asset managers.
 - Say wrote only for documents he authored.
 - 1Password. Listed as an intern with the future dates and a description of the job. Never the word incoming.
+- 1Password. Only where it helps. Off for product, design, sales and growth roles, where product to finance reads as moving away. On where finance is adjacent and it reads as a buildup.
 - Leave out the Laurier Digital Asset Investment Club. It has no online presence.
 - Do not print a work authorization line. That question is answered on the form.
 - Coursework. Only courses on the transcript.

@@ -201,6 +201,20 @@ to the cloud browser at submit, and those rows go to his Mac (`needs_local`).
   would have pressed submit and sent you a code each time if the inbox login ever broke).
 - `python -m engine.apply.ledger list` prints the same lists on a computer, from the queue.
 
+## Resumes: 1Password only where it helps (Dec 13)
+
+- The upcoming 1Password finance term used to print on every resume. Now it prints only where it reads as a step
+  toward the job: on for a finance title (finance, accounting, payments, billing, treasury, credit and the like, so
+  "Product Manager, Payments" keeps it), off for a product, design, sales, growth, marketing or partnerships title,
+  where Gemini PM followed by finance reads as moving away, and otherwise by the kind of role (`upcoming: false` on
+  the product, product marketing, GTM and partnerships presets in `bank.yaml`; strategy and operations, finance,
+  risk, markets, consulting and the rest keep it). The Telegram message says when it was left off and why.
+  `rules.upcoming_role: always` or `never` forces it; `build.py --upcoming yes|no` decides for one build.
+- `tailor.py --hold` builds a resume you asked for and queues it as `needs_you` ("resume made on request"): kept in
+  `out/`, never applied until `python -m engine.apply.ledger mark <key> ready`.
+- Built on request this way: Solcoa (Special Projects, Alameda; 1Password on) and Prosper AI (GTM Strategy &
+  Operations Associate, New York; 1Password off), with Claude's tailoring checked by the engine line by line.
+
 ## Still yours
 
 - Done at 22:38: `GMAIL_USER` / `GMAIL_APP_PASSWORD` for the alternate inbox (ahson.noaman0@gmail.com), which the

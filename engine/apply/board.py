@@ -78,6 +78,8 @@ def reason(r: dict) -> str:
         return "submit was pressed: check your e-mail before applying again"
     if r.get("code_pending") or "verification code" in n:
         return "e-mailed code not read yet"
+    if "made on request" in n:
+        return "resume made on request: not applied yet"
     m = re.match(r"^\s*(.{2,40}?):? (?:no automatic adapter|has no adapter)", n)
     if m:
         name = m.group(1).strip()

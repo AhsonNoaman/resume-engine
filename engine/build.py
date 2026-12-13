@@ -67,6 +67,16 @@ TAG_WORDS = {
     "stakeholder": r"\bstakeholders?\b|\bleadership\b|\bexecutives?\b|\bpartner(s|ing)?\b|\balign\w*\b",
 }
 
+# The upcoming 1Password term is a finance job. It prints where it reads as a step toward the posting and stays off
+# where it reads as moving away from it (a product, design, sales or growth job: Gemini PM, then finance, looks like
+# leaving the field). A finance word in the title wins, so "Product Manager, Payments" keeps it.
+FINANCE_TITLE = re.compile(r"\b(financ\w*|fin\s?ops|accounting|accountants?|fp&a|treasury|controllers?|billing|payments?|"
+                           r"payroll|procure\w*|spend|tax|audit\w*|invest\w*|banking|credit|lending|underwrit\w*|"
+                           r"rev\s?ops|revenue operations|deal desk)\b", re.I)
+AWAY_TITLE = re.compile(r"\b(product|design\w*|ux|ui|user research|gtm|go[- ]to[- ]market|sales|growth|marketing|"
+                        r"partnerships?|business development|biz\s?dev|account (executive|manager)|customer success|"
+                        r"community|brand|communications|content|creative)\b", re.I)
+
 
 # ------------------------------------------------------------------ helpers
 def load_bank(path: Path | None = None) -> dict:
@@ -228,6 +238,30 @@ def graduation(bank: dict, company: str) -> str:
 
 
 # ---------------------------------------------------------------- selection
+def upcoming_choice(bank: dict, family: str, title: str = "") -> dict:
+    """Whether the upcoming role (1Password, a finance term) prints on this resume, and why.
+
+    rules.upcoming_role: "helps" (the default) prints it only where it reads as a step toward the job: always for a
+    finance title, never for a product, design, sales or growth title, otherwise as the family's preset says
+    (`upcoming: false` on product, product_marketing, gtm and partnerships). "always" and "never" do what they say."""
+    rules = bank["rules"]
+    mode = str(rules.get("upcoming_role", "helps")).lower()
+    if rules.get("include_upcoming_role") is False or mode in ("never", "false", "no", "off"):
+        return {"show": False, "why": "off: upcoming_role is never"}
+    if mode in ("always", "true", "yes", "on"):
+        return {"show": True, "why": "on: upcoming_role is always"}
+    if FINANCE_TITLE.search(title or ""):
+        return {"show": True, "why": "on: a finance title, so the finance term reads as a step toward it"}
+    m = AWAY_TITLE.search(title or "")
+    if m:
+        word = m.group(0).upper() if len(m.group(0)) <= 3 else m.group(0).lower()   # GTM, UX; product, sales
+        return {"show": False, "why": f"off: a {word} title, where a move to finance reads as moving away"}
+    preset = bank["presets"].get(family) or bank["presets"]["strategy_ops"]
+    if preset.get("upcoming", True) is False:
+        return {"show": False, "why": f"off: {family} roles, where a move to finance reads as moving away"}
+    return {"show": True, "why": f"on: {family} roles, where the finance term reads as adjacent"}
+
+
 def jd_terms(jd: str) -> dict:
     tf: dict[str, int] = {}
     for w in re.findall(r"[a-z][a-z&/+-]{3,}", (jd or "").lower()):
@@ -236,7 +270,7 @@ def jd_terms(jd: str) -> dict:
     return tf
 
 
-def select(bank: dict, family: str, jd: str = "", company: str = "") -> dict:
+def select(bank: dict, family: str, jd: str = "", company: str = "", title: str = "") -> dict:
     """Score every bullet for this role and return an ordered plan."""
     preset = bank["presets"].get(family) or bank["presets"]["strategy_ops"]
     weights = dict(preset["tags"])
@@ -255,7 +289,8 @@ def select(bank: dict, family: str, jd: str = "", company: str = "") -> dict:
         return round(b["w"] + 0.6 * sum(tagw) + min(2.0, 0.2 * overlap), 2)
 
     plan = {"family": family, "roles": {}, "extra": list(preset.get("extra", [])), "skills": list(preset["skills"]),
-            "coursework": preset.get("coursework", "default"), "discreet": discreet, "weights": weights}
+            "coursework": preset.get("coursework", "default"), "discreet": discreet, "weights": weights,
+            "upcoming": upcoming_choice(bank, family, title)}
     for r in bank["roles"]:
         ranked = sorted(r["bullets"], key=score, reverse=True)
         plan["roles"][r["id"]] = [{"id": b["id"], "score": score(b), "short": b.get("short"),
@@ -370,15 +405,24 @@ def tighten(bank: dict, plan: dict, counts: dict, workdir: Path) -> bool:
     return changed
 
 
-def fit(bank: dict, plan: dict, job: dict, workdir: Path, target_fill: float = 0.985) -> tuple[dict, dict, str]:
-    """Find the fullest set of bullets that still fits on exactly one page."""
+def start_counts(bank: dict, plan: dict) -> dict:
+    """Bullets per role before fitting: the upcoming role only where the plan says it helps."""
     extra = [x for x in plan["extra"] if x in plan["roles"]]
     counts = {"gemini": 5, "uber": 5, "fund": 1, "_skills": 4, "_awards": 2,
               "_projects": 3 if bank["rules"].get("include_projects") else 0}
-    if bank["rules"].get("include_upcoming_role", True):
-        counts["onepassword"] = 1
+    if (plan.get("upcoming") or upcoming_choice(bank, plan.get("family", ""))).get("show"):
+        for r in bank["roles"]:
+            if r.get("upcoming"):
+                counts[r["id"]] = 1
     for i, rid in enumerate(extra[:2]):
         counts[rid] = 2 if i == 0 and len(plan["roles"][rid]) > 1 else 1
+    return counts
+
+
+def fit(bank: dict, plan: dict, job: dict, workdir: Path, target_fill: float = 0.985) -> tuple[dict, dict, str]:
+    """Find the fullest set of bullets that still fits on exactly one page."""
+    extra = [x for x in plan["extra"] if x in plan["roles"]]
+    counts = start_counts(bank, plan)
 
     def attempt(c):
         src = render(layout(bank, plan, c, job))
@@ -524,7 +568,9 @@ def build(job: dict, jd: str = "", out_dir: Path | None = None, bank: dict | Non
     job = dict(job)
     job["city"] = job.get("city") or header_city(bank, job.get("location", ""), job.get("title", ""))
     job["graduation"] = job.get("graduation") or graduation(bank, job.get("company", ""))
-    plan = plan or select(bank, job.get("family", "strategy_ops"), jd, job.get("company", ""))
+    plan = plan or select(bank, job.get("family", "strategy_ops"), jd, job.get("company", ""), job.get("title", ""))
+    if job.get("upcoming") in (True, False):   # a hand build may decide for itself (build.py --upcoming yes|no)
+        plan["upcoming"] = {"show": job["upcoming"], "why": f"{'on' if job['upcoming'] else 'off'}: set by hand"}
     with tempfile.TemporaryDirectory() as tmp:
         info, counts, src = fit(bank, plan, job, Path(tmp))
         name = f"{slug(bank['person']['name'])}_Resume_{slug(job.get('company', 'Company'))}_{slug(job.get('title', 'Role'))}"
@@ -547,6 +593,7 @@ def build(job: dict, jd: str = "", out_dir: Path | None = None, bank: dict | Non
         "bullets": {k: [b["id"] for b in plan["roles"][k][:v]] for k, v in counts.items() if k in plan["roles"] and v},
         "skills": plan["skills"], "ats_ok": ats["ok"], "ats_problems": ats["problems"],
         "fact_problems": facts, "words": ats["words"], "angle": plan.get("angle", ""),
+        "upcoming": (plan.get("upcoming") or {}).get("why", ""),
         "ok": ats["ok"] and not facts and info["pages"] == 1,
     }
     (out_dir / f"{name}.json").write_text(json.dumps(report, indent=1))
@@ -562,12 +609,16 @@ def main(argv=None):
     ap.add_argument("--family", default="strategy_ops")
     ap.add_argument("--jd", help="path to a text file with the job description")
     ap.add_argument("--graduation", help='override, e.g. "Apr 2028"')
+    ap.add_argument("--upcoming", choices=["auto", "yes", "no"], default="auto",
+                    help="print the upcoming 1Password term: auto (where it helps, the default), yes or no")
     ap.add_argument("--out", default=str(ROOT / "out"))
     a = ap.parse_args(argv)
     jd = Path(a.jd).read_text() if a.jd else ""
     job = {"company": a.company, "title": a.title, "location": a.location, "family": a.family}
     if a.graduation:
         job["graduation"] = a.graduation
+    if a.upcoming != "auto":
+        job["upcoming"] = a.upcoming == "yes"
     rep = build(job, jd, Path(a.out))
     rep.pop("text", None)
     print(json.dumps(rep, indent=1))
