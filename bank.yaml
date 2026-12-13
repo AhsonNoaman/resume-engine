@@ -22,7 +22,9 @@ rules:
   location: posting_city          # header shows the posting's city; "home" shows the home city instead
   date_dash: "-"                  # plain hyphen in date ranges, never a dash character
   include_projects: false         # GitHub projects stay off unless a posting clearly wants them
-  include_upcoming_role: true     # the 1Password term, shown with its future dates
+  upcoming_role: helps            # the 1Password finance term, with its future dates. "helps": only where it reads as a
+                                  # step toward the job (finance titles yes; product, design, sales and growth titles no;
+                                  # otherwise the preset's `upcoming`). "always" or "never" to force it.
   graduation:
     default: "Dec 2027"           # one line to flip. Fall 2027 is the last term
     by_company:                   # dates already sent to these companies: keep them consistent
@@ -54,6 +56,7 @@ rules:
     - Gemini. Use the book of about $165M for product, startup and operations roles. Drop it for banks and asset managers.
     - Say wrote only for documents he authored.
     - 1Password. Listed as an intern with the future dates and a description of the job. Never the word incoming.
+    - 1Password. Only where it helps. Off for product, design, sales and growth roles, where product to finance reads as moving away. On where finance is adjacent and it reads as a buildup.
     - Leave out the Laurier Digital Asset Investment Club. It has no online presence.
     - Do not print a work authorization line. That question is answered on the form.
     - Coursework. Only courses on the transcript.
@@ -456,7 +459,8 @@ skills:
 
 # ----------------------------------------------------------------- presets
 # How much each tag matters for each kind of role (0 to 3), which optional
-# roles come along, and which skills lines print.
+# roles come along, and which skills lines print. `upcoming: false` leaves the 1Password
+# finance term off that kind of role (rules.upcoming_role).
 presets:
   strategy_ops:
     tags: {strategy: 3, sizing: 3, ops: 3, program: 2, analytics: 2, sql: 2, launch: 2, stakeholder: 2, marketplace: 2, dashboards: 1, experiment: 1, automation: 1, ai: 1}
@@ -465,11 +469,13 @@ presets:
     coursework: default
   product:
     tags: {product: 3, prd: 3, roadmap: 3, launch: 3, design: 2, research: 2, metrics: 2, experiment: 2, stakeholder: 1, ai: 1, sql: 1}
+    upcoming: false
     extra: [hottakes]
     skills: [Product, Data and Tools, AI, Interests]
     coursework: product
   gtm:
     tags: {gtm: 3, sales_ops: 3, growth: 3, sizing: 2, strategy: 2, experiment: 2, analytics: 1, ai: 1, launch: 1, stakeholder: 1}
+    upcoming: false
     extra: [hottakes]
     skills: [Go-to-Market, Strategy and Operations, Data and Tools, AI]
     coursework: product
@@ -506,11 +512,13 @@ presets:
     coursework: default
   product_marketing:
     tags: {gtm: 3, growth: 2, research: 2, product: 2, launch: 2, design: 1, experiment: 1}
+    upcoming: false
     extra: [hottakes]
     skills: [Go-to-Market, Product, Data and Tools, AI]
     coursework: product
   partnerships:
     tags: {gtm: 2, sales_ops: 2, strategy: 2, stakeholder: 2, sizing: 2}
+    upcoming: false
     extra: [hottakes]
     skills: [Go-to-Market, Strategy and Operations, Data and Tools, AI]
     coursework: default

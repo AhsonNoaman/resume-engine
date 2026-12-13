@@ -60,6 +60,9 @@ python -m engine.apply.run --key <queue key> --dry-run        # fill and screens
 
 - Exactly one page at natural spacing, filled to the bottom.
 - The posting's city in the header; your home city when the posting names none.
+- The upcoming 1Password finance term only where it helps: on for finance titles (and finance, risk, markets,
+  strategy and operations roles), off for product, design, sales and growth titles, where a move from Gemini PM
+  to finance reads as moving away. `upcoming_role` in `bank.yaml`; `build.py --upcoming yes|no` for one build.
 - No em or en dashes, no banned words, plain hyphens in dates.
 - Every number on the page exists in `bank.yaml`. Rewrites that add one are thrown out.
 - The PDF is read back with two different parsers: name first, contact details readable,
@@ -108,3 +111,5 @@ A build that fails a check is still saved, marked `check` in the queue, and says
 - Review every free-text answer before it goes: `policy.freetext: review`.
 - Home city instead of the posting's city: `rules.location: home`.
 - What leads for a kind of role: `presets` at the bottom of `bank.yaml`.
+- Where the 1Password term prints: `upcoming: false` on a preset leaves it off that kind of role;
+  `rules.upcoming_role: always` or `never` forces it.

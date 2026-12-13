@@ -177,6 +177,8 @@ def notify(report: dict, job: dict, notes: list[str]):
     cap = (f"<b>{html.escape(job.get('company', ''))}</b>: {html.escape(job.get('title', ''))}\n"
            f"Resume ready. {report['city']}, grad {report['graduation']}, checks "
            f"{'passed' if report['ok'] else 'FAILED'}.\n")
+    if str(report.get("upcoming", "")).startswith("off"):
+        cap += "1Password left " + html.escape(report["upcoming"]) + "\n"
     if notes:
         cap += "Look first: " + html.escape("; ".join(notes)) + "\n"
     if job.get("url"):
@@ -223,12 +225,17 @@ def apply_url(job: dict) -> str:
     return url
 
 
-def record(report: dict, job: dict, notes: list[str], jd: str = "") -> dict:
+HOLD_NOTE = ("resume made on request; not applied. To let the engine apply: "
+             "python -m engine.apply.ledger mark {key} ready")
+
+
+def record(report: dict, job: dict, notes: list[str], jd: str = "", hold: bool = False) -> dict:
     """Add the build to apply/queue.json (one row per posting) and refresh apply/QUEUE.md.
 
     The row carries everything the apply step needs so that it never has to
     look the posting up again: the posting text goes next to the PDF as
-    out/<name>.jd.txt, the row keeps a short excerpt.
+    out/<name>.jd.txt, the row keeps a short excerpt. hold=True (tailor.py --hold) queues it as needs_you:
+    the PDF is kept and nothing is applied until the row is marked ready.
     """
     q = ROOT / "apply" / "queue.json"
     rows = json.loads(q.read_text()) if q.exists() else []
@@ -247,6 +254,8 @@ def record(report: dict, job: dict, notes: list[str], jd: str = "") -> dict:
            "resume": f"out/{pdf.name}", "city": report["city"], "graduation": report["graduation"],
            "notes": notes, "jd": (jd or "")[:1500],
            "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")}
+    if hold:
+        row["status"], row["note"] = "needs_you", HOLD_NOTE.format(key=key)
     if old and old.get("status") in ("submitted", "closed", "duplicate", "capped", "skipped"):
         row["status"], row["note"] = old["status"], old.get("note", "")   # a rebuild never reopens a finished row
     rows.append(row)
@@ -264,21 +273,21 @@ def record(report: dict, job: dict, notes: list[str], jd: str = "") -> dict:
     return row
 
 
-def run(job: dict, use_ai: bool = True) -> dict:
+def run(job: dict, use_ai: bool = True, hold: bool = False) -> dict:
     bank = B.load_bank()
     jd = job.get("jd") or fetch_jd(job)
     family = job.get("family") or "strategy_ops"
-    plan = B.select(bank, family, jd, job.get("company", ""))
+    plan = B.select(bank, family, jd, job.get("company", ""), job.get("title", ""))
     if use_ai and ai_available() and jd:
         plan = ai_refine(bank, plan, job, jd)
     job = {**job, "city": job.get("city") or B.header_city(bank, job.get("location", ""), job.get("title", ""))}
     report = B.build(job, jd, ROOT / "out", bank=bank, plan=plan)
     notes = eligibility_notes(jd, report["graduation"]) if jd else ["could not read the posting; built from the title only"]
     report.pop("text", None)
-    record(report, job, notes, jd)
+    record(report, job, notes, jd, hold=hold or bool(job.get("hold")))
     notify(report, job, notes)
     print(json.dumps({k: report[k] for k in ("company", "title", "city", "graduation", "fill", "ok", "ats_problems",
-                                             "fact_problems", "angle")} | {"notes": notes}), flush=True)
+                                             "fact_problems", "angle", "upcoming")} | {"notes": notes}), flush=True)
     return report
 
 
@@ -287,16 +296,17 @@ def main(argv=None):
     for a in ("url", "company", "title", "location", "family", "graduation", "city", "ats", "board", "country"):
         ap.add_argument(f"--{a}")
     ap.add_argument("--no-ai", action="store_true")
+    ap.add_argument("--hold", action="store_true", help="queue it as needs_you: build the resume, never apply until marked ready")
     args = ap.parse_args(argv)
     jobs = json.loads(os.environ.get("JOBS_JSON") or "[]")
     if args.company or args.url:
-        jobs.append({k: v for k, v in vars(args).items() if v and k != "no_ai"})
+        jobs.append({k: v for k, v in vars(args).items() if v and k not in ("no_ai", "hold")})
     if not jobs:
         ap.error("no jobs: set JOBS_JSON or pass --company and --title")
     failed = 0
     for job in jobs:
         try:
-            failed += 0 if run(job, use_ai=not args.no_ai)["ok"] else 1
+            failed += 0 if run(job, use_ai=not args.no_ai, hold=args.hold)["ok"] else 1
         except Exception as e:  # noqa: BLE001
             failed += 1
             print(f"[error] {job.get('company')}: {str(e)[:300]}", flush=True)

@@ -204,6 +204,12 @@ def test_tailor_record():
         rows[0]["status"] = "submitted"
         (T.ROOT / "apply" / "queue.json").write_text(json.dumps(rows))
         assert T.record(rep, job, [])["status"] == "submitted", "a rebuild never reopens a finished row"
+        held = T.record(rep, dict(job, key="lv:2"), [], hold=True)   # tailor.py --hold: built on request, never applied
+        assert held["status"] == "needs_you" and "made on request" in held["note"] and "mark lv:2 ready" in held["note"]
+        from engine.apply import board
+        assert board.reason(held) == "resume made on request: not applied yet"
+        assert T.record(rep, job, [], hold=True)["status"] == "submitted", "a hold never reopens a finished row either"
+    T.ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_ai_refine_rejects_bad_rewrites():
@@ -240,6 +246,38 @@ def test_ai_refine_rejects_bad_rewrites():
     assert B.fact_check("Recovered $7.6M/yr", bank) == []
     assert any("not in bank" in p for p in B.fact_check("Recovered $99.9M/yr", bank))
     assert any("banned" in p for p in B.fact_check("the incoming intern", bank))
+
+
+def test_upcoming_role_only_where_it_helps():
+    """The 1Password finance term prints where it reads as a step toward the job and stays off where Gemini PM, then
+    finance, would read as moving away: finance titles on, product, design, sales and growth titles off, else the preset."""
+    import copy
+    from engine import build as B
+    bank = B.load_bank()
+    show = lambda fam, title, b=bank: B.upcoming_choice(b, fam, title)["show"]  # noqa: E731
+    assert not show("product", "Product Manager Intern")
+    assert not show("product", "Technical Program Manager Intern")
+    assert not show("strategy_ops", "GTM Strategy & Operations Associate"), "the watcher calls it strategy_ops; the title is GTM"
+    assert not show("partnerships", "Business Development Intern")
+    assert not show("analytics", "Marketing Analytics Intern")
+    assert show("product", "Product Manager Intern, Payments"), "a finance word in the title wins"
+    assert show("finance", "Finance Operations Intern") and show("strategy_ops", "Strategic Finance Intern")
+    assert show("strategy_ops", "Special Projects") and show("strategy_ops", "Chief of Staff Intern")
+    assert show("risk", "Risk Strategy Intern") and show("markets", "Trading Operations Intern")
+    assert not show("gtm", "Partner Programs Intern"), "gtm roles default to off"
+    for mode, want in (("always", True), ("never", False)):
+        b = copy.deepcopy(bank)
+        b["rules"]["upcoming_role"] = mode
+        assert show("product", "Product Manager Intern", b) is want and show("finance", "Finance Intern", b) is want
+    b = copy.deepcopy(bank)
+    b["rules"]["include_upcoming_role"] = False   # the old switch still turns it off
+    assert not show("finance", "Finance Intern", b)
+    upcoming = {r["id"] for r in bank["roles"] if r.get("upcoming")}
+    assert upcoming == {"onepassword"}
+    pm = B.select(bank, "product", "", "Pinterest", "Product Manager Intern")
+    ops = B.select(bank, "strategy_ops", "", "Solcoa", "Special Projects")
+    assert pm["upcoming"]["why"].startswith("off") and ops["upcoming"]["why"].startswith("on")
+    assert "onepassword" not in B.start_counts(bank, pm) and B.start_counts(bank, ops)["onepassword"] == 1
 
 
 def test_education_dates_and_enrolled():
