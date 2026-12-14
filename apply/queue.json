@@ -3055,5 +3055,35 @@
   "built": "2026-12-14T20:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-14T20:43:29Z"
+ },
+ {
+  "key": "lv:b2bed6be-16bd-48ee-ba71-215307fa2ab8",
+  "status": "needs_local",
+  "company": "TRI",
+  "title": "Robotics Intern, Program Management and Operations",
+  "location": "Cambridge, MA",
+  "url": "https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8",
+  "apply_url": "https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8/apply",
+  "ats": "lever",
+  "board": "tri",
+  "country": "US",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 75,
+  "posted": 1795007366.199,
+  "resume": "out/Ahson_Noaman_Resume_TRI_Robotics_Intern_Program_Management_and_Operations.pdf",
+  "city": "Cambridge, MA",
+  "graduation": "Dec 2027",
+  "upcoming": "off: product roles, where a move to finance reads as moving away",
+  "notes": [
+   "posting mentions a graduate degree"
+  ],
+  "jd": "At Toyota Research Institute (TRI), we envision a future where technology helps humanity thrive. Our world-class teams work across disciplines and collaborate with leading universities to advance research in AI, human happiness, robotics, driving, and materials science, helping shape the future of mobility, amplify human ability, and make our lives safer and more sustainable.\nThis is a paid 12-week internship opportunity and is a hybrid, in-office role.\nHere’s a glimpse into the Internship experience from some of our TRI interns!\nThe Vision\nWe envision a future with robots that help people in real environments through interactions that allow robots to understand, adapt, and grow with us. We believe robots should work well alongside people, helping where wanted and enabling people to spend more time on the activities they enjoy most. Achieving this vision requires robots that operate reliably in messy, unstructured environments and that people can understand, collaborate with, and rely on.\nThe Team\nOur goal is to revolutionize robotics by enabling long-horizon dexterous behaviors to be efficiently taught, learned, and improved over time in diverse, real-world environments with people.\nOur team brings together expertise in hardware, simulation, perception, controls, machine learning, and human-robot interaction. PROps supports this research through robot operations, data collection, fleet maintenance, prototyping, lab infrastructure, and the processes that keep this work safe a",
+  "built": "2026-12-14T21:43",
+  "note": "CAPTCHA blocked the submit; your own computer can finish this one",
+  "updated": "2026-12-14T21:44:07Z"
  }
 ]
