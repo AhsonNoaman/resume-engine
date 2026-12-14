@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-14 20:43 | needs_you | Abbott | [Associate Product Manager](https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States--Madison--1-Exact-Lane/Associate-Product-Manager_31168365-2) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-14 20:43 | needs_local | Stripe | [Finance & Strategy Analyst, Crypto](https://stripe.com/jobs/search?gh_jid=8477964) | cloud | fields the cloud browser could not fill: Who is your current or previous employer?; What is your current or previous job title?; your computer can do this one |
 | 2026-12-14 19:43 | needs_you | Vontier | [Product Owner Intern](https://jobs.dayforcehcm.com/en-US/vontier/CANDIDATEPORTAL/jobs/987) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 19:43 | needs_you | HP | [Imaging and Print Business Internship](https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Corvallis-Oregon-United-States/Imaging-and-Print-Business-Internship_3168144) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 19:43 | submitted | ProCogia | [Product Management Intern](https://procogia.com/about-us/careers/?gh_jid=5510009008) | cloud | Thank you for applying! Your application has been received. If there is a fit, someone will reach out to you. View more jobs at ProCogia Back to job post Track  |
@@ -202,6 +204,13 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-14T20:43 Stripe: Finance & Strategy Analyst, Crypto (needs_local)</summary>
+
+- Who is your current or previous employer?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+- What is your current or previous job title?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+
+</details>
 
 <details><summary>2026-12-14T09:44 Vocca: Founder Associate to the CEO - Internship - New York ($4K/month) (needs_you)</summary>
 
