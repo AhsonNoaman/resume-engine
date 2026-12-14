@@ -1,0 +1,35 @@
+About ProCogia:   
+ ProCogia is a data and AI consulting firm helping organizations turn complex technology challenges into measurable business outcomes. We work across highly regulated and high-stakes industries, including telecommunications, financial services, life sciences, healthcare, and the public sector, where security, governance, reliability, and performance are critical. Our teams bring together expertise across data science, engineering, AI, analytics, and consulting to design and deliver practical, production-ready solutions. We are actively advancing capabilities across generative AI, agentic systems, workflow automation, AI governance, and enterprise AI applications. At ProCogia, you will work alongside experienced practitioners on meaningful technical challenges and contribute directly to both client solutions and the platforms and products we are building internally. 
+ Our Core Values: Trust, Growth, Innovation, Excellence, and Ownership
+ Work Location: Vancouver (On-site)  ( Full-Time Work from office in Vancouver, five days a week Mon-Fri)   
+ Job Summary   
+ Team and Responsibilities 
+ We are seeking a motivated and analytical  Product Management / Product Development Intern (Co-op Student)  to join our team for the  Jan 2027 semester (Jan–April 2027) . In this role, you will work closely with ProCogia’s product, engineering, and consulting teams to support product development initiatives, feature planning, and market research. This is a hands-on opportunity to gain exposure to the product lifecycle, contribute to innovative solutions, and learn how data-driven products are built and delivered in a consulting environment.
+ Key Responsibilities 
+ Assist in product research, competitive analysis, and market trend analysis.
+ Support the development of product requirements, feature documentation, and user stories.
+ Work with cross-functional teams including engineering, data science, consulting, and marketing to support product initiatives.
+ Assist with testing new features and documenting feedback for product improvements.
+ Help track product development timelines and support project coordination activities.
+ Contribute to product documentation, presentations, and internal knowledge sharing.
+ Support product launches by assisting with communication materials and internal enablement.
+ Participate in brainstorming sessions and contribute ideas for product enhancements.
+ What You Bring 
+ Currently enrolled in a university program in Business, Business Technology Management (BTM), Engineering, Computer Science, Product Management, or a related field.
+ Strong interest in product management, technology products, and innovation.
+ Analytical mindset with strong problem-solving skills.
+ Strong organizational and communication abilities.
+ Familiarity with Agile development, product roadmaps, or user stories is a plus.
+ Experience with productivity or project management tools such as Jira or Confluence is an asset.
+ Technical fluency is an asset (e.g. understanding APIs and cloud services, Git/GitHub, or LLM development experience such as prompt engineering, RAG, or building AI agents).
+ Ability to collaborate with cross-functional teams and adapt in a fast-paced environment.
+ Curiosity, initiative, and eagerness to learn about product development processes.
+ Compensation - $23/hour   
+ Who can apply? 
+ "This internship is supported by the Government of Canada's Student Work Placement Program (SWPP)”. To be eligible for SWPP funding, applicants must meet all three conditions given below:
+ be a Canadian citizen, permanent resident, or person granted refugee protection in Canada;
+ be enrolled as a full-time student at a recognized Canadian post-secondary institution for the duration of the placement [Jan 2027 to Apr 2027]; and
+ be legally entitled to work in Canada. International students are not eligible for SWPP-funded placements.
+ Why ProCogia: 
+ At ProCogia, you will work at the intersection of cloud, data, AI, and enterprise technology. You will solve real problems across commercial and regulated environments, work directly with clients, and take meaningful ownership from infrastructure design through production. You will also help shape the platform foundation supporting ProCogia’s growing AI capabilities, giving you exposure to technologies and challenges that extend well beyond traditional DevOps. This is an environment where strong engineers can build, learn, take ownership, and make a visible impact.
+ ProCogia is proud to be an equal-opportunity employer. We are committed to creating a diverse and inclusive workspace. All qualified applicants will receive consideration for employment without regard to race, national origin, gender, gender identity, sexual orientation, protected veteran status, disability, age, or other legally protected status.

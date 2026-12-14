@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_HP_Imaging_and_Print_Business_Internship.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_HP_Imaging_and_Print_Business_Internship.tex",
+ "company": "HP",
+ "title": "Imaging and Print Business Internship",
+ "city": "Corvallis, OR",
+ "graduation": "Dec 2027",
+ "family": "general_business",
+ "pages": 1,
+ "fill": 0.995,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_lead",
+   "g_collections",
+   "g_stock"
+  ],
+  "uber": [
+   "u_model",
+   "u_capstone",
+   "u_airport",
+   "u_courier",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 554,
+ "angle": "",
+ "upcoming": "on: general_business roles, where the finance term reads as adjacent",
+ "ok": true
+}

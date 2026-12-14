@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-14 19:43 | needs_you | Vontier | [Product Owner Intern](https://jobs.dayforcehcm.com/en-US/vontier/CANDIDATEPORTAL/jobs/987) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-14 19:43 | needs_you | HP | [Imaging and Print Business Internship](https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Corvallis-Oregon-United-States/Imaging-and-Print-Business-Internship_3168144) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-14 19:43 | submitted | ProCogia | [Product Management Intern](https://procogia.com/about-us/careers/?gh_jid=5510009008) | cloud | Thank you for applying! Your application has been received. If there is a fit, someone will reach out to you. View more jobs at ProCogia Back to job post Track  |
 | 2026-12-14 18:45 | submitted | Climate Corps | [Development & Strategic Growth Fellow](https://job-boards.greenhouse.io/cc/jobs/5507738008) | cloud | Thank you for applying to Climate Corps. Your application has been received, we know it's tempting but please refrain from applying for additional Fellowship op |
 | 2026-12-14 18:44 | submitted | Carvana | [Market Operations Leadership Development Program - New Graduate- PHX East](https://www.carvana.com/careers/apply?gh_jid=8485626) | cloud | Thank you for applying. Your application was received. We appreciate your interest in Carvana and will reach out should we feel your background and experience i |
 | 2026-12-14 17:42 | needs_you | Crowe | [Risk Intern](https://crowe.wd12.myworkdayjobs.com/external_careers/job/Chicago-IL-USA/Risk-Intern_R-71052) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
