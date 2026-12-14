@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_NBCUniversal_Revenue_Integrations_Strategy_Coordinator.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_NBCUniversal_Revenue_Integrations_Strategy_Coordinator.tex",
+ "company": "NBCUniversal",
+ "title": "Revenue Integrations & Strategy Coordinator",
+ "city": "Universal City, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_size",
+   "g_stock",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_airport",
+   "u_model",
+   "u_dash",
+   "u_problem"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 554,
+ "angle": "",
+ "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+ "ok": true
+}
