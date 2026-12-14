@@ -1,0 +1,104 @@
+OUR TEAM SHARED’S MISSION IS DEPLOY AI AGENTS TO TRANSFORM HOW PATIENTS AND DOCTORS CONNECT
+We believe healthcare shouldn’t be defined by missed calls, endless waiting lines, and overwhelmed staff. Patients and professionals deserve better.
+Vocca builds AI voice agents that answer every call instantly, schedule and reschedule appointments, and free up staff to focus on what matters most: care.
+Already trusted by 15 000+ providers, we’re transforming the patient–provider relationship, one call at a time.
+Want to shape the future of healthcare?
+Join us !
+ - Discover our company culture and values https://vocca.com/fr/carrieres
+ - Here is a product teaser https://drive.google.com/file/d/1l3boIxKjq12aTlPrH9FvZM69EPEIebbd/view?usp=drive_link
+ - Eliott's interview for Welcome to the jungle https://vimeo.com/1190106590?fe=sh&fl=pl
+ - Eliott's quick interview for Speedinvest https://lnkd.in/p/eXZvvzdz
+ - Articles on our A round (techfundingnews https://techfundingnews.com/vocca-raises-20m-series-a-led-by-norrsken-vc-to-answer-medical-practices-phones-with-ai/, Maddyness https://www.maddyness.com/2026/10/06/vocca-boucle-sa-serie-a-de-20-millions-de-dollars-avec-les-fondateurs-dalan-et-de-datadog/, les echos https://www.lesechos.fr/start-up/ecosysteme/french-tech-les-start-up-ia-qui-augmentent-les-secretariats-medicaux-en-plein-boom-2255064, our blog https://vocca.com/fr/ressources/blog/vocca-leve-20-millions-de-dollars-serie-a-norrsken-vc)
+CONTEXT
+Vocca builds AI voice agents that answer patient calls, book and reschedule appointments, and free up time for medical teams. Following our $20M Series A, we are a team of 50+ across Paris and New York, and 250 healthcare organizations use Vocca.
+Eliott (CEO) and Hugo (CTO) have more topics to open than time to work on them: the US launch, new verticals, new markets, a finance function to structure. Maxime, our Chief of Staff, turns their priorities into projects, and his own scope is growing fast.
+We are opening a Founder Associate internship in our New York office to give them leverage on the US market. You report to Maxime and work on the founders' priorities, in daily contact with the three of them. The role is open to business and engineering profiles.
+YOUR MISSION
+Take on the topics Eliott and Hugo cannot dig into themselves and bring each one to a result they can use: a quantified recommendation they can decide on, a model or a process the team works with, or an experiment with measured results.
+EXPECTED OUTCOMES
+After 1 month:
+ - You know the product, our customers and how each team works, in the US and in France
+ - You have delivered a first project from start to finish, scoped with Maxime
+After 3 months:
+ - The US sales team works from a target account list you built from our usage data, with the enablement material that goes with it
+ - You have presented a first quantified US market study to the founders (a new vertical, segment or state): sizing, segmentation and a go or no-go recommendation
+ - The Chief of Staff team uses a financial model you built, on unit economics or on a US expansion scenario
+By the end of your internship:
+ - You run two or three recurring topics on your own
+ - You have designed and run at least one growth experiment, from hypothesis to a statistical reading of the results, with a recommendation to scale or stop
+ - At least one of your recommendations has become a company decision
+WHAT YOU WILL WORK ON
+You cannot list everything a Founder Associate does. This is what your day-to-day looks like.
+Market exploration
+ - Run quantified studies on new verticals and new segments of the US healthcare market: market sizing, segmentation, go-to-market modeling
+ - Run product and competitive benchmarks
+ - Bring structured recommendations back to the founders
+Growth and US sales enablement
+ - Design growth experiments and measure them: hypotheses, metrics, statistical reading of the results
+ - Build target account and call lists for the US team from our usage data
+ - Produce the enablement material the sales team needs
+Finance structuring
+ - Build financial models with Maxime: unit economics, expansion scenarios, sensitivity to pricing assumptions
+ - Build the reports used to steer the company
+ - Run the analyses the founders need to make a decision
+Public affairs
+ - Follow the regulation of AI in healthcare in the US (federal and state level) and the public debate around it, and flag what affects us
+ - Map the public bodies, health authorities and professional organizations that matter for Vocca in the US
+ - Prepare the founders' meetings with them: briefs, position notes, follow-ups
+Founder branding
+ - Make Eliott and Hugo known and listened to in two US communities: the healthcare professionals who buy Vocca, and the talent we want to hire
+ - Run their content with them: LinkedIn posts, talks, events
+ - Track what works with each audience and adjust
+Ops playbook, depending on your profile
+Depending on what you thrive in, business, engineering or something else, you can also take ownership of pieces of our Ops playbook: the process by which we deploy a voice agent in a new practice, from configuration to go-live.
+ - Map each step and instrument it with the right data
+ - Find where time and quality are lost
+ - Redesign the process so it scales from hundreds to thousands of sites without growing the team at the same rate
+Beyond this list
+Depending on what you are good at and what you want to learn, you will pick up other topics: recruiting, internal operations, internal communication.
+THIS ROLE IS FOR YOU IF
+Requirements:
+ - You are a student or a recent graduate from a top-tier university, business or engineering school, available for a full-time internship starting as early as January 2027 (duration to be agreed together)
+ - You are authorized to work in the United States without visa sponsorship, now and in the future
+ - You are available 5 days a week, at our New York office or traveling with Eliott, our CEO
+ - You have already built something: you ran a student organization, launched a project, or worked in a demanding environment such as a startup, a bank or a consulting firm
+ - You are fluent in English. French is a plus, not a requirement
+What we will assess:
+ - You understand fast, and you can turn a vague question into a structured answer with a recommendation
+ - You have strong business sense. You will work with the founders and Maxime every day
+ - You are at ease with numbers and data: you can build a model, size a market and read the results of an experiment
+ - You are very autonomous and organized. You manage up: you say what you need, raise blockers early and follow up without being asked
+ - You are entrepreneurial. You know the startup world, you love tech, and you want to start a company one day
+ - You are AI literate and understand how an AI product works
+ - You break silos: you move easily between teams in New York and Paris
+ - You keep asking how you could do better and have more impact
+Nice to have: programming notions, which help on the Ops playbook.
+THIS ROLE IS NOT FOR YOU IF
+ - You want a fixed scope. Your topics will change with the company's priorities
+ - You only want to work on strategy. A good part of the job is execution: building models and lists, running experiments, keeping a report up to date
+ - You need close supervision to move forward
+ - You are looking for a remote or hybrid setup
+AFTER THE INTERNSHIP
+We built this internship as a way into Vocca. If it goes well, we want you to stay full time, in a role we define together based on what you did best.
+COMPENSATION AND BENEFITS
+ - $4,000 per month
+ - Full-time internship starting as early as January 2027, no minimum duration required
+ - 5 days a week, split between our New York office (Manhattan) and trips with Eliott, our CEO
+ - MacBook provided
+ - Annual offsite and team events throughout the year
+HIRING PROCESS
+ - Video call with a member of our Talent Acquisition team (30 min)
+ - Video interview with Maxime, Chief of Staff (30 min)
+ - On-site business case with Maxime and Charles (1h)
+ - On-site final interview with Eliott, CEO (30 min)
+ - Reference checks
+ - Offer
+We aim to keep the process within 30 days. You’ll receive continuous feedback throughout.
+WHY SHOULD YOU JOIN VOCCA?
+ - An entrepreneurial adventure, with a supportive, high-energy, execution-focused team
+ - A product already live, with delighted customers in a fast-growing market (healthcare automation, voice AI)
+ - A true scaling phase, with everything still to build
+ - Real responsibilities from day one
+WE HIRE PEOPLE, NOT ROLES.
+If you're excited about our opportunities but don't check every box, we'd love to hear from you. Everyone, no matter how underrepresented, should feel free to apply as it can only bring learnings or success. If you identify yourself as a woman: Did you know that research shows women often apply only when meeting 100% of requirements?
+We'll be thrilled to receive your application!

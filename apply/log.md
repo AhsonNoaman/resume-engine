@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-14 09:44 | needs_you | Royal Bank of Canada | [Quantitative Technology Services Co-op - Capital Markets](https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer-Student-Opportunities-Capital-Markets--QTS---Software-Developer--4-months_R-0000195035-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-14 09:44 | needs_you | Vocca | [Founder Associate to the CEO - Internship - New York ($4K/month)](https://jobs.ashbyhq.com/vocca/487bc33d-6129-47c0-ac35-5e4c4ed13cd7) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/vocca/487bc33d-6129-47c0-ac35-5e4c4ed13cd7/application button visible= |
 | 2026-12-13 17:45 | needs_you | Clera | [Operations Intern](https://jobs.ashbyhq.com/Clera/027793ae-6421-4eed-b57f-f2a7ff181696) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/Clera/027793ae-6421-4eed-b57f-f2a7ff181696/application button visible= |
 | 2026-12-13 17:44 | needs_you | Clera | [Strategy & Operations Working Student](https://jobs.ashbyhq.com/Clera/ff8fe624-e8a7-4e88-b326-e4f2fabb4977) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/Clera/ff8fe624-e8a7-4e88-b326-e4f2fabb4977/application button visible= |
 | 2026-12-13 17:43 | needs_local | Clera | [Strategic Operations Intern](https://jobs.ashbyhq.com/Clera/2156ba17-fcf4-4216-bf3a-f77fa567d427) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
@@ -188,6 +190,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-14T09:44 Vocca: Founder Associate to the CEO - Internship - New York ($4K/month) (needs_you)</summary>
+
+- We’re looking for driven, hardworking, and ambitious people. What makes you one of them?: Three things. I get the numbers right: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. I ship: There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating
+
+</details>
 
 <details><summary>2026-12-11T20:44 KIN: Strategy & Operations Associate (Rotational) (needs_you)</summary>
 
