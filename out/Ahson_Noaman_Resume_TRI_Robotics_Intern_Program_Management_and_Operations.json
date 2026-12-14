@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_TRI_Robotics_Intern_Program_Management_and_Operations.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_TRI_Robotics_Intern_Program_Management_and_Operations.tex",
+ "company": "TRI",
+ "title": "Robotics Intern, Program Management and Operations",
+ "city": "Cambridge, MA",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.981,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_size",
+   "g_stock_design"
+  ],
+  "uber": [
+   "u_llm",
+   "u_capstone",
+   "u_airport",
+   "u_courier",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_req",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Risk",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 568,
+ "angle": "",
+ "upcoming": "off: product roles, where a move to finance reads as moving away",
+ "ok": true
+}

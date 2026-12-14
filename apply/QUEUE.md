@@ -2,8 +2,9 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-14T20:42 | ready | Abbott | Associate Product Manager | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Abbott_Associate_Product_Manager.pdf) | [link](https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States--Madison--1-Exact-Lane/Associate-Product-Manager_31168365-2) |
-| 2026-12-14T20:42 | ready | Stripe | Finance & Strategy Analyst, Crypto | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Stripe_Finance_Strategy_Analyst_Crypto.pdf) | [link](https://stripe.com/jobs/search?gh_jid=8477964) |
+| 2026-12-14T21:43 | ready | TRI | Robotics Intern, Program Management and Operations | Cambridge, MA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_TRI_Robotics_Intern_Program_Management_and_Operations.pdf) | [link](https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8) |
+| 2026-12-14T20:42 | needs_you | Abbott | Associate Product Manager | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Abbott_Associate_Product_Manager.pdf) | [link](https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States--Madison--1-Exact-Lane/Associate-Product-Manager_31168365-2) |
+| 2026-12-14T20:42 | needs_local | Stripe | Finance & Strategy Analyst, Crypto | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Stripe_Finance_Strategy_Analyst_Crypto.pdf) | [link](https://stripe.com/jobs/search?gh_jid=8477964) |
 | 2026-12-14T19:42 | needs_you | Vontier | Product Owner Intern | Raleigh, NC | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Vontier_Product_Owner_Intern.pdf) | [link](https://jobs.dayforcehcm.com/en-US/vontier/CANDIDATEPORTAL/jobs/987) |
 | 2026-12-14T19:42 | needs_you | HP | Imaging and Print Business Internship | Corvallis, OR | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_HP_Imaging_and_Print_Business_Internship.pdf) | [link](https://hp.wd5.myworkdayjobs.com/externalcareersite/job/Corvallis-Oregon-United-States/Imaging-and-Print-Business-Internship_3168144) |
 | 2026-12-14T19:42 | submitted | ProCogia | Product Management Intern | Vancouver, BC | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_ProCogia_Product_Management_Intern.pdf) | [link](https://procogia.com/about-us/careers/?gh_jid=5510009008) |
