@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-14 16:42 | needs_you | Royal Bank of Canada | [Product Management Analyst Intern - CDO](https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer---CDO--Product-Management-Analyst-Intern--4-Months-_R-0000194773-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 15:43 | needs_you | Apex Clean Energy | [Assistant Project Manager (APM)](https://jobs.smartrecruiters.com/ApexCleanEnergy/744000166950749) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 15:43 | needs_you | AECOM | [Program & Project Management Intern](https://jobs.smartrecruiters.com/aecom2/744000166961372) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 15:43 | needs_you | Centene | [Enterprise Risk Management & Corporate Sustainability Intern (Graduate - Summer)](https://centene.wd5.myworkdayjobs.com/centene_external/job/Remote-MO/Enterprise-Risk-Management---Corporate-Sustainability-Intern--Graduate---Summer-_1659617) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

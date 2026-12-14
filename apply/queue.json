@@ -2761,5 +2761,35 @@
   "built": "2026-12-14T15:43",
   "note": "smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-14T15:43:22Z"
+ },
+ {
+  "key": "wd:rbc:r-0000194773",
+  "status": "needs_you",
+  "company": "Royal Bank of Canada",
+  "title": "Product Management Analyst Intern - CDO",
+  "location": "Toronto, ON, Canada",
+  "url": "https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer---CDO--Product-Management-Analyst-Intern--4-Months-_R-0000194773-1",
+  "apply_url": "https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer---CDO--Product-Management-Analyst-Intern--4-Months-_R-0000194773-1",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "CA",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 85,
+  "posted": 1797206400.0,
+  "resume": "out/Ahson_Noaman_Resume_Royal_Bank_of_Canada_Product_Management_Analyst_Intern_CDO.pdf",
+  "city": "Toronto, ON",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-14T16:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-14T16:42:54Z"
  }
 ]
