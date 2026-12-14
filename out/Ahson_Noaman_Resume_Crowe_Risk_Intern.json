@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Crowe_Risk_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Crowe_Risk_Intern.tex",
+ "company": "Crowe",
+ "title": "Risk Intern",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "risk",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections",
+   "g_collections_data",
+   "g_policy",
+   "g_lead"
+  ],
+  "uber": [
+   "u_model",
+   "u_capstone",
+   "u_courier",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Risk",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 543,
+ "angle": "",
+ "upcoming": "on: risk roles, where the finance term reads as adjacent",
+ "ok": true
+}
