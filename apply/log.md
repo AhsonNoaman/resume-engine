@@ -4,6 +4,11 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-15 19:43 | needs_you | SEC | [Product Management Intern](https://sec.wd3.myworkdayjobs.com/samsung_careers/job/6625-Excellence-Way-Plano-TX-USA/Product-Management-Intern_R122859) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-15 19:43 | needs_you | AECOM | [Risk Management Intern](https://jobs.smartrecruiters.com/aecom2/744000167290089) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-15 19:43 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-15 19:43 | deferred | Corcept Therapeutics | [Oncology Data Strategy, Digital & Infrastructure Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290315004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-15 19:43 | needs_local | Spoton | [Associate Product Manager-Menus](https://jobs.ashbyhq.com/spoton/3444e76f-dcd5-4768-a09b-e25e18a985c5) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-15 18:43 | needs_you | Centene | [Quality Strategy Undergraduate Summer Intern](https://centene.wd5.myworkdayjobs.com/centene_external/job/Remote-MO/Quality-Strategy-Undergraduate-Summer-Intern_1667826) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-15 18:43 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-15 18:43 | deferred | Corcept Therapeutics | [Oncology Data Strategy, Digital & Infrastructure Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290315004) | cloud | already applied to Corcept Therapeutics today |
