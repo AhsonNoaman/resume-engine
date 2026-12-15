@@ -2,7 +2,8 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-14T23:42 | ready | Salesforce | GTM Strategy and Operations Associate Analyst | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Salesforce_GTM_Strategy_and_Operations_Associate_Analyst.pdf) | [link](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Indiana---Indianapolis/GTM-Strategy-and-Operations-Associate-Analyst_JR368698) |
+| 2026-12-15T00:43 | ready | Xtract One | Associate Product Manager | Fredericton, NB | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Xtract_One_Associate_Product_Manager.pdf) | [link](https://xtractone.bamboohr.com/careers/232/) |
+| 2026-12-14T23:42 | needs_you | Salesforce | GTM Strategy and Operations Associate Analyst | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Salesforce_GTM_Strategy_and_Operations_Associate_Analyst.pdf) | [link](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Indiana---Indianapolis/GTM-Strategy-and-Operations-Associate-Analyst_JR368698) |
 | 2026-12-14T21:43 | needs_local | TRI | Robotics Intern, Program Management and Operations | Cambridge, MA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_TRI_Robotics_Intern_Program_Management_and_Operations.pdf) | [link](https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8) |
 | 2026-12-14T20:42 | needs_you | Abbott | Associate Product Manager | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Abbott_Associate_Product_Manager.pdf) | [link](https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States--Madison--1-Exact-Lane/Associate-Product-Manager_31168365-2) |
 | 2026-12-14T20:42 | needs_local | Stripe | Finance & Strategy Analyst, Crypto | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Stripe_Finance_Strategy_Analyst_Crypto.pdf) | [link](https://stripe.com/jobs/search?gh_jid=8477964) |

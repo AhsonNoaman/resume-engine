@@ -3113,5 +3113,33 @@
   "built": "2026-12-14T23:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-14T23:42:58Z"
+ },
+ {
+  "key": "url:xtractone.bamboohr.com/careers/232",
+  "status": "needs_you",
+  "company": "Xtract One",
+  "title": "Associate Product Manager",
+  "location": "Fredericton, NB, Canada",
+  "url": "https://xtractone.bamboohr.com/careers/232/",
+  "apply_url": "https://xtractone.bamboohr.com/careers/232/",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "CA",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1797289451.0,
+  "resume": "out/Ahson_Noaman_Resume_Xtract_One_Associate_Product_Manager.pdf",
+  "city": "Fredericton, NB",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "BambooHR",
+  "built": "2026-12-15T00:43",
+  "note": "bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-15T00:43:09Z"
  }
 ]
