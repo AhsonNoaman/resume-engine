@@ -2,7 +2,8 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-15T03:43 | ready | Carnival Corporation | Ecommerce Product Intern | Fort Lauderdale, FL | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Carnival_Corporation_Ecommerce_Product_Intern.pdf) | [link](https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14404) |
+| 2026-12-15T16:43 | ready | Anduril Industries | 2027 Program Manager Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Anduril_Industries_2027_Program_Manager_Intern.pdf) | [link](https://boards.greenhouse.io/andurilindustries/jobs/5286702007?gh_jid=5286702007) |
+| 2026-12-15T03:43 | needs_you | Carnival Corporation | Ecommerce Product Intern | Fort Lauderdale, FL | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Carnival_Corporation_Ecommerce_Product_Intern.pdf) | [link](https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14404) |
 | 2026-12-15T02:42 | needs_you | Manulife | Digital Product Analyst | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Manulife_Digital_Product_Analyst.pdf) | [link](https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Boston-Massachusetts/Digital-Product-Analyst_JR26090926-1) |
 | 2026-12-15T01:43 | needs_you | Bank of Montreal | MFE Summer Associate Intern - Global Markets | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Bank_of_Montreal_MFE_Summer_Associate_Intern_Global_Markets.pdf) | [link](https://bmo.wd3.myworkdayjobs.com/Privileged/job/New-York-NY-USA/MFE-Summer-Associate--Global-Markets_R260026728-1) |
 | 2026-12-15T01:42 | needs_you | Bombardier | Strategy & Data Analyst Intern | Wichita, KS | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Bombardier_Strategy_Data_Analyst_Intern.pdf) | [link](https://jobs.bombardier.com/job/Wichita-Strategy-&-Data-Analyst-Intern-Wichita,-KS-KS-67209/1460812133/?ats=successfactors) |
