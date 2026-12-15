@@ -3232,5 +3232,35 @@
   "built": "2026-12-15T01:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-15T01:43:05Z"
+ },
+ {
+  "key": "wd:manulife:jr26090926",
+  "status": "needs_you",
+  "company": "Manulife",
+  "title": "Digital Product Analyst",
+  "location": "2 Locations",
+  "url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Boston-Massachusetts/Digital-Product-Analyst_JR26090926-1",
+  "apply_url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Boston-Massachusetts/Digital-Product-Analyst_JR26090926-1",
+  "ats": "workday",
+  "board": "manulife|wd3|mfcjh_jobs",
+  "country": "",
+  "tier": 2,
+  "geo": "UNKNOWN",
+  "family": "product",
+  "level": "entry",
+  "priority": 2,
+  "score": 78,
+  "posted": 1797300245.629824,
+  "resume": "out/Ahson_Noaman_Resume_Manulife_Digital_Product_Analyst.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-15T02:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-15T02:42:48Z"
  }
 ]
