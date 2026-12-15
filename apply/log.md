@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-15 17:45 | needs_local | Bestow | [Business Operations and AI Intern](https://jobs.ashbyhq.com/bestow/df5ebc0c-435d-430b-b0e3-23f36cb0389d) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
+| 2026-12-15 17:45 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-15 17:45 | deferred | Corcept Therapeutics | [Oncology Data Strategy, Digital & Infrastructure Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290315004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-15 17:45 | submitted | Corcept Therapeutics | [Emerging Markets Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290296004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Corcept Therapeutics Back  |
 | 2026-12-15 16:43 | submitted | Anduril Industries | [2027 Program Manager Intern](https://boards.greenhouse.io/andurilindustries/jobs/5286702007?gh_jid=5286702007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to |
 | 2026-12-15 03:43 | needs_you | Carnival Corporation | [Ecommerce Product Intern](https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14404) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-15 02:42 | needs_you | Manulife | [Digital Product Analyst](https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Boston-Massachusetts/Digital-Product-Analyst_JR26090926-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
