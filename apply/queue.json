@@ -3786,5 +3786,35 @@
   "built": "2026-12-15T21:43",
   "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-15T21:46:32Z"
+ },
+ {
+  "key": "wd:directsupply:req-2026-2618",
+  "status": "needs_you",
+  "company": "Directsupply",
+  "title": "Category Management Intern",
+  "location": "Milwaukee, WI",
+  "url": "https://directsupply.wd501.myworkdayjobs.com/direct-supply-careers/job/Milwaukee-WI/Category-Management-Intern_REQ-2026-2618",
+  "apply_url": "https://directsupply.wd501.myworkdayjobs.com/direct-supply-careers/job/Milwaukee-WI/Category-Management-Intern_REQ-2026-2618",
+  "ats": "workday",
+  "board": "directsupply|wd501|direct-supply-careers",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "gtm",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1797376182.368447,
+  "resume": "out/Ahson_Noaman_Resume_Directsupply_Category_Management_Intern.pdf",
+  "city": "Milwaukee, WI",
+  "graduation": "Dec 2027",
+  "upcoming": "on: gtm roles, where the finance term reads as adjacent",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-15T23:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-15T23:42:57Z"
  }
 ]
