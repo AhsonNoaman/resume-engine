@@ -3262,5 +3262,33 @@
   "built": "2026-12-15T02:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-15T02:42:48Z"
+ },
+ {
+  "key": "url:eicl.fa.em5.oraclecloud.com/hcmui/candidateexperience/en/sites/corp/job/14404",
+  "status": "needs_you",
+  "company": "Carnival Corporation",
+  "title": "Ecommerce Product Intern",
+  "location": "Fort Lauderdale, FL",
+  "url": "https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14404",
+  "apply_url": "https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14404",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1797299873.0,
+  "resume": "out/Ahson_Noaman_Resume_Carnival_Corporation_Ecommerce_Product_Intern.pdf",
+  "city": "Fort Lauderdale, FL",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "Carnival Corporation",
+  "built": "2026-12-15T03:43",
+  "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-15T03:43:15Z"
  }
 ]
