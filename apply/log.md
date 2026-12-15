@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-15 00:43 | needs_you | Xtract One | [Associate Product Manager](https://xtractone.bamboohr.com/careers/232/) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 23:42 | needs_you | Salesforce | [GTM Strategy and Operations Associate Analyst](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Indiana---Indianapolis/GTM-Strategy-and-Operations-Associate-Analyst_JR368698) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-14 21:44 | needs_local | TRI | [Robotics Intern, Program Management and Operations](https://jobs.lever.co/tri/b2bed6be-16bd-48ee-ba71-215307fa2ab8) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-14 20:43 | needs_you | Abbott | [Associate Product Manager](https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States--Madison--1-Exact-Lane/Associate-Product-Manager_31168365-2) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
