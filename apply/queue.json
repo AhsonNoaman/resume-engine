@@ -3432,5 +3432,35 @@
   "built": "2026-12-15T17:43",
   "note": "CAPTCHA blocked the submit; your own computer can finish this one",
   "updated": "2026-12-15T17:45:14Z"
+ },
+ {
+  "key": "wd:centene:1667826",
+  "status": "needs_you",
+  "company": "Centene",
+  "title": "Quality Strategy Undergraduate Summer Intern",
+  "location": "Remote-MO",
+  "url": "https://centene.wd5.myworkdayjobs.com/centene_external/job/Remote-MO/Quality-Strategy-Undergraduate-Summer-Intern_1667826",
+  "apply_url": "https://centene.wd5.myworkdayjobs.com/centene_external/job/Remote-MO/Quality-Strategy-Undergraduate-Summer-Intern_1667826",
+  "ats": "workday",
+  "board": "centene|wd5|centene_external",
+  "country": "",
+  "tier": 0,
+  "geo": "REMOTE",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1797356133.752877,
+  "resume": "out/Ahson_Noaman_Resume_Centene_Quality_Strategy_Undergraduate_Summer_Intern.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-15T18:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-15T18:43:27Z"
  }
 ]
