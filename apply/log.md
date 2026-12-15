@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-15 16:43 | submitted | Anduril Industries | [2027 Program Manager Intern](https://boards.greenhouse.io/andurilindustries/jobs/5286702007?gh_jid=5286702007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to |
 | 2026-12-15 03:43 | needs_you | Carnival Corporation | [Ecommerce Product Intern](https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14404) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-15 02:42 | needs_you | Manulife | [Digital Product Analyst](https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Boston-Massachusetts/Digital-Product-Analyst_JR26090926-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-15 01:43 | needs_you | Bank of Montreal | [MFE Summer Associate Intern - Global Markets](https://bmo.wd3.myworkdayjobs.com/Privileged/job/New-York-NY-USA/MFE-Summer-Associate--Global-Markets_R260026728-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
