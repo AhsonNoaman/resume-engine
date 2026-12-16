@@ -1,0 +1,45 @@
+Onsite, Los Altos, CA · Product · Full time · 0–3 years experience
+■ Company Overview
+Cheiron is building an AI-native operating system for drug development. Our current focus is post-approval regulatory CMC (chemistry, manufacturing, and controls). We help regulatory teams assess changes to how an approved medicine is made or tested, determine what each market requires, and prepare any necessary filings with supporting evidence.
+Menlo Ventures led our $8 million seed round.
+■ About the Role
+You solve product problems end to end. You go deep into how CMC and regulatory teams actually work and how they use our product: how a manufacturing change moves from the plant through QA and regulatory affairs to a filing in each market, who decides what, and where today’s tools fail them. You keep going until you understand the problem better than the brief that named it, then turn it into real user workflows, engineering-ready specs, and data models, settled on paper before a line of code is written.
+CMC is a specialized world with its own regulatory frameworks and its own workflows. You do not need to know it coming in. You’ll learn it first-hand, from the regulations and guidance themselves, from customers’ own trackers and filings, and from the people who do the work, with a life sciences team alongside you who own the regulatory rules and check your reasoning. What matters is that you’re the kind of person who immerses until you can reason from first principles.
+This is a ground-floor role at an early-stage company. You’ll work directly with the founders and the product/design, life sciences, and engineering teams. The learning curve is steep, the scope is real, and your specs go directly to pharma teams making real regulatory decisions.
+We are also hiring a Product Manager, Technical (3–6 years) at https://jobs.ashbyhq.com/cheiron/1cc8ace1-9fa2-47b6-b733-2c4ce1a72db1 and Technical Product Management Interns at https://jobs.ashbyhq.com/cheiron/e193c411-f175-480e-a341-72e7131e009a
+■ What You'll Do
+ - Go deep on how our users work: talk to customers, read the trackers, SOPs, and filings they work from, and map each workflow step by step across regulatory affairs, QA, and manufacturing before deciding what to build
+ - Know what customers’ existing systems, such as RIM and QMS, already cover and where they stop, and decide what Cheiron adds on top, including when the honest answer is nothing
+ - Turn what you learn into real user workflows (who does each step, what they need to see, what they decide), then break them into components, define relationships and boundaries with the product team and SMEs, and scope what goes into the build
+ - Write numbered feature stories with acceptance criteria, edge cases, and state transitions that an engineer can pick up cold
+ - Design data models and API contracts against the existing schema; identify what to extend, what to refactor, and what to leave alone
+ - Prototype the workflows you spec, so customers and engineers react to working screens rather than a document
+ - Run specs through review with engineering and the life sciences team before handoff; resolve ambiguity during build rather than letting it travel
+ - Connect proactively with the life sciences team for domain input and approval on regulatory content; know when to engage them and when to move independently
+ - Define what “correct” looks like for AI-driven features: document extraction, regulatory classification, compliance state derivation
+ - Own product quality for shipped features: use the live product the way our users do, and fix what gets in their way
+■ What We're Looking For
+ - 0–3 years of experience in product management, technical program management, software engineering, or a related technical role (internships count)
+ - You have found the real problem yourself: you went to the users, learned how the work actually gets done, and changed what got built because of it. Internship, research, and project work count
+ - Strong technical foundation: you can read a codebase, reason about system architecture, and ground a spec in what already exists. CS, engineering, or equivalent technical degree from a top-tier institution
+ - You have written structured technical documents: specs, design docs, architecture proposals, or research papers with clear requirements and edge cases. Academic and internship work counts
+ - You have built something in an environment with real constraints: a startup internship, a research lab, a side project with users, or an entrepreneurial venture
+ - Fluent with AI tools like Claude Code, Cursor, or equivalent, and you use them to go deeper, not to skip the thinking
+ - Clear, precise writing. A stranger reading your spec can implement it without asking you questions
+ - When you encounter an unfamiliar domain or system, your instinct is to build a mental model of how it works before deciding what to change
+ - You go deep rather than wide, and you think about your outputs from the perspective of everyone who will read them
+■ Nice to Have
+ - You have built AI-native products or projects: LLM integrations, structured extraction, agentic workflows, evaluation harnesses, or knowledge graphs
+ - You have a technical background (CS, engineering, math, physics) and have written production code, built infrastructure, or shipped a technical project end-to-end
+ - You have taken a complex domain you didn’t know and built something in it. You can describe how you learned the domain well enough to make real decisions
+ - You have interned at or worked in a startup (under 50 employees) where you had real ownership over a product area
+ - You have experience with document-heavy, data-quality, or compliance-adjacent products
+■ Benefits & Perks
+ - Platinum PPO medical (Anthem Blue Cross), plus dental (Delta Dental) and vision (VSP), with coverage starting the first of the month after your start date
+ - 401(k) with Safe Harbor match: 100% of the first 4% and 50% of the next 1% you contribute
+ - 15 days of PTO per year (with carryover), 12 paid company holidays, and 5 days of paid sick leave
+ - Laptop and equipment provided
+ - Software and AI tool subscriptions, up to $300 per person per month
+ - Lunch and dinner on in-office days, plus in-office snacks
+ - Ride home on late nights
+Cheiron is an equal opportunity employer. We do not discriminate on the basis of race, color, religion, sex (including pregnancy), sexual orientation, gender identity or expression, national origin, age, disability, veteran status, genetic information, or any other characteristic protected by law. If you need a reasonable accommodation during the application or interview process, please let us know.
