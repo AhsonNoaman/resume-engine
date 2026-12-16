@@ -3937,5 +3937,35 @@
   "note": "submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/cheiron/ac19568b-2599-40b4-bbf5-0ca487a86032/application button visible=True enabled=True text='Submit Application' forms=0 alerts=[] frames=[] text='Associate Product Manager, Technical (Los Altos) Location Lo",
   "submit_pressed": "2026-12-16T03:51:00Z",
   "updated": "2026-12-16T03:51:00Z"
+ },
+ {
+  "key": "wd:thomsonreuters:santiago",
+  "status": "needs_you",
+  "company": "Thomson Reuters",
+  "title": "Associate Product Manager",
+  "location": "",
+  "url": "https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/Chile-Santiago/Associate-Product-Manager_JREQ206675",
+  "apply_url": "https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/Chile-Santiago/Associate-Product-Manager_JREQ206675",
+  "ats": "workday",
+  "board": "thomsonreuters|wd5|external_career_site",
+  "country": "",
+  "tier": 2,
+  "geo": "UNKNOWN",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1797338459.7296817,
+  "resume": "out/Ahson_Noaman_Resume_Thomson_Reuters_Associate_Product_Manager.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-16T12:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-16T12:43:12Z"
  }
 ]
