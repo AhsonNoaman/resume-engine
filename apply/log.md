@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-16 20:44 | needs_you | Royal Bank of Canada | [2027 Capital Markets Intern - COO Group - Data Analyst](https://rbc.wd3.myworkdayjobs.com/rbcglobal1/job/TORONTO-Ontario-Canada/XMLNAME-2027-Capital-Markets--COO-Group--Data-Analyst--8-months-_R-0000195403) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-16 20:44 | needs_you | Neogen | [EHS Internship - EHS Risk Mgt. & Compliance Support](https://neogen.wd5.myworkdayjobs.com/neogencareers/job/Lansing-MI/EHS-Internship---EHS-Risk-Mgt---Compliance-Support_REQ-11226) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-16 20:44 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-16 20:44 | submitted | MongoDB | [Business Operations Analyst](https://www.mongodb.com/careers/job/?gh_jid=8488379) | cloud | moved to https://job-boards.greenhouse.io/embed/job_app/confirmation?for=mongodb&token=8488379 |
 | 2026-12-16 19:44 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 19:44 | submitted | Modal | [GTM Associate](https://jobs.ashbyhq.com/modal/31781946-f257-4256-a557-c6f12a72c281) | cloud | Success Your application was successfully submitted. We'll reach out with any next steps! |
 | 2026-12-16 19:44 | submitted | Anduril Industries | [2027 New Grad Product Manager](https://boards.greenhouse.io/andurilindustries/jobs/5277788007?gh_jid=5277788007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to |
