@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-16 08:41 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 07:42 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 06:41 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 05:41 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
