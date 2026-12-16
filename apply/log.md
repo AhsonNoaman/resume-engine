@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-16 19:44 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-16 19:44 | submitted | Modal | [GTM Associate](https://jobs.ashbyhq.com/modal/31781946-f257-4256-a557-c6f12a72c281) | cloud | Success Your application was successfully submitted. We'll reach out with any next steps! |
+| 2026-12-16 19:44 | submitted | Anduril Industries | [2027 New Grad Product Manager](https://boards.greenhouse.io/andurilindustries/jobs/5277788007?gh_jid=5277788007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to |
 | 2026-12-16 18:41 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 17:42 | needs_you | T-Mobile | [AI Product Innovation Intern](https://tmobile.wd1.myworkdayjobs.com/External/job/Bellevue-Washington/Summer-2027-AI-Product-Innovation-Internship_REQ385135) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-16 17:42 | needs_you | CareSource | [AI Healthcare Operations Intern](https://caresource.wd1.myworkdayjobs.com/caresource/job/Remote/XMLNAME-2027-Summer-Internship-Program---AI-Healthcare-Operations_R14126) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

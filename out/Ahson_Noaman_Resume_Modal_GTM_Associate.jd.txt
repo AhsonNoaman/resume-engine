@@ -1,0 +1,44 @@
+ABOUT US:
+AI NEEDS A NEW INFRASTRUCTURE LAYER. WE'RE BUILDING IT AT MODAL.
+Every era of computing brought new workloads that previous infrastructure couldn't support: mainframes, databases, and the cloud. Each time, the company that rebuilt the layer underneath defined the decade. AI is no different, except it touches everything instead of one slice, and the window to build the layer underneath it is open right now.
+Our customers include category-defining companies like Ramp https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal, Cognition, DoorDash, and Suno. They rely on Modal for instant GPU access, sub-second container starts, and native storage, so it's simple to serve low-latency inference, fine-tune models, and access production-ready sandboxes at scale.
+We've passed $1B in annualized run rate, up 15x from a year ago. In October 2026 we raised a $750M Series D led by Accel at a $15.75B valuation.
+Our team includes creators of popular open-source projects (e.g., Seaborn https://github.com/mwaskom/seaborn, Luigi https://github.com/spotify/luigi), academic researchers, international olympiad medalists, and experienced engineering and product leaders with decades of experience.
+THE ROLE:
+We're hiring the first GTM Associates at Modal. As we get this off the ground, you'll report to the VP of Global Sales if you're located in San Francisco or the Director of Account Management if you're based in New York.
+The role is a mix of two things. Half of it is pipeline work: qualifying the teams running GPU workloads, inference, batch jobs, and sandboxes who come to Modal, and handing the right conversations to Account Executives and Account Managers. The other half is program-building initiatives that help us scale the GTM team.
+The profile we're hiring is early in career with a strong analytical or technical foundation. You come from a deeply technical (e.g., Computer Science, Machine Learning) or analytical (e.g., Investment Banking, Venture Capital) background. You don't need to have sold before. However, you need to be sharp enough to talk to engineers about what they're building on your own and comfortable operating in gray, high-pace environments.
+Our goal is that after a year in the seat, you've built a clear picture of where you spike and where you get energy, and we've worked together on your next role. GTM Associates are how we grow our next Account Executives, Account Managers, and GTM operators.
+What this role is not
+ - A traditional BDR seat. You'll qualify inbound while also being expected to think like an operator who owns projects end to end
+ - A permanent seat. This is a role you grow out of. Our goal is to move you into what's next, not keep you in it
+ - An inherited motion. There's no playbook yet. You'll write the first version with us
+WHAT YOU'LL WORK ON:
+What the role covers
+ - A founding seat. You're one of the first GTM Associates. You'll help us define the program for future hires
+ - A pipeline role. You own a number for qualified pipeline. You'll research accounts, qualify inbound sales opportunities, and set up AEs and AMs to close and expand
+ - A technical customer-facing role. The people you reach are engineers. You need to understand what they're running and why Modal fits, and know when to pull in an SA or FDE
+ - A program-building role. You'll own internal projects that make the whole GTM team faster. Expect to scope, build, and ship things from Day 1
+ - In office. This role is in person in our New York or San Francisco office five days a week
+Your first 30 days
+ - Meet the team. AEs, AMs, SAs, FDEs. Shadow their customer calls
+ - Get fluent in Modal. Understand the product, why customers use Modal, and what a qualified opportunity looks like
+ - Start working the inbound queue. You'll be qualifying real opportunities in your first weeks
+ - Identify your first programs. Find two or three things that would make the GTM team faster. Align with your manager on the first one you'll own
+ - Share your career goals. Align with your manager on your career goals and where you could see yourself at Modal
+What you'll achieve
+ - Grow Modal's sales pipeline by qualifying inbound and routing the right opportunities to the right AE or AM
+ - Make the GTM team more efficient by identifying, scoping, building, and shipping programs end to end
+ - Level up your technical skills in one of the most important parts of the tech stack for the AI era
+ - Build a clear picture of where you spike and land your next role at Modal
+YOU MAY BE A FIT IF:
+ - You have 1-4 years of experience in a technical field (e.g., computer science, machine learning) or analytical field (e.g., investment banking, venture capital), and you've worked hard on hard problems and can show the output
+ - You want to learn and put what you learn to work fast, and you ask for feedback, act on it, and would rather be corrected early than right late
+ - You want to understand how deeply technical products work, and you'd rather go find out on your own than be told a concept
+ - You're hands-on building with AI tools, not just consuming workflows that were built for you
+ - You want to work hard on something that matters, because this is a once-in-a-lifetime moment for AI infrastructure and we're building at the pace it demands
+ - You operate well with a loose brief, high pace, and no playbook, with a "what can I do today" mindset rather than "let me pick this up tomorrow"
+NICE-TO-HAVE:
+ - Time at a deeply technical, consumption-based business (cloud, infrastructure, developer tools)
+ - Engineering degree, completed professional bootcamp, or shipped software to production in a prior role
+ - Early-stage startup experience in any function or ex-founder
