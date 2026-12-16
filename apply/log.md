@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-16 22:41 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 21:45 | needs_you | Ulteig | [Product Management Intern](https://recruiting2.ultipro.com/ULT1008ULTE/JobBoard/71bc1da6-c7b0-4b37-9f7b-076d7d68c57b/OpportunityDetail?opportunityId=5aa5cd49-3acd-4fe4-9cf5-97ff4c0ea4b9) | cloud | ultipro: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-16 21:45 | needs_you | Thomson Reuters | [Associate Sales Specialist - MLF Growth Team](https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/United-States-of-America-Eagan-Minnesota/Associate-Sales-Specialist---MLF-Growth-Team_JREQ204790) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-16 21:45 | needs_you | Robinhood | [Finance & Strategy Analyst](https://boards.greenhouse.io/robinhood/jobs/8469660?t=gh_src=&gh_jid=8469660) | cloud | filled but not submitted: Robinhood is on your never-submit list |
