@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-16 00:43 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-16 00:43 | submitted | Corcept Therapeutics | [Oncology Data Strategy, Digital & Infrastructure Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290315004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Corcept Therapeutics Back  |
 | 2026-12-15 23:42 | needs_you | Directsupply | [Category Management Intern](https://directsupply.wd501.myworkdayjobs.com/direct-supply-careers/job/Milwaukee-WI/Category-Management-Intern_REQ-2026-2618) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-15 23:42 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-15 23:42 | deferred | Corcept Therapeutics | [Oncology Data Strategy, Digital & Infrastructure Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290315004) | cloud | already applied to Corcept Therapeutics today |
