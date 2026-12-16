@@ -3818,5 +3818,35 @@
   "built": "2026-12-15T23:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-15T23:42:57Z"
+ },
+ {
+  "key": "wd:qtsdatacenters:r2026-2713",
+  "status": "needs_you",
+  "company": "QTS",
+  "title": "Associate Product Owner Intern",
+  "location": "Duluth, GA",
+  "url": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/US-GA-Duluth/Summer-2027-Internship--Associate-Product-Owner_R2026-2713",
+  "apply_url": "https://qtsdatacenters.wd5.myworkdayjobs.com/qts/job/US-GA-Duluth/Summer-2027-Internship--Associate-Product-Owner_R2026-2713",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 85,
+  "posted": 1797292800.0,
+  "resume": "out/Ahson_Noaman_Resume_QTS_Associate_Product_Owner_Intern.pdf",
+  "city": "Duluth, GA",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-16T01:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-16T01:43:15Z"
  }
 ]
