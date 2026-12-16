@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-16 03:51 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
+| 2026-12-16 03:51 | needs_you | Cheiron | [Associate Product Manager - Technical](https://jobs.ashbyhq.com/cheiron/ac19568b-2599-40b4-bbf5-0ca487a86032/application?embed=true) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/cheiron/ac19568b-2599-40b4-bbf5-0ca487a86032/application button visibl |
 | 2026-12-16 03:41 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 02:42 | needs_you | Westernunion | [Associate Product Manager](https://westernunion.wd5.myworkdayjobs.com/westernunionjobs/job/USA---CO---Denver/Associate-Product-Manager_JR0132190) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-16 02:42 | needs_you | NVIDIA | [Industrial Automation and Simulation Intern - Omniverse Product Management](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Industrial-Automation-and-Simulation-Intern--Omniverse-Product-Management---Summer-2027_JR2030977) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
