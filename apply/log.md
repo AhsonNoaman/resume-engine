@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-17 19:09 | deferred | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | already applied to Planet today |
 | 2026-12-17 18:46 | needs_you | State Street | [Product Intern - Data Intelligence](https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street-Product-Team---Data-Intelligence---Summer-Internship-2027_R-802496) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 18:46 | needs_you | The Home Depot | [Business Operations & Management Intern](https://homedepot.wd5.myworkdayjobs.com/careerdepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/XMLNAME-2027-Summer-Internship---Business-Operations---Management_Req191941) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 18:46 | deferred | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | already applied to Planet today |
