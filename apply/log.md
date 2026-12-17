@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-17 23:43 | needs_you | Tamus | [Program Manager, Graduate Student Engagement](https://tamus.wd1.myworkdayjobs.com/system-wide_external/job/Kingsville-TX/Program-Manager--Graduate-Student-Engagement_R-099811) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-17 23:43 | needs_you | Baxter | [Intern - R&D Project Management](https://baxter.wd1.myworkdayjobs.com/baxter/job/Round-Lake-Illinois/Intern---R-D-Project-Management_JR-214290-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-17 23:43 | deferred | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | already applied to Planet today |
 | 2026-12-17 22:44 | needs_you | Aaaie | [Insurance Product Analyst Intern](https://aaaie.wd1.myworkdayjobs.com/csaacareers2/job/Arizona---Home-Teleworkers/Insurance-Product-Analyst-Intern_R7999) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 22:44 | deferred | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | already applied to Planet today |
 | 2026-12-17 22:44 | submitted | Oscar Health | [Associate, Insurance Product Strategy & Innovation](https://oscarhealth.com/careers/jobs?gh_jid=8484148) | cloud | Thank you for applying! Thank you for your interest in Oscar Health and we appreciate you taking the time to complete your application. If your skills and exper |
