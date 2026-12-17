@@ -4,6 +4,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-17 18:46 | needs_you | State Street | [Product Intern - Data Intelligence](https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street-Product-Team---Data-Intelligence---Summer-Internship-2027_R-802496) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-17 18:46 | needs_you | The Home Depot | [Business Operations & Management Intern](https://homedepot.wd5.myworkdayjobs.com/careerdepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/XMLNAME-2027-Summer-Internship---Business-Operations---Management_Req191941) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-17 18:46 | deferred | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | already applied to Planet today |
+| 2026-12-17 18:46 | submitted | Planet | [Intern, GTM Business Systems & Automation](https://job-boards.greenhouse.io/planetlabs/jobs/8448331) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will reach out to you. View more jobs at Planet Back to job post Track yo |
+| 2026-12-17 18:45 | needs_local | Stripe | [Finance & Strategy Intern](https://stripe.com/jobs/search?gh_jid=8496305) | cloud | fields the cloud browser could not fill: Who is your current or previous employer?; What is your current or previous job title?; your computer can do this one |
+| 2026-12-17 18:44 | needs_local | Stripe | [Finance & Strategy Analyst Rotational Program](https://stripe.com/jobs/search?gh_jid=8325189) | cloud | fields the cloud browser could not fill: Who is your current or previous employer?; What is your current or previous job title?; your computer can do this one |
 | 2026-12-17 16:44 | needs_local | InterSystems | [Sales Operations Intern](https://job-boards.greenhouse.io/intersystems/jobs/8237330003) | cloud | fields the cloud browser could not fill: School; your computer can do this one |
 | 2026-12-17 15:42 | needs_you | Consigli Construction | [Project Management Intern (Summer 2027)](https://apply.workable.com/j/7A2F2370AB) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 08:42 | needs_you | Workday | [Go To Market Associate, Dutch Speaking - Sana Learn](https://workday.wd5.myworkdayjobs.com/workday/job/United-Kingdom-London/Go-To-Market-Associate--Dutch-Speaking---Sana-Learn_JR-0111506) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
@@ -305,6 +311,24 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-17T18:45 Stripe: Finance & Strategy Intern (needs_local)</summary>
+
+- As part of our commitment to understanding candidates' backgrounds, we invite you to share your SAT or ACT score if you : Three things. I get the numbers right: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. I ship: There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating
+- Tell us a little bit about you and why you think you would be a good fit at Stripe?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+- Who is your current or previous employer?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+- What is your current or previous job title?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+
+</details>
+
+<details><summary>2026-12-17T18:44 Stripe: Finance & Strategy Analyst Rotational Program (needs_local)</summary>
+
+- As part of our commitment to understanding candidates' backgrounds, we invite you to share your SAT or ACT score if you : Three things. I get the numbers right: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. I ship: There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating
+- Tell us a little bit about you and why you think you would be a good fit at Stripe?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+- Who is your current or previous employer?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+- What is your current or previous job title?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+
+</details>
 
 <details><summary>2026-12-14T21:44 TRI: Robotics Intern, Program Management and Operations (needs_local)</summary>
 
