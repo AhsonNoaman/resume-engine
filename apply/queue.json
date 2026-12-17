@@ -4762,5 +4762,33 @@
   "built": "2026-12-17T08:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-17T08:42:46Z"
+ },
+ {
+  "key": "wk:7a2f2370ab",
+  "status": "needs_you",
+  "company": "Consigli Construction",
+  "title": "Project Management Intern (Summer 2027)",
+  "location": "Washington, DC, US",
+  "url": "https://apply.workable.com/j/7A2F2370AB",
+  "apply_url": "https://apply.workable.com/j/7A2F2370AB",
+  "ats": "workable",
+  "board": "",
+  "country": "US",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1797517847.0,
+  "resume": "out/Ahson_Noaman_Resume_Consigli_Construction_Project_Management_Intern_Summer_2027.pdf",
+  "city": "Washington, DC",
+  "graduation": "Dec 2027",
+  "upcoming": "off: product roles, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "Project Management Intern (Summer 2027) - Consigli Construction",
+  "built": "2026-12-17T15:42",
+  "note": "workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-17T15:42:32Z"
  }
 ]
