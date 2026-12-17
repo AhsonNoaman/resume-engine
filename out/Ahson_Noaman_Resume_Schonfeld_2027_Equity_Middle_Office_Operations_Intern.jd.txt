@@ -1,0 +1,26 @@
+The Role   
+ We are seeking a detail-oriented and analytical intern to join our Operations division under the Middle Office team at one of our partner fund’s Greenwich, Connecticut office. You’ll spend ten weeks within our team where you will work directly with Operations senior management in addition to working alongside other talented professionals in a wholly immersive experience.   
+ The Middle Office team take on a wide range of responsibilities and challenges. They are responsible for the trade life cycle which includes everything from supporting trading, portfolio manager and developers from data validation and signal generation, all the way through to trade settlement. Additional responsibilities include reconciling daily and monthly reports, researching corporate actions or trade breaks and compliance/KYC functions.  Throughout the program you will receive training and exposure to multiple aspects such as core operations, technology, market data, accounting, and working with both prime and executing brokers.   
+ What You’ll Do      
+ Trade Lifecycle Management – Support all trading activity from data integrity to execution, ensuring that all orders are generated, executed and processed correctly.   
+ Trade Settlement Management – Work with prime brokers and executing brokers to resolve any trade settlement breaks, and corporate actions, ensuring efficient operational procedures and reducing risk for the firm.   
+ Reporting Reconciliations  – Assist with reconciling various daily and monthly reports including PnL, clearing, financing and market data.   
+ This is a prime opportunity to learn various facets of how the middle office is critical to a hedges fund’s success, acquire knowledge of how various reporting is utilized, gain an appreciation for all components of trading and the unique nature of each step in the process. In working on these operational projects, you will interact and liaise to help us achieve a scalable infrastructure that is efficient and its data integrity in high regard for completeness and accuracy.   
+ What You’ll Bring   
+ What you need:   
+ Pursuing a Bachelor’s degree in finance, ecomomics, computer science or related field   
+ Interest in gaining Operations experience at a hedge fund    
+ Basic understanding of capital markets, investing, and hedge fund strategies   
+ A keen analytical eye with high regard for attention to detail   
+ We’d love if you had:   
+ Working knowledge of Python, SQL, and/or another programming language   
+ Experience working with AI to manage projects   
+ Prior experience using reporting or analytics tools with data aggregation   
+ Our Internship   
+ Kick-start your career in finance with the Schonfeld Summer Internship! Over the course of 10 action-packed weeks, you will have the opportunity to build solutions that tackle real-world challenges and leave a lasting impact on the firm. As an intern, you’ll join a close-knit team that is ready to support your growth and accelerate your career. Throughout the program, you will have the chance to connect with senior leaders through a series of learning sessions, attend hands-on skills workshops and get a behind-the-scenes look at how various functions power the firm. We’ll empower you to bring your ideas to life and make an impact.    
+ Who We Are   
+ Schonfeld is a global multi-manager hedge fund that strives to deliver industry-leading risk-adjusted returns for our investors. We leverage both internal and external portfolio manager teams around the world, seeking to capitalize on inefficiencies and opportunities within the markets. We draw from decades of experience and a significant investment in proprietary technology, infrastructure and risk analytics to invest across four main strategies: Quant, Tactical, Fundamental Equity and Discretionary Macro & Fixed Income.   
+ Our Culture   
+ At Schonfeld, we’ll invest in you. Attracting and retaining top talent is at the heart of what we do, because we believe that exceptional outcomes begin with exceptional people. We foster a culture where talent is empowered to continually learn, innovate and pursue ambitious goals. We are teamwork-oriented, collaborative and encourage ideas—at all levels—to be shared. As an organization committed to investing in our people, we provide learning and educational offerings and opportunities to make an impact. We encourage community through internal networks, external partnerships and service initiatives that promote inclusion and purpose beyond the firm’s walls.   
+ The annual base pay for this role is expected to be between $60,000 and $70,000 which will be prorated based on internship start and end date. The expected base pay range is based on information at the time this post was generated. Actual compensation for the successful candidate will be determined based on a variety of factors such as skills, qualifications and experience and level of education.   
+ __PRESENT __PRESENT __PRESENT __PRESENT __PRESENT
