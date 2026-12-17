@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-17 16:44 | needs_local | InterSystems | [Sales Operations Intern](https://job-boards.greenhouse.io/intersystems/jobs/8237330003) | cloud | fields the cloud browser could not fill: School; your computer can do this one |
 | 2026-12-17 15:42 | needs_you | Consigli Construction | [Project Management Intern (Summer 2027)](https://apply.workable.com/j/7A2F2370AB) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 08:42 | needs_you | Workday | [Go To Market Associate, Dutch Speaking - Sana Learn](https://workday.wd5.myworkdayjobs.com/workday/job/United-Kingdom-London/Go-To-Market-Associate--Dutch-Speaking---Sana-Learn_JR-0111506) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 04:43 | needs_you | Bank of Montreal | [Global Markets Analyst Intern - Quantitative](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/BMO-Capital-Markets-Summer-2027-Global-Markets-Analyst---Quantitative-Developer--Toronto_R260002168) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
