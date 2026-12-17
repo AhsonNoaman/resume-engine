@@ -4790,5 +4790,35 @@
   "built": "2026-12-17T15:42",
   "note": "workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-17T15:42:32Z"
+ },
+ {
+  "key": "gh:8237330003",
+  "status": "needs_local",
+  "company": "InterSystems",
+  "title": "Sales Operations Intern",
+  "location": "Boston, MA",
+  "url": "https://job-boards.greenhouse.io/intersystems/jobs/8237330003",
+  "apply_url": "https://job-boards.greenhouse.io/intersystems/jobs/8237330003",
+  "ats": "greenhouse",
+  "board": "intersystems",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1797522938.0,
+  "resume": "out/Ahson_Noaman_Resume_InterSystems_Sales_Operations_Intern.pdf",
+  "city": "Boston, MA",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a sales title, where a move to finance reads as moving away",
+  "notes": [
+   "posting mentions a graduate degree"
+  ],
+  "jd": "At its core, sales operations is about supporting and enabling frontline sales teams to sell more efficiently and effectively by providing strategic planning and reducing friction in the sales process. The Sales Operations intern will join a recently-established and growing team, helping to build and scale our sales operations and enablement team and drive an impact at InterSystems. In this role, you will gain exposure to sales and marketing analytics, contribute to financial and operational reporting, and help achieve our mission of driving improvement of business processes to drive growth and scale. Being on the ground floor with this team will allow you to witness and actively contribute to the growing scope and operationalization of our Sales Operations function. \n Responsibilities include:  \n Participating in Sales Enablement onboarding process, including structured and informal sessions to enable you to prepare questions and suggest areas for improvement \n Working with senior analytics professionals to gain exposure to current financial and operational reporting \n Leading and contributing to assigned key Sales Operations initiatives which may include one or more of the following topics:  \n Reporting and Analysis including Pipeline and Territory Management \n Improving the Processes for Analytics Delivery \n Master Data Management (MDM) to support effective sales execution \n Sales Enablement Playbook development \n Unifying Sales tool access through a Sales Resource Center ",
+  "built": "2026-12-17T16:42",
+  "note": "fields the cloud browser could not fill: School; your computer can do this one",
+  "updated": "2026-12-17T16:44:14Z"
  }
 ]
