@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-17 08:42 | needs_you | Workday | [Go To Market Associate, Dutch Speaking - Sana Learn](https://workday.wd5.myworkdayjobs.com/workday/job/United-Kingdom-London/Go-To-Market-Associate--Dutch-Speaking---Sana-Learn_JR-0111506) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 04:43 | needs_you | Bank of Montreal | [Global Markets Analyst Intern - Quantitative](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/BMO-Capital-Markets-Summer-2027-Global-Markets-Analyst---Quantitative-Developer--Toronto_R260002168) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 03:44 | submitted | Lucid Motors | [Intern, IT Strategy Analyst, Summer 2027](https://lucidmotors.com/careers/search/5290756007?gh_jid=5290756007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Lucid Motors Back to job p |
 | 2026-12-17 02:42 | needs_you | Clarios | [Operations Excellence Intern (Summer 2027)](https://clarios.wd5.myworkdayjobs.com/clarioscareers/job/United-States-Wisconsin-Milwaukee/Operations-Excellence-Intern--Summer-2027-_WD50757) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
