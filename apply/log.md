@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-17 00:43 | needs_you | Nationalindemnity | [Pricing Intern](https://nationalindemnity.wd5.myworkdayjobs.com/nico/job/Remote---Georgia/Pricing-Intern_R15039-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-17 00:43 | submitted | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Corcept Therapeutics Back  |
 | 2026-12-16 23:42 | deferred | Corcept Therapeutics | [Development Operations Intern](https://www.corcept.com/careers/current-opportunities/?gh_jid=6290290004) | cloud | already applied to Corcept Therapeutics today |
 | 2026-12-16 23:10 | needs_you | Micron | [New College Grad - Project Manager, CONSTRUCTION TRADES WFD](https://micron.wd1.myworkdayjobs.com/external/job/Boise-ID---North-Office/New-College-Grad---Project-Manager--CONSTRUCTION-TRADES-WFD_JR117963) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-16 23:10 | needs_you | Micron | [New College Grad - Project Manager, GP CHIPS COMPLIANCE](https://micron.wd1.myworkdayjobs.com/external/job/Boise-ID---North-Office/New-College-Grad---Project-Manager--GP-CHIPS-COMPLIANCE_JR117978) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
