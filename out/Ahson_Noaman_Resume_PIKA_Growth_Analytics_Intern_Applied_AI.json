@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_PIKA_Growth_Analytics_Intern_Applied_AI.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_PIKA_Growth_Analytics_Intern_Applied_AI.tex",
+ "company": "PIKA",
+ "title": "Growth Analytics Intern, Applied AI",
+ "city": "Palo Alto, CA",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.983,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_size",
+   "g_lead",
+   "g_research",
+   "g_collections_data",
+   "g_launch"
+  ],
+  "uber": [
+   "u_model",
+   "u_capstone",
+   "u_courier",
+   "u_llm",
+   "u_results"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_gtm",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 576,
+ "angle": "",
+ "upcoming": "off: a growth title, where a move to finance reads as moving away",
+ "ok": true
+}
