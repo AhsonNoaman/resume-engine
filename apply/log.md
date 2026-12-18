@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 02:43 | needs_local | PIKA | [Growth Analytics Intern, Applied AI](https://jobs.ashbyhq.com/pika/07a2b29b-2b3e-49ab-8faf-83a63b796153) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-18 01:43 | needs_you | Themixglobal | [Assistant Project Manager (Co-Op program)](https://themixglobal.bamboohr.com/careers/83) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 01:43 | needs_you | Compass | [Pricing Intern (Summer 2027) Must sit 1-2 days in office within Greater Philadelphia](https://compass.wd501.myworkdayjobs.com/radian_external_career_site/job/Wayne-PA/Pricing-Intern--Summer-2027--Must-sit-1-2-days-in-office-within-Greater-Philadelphia_R20260112) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 01:43 | needs_you | Roblox | [[2027] Analytics Data Product Intern](https://careers.roblox.com/jobs/8347779?gh_jid=8347779) | cloud | submit did not confirm: How would you describe your gender identity?: This field is required.; How would you describe your racial/ethnic background? (mark all t |
@@ -333,6 +334,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-18T02:43 PIKA: Growth Analytics Intern, Applied AI (needs_local)</summary>
+
+- What excites you about Pika?: The go-to-market work at PIKA is where I want to spend Summer 2027: the Growth Analytics Intern, Applied AI role asks for exactly the kind of work I have done and want more of. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I al
+
+</details>
 
 <details><summary>2026-12-17T21:45 Major League Baseball: Baseball Operations Intern - Development & Analysis (submitted)</summary>
 
