@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 00:43 | needs_you | FieldPulse | [Associate Product Manager](https://ats.rippling.com/fieldpulse/jobs/98527465-4bad-4609-834a-925c32847c42) | cloud | rippling: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 00:43 | submitted | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will reach out to you. View more jobs at Planet Back to job post Track yo |
 | 2026-12-17 23:43 | needs_you | Tamus | [Program Manager, Graduate Student Engagement](https://tamus.wd1.myworkdayjobs.com/system-wide_external/job/Kingsville-TX/Program-Manager--Graduate-Student-Engagement_R-099811) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 23:43 | needs_you | Baxter | [Intern - R&D Project Management](https://baxter.wd1.myworkdayjobs.com/baxter/job/Round-Lake-Illinois/Intern---R-D-Project-Management_JR-214290-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-17 23:43 | deferred | Planet | [Intern, Talent Management & Career Growth](https://job-boards.greenhouse.io/planetlabs/jobs/8460869) | cloud | already applied to Planet today |
