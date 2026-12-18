@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 23:46 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
+| 2026-12-18 23:46 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
 | 2026-12-18 23:44 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
 | 2026-12-18 23:44 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
 | 2026-12-18 23:44 | needs_you | Paradigm | [Business Operations Associate](https://jobs.ashbyhq.com/paradigm/074f679b-70c9-405e-aca6-e34eb8e136b8) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://jobs.ashbyhq.com/paradigm/074f679b-70c9-405e-aca6-e34eb8e136b8/application button visib |
