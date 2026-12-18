@@ -4910,7 +4910,7 @@
  },
  {
   "key": "gh:8460869",
-  "status": "ready",
+  "status": "submitted",
   "company": "Planet",
   "title": "Intern, Talent Management & Career Growth",
   "location": "San Francisco, CA",
@@ -4935,7 +4935,9 @@
    "posting mentions citizenship, clearance or export control"
   ],
   "jd": "Welcome to Planet. We believe in using space to help life on Earth. \n Planet designs, builds, and operates the largest constellation of imaging satellites in history. This constellation delivers an unprecedented dataset of empirical information via a revolutionary cloud-based platform to authoritative figures in commercial, environmental, and humanitarian sectors. We are both a space company and data company all rolled into one.\n Customers and users across the globe use Planet's data to develop new technologies, drive revenue, power research, and solve our world’s toughest obstacles.\n As we control every component of hardware design, manufacturing, data processing, and software engineering, our office is a truly inspiring mix of experts from a variety of domains.\n We have a people-centric approach toward culture and community and we strive to iterate in a way that puts our team members first and prepares our company for growth. Join Planet and be a part of our mission to change the way people see the world.\n Planet is a global company with employees working remotely world wide and joining us from offices in San Francisco, Washington DC, Germany, Austria, Slovenia, and The Netherlands.\n Internships at Planet: \n Planet’s Summer 2027 internships are full-time, paid 10-week positions located in our San Francisco Office. \n Program Dates: \n June 7th - Aug 13th, 2027\n June 21st - Aug 27th, 2027\n About the Role: \n We are investing in the next generation of People & Culture talent to ",
-  "built": "2026-12-17T18:43"
+  "built": "2026-12-17T18:43",
+  "note": "Thank you for applying. Your application has been received. If there is a fit, someone will reach out to you. View more jobs at Planet Back to job post Track your application Sign in to keep tabs on y (the e-mailed code was read from the inbox and typed in)",
+  "updated": "2026-12-18T00:43:55Z"
  },
  {
   "key": "wd:homedepot:req191941",
@@ -5321,5 +5323,35 @@
   "built": "2026-12-17T23:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-17T23:43:09Z"
+ },
+ {
+  "key": "url:ats.rippling.com/fieldpulse/jobs/98527465-4bad-4609-834a-925c32847c42",
+  "status": "needs_you",
+  "company": "FieldPulse",
+  "title": "Associate Product Manager",
+  "location": "Dallas, TX",
+  "url": "https://ats.rippling.com/fieldpulse/jobs/98527465-4bad-4609-834a-925c32847c42",
+  "apply_url": "https://ats.rippling.com/fieldpulse/jobs/98527465-4bad-4609-834a-925c32847c42",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1797551410.0,
+  "resume": "out/Ahson_Noaman_Resume_FieldPulse_Associate_Product_Manager.pdf",
+  "city": "Dallas, TX",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-18T00:42",
+  "note": "rippling: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-18T00:43:57Z"
  }
 ]
