@@ -4,6 +4,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 21:43 | needs_you | MillerKnoll | [Product Data Intern](https://millerknoll.wd1.myworkdayjobs.com/MillerKnoll/job/MI---Holland/Product-Data-Quality-Intern_JR110189-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 21:43 | needs_you | Apex Clean Energy | [Project Management Summer Associate](https://jobs.smartrecruiters.com/ApexCleanEnergy/744000167965289) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 21:43 | needs_you | Salesforce | [Summer 2027 Intern - Product & Program Management](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/California---San-Francisco/Summer-2027-Intern---Product---Program-Management_JR372808-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 21:43 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
+| 2026-12-18 21:43 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
+| 2026-12-18 21:43 | needs_you | Rubrik Job Board | [Product Management Intern (Identity Resilience), Summer 2027](https://www.rubrik.com/company/careers/departments/job.8394140?gh_jid=8394140) | cloud | submit did not confirm: question_71802536: This field is required. |
 | 2026-12-18 20:44 | needs_you | Salesforce | [Analyst, Central Strategy - GPS](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Virginia---Mclean/Analyst--Central-Strategy---GPS_JR372169) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 20:44 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
 | 2026-12-18 20:44 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
