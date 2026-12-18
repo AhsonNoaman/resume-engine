@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Salesforce_Analyst_Sales_Strategy_AMER.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Salesforce_Analyst_Sales_Strategy_AMER.tex",
+ "company": "Salesforce",
+ "title": "Analyst, Sales Strategy (AMER)",
+ "city": "Mclean, VA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_dash",
+   "u_airport",
+   "u_llm"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "books": [
+   "b_cycle"
+  ],
+  "hottakes": [
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 550,
+ "angle": "",
+ "upcoming": "off: a sales title, where a move to finance reads as moving away",
+ "ok": true
+}
