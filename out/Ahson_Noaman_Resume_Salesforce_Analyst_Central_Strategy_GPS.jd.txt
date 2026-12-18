@@ -1,0 +1,48 @@
+Analyst, Central Strategy - GPS
+Virginia - Mclean
+ To get the best candidate experience, please consider applying for a maximum of 3 roles within 12 months to ensure you are not duplicating efforts. 
+ Job Category 
+Operations 
+ Job Details 
+ About Salesforce 
+ Salesforce is the #1 AI CRM, where humans with agents drive customer success together. Here, ambition meets action. Tech meets trust. And innovation isn’t a buzzword — it’s a way of life. The world of work as we know it is changing and we're looking for Trailblazers who are passionate about bettering business and the world through AI, driving innovation, and keeping Salesforce's core values at the heart of it all.
+ Ready to level-up your career at the company leading workforce transformation in the agentic era? You’re in the right place! Agentforce is the future of AI, and you are the future of Salesforce.
+ What You’ll Be Doing & Why It Matters 
+The Global Public Sector Sales Strategy team is hiring an Analyst who will serve both the COO organization and the Global Public Sector Center of Excellence (COE). For the COE, you’ll help accelerate and scale public sector sales globally by delivering strategic guidance, tools, and compliant sales support that empower teams to win competitively and operate within legal and regulatory boundaries. For Sales Strategy, you’ll design, build, and maintain the reports, dashboards, and analytical packages that track the Key Performance Indicators (KPIs) critical to the business. Across both, you’ll use Salesforce’s best-in-class product set to deliver cutting-edge analytical insights.
+ Core Responsibilities & Scope 
+ Strategic Business Partnering: Work with stakeholders across Global Public Sector to turn business priorities into clear, data-informed strategies and drive alignment on execution. 
+ Forecasting & Business Rhythm: Partner closely with Global Public Sector stakeholders to drive the global forecasting process across ACV, Attrition, NNAOV and CRR, producing the analysis behind forecasts, walk-ups and performance deep-dives. 
+ Business Health: Proactively identify risks and opportunities across pipeline, coverage, capacity, productivity and attainment, translating insights into actionable recommendations. 
+ Baselines & Data Integrity: Help set performance baselines and maintain the data hierarchy and validation standards that keep Global Public Sector reporting consistent, accurate, and trusted. 
+ Planning, Targets & Reporting: Support financial planning and target setting, and build and maintain the dashboards that give leaders a single, reliable view of performance. 
+ Executive Business Reviews: Support the preparation of QBRs, executive reviews, All Hands content, strategic presentations and leadership talk tracks. 
+ AI & Operational Innovation: Leverage AI, automation, data and analytical tooling to accelerate insights, simplify processes and increase operational efficiency and analytical capacity. 
+ Financial & Capacity Management: Contribute to headcount, hiring plan, capacity, and discretionary budget tracking, delivering insights that help Global Public Sector leadership maximize investment returns. 
+ Global Alignment & Enablement: Partner with Operations Leads, regional Strategy teams and cross-functional stakeholders to drive governance, enable sales teams and evolve scalable tooling and reporting capabilities. 
+ Minimum Requirements 
+ Proven experience in Sales Strategy, Sales Operations, RevOps or Business Operations, ideally within a SaaS or high-growth environment. 
+ A growth mindset, intellectual curiosity and a passion for challenging and improving how we operate. 
+ Excellent analytical and problem-solving skills across forecasting, business performance and GTM planning. 
+ Strong understanding of AI and hands-on experience applying AI and automation tools to solve business problems. 
+ Technical aptitude and the ability to independently interrogate complex datasets, build analysis and leverage analytical tooling. 
+ Proficiency in Tableau, CRM Analytics or similar Business Intelligence platforms, alongside advanced Google Sheets/Excel and presentation skills. 
+ Familiarity with SQL, Snowflake, data modeling or low-code development is advantageous. 
+ Excellent communication and storytelling skills, translating complex data into clear narratives and actionable recommendations. 
+ Ability to navigate complex, global matrix organizations and operate with autonomy and ownership. 
+ Ability to communicate effectively and clearly to senior leadership. 
+ Preferred Qualifications 
+ Experience using Salesforce CRM 
+ Experience using Tableau 
+ Experience using SQL 
+ Experience using Snowflake 
+ Experience using Slack 
+ Experience with Public Sector Entities (Government Entities, or Government Owned Entities) 
+ Unleash Your Potential 
+ When you join Salesforce, you’ll be limitless in all areas of your life. Our benefits and resources support you to find balance and   be your best , and our AI agents accelerate your impact so you can   do your best . Together, we’ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future — but to redefine what’s possible — for yourself, for AI, and the world. 
+ Accommodations 
+ If you need a reasonable accommodation during the application or the recruiting process, please submit a request via this Accommodations Request Form . 
+ Please note that Salesforce uses artificial intelligence (AI) tools to help our recruiters assess and evaluate candidates’ resumes and qualifications throughout the recruiting process. Humans will always make any candidate selection and hiring decisions. Please see our Candidate Privacy Statement for more information about how we use your personal data and your rights, including with regard to use of AI tools and opt out options. 
+ Posting Statement 
+ Salesforce is an equal opportunity employer and maintains a policy of non-discrimination with all employees and applicants for employment. What does that mean exactly? It means that at Salesforce, we believe in equality for all. And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination. Know your rights: workplace discrimination is illegal. Any employee or potential employee will be assessed on the basis of merit, competence and qualifications – without regard to race, religion, color, national origin, sex, sexual orientation, gender expression or identity, transgender status, age, disability, veteran or marital status, political viewpoint, or other classifications protected by law. This policy applies to current and prospective employees, no matter where they are in their Salesforce employment journey. It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between. Recruiting, hiring, and promotion decisions at Salesforce are fair and based on merit. The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education. 
+In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience. Certain roles may be eligible for incentive compensation, equity, and benefits. Salesforce offers a variety of benefits to help you live well including: time off programs, medical, dental, vision, mental health support, paid parental leave, life and disability insurance, 401(k), and an employee stock purchasing program. More details about company benefits can be found at the following link: https://www.salesforcebenefits.com. 
+At Salesforce, we believe in equitable compensation practices that reflect the dynamic nature of labor markets across various regions.&#xa;&#xa;The typical base salary range for this position is $80,900 - $122,300 annually. &#xa;&#xa;The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.
