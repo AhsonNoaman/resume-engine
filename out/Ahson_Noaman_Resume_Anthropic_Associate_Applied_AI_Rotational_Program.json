@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anthropic_Associate_Applied_AI_Rotational_Program.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anthropic_Associate_Applied_AI_Rotational_Program.tex",
+ "company": "Anthropic",
+ "title": "Associate Applied AI, Rotational Program",
+ "city": "San Francisco, CA",
+ "graduation": "Dec 2027",
+ "family": "general_business",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_size",
+   "g_stock",
+   "g_admin"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_llm",
+   "u_airport",
+   "u_results",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 557,
+ "angle": "",
+ "upcoming": "on: general_business roles, where the finance term reads as adjacent",
+ "ok": true
+}

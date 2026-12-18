@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 18:44 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
+| 2026-12-18 18:43 | submitted | Anthropic | [Associate Applied AI, Rotational Program](https://job-boards.greenhouse.io/anthropic/jobs/5446014008) | cloud | Thank you for applying! Your application has been received. If there is a fit, someone from our Recruiting team will notify you. View more jobs at Anthropic Bac |
 | 2026-12-18 17:44 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
 | 2026-12-18 17:44 | submitted | Unanet | [AI Data Strategy Intern](https://job-boards.greenhouse.io/unanet/jobs/8234884003) | cloud | Thank you for your interest in Unanet! Your application has been received. If your qualifications match what we're looking for, trust that we'll be in touch wit |
 | 2026-12-18 16:43 | needs_you | Harvard University | [Strategic Analytics Fellow](https://jobs.smartrecruiters.com/HarvardUniversity/3743990017533636) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
@@ -342,6 +344,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-18T18:43 Anthropic: Associate Applied AI, Rotational Program (submitted)</summary>
+
+- Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
+
+</details>
 
 <details><summary>2026-12-18T16:43 M Booth: Summer 2027 Intern, Strategic Partnerships (submitted)</summary>
 
