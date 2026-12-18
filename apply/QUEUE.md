@@ -2,7 +2,8 @@
 
 | Built (UTC) | Status | Company | Role | City | Grad | Resume | Posting |
 |---|---|---|---|---|---|---|---|
-| 2026-12-18T18:42 | ready | Anthropic | Associate Applied AI, Rotational Program | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Anthropic_Associate_Applied_AI_Rotational_Program.pdf) | [link](https://job-boards.greenhouse.io/anthropic/jobs/5446014008) |
+| 2026-12-18T19:05 | ready | Salesforce | Analyst, Sales Strategy (AMER) | Mclean, VA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Salesforce_Analyst_Sales_Strategy_AMER.pdf) | [link](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Virginia---Mclean/Analyst--Sales-Strategy--AMER-_JR372166) |
+| 2026-12-18T18:42 | submitted | Anthropic | Associate Applied AI, Rotational Program | San Francisco, CA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Anthropic_Associate_Applied_AI_Rotational_Program.pdf) | [link](https://job-boards.greenhouse.io/anthropic/jobs/5446014008) |
 | 2026-12-18T17:42 | ready | Unanet | Marketing Operations Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Unanet_Marketing_Operations_Intern.pdf) | [link](https://job-boards.greenhouse.io/unanet/jobs/8236321003) |
 | 2026-12-18T17:42 | submitted | Unanet | AI Data Strategy Intern | New York, NY | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Unanet_AI_Data_Strategy_Intern.pdf) | [link](https://job-boards.greenhouse.io/unanet/jobs/8234884003) |
 | 2026-12-18T16:43 | needs_you | Harvard University | Strategic Analytics Fellow | Cambridge, MA | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Harvard_University_Strategic_Analytics_Fellow.pdf) | [link](https://jobs.smartrecruiters.com/HarvardUniversity/3743990017533636) |
@@ -151,4 +152,3 @@
 | 2026-12-11T01:43 | needs_you | Royal Electric | Project Management Internship - Summer 2027 | Denver, CO | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Royal_Electric_Project_Management_Internship_Summer_2027.pdf) | [link](https://apply.workable.com/j/4820CC995B) |
 | 2026-12-11T01:43 | needs_you | Clunegc | Risk Management Intern | Chicago, IL | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Clunegc_Risk_Management_Intern.pdf) | [link](https://clunegc.wd12.myworkdayjobs.com/clunegc/job/Chicago-IL/Risk-Management-Intern_JR101630) |
 | 2026-12-11T01:43 | needs_you | Edgeworth Economics LLC | Economic Consultant Intern (hybrid - paid) | Washington, DC | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Edgeworth_Economics_LLC_Economic_Consultant_Intern_hybrid_paid.pdf) | [link](https://recruiting.paylocity.com/recruiting/Jobs/Details/4724636) |
-| 2026-12-11T01:43 | needs_you | Menasha | Operation Intern | Alsip, IL | Dec 2027 | [pdf](../out/Ahson_Noaman_Resume_Menasha_Operation_Intern.pdf) | [link](https://menasha.wd12.myworkdayjobs.com/menashacorp/job/Alsip-Illinois/Operation-Intern_R16655) |
