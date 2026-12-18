@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 17:44 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
+| 2026-12-18 17:44 | submitted | Unanet | [AI Data Strategy Intern](https://job-boards.greenhouse.io/unanet/jobs/8234884003) | cloud | Thank you for your interest in Unanet! Your application has been received. If your qualifications match what we're looking for, trust that we'll be in touch wit |
 | 2026-12-18 16:43 | needs_you | Harvard University | [Strategic Analytics Fellow](https://jobs.smartrecruiters.com/HarvardUniversity/3743990017533636) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 16:43 | submitted | M Booth | [Summer 2027 Intern, Strategic Partnerships](https://job-boards.greenhouse.io/mbooth/jobs/8987775002) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at M Booth Back to job post T |
 | 2026-12-18 15:43 | needs_you | Learfield | [Brand Strategy Intern](https://learfield.wd5.myworkdayjobs.com/learfield/job/Dallas-TX/Brand-Strategy-Intern_R101678-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

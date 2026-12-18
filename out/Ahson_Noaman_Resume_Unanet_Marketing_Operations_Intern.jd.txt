@@ -1,0 +1,44 @@
+Marketing Operations brings together systems, data, campaigns, and customer journeys so Marketing can execute effectively and understand performance. Join the team for a 10-week, hands-on internship starting June 7th, 2027 and see how marketing work moves through its tools and processes, from setup and execution to performance data.   
+ This role is designed as an approximately 50/50 split between campaign execution support and data hygiene and workflow improvement. You will work with guidance from Marketing Operations, support active work, and help improve HubSpot practices as the team prepares its environment to scale. You will also get supervised exposure to exploring how approved AI and agent capabilities could support selected marketing operations workflows. You will not make unreviewed changes to production systems.   
+ This position is a remote opportunity. We anticipate reviewing applications and completing interviews between January and February and making our hiring decisions in March.   
+ What You'll Do   
+ Campaign Execution Support    
+ Support lead imports and related data checks, following established processes and review steps.   
+ Assist with website page updates using approved templates and workflows. 
+ Help build, QA, and coordinate email campaigns, including checking links, audiences, content details, and tracking information.
+ Support active campaigns and recurring Marketing Operations tasks, helping keep work moving while learning how different marketing tactics fit together.
+ Document work status, questions, and handoffs so campaign owners and teammates have clear next steps.   
+ Data Hygiene and Workflow Improvement    
+ Help review and improve the quality, consistency, and organization of marketing data and assets in HubSpot.   
+ Map selected workflows and processes, showing key steps, inputs, outputs, and decision points. 
+ Identify operational friction, unclear handoffs, or opportunities to simplify and document processes.
+ Explore one selected workflow for potential AI or agent support. Map the data and context it requires, decision points, exceptions, and where human review is needed.
+ If appropriate, assist with a small, supervised test using approved tools and evaluate the results. Any production changes require team review and approval.
+ Support supervised testing and documentation of approved workflow or configuration improvements.
+ Connect campaign and system activity to downstream performance reporting, building an understanding of how execution translates into measurement.
+ Create practical documentation, checklists, or diagrams that help the Marketing team follow processes consistently.   
+ What You'll Learn   
+ How Marketing Operations supports reliable campaign execution across lead imports, website updates, and email campaigns.   
+ How HubSpot data hygiene affects campaign operations and reporting. You will review a defined area and document issues and recommendations for team review. 
+ How data and context move through marketing systems and decision points. You will map at least one workflow, including its steps and handoffs, and identify opportunities to make it clearer or more scalable.
+ How data quality, decision logic, exceptions, and human review shape AI-enabled workflows. You will document one potential AI or agent opportunity and a recommendation; any test is optional and requires approval.
+ How practical documentation, checklists, and diagrams help teams follow processes consistently and prepare for future automation.
+ How campaign and system activity connects to performance data and business outcomes. By the end of the program, you will present your findings and explain these connections to the team.
+ How Marketing Operations partners with campaign owners and the broader Marketing organization while supporting active campaign work.   
+ Who You Are   
+ You naturally think in systems and enjoy visualizing processes as flows, diagrams, or decision trees.   
+ You are curious about how tools, data, and marketing processes work together. 
+ You bring strong attention to detail, especially when reviewing records, links, audiences, and campaign setup.
+ You are comfortable working with structured information and spreadsheets. Experience with filters, formulas, or data validation is helpful.
+ You communicate clearly in writing and can document a process so another person can follow it.
+ You are organized, follow through on tasks, and ask questions when a process or decision point is unclear.
+ You are interested in marketing technology, automation, analytics, AI, or go-to-market operations, and you are curious about evaluating AI outputs critically.
+ Familiarity with HubSpot, Salesforce, or another CRM or marketing automation platform is a plus. Willingness to learn matters more than prior platform expertise.   
+ Our Values    
+ We are a Team: Employees, customers, and partners working together.   
+ We are Customer-Focused: Customers are the heart of everything we do. 
+ We are Driven: Seeking exceptional outcomes. 
+ We Own Our Success: Every employee has a stake in our company. 
+ We do the right thing and have fun in the process.   
+ The salary for this opportunity is $20.00/hour.    
+ Unanet is proud to be an Equal Opportunity Employer. Applicants will be considered for positions without regard to race, religion, sex, national origin, age, disability, veteran status or any other consideration made unlawful by applicable federal, state or local laws.
