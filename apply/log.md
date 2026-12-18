@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 05:41 | needs_you | Vanguard | [College to Corporate IT Internship - Technical Product Manager](https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/College-to-Corporate-IT-Internship---Technical-Product-Manager_181969) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 02:43 | needs_local | PIKA | [Growth Analytics Intern, Applied AI](https://jobs.ashbyhq.com/pika/07a2b29b-2b3e-49ab-8faf-83a63b796153) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-18 01:43 | needs_you | Themixglobal | [Assistant Project Manager (Co-Op program)](https://themixglobal.bamboohr.com/careers/83) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 01:43 | needs_you | Compass | [Pricing Intern (Summer 2027) Must sit 1-2 days in office within Greater Philadelphia](https://compass.wd501.myworkdayjobs.com/radian_external_career_site/job/Wayne-PA/Pricing-Intern--Summer-2027--Must-sit-1-2-days-in-office-within-Greater-Philadelphia_R20260112) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

@@ -5470,5 +5470,35 @@
   "built": "2026-12-18T02:43",
   "note": "CAPTCHA blocked the submit; your own computer can finish this one",
   "updated": "2026-12-18T02:43:30Z"
+ },
+ {
+  "key": "wd:vanguard:181969",
+  "status": "needs_you",
+  "company": "Vanguard",
+  "title": "College to Corporate IT Internship - Technical Product Manager",
+  "location": "3 Locations",
+  "url": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/College-to-Corporate-IT-Internship---Technical-Product-Manager_181969",
+  "apply_url": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/College-to-Corporate-IT-Internship---Technical-Product-Manager_181969",
+  "ats": "workday",
+  "board": "vanguard|wd5|vanguard_external",
+  "country": "",
+  "tier": 2,
+  "geo": "UNKNOWN",
+  "family": "product",
+  "level": "student",
+  "priority": 1,
+  "score": 95,
+  "posted": 1797570188.4719143,
+  "resume": "out/Ahson_Noaman_Resume_Vanguard_College_to_Corporate_IT_Internship_Technical_Product_Manager.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-18T05:41",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-18T05:41:12Z"
  }
 ]
