@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 16:43 | needs_you | Harvard University | [Strategic Analytics Fellow](https://jobs.smartrecruiters.com/HarvardUniversity/3743990017533636) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 16:43 | submitted | M Booth | [Summer 2027 Intern, Strategic Partnerships](https://job-boards.greenhouse.io/mbooth/jobs/8987775002) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at M Booth Back to job post T |
 | 2026-12-18 15:43 | needs_you | Learfield | [Brand Strategy Intern](https://learfield.wd5.myworkdayjobs.com/learfield/job/Dallas-TX/Brand-Strategy-Intern_R101678-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 15:43 | needs_you | Thgrp | [Data Analyst Operations Intern](https://thgrp.wd12.myworkdayjobs.com/envita/job/Remote/Data-Analyst-Operations-Intern_R-1938) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 11:43 | needs_you | Arup | [Geospatial Digital Consulting Intern](https://arupjobs.taleo.net/careersection/ex/jobdetail.ftl?job=NEW0002B2) | cloud | taleo: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
@@ -338,6 +340,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-18T16:43 M Booth: Summer 2027 Intern, Strategic Partnerships (submitted)</summary>
+
+- Were you referred by a current M Booth or M Booth Health employee? If yes, please list who referred you.: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+
+</details>
 
 <details><summary>2026-12-18T02:43 PIKA: Growth Analytics Intern, Applied AI (needs_local)</summary>
 
