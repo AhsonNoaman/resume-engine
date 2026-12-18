@@ -4,6 +4,11 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 22:43 | needs_you | Emerysapp | [Project Manager Intern](https://emerysapp.wd501.myworkdayjobs.com/ess/job/Springdale-AR/Project-Manager-Intern_JR3315) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 22:43 | needs_you | Accenture | [Consultor(a) SAP PS/PP/PM/QM/APM/PLM](https://accenture.wd103.myworkdayjobs.com/accenturecareers/job/Pernambuco---Recife/Pessoa-Analista-e-Consultora--SAP-PP-PM-QM_R00253057) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 22:43 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
+| 2026-12-18 22:43 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
+| 2026-12-18 22:43 | needs_local | Crusoe | [Procurement / Strategic Sourcing Intern, Summer 2027](https://jobs.ashbyhq.com/Crusoe/e8033569-9faa-4432-9668-6d8e11d6b23e) | cloud | fields the cloud browser could not fill: Which state, province, or region do you currently live in?; your computer can do this one |
 | 2026-12-18 21:43 | needs_you | MillerKnoll | [Product Data Intern](https://millerknoll.wd1.myworkdayjobs.com/MillerKnoll/job/MI---Holland/Product-Data-Quality-Intern_JR110189-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 21:43 | needs_you | Apex Clean Energy | [Project Management Summer Associate](https://jobs.smartrecruiters.com/ApexCleanEnergy/744000167965289) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-18 21:43 | needs_you | Salesforce | [Summer 2027 Intern - Product & Program Management](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/California---San-Francisco/Summer-2027-Intern---Product---Program-Management_JR372808-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
