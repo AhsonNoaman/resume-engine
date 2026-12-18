@@ -1,0 +1,23 @@
+THE FIRM
+Paradigm https://www.paradigm.xyz is a technology investment firm focused on frontier technologies across the globe, with over $11 billion in assets under management. We make investments in companies and protocols at all stages, ranging from early-stage venture financing rounds to growth equity to liquid token assets.
+Paradigm was founded in 2018 and is co-led by managing partners Matt Huang https://www.linkedin.com/in/kmhuang/ and Alana Palmedo https://www.linkedin.com/in/askorniakoffpalmedo/. We’ve been hard at work investigating the world’s most beautiful technical problems since day one. Our research-driven approach helps us build relationships with founders and entrepreneurs, but it also reflects our broader goal of accelerating the progress of frontier technology.
+THE ROLE
+We're looking for a Business Operations Associate to help run the operational core of the firm. This person would join a small-but-mighty existing team, and would work alongside the investment and trading teams on the most difficult questions they’re trying to answer: sizing markets, mapping competitive landscapes, and finding signals in on-chain and alternative data. You’ll build the data foundation that research runs on and own the systems behind it.
+RESPONSIBILITIES
+ - Partner with the investment team on researching frontiers: market maps & landscapes, market sizing, and company deep dives
+ - Run primary research end to end, including expert calls and surveys, and distill it into concise takeaways
+ - Make our data better: identify gaps, source new + unique datasets, and own how data is collected, stored, and kept accurate so the whole firm can query it
+ - Analyze alternative and market data across crypto, AI, and other frontier sectors to track adoption, market share, and unit economics
+ - Build the dashboards and recurring reports the investment and operations teams rely on, using AI tools to automate wherever possible
+QUALIFICATIONS
+ - Technical foundation in computer science, engineering, math, or economics
+ - Roughly two years of experience in management consulting, investment banking, or a comparable analytical role
+ - Nth-percentile user of AI tools, with examples of what you've built or automated
+ - Proficiency in SQL or Python; comfort working with large, messy datasets
+ - Evidence of high performance and agency: things you built from 0 to 1
+ATTRIBUTES
+ - Exceptional team player who is highly curious and learns fast
+ - Clear and concise communication, in both 1:1 and public settings
+ - Empathy toward the concerns of others, both within and outside Paradigm
+ - Adaptability in rapidly changing circumstances
+ - Interest in frontier technologies and crypto markets

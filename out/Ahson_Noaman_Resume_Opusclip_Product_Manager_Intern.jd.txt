@@ -1,0 +1,28 @@
+🎨 OpusClip https://www.opus.pro is the world's No.1 AI video agent, built for authenticity on social media.
+We envision a world where everyone can authentically share their story through video, with no expertise needed. Within just 18 months of our launch, over 20 million creators and businesses have used OpusClip to enhance their social presence. 
+We have raised $50 million in total funding and are fortunate to have some of the most supportive investors, including SoftBank Vision Fund, DCM Ventures, Millennium New Horizons, Fellows Fund, AI Grant, Jason Lemkin (SaaStr), Samsung Next, GTMfund, Alumni Ventures, and many more. 
+Check out our latest coverage by Business Insider https://www.businessinsider.com/opusclip-softbank-vision-fund-2-funding-valuation-2025-3 featuring our product and funding milestones, and our recognition as one of The Information's 50 Most Promising Startups in 2024. https://www.linkedin.com/posts/yzopus_opusclip-has-been-recognized-by-the-information-activity-7255358200395243520-zhOz/?utm_medium=member_desktop&utm_source=share
+Headquartered in Mountain View, we are a team of 100 passionate and experienced AI enthusiasts and video experts, driven by our core values: 
+ - Customer success first
+ - Own the outcome
+ - Lead with quality and taste
+ - Prioritize ruthlessly
+Be a part of this exciting journey with us!
+WHAT WE ARE LOOKING FOR
+We’re hiring a Product Manager Intern to join the AI Producer team, which is building our new AI video editing agent. You’ll report to a Senior Product Manager and help the team test, launch, and improve features. Along the way, you’ll work with product, design, and engineering, and get hands-on product experience at a fast-moving AI startup.
+WHAT YOU’LL DO
+ - Write product specs and ship features, from idea to launch.
+ - Test AI feature quality: run test cases and blind tests, and flag what needs to be improved.
+ - Query data from Mixpanel to answer product questions and track how launches perform.
+ - Help with user research: recruit and interview users, and summarize learnings for the team.
+ - Review user feedback and bad cases, and help find what caused each issue.
+ - Work day to day with PMs, designers, and engineers in Mountain View and Shanghai.
+MUST HAVES
+ - Able to work from our Mountain View office 5 days a week.
+ - Ability to communicate clearly in English.
+ - Detail-oriented, with high standards for your work.
+ - Comfortable using AI tools (ChatGPT, Claude, Claude Code) to research, analyze data, and vibe-code prototypes.
+ - Comfortable with data (Mixpanel, SQL, or spreadsheets).
+ - Good taste in video and social content.
+EEO
+OpusClip is proud to be an equal opportunity employer. We do not discriminate in hiring or any employment decision based on race, color, religion, national origin, age, sex (including pregnancy, childbirth, or related medical conditions), marital status, ancestry, physical or mental disability, genetic information, veteran status, gender identity or expression, sexual orientation, or other applicable legally protected characteristics. OpusClip considers qualified applicants with criminal histories, consistent with applicable federal, state and local law. Opus Clip is also committed to providing reasonable accommodations for qualified individuals with disabilities and disabled veterans in our job application procedures.
