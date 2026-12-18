@@ -4,6 +4,11 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-18 20:44 | needs_you | Salesforce | [Analyst, Central Strategy - GPS](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Virginia---Mclean/Analyst--Central-Strategy---GPS_JR372169) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-18 20:44 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
+| 2026-12-18 20:44 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
+| 2026-12-18 20:44 | submitted | Addepar | [Product Analyst](https://job-boards.greenhouse.io/addepar1/jobs/8985761002) | cloud | Thank you for applying to Addepar; we have received your application. We're excited about the possibility of working with you to help fix one of the most import |
+| 2026-12-18 20:43 | submitted | Eulerity | [AI-First Product Manager Intern](https://job-boards.greenhouse.io/eulerity/jobs/4737530006) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Eulerity Back to job post  |
 | 2026-12-18 19:43 | deferred | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | already applied to Unanet today |
 | 2026-12-18 19:43 | submitted | Toast | [Product Analyst](https://careers.toasttab.com/jobs?gh_jid=8494905) | cloud | the application form is gone after submit |
 | 2026-12-18 19:05 | needs_you | Salesforce | [Analyst, Sales Strategy (AMER)](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Virginia---Mclean/Analyst--Sales-Strategy--AMER-_JR372166) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

@@ -1,0 +1,50 @@
+Who We Are 
+ Addepar is a global data and AI platform empowering investment professionals to turn complex financial information into actionable intelligence. Addepar unifies portfolio, market and client data in a total portfolio view and delivers AI-powered insights within investment and client workflows. More than 1,500 firms in 60 countries use Addepar to manage and advise on nearly $10 trillion in assets. Its open platform integrates with 650 software, data and consulting partners to power end-to-end investment operations across firms of all sizes and levels of complexity. Addepar supports clients worldwide with offices in New York City, Salt Lake City, São Paulo, London, Edinburgh, Geneva, Warsaw, Dubai, Pune and Singapore.
+ The Role  
+ As a Product Analyst, you'll help us understand how clients and internal teams use our platform, and whether it's delivering value. You'll build and maintain the dashboards and metrics that product, design, and engineering teams rely on, take on the day-to-day analysis requests, and make sure the data behind our decisions can be trusted.
+ Product analytics at Addepar is taking shape. We're a small team with a newly established foundation, and you'll be a key addition to how we define and grow our function. You'll work with light guidance and be trusted to work independently, with a real voice in how we define metrics, instrument the platform, and work with our business partners. You'll also have room to shape your own path, toward more technical work or more strategic work.
+ What You’ll Do   
+ Build, maintain and evolve dashboards and metrics that track platform adoption, usage, user behavior and platform health across Addepar's products
+ Run analyses in Databricks notebooks and answer ad hoc questions with context and recommendations, not just numbers
+ Partner with product, design and engineering teams to define core metrics and north stars, and turn open questions into clear analyses they can act on
+ Support experiments and the measurement of new feature rollouts
+ Work with engineers to improve event instrumentation in Heap, and monitor data quality so gaps are found and closed
+ Work with data engineers to get the data you need extracted and transformed in Databricks
+ Enable self-service through actionable dashboards, documentation and business partner training
+ Help shape how we do product analytics at Addepar by contributing to metric definitions, standards and documentation
+ Who You Are  
+ A fast learner with a growth mindset. You don't need to be a Wealth Management expert on day one, but you're eager to learn our business, our financial products and how we build them.
+ You have an analytical, problem solving mindset and take an iterative approach to complex problems. You're technical enough to build your own analyses and business minded enough to connect metrics to what teams are trying to achieve. You take ownership, you're comfortable working independently and you know when to ask for input. You care about measuring the right things at the right time, and about how people read and interpret data. Familiarity with frameworks like HEART, SLOs/SLAs or DORA is helpful, and so is an interest in designing, automating and scaling bespoke metrics.
+ Must Haves 
+ 2+ years of experience defining metrics
+ 2+ years of experience building actionable dashboards
+ Strong SQL, including the ability to review and validate queries, AI generated ones included
+ Experience with a product analytics tool (Heap, Amplitude, Mixpanel or similar) and event tracking
+ Comfortable working with business partners to turn abstract problems into analyses or experiments
+ Ability to communicate and collaborate effectively within a remote, global team
+ Nice to Haves 
+ Working experience with Python
+ Experience with data lake platforms (Databricks preferred)
+ Experience with Heap
+ Experience in financial services or fintech, especially wealth management
+ Experience working in a startup or fast moving environment
+ Experience working remotely
+ Background in analytics, operations research or similar
+ Proficiency with AI tools (specifically Claude)
+ Familiarity with data science concepts
+ Experience with Figma or other design and prototyping tools
+ Addepar takes a market-based approach to pay. A successful candidate's starting pay will be determined based on the role, job-related skills, experience, qualifications, work location, and market conditions.
+ The range displayed on each job posting reflects the minimum and maximum target base salary for this role within Canada.
+ Compensation for this role includes base salary + bonus + equity + benefits.
+ Your recruiter can share more about the specific salary range during the hiring process. Additionally, these ranges reflect the base salary only, and do not include bonus, equity, or benefits. Applicants must be based in British Columbia, Alberta, Saskatchewan, Manitoba, or Ontario.
+ Base Salary Range
+ $74,000 — $92,000 CAD 
+ Our Values  
+ Act Like an Owner - Think and operate with intention, purpose and care. Own outcomes. 
+ Build Together - Collaborate to unlock the best solutions. Deliver lasting value.  
+ Champion Our Clients - Exceed client expectations. Our clients’ success is our success.  
+ Drive Innovation - Be bold and unconstrained in problem solving. Transform the industry.  
+ Embrace Learning - Engage our community to broaden our perspective. Bring a growth mindset.  
+ In addition to our core values, Addepar is proud to be an equal opportunity employer. We seek to bring together diverse ideas, experiences, skill sets, perspectives, backgrounds and identities to drive innovative solutions. We commit to promoting a welcoming environment where inclusion and belonging are held as a shared responsibility. 
+ We will ensure that individuals with disabilities are provided reasonable accommodation to participate in the job application or interview process, to perform essential job functions, and to receive other benefits and privileges of employment. Please contact us to request accommodation. 
+ PHISHING SCAM WARNING: Addepar is among several companies recently made aware of a phishing scam involving con artists posing as hiring managers recruiting via email, text and social media. The imposters are creating misleading email accounts, conducting remote “interviews,” and making fake job offers in order to collect personal and financial information from unsuspecting individuals. Please be aware that no job offers will be made from Addepar without a formal interview process. Additionally, Addepar will not ask you to purchase equipment or supplies as part of your onboarding process. If you have any questions, please reach out to ta-operations@addepar.com .
