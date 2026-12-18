@@ -1,0 +1,37 @@
+At Unanet, our AI Strategy & Operations team is working to make company information easier for AI tools, assistants, and agents to access and use responsibly. As an AI Data Strategy Intern, you’ll explore how data and AI work together and help build the foundation that makes these technologies possible.   
+ You’ll work directly with the Enterprise AI Data Strategist, gaining hands-on experience with how a software company organizes, connects, and manages its data. Through real projects, you’ll learn how information moves across systems, how AI uses that information, and what it takes to make data useful and reliable. This remote internship is a great opportunity to apply what you’ve learned about data, technology, and AI to real-world business challenges.   
+ This position is a remote opportunity. We anticipate reviewing applications and completing interviews between January and February and making our hiring decisions in March.   
+ Your Summer   
+ Week 1: Get started . Join the other interns for orientation, learn about Unanet and its AI initiatives, explore the tools and platforms the team uses, and get set up with the systems you’ll need for your first project.   
+ Weeks 2–5: Take on your first project . Work alongside the Enterprise AI Data Strategist on a defined project focused on understanding, organizing, or improving how company data can support AI solutions. 
+ Weeks 6–9 : Take on your second project . Explore another aspect of data and AI through a project selected based on team priorities, with opportunities to learn new tools and approaches. 
+ Week 10: Wrap up and present. Document your work, share your findings, and present what you accomplished and learned to the AI Strategy & Operations team.   
+ What You'll Do   
+ Help build a clear picture of Unanet’s internal data environment, including what data exists, where it lives, who owns it, and how AI tools use it today.   
+ Explore and analyze structured and unstructured data, document sources, and check whether data is ready for AI use. 
+ Help test approaches through small prototypes or proofs of concept under the Data Strategist’s direction.
+ Work alongside AI builders, system owners, and security and governance partners on priority AI initiatives.
+ Collaborate across technology, AI, and business functions to learn how data supports different projects.
+ Share findings, document what you learn, and contribute ideas for improving how Unanet uses data and AI.   
+ What You’ll Learn   
+ What enterprise data architecture looks like in practice, including data platforms, integration, retrieval, metadata, and permissions.   
+ How AI assistants and agents use company data, and what makes data ready for AI. 
+ Why data quality, privacy, and security matter when building AI solutions.
+ How a data strategy is set and turned into a plan.
+ How to explain technical choices and project findings to business leaders and people with different levels of technical experience.   
+ Who You Are   
+ A current undergraduate student majoring in Information Systems, Data Science, Computer Science, Engineering, Analytics, or a related field.   
+ You’ve worked with or had exposure to SQL or Python through coursework, personal projects, or previous experience, and you’re excited to keep learning. 
+ You’re interested in technology, data, and how AI is changing the way businesses work.
+ You’re comfortable with ambiguity: you ask questions, work through problems, and know when to ask for help.
+ You’re organized, pay attention to detail, and enjoy documenting what you learn.
+ You can communicate your ideas and explain what you’ve discovered to people with different levels of technical experience.
+ You understand the importance of handling information responsibly and respecting data privacy.   
+ Our Values   
+ We are a Team: Employees, customers, and partners working together.   
+ We are Customer-Focused: Customers are the heart of everything we do. 
+ We are Driven: Seeking exceptional outcomes. 
+ We Own Our Success: Every employee has a stake in our company. 
+ We Do the Right Thing and Have Fun in the Process.   
+   The salary for this opportunity is $22.00/hour.    
+ Unanet is proud to be an Equal Opportunity Employer. Applicants will be considered for positions without regard to race, religion, sex, national origin, age, disability, veteran status or any other consideration made unlawful by applicable federal, state or local laws.
