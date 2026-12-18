@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Crusoe_Procurement_Strategic_Sourcing_Intern_Summer_2027.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Crusoe_Procurement_Strategic_Sourcing_Intern_Summer_2027.tex",
+ "company": "Crusoe",
+ "title": "Procurement / Strategic Sourcing Intern, Summer 2027",
+ "city": "Denver, CO",
+ "graduation": "Dec 2027",
+ "family": "supply_chain",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_launch",
+   "g_size",
+   "g_linear"
+  ],
+  "uber": [
+   "u_model",
+   "u_airport",
+   "u_dash",
+   "u_capstone",
+   "u_problem",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 556,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
