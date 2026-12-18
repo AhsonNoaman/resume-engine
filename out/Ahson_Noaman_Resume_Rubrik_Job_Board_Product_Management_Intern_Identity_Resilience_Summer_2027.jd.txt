@@ -1,0 +1,58 @@
+About Rubrik
+ Rubrik (NYSE: RBRK), the Security and AI Operations Company, leads at the intersection of data protection, cyber resilience, and enterprise AI acceleration. Rubrik Security Cloud delivers complete cyber resilience by securing, monitoring, and recovering data, identities, and workloads across clouds. Rubrik Agent Cloud accelerates trusted AI agent deployments at scale by monitoring and auditing agentic actions, enforcing real-time guardrails, fine-tuning for accuracy and undoing agentic mistakes.
+ About the Team
+ Identity Resilience is one of the fastest-growing products at Rubrik. Identity is still one of the main ways attackers get in. Once they control Active Directory, Entra ID, or Okta, they control the enterprise, and with AI they now move at machine speed. Our team builds the products that help enterprises protect that identity infrastructure, see what changed, and recover to a clean state when something goes wrong.
+We work like a 0-to-1 team. PMs here own the business outcome end to end and work closely with engineering, design, sales, and customers to get there.
+ About the Role
+ We're looking for an MBA product management intern who wants to work on hard cybersecurity problems and help customers stay resilient in the age of AI. You'll own a critical project that shapes where our identity product goes next. You'll take it from a fuzzy problem to a clear recommendation and present it to product leadership. You'll get real ownership from your first week and a team that will invest in you.
+ About Rubrik’s Internship Program
+ Rubrik offers interns an opportunity to make an impact from day one. Our interns work on challenging projects, where their contributions help solve real-world problems related to personal privacy, business continuity, and digital safety. Interns learn from the best in the industry, building connections with senior team members who support their development through 1:1 mentorship. Alongside the meaningful work, interns are fully immersed in Rubrik's inclusive community through social events, networking opportunities, professional development workshops, and volunteering events. 
+ During the internship, you’ll have access to:
+ Meaningful projects: the opportunity to translate your education into hands-on professional experience through rigorous, yet rewarding work
+ Growth and development: take advantage of extensive growth opportunities through mentoring, job shadowing, workshops, lunch n’ learns, and hands-on project work that supports both your personal and professional development.
+ A dedicated manager & mentor: a team that will provide you with guidance and support regularly
+ Intern events: the opportunity to participate in networking events, volunteering opportunities, and social events
+ Other perks: Access to free mental health services, lunch stipend, optional 401K benefits, company-wide intern presentations, intern swag, and more!
+ What we do matters. Join us and unleash your potential!
+ What You'll Do
+ Own one high-priority project for the internship, scoped so that you drive it end to end
+ Learn how IAM and security teams work before, during, and after an identity attack, through customer calls, sales engineers, and the field
+ Map where customers lose time or get stuck today across Active Directory, Entra ID, and Okta, and size the opportunity for Rubrik
+ Look at how competitors handle the problem and find where we can win
+ Turn what you learn into a product requirements doc, a prioritized set of recommendations, or both
+ Work with engineering and design to pressure test scope and feasibility
+ Present your findings and recommendation to Identity product leadership at the end of the internship
+ What You'll Get
+ Ownership of a project that feeds directly into the Identity Resilience roadmap
+ Mentorship from the Identity PM team and regular 1:1 time with the Identity Resilience Product leadership team to refine your PM skills
+ A final readout to product leadership
+ A front-row seat to one of the hardest problems in security, working closely with customers and the field
+ Experience You'll Need
+ You're hungry and ambitious, and you're willing to work hard. You're curious: you ask a lot of questions and dig in when the answer isn't obvious. Mindset matters more to us than a perfect resume.
+ Currently pursuing an MBA and graduating in Spring 2028
+ Available to work full-time for a 12-week program in Palo Alto, CA
+ Structured thinking. You can break down an ambiguous problem, make tradeoffs, and land on a clear point of view.
+ Strong written and verbal communication. You can explain a technical tradeoff to an engineer and the business impact to a CISO.
+ Comfortable with ambiguity and a fast pace
+ Nice to Have:
+ Prior product management experience, full-time or internship, ideally in B2B or enterprise software
+ Background in cybersecurity
+ Familiarity with identity and access management technologies such as Active Directory, Entra ID, or Okta. This is a plus but not required, and we'll help you ramp on the domain.
+ The minimum and maximum base salaries for this role are posted below; additionally, the role is eligible for bonus potential, equity and benefits. The range displayed reflects the minimum and maximum target for new hire salaries for the role based on U.S. location. Within the range, the salary offered will be determined by work location and additional factors, including job-related skills, experience, and relevant education or training. 
+ US Pay Range
+ $60 — $67 USD 
+ Join Us in Securing and Accelerating the World's AI Transformation
+ Rubrik (NYSE: RBRK) is the Security and AI Operations Company, delivering one platform built at the intersection of data, identity, and AI. The platform enables agentic cyber resilience and trusted AI operations for enterprises worldwide, built to recover before disruption strikes and stay a step ahead, so security is never the reason ambition stalls.
+ Linkedin | X (formerly Twitter) | Instagram |  Rubrik.com 
+ Inclusion @ Rubrik
+ At Rubrik, we are dedicated to fostering a culture where people from all backgrounds are valued, feel they belong, and believe they can succeed. Our commitment to inclusion is at the heart of our mission to secure the world’s data.
+ Our goal is to hire and promote the best talent, regardless of background. We continually review our hiring practices to ensure fairness and strive to create an environment where every employee has equal access to opportunities for growth and excellence. We believe in empowering everyone to bring their authentic selves to work and achieve their fullest potential.
+ Our inclusion strategy focuses on three core areas of our business and culture:
+ Our Company: We are committed to building a merit-based organization that offers equal access to growth and success for all employees globally. Your potential is limitless here.
+ Our Culture: We strive to create an inclusive atmosphere where individuals from all backgrounds feel a strong sense of belonging, can thrive, and do their best work. Your contributions help us innovate and break boundaries.
+ Our Communities: We are dedicated to expanding our engagement with the communities we operate in, creating opportunities for underrepresented talent and driving greater innovation for our clients. Your impact extends beyond Rubrik, contributing to safer and stronger communities.
+ Equal Opportunity Employer/Veterans/Disabled
+ Rubrik is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, genetic information, protected veteran status, or any other status protected by applicable law. Rubrik provides equal employment opportunities to employees and applicants in all terms and conditions of employment, including recruiting, hiring, promotion, compensation, training, leave, and termination.
+ Rubrik provides reasonable accommodations to qualified applicants and employees with disabilities in accordance with applicable law. If you need an accommodation to participate in the application process or to perform your job, please contact  hr@rubrik.com . Accommodations may include changes to the application process, documents in an alternate format, a sign language interpreter, or specialized equipment.
+ EEO IS THE LAW 
+ NOTIFICATION OF EMPLOYEE RIGHTS UNDER FEDERAL LABOR LAWS
