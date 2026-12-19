@@ -6350,5 +6350,35 @@
   "built": "2026-12-19T10:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-19T10:42:29Z"
+ },
+ {
+  "key": "wd:generac:jr19431",
+  "status": "needs_you",
+  "company": "Generac",
+  "title": "Operations Strategy & Transformation Intern",
+  "location": "Waukesha, WI - USA",
+  "url": "https://generac.wd5.myworkdayjobs.com/external/job/Waukesha-WI---USA/Operations-Strategy---Transformation-Intern_JR19431",
+  "apply_url": "https://generac.wd5.myworkdayjobs.com/external/job/Waukesha-WI---USA/Operations-Strategy---Transformation-Intern_JR19431",
+  "ats": "workday",
+  "board": "generac|wd5|external",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 75,
+  "posted": 1797593591.9762151,
+  "resume": "out/Ahson_Noaman_Resume_Generac_Operations_Strategy_Transformation_Intern.pdf",
+  "city": "Waukesha, WI",
+  "graduation": "Dec 2027",
+  "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-19T11:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-19T11:43:10Z"
  }
 ]
