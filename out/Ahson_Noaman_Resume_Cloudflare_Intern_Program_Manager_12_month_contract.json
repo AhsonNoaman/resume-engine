@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Cloudflare_Intern_Program_Manager_12_month_contract.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Cloudflare_Intern_Program_Manager_12_month_contract.tex",
+ "company": "Cloudflare",
+ "title": "Intern Program Manager (12 month contract)",
+ "city": "Toronto, ON",
+ "graduation": "Apr 2028",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.984,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_launch",
+   "g_stock_design",
+   "g_research"
+  ],
+  "uber": [
+   "u_airport",
+   "u_capstone",
+   "u_llm",
+   "u_courier",
+   "u_problem"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_req",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 561,
+ "angle": "",
+ "upcoming": "off: product roles, where a move to finance reads as moving away",
+ "ok": true
+}

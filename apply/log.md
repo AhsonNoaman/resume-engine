@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-19 01:44 | needs_you | Santander | [Digital Product Management & Transformation Intern](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/New-York/XMLNAME-2027-Digital-Product-Management---Transformation-Intern_Req1642856) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-19 01:44 | needs_you | WEG Electric Corp | [Product Management Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4741273) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-19 01:44 | needs_you | WEG Electric Corp | [Project Management Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4741552) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-19 01:44 | submitted | Cloudflare | [Intern Program Manager (12 month contract)](https://boards.greenhouse.io/cloudflare/jobs/8502397?gh_jid=8502397) | cloud | Thank you for applying! Your application has been received and we will review it shortly. In the meantime, visit our blog for company updates! View more jobs at |
 | 2026-12-19 00:43 | submitted | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will reach out to you. View more jobs at Planet Back to job post Track yo |
 | 2026-12-19 00:42 | submitted | Unanet | [Marketing Operations Intern](https://job-boards.greenhouse.io/unanet/jobs/8236321003) | cloud | Thank you for your interest in Unanet! Your application has been received. If your qualifications match what we're looking for, trust that we'll be in touch wit |
 | 2026-12-18 23:46 | deferred | Planet | [Intern, Engineering Program Management](https://job-boards.greenhouse.io/planetlabs/jobs/8458771) | cloud | already applied to Planet today |
