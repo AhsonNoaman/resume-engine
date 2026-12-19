@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-19 10:42 | needs_you | Manningnapier | [Portfolio Operations Intern](https://manningnapier.wd1.myworkdayjobs.com/manning-napier/job/Fairport-NY/Portfolio-Operations-Intern_R254) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-19 03:43 | needs_you | Revolution Medicines | [R&D Information Operations Intern - Research Informatics](https://www.revmed.com/careers-list/?gh_jid=8238215003) | cloud | could not open the form (no_form) |
 | 2026-12-19 01:44 | needs_you | Santander | [Digital Product Management & Transformation Intern](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/New-York/XMLNAME-2027-Digital-Product-Management---Transformation-Intern_Req1642856) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-19 01:44 | needs_you | WEG Electric Corp | [Product Management Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4741273) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
