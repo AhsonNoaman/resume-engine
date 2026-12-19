@@ -6380,5 +6380,35 @@
   "built": "2026-12-19T11:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-19T11:43:10Z"
+ },
+ {
+  "key": "wd:blackrock:r267600",
+  "status": "needs_you",
+  "company": "BlackRock",
+  "title": "Associate, Corporate Strategy & Planning",
+  "location": "New York, NY",
+  "url": "https://blackrock.wd1.myworkdayjobs.com/blackrock_professional/job/New-York-NY/Associate--Corporate-Strategy---Planning_R267600-1",
+  "apply_url": "https://blackrock.wd1.myworkdayjobs.com/blackrock_professional/job/New-York-NY/Associate--Corporate-Strategy---Planning_R267600-1",
+  "ats": "workday",
+  "board": "blackrock|wd1|blackrock_professional",
+  "country": "",
+  "tier": 2,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "entry",
+  "priority": 2,
+  "score": 73,
+  "posted": 1797609849.0244863,
+  "resume": "out/Ahson_Noaman_Resume_BlackRock_Associate_Corporate_Strategy_Planning.pdf",
+  "city": "New York, NY",
+  "graduation": "Dec 2027",
+  "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-19T16:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-19T16:42:56Z"
  }
 ]
