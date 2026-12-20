@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-20 01:43 | needs_you | Legacy National Bank | [Credit Analyst Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4746082) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-19 16:42 | needs_you | BlackRock | [Associate, Corporate Strategy & Planning](https://blackrock.wd1.myworkdayjobs.com/blackrock_professional/job/New-York-NY/Associate--Corporate-Strategy---Planning_R267600-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-19 11:43 | needs_you | Generac | [Operations Strategy & Transformation Intern](https://generac.wd5.myworkdayjobs.com/external/job/Waukesha-WI---USA/Operations-Strategy---Transformation-Intern_JR19431) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-19 10:42 | needs_you | Manningnapier | [Portfolio Operations Intern](https://manningnapier.wd1.myworkdayjobs.com/manning-napier/job/Fairport-NY/Portfolio-Operations-Intern_R254) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Legacy_National_Bank_Credit_Analyst_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Legacy_National_Bank_Credit_Analyst_Intern.tex",
+ "company": "Legacy National Bank",
+ "title": "Credit Analyst Intern",
+ "city": "Springdale, AR",
+ "graduation": "Dec 2027",
+ "family": "risk",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_collections",
+   "g_metrics",
+   "g_policy"
+  ],
+  "uber": [
+   "u_model",
+   "u_dash",
+   "u_capstone",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Risk",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 535,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
