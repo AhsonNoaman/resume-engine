@@ -36,7 +36,7 @@ rules:
   degree:
     default: "Bachelor of Business Administration, Minor in Computer Science"
     no_minor: [Bain, Zipline]     # companies that got the degree line without the minor
-  retired_numbers: ["8 interviews", "$20M+", "4.76x", "9.99"]   # older or off-resume figures: a rewrite may never use them
+  retired_numbers: ["8 interviews", "$20M+", "4.76x", "${APPLICANT_GPA}"]   # older or off-resume figures: a rewrite may never use them
   discreet_numbers: ["$165M"]     # dropped for banks and asset managers (discreet_companies), in rewrites too
   banned:                         # never printed, whatever the source text says
     - niffler
@@ -69,7 +69,7 @@ education:
   faculty: Lazaridis School of Business and Economics
   location: Waterloo, ON
   started: Sep 2023
-  gpa: "9.99 / 12 cumulative. Leave it off resumes. Enter it only when a form requires it."
+  gpa: "${APPLICANT_GPA} / 12 cumulative. Leave it off resumes. Enter it only when a form requires it."
   coursework:
     default: [Business Decision Models, Managerial Statistics, Operations Management, Strategic Management]
     finance: [Financial Management, Managerial Accounting, Macroeconomics, Managerial Statistics]

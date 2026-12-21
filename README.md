@@ -88,7 +88,7 @@ A build that fails a check is still saved, marked `check` in the queue, and says
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | yes | where PDFs, screenshots and results go |
 | `CLAUDE_CODE_OAUTH_TOKEN` | one of these two | `claude setup-token`: Claude on your subscription |
 | `ANTHROPIC_API_KEY` | one of these two | pay per use instead |
-| `APPLICANT_EMAIL`, `APPLICANT_PHONE`, `APPLICANT_STREET_ADDRESS`, `APPLICANT_POSTAL_CODE`, `RESUME_EMAIL` | yes | your personal details: `apply/answers.yaml` and `bank.yaml` read them as `${NAME}`. A missing one stops the forms that need it (and the resume build) instead of typing a blank. The same names go in `.env` on your Mac. |
+| `APPLICANT_EMAIL`, `APPLICANT_PHONE`, `APPLICANT_STREET_ADDRESS`, `APPLICANT_POSTAL_CODE`, `RESUME_EMAIL`, `APPLICANT_GPA`, `APPLICANT_GPA_4` | yes | your personal details: `apply/answers.yaml` and `bank.yaml` read them as `${NAME}`. A missing one stops the forms that need it (and the resume build) instead of typing a blank. The same names go in `.env` on your Mac. |
 | `NTFY_TOPIC` | optional | ntfy gets the headline of every result (company, role, link) and the resume-built notice; screenshots and answers need Telegram |
 
 | Variable | Default | What |

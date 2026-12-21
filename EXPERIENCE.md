@@ -255,7 +255,7 @@ Off resumes by default. Use only where he can explain them out loud.
 ## Education
 
 - Wilfrid Laurier University (Lazaridis School of Business and Economics), Waterloo, ON. Started Sep 2023.
-- GPA: 9.99 / 12 cumulative. Leave it off resumes. Enter it only when a form requires it.
+- GPA: ${APPLICANT_GPA} / 12 cumulative. Leave it off resumes. Enter it only when a form requires it.
 - Courses taken: Business Decision Models (Optimization), Managerial Statistics, Operations Management, Strategic Management, Applied Marketing, Financial Management I and II, Managerial Accounting, Financial Accounting, Business Law, Organizational Behaviour I and II, Human Resources Management, Microeconomics, Macroeconomics, Microeconomic Analysis, Calculus for Business.
 - Do not list (not on the transcript): Data Structures, Business Analytics, Operations Research, Applied Statistics, Advanced Analytics.
 - Awards: 1st Place, Waymo x Uber Market Expansion Case; Xlerate Case Competition Finalist; BU111 Live Case Finalist.

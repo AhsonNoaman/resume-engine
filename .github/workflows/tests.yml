@@ -20,6 +20,8 @@ jobs:
       APPLICANT_STREET_ADDRESS: "1 Test Street"
       APPLICANT_POSTAL_CODE: "00000"
       RESUME_EMAIL: test.applicant@example.com
+      APPLICANT_GPA: "9.00"
+      APPLICANT_GPA_4: "3.7"
     timeout-minutes: 25          # the browser adapter tests alone take about 12 minutes on a GitHub runner
     steps:
       - uses: actions/checkout@v4

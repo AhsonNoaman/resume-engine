@@ -43,8 +43,8 @@ education:
   start: "2023-09"
   graduation_default: "Dec 2027"      # the queue row carries the date printed on that company's resume; this is the fallback
   year_of_study: "3rd year"
-  gpa: "9.99"                         # Laurier 12-point scale; typed only when a form requires a GPA
-  gpa_4: "9.9"                        # the 4.0-scale GPA some US forms ask for
+  gpa: "${APPLICANT_GPA}"                         # Laurier 12-point scale; typed only when a form requires a GPA
+  gpa_4: "${APPLICANT_GPA_4}"                        # the 4.0-scale GPA some US forms ask for
 
 availability:
   start_date: "2027-05-03"            # earliest start for a Summer 2027 role (ISO date)

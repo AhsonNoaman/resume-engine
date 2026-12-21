@@ -61,6 +61,8 @@ jobs:
       APPLICANT_STREET_ADDRESS: ${{ secrets.APPLICANT_STREET_ADDRESS }}  # typed only when a form insists
       APPLICANT_POSTAL_CODE: ${{ secrets.APPLICANT_POSTAL_CODE }}        # typed only when a form insists
       RESUME_EMAIL: ${{ secrets.RESUME_EMAIL }}                          # the e-mail printed on the resume
+      APPLICANT_GPA: ${{ secrets.APPLICANT_GPA }}                        # 12-point GPA, typed only when a form requires it
+      APPLICANT_GPA_4: ${{ secrets.APPLICANT_GPA_4 }}                    # 4.0-scale GPA some US forms ask for
       GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # the e-mailed verification code some boards ask for at submit (Greenhouse):
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}  # read from this inbox over IMAP (a Google app password); else asked for on Telegram
       IMAP_HOST: ${{ vars.IMAP_HOST }}                       # only for a non-Gmail inbox
