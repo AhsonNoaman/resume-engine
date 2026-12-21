@@ -860,12 +860,8 @@ class Greenhouse(Adapter):
         n = boxes.count()
         try:
             if n >= length:
-                boxes.first.click()
-                boxes.first.press_sequentially(code, delay=60)
-                got = "".join((boxes.nth(i).input_value() or "") for i in range(length))
-                if got.upper() != code.upper():
-                    for i, ch in enumerate(code):
-                        boxes.nth(i).fill(ch)
+                if not self._type_code(page, boxes, code, length):
+                    return SubmitResult(False, f"verification code: typed it, but the boxes did not all keep their character")
             elif n >= 1:
                 boxes.first.fill(code)
             else:
@@ -880,6 +876,15 @@ class Greenhouse(Adapter):
             end = time.time() + 10
             while time.time() < end and not btn.is_enabled():
                 page.wait_for_timeout(300)
+            if not btn.is_enabled():
+                # the page took the code and is already sending the form (the button greys out while it does), or the
+                # code is still incomplete: either way the wait for the confirmation decides, never a blind click
+                if self._confirmation(page) or self._code_complete(boxes, code, length):
+                    self._submit_clicked = True
+                    self._code_entered = f"the e-mailed code was read from the {how} and typed in; the page sent the form itself"
+                    self._codes_tried = list(getattr(self, "_codes_tried", [])) + [code]
+                    return None
+                return SubmitResult(False, "verification code typed, but the submit button stayed disabled")
             self._dismiss(page)
             self._click(page, btn, 10000)
         except Exception as e:  # noqa: BLE001
@@ -888,6 +893,33 @@ class Greenhouse(Adapter):
         self._code_entered = f"the e-mailed code was read from the {how} and typed in"
         self._codes_tried = list(getattr(self, "_codes_tried", [])) + [code]
         return None
+
+    @staticmethod
+    def _code_complete(boxes, code: str, length: int) -> bool:
+        try:
+            return "".join((boxes.nth(i).input_value() or "") for i in range(length)).upper() == code.upper()
+        except Exception:  # noqa: BLE001
+            return False
+
+    def _type_code(self, page, boxes, code: str, length: int) -> bool:
+        """Type the code into one-character boxes and check every box kept its character. The board moves the focus
+        box to box as you type, and a fast keystroke can land before the focus does (Hearst showed 7 of 8 filled):
+        so after the first pass, each empty or wrong box is clicked and typed into on its own, up to three rounds."""
+        boxes.first.click()
+        boxes.first.press_sequentially(code, delay=90)
+        page.wait_for_timeout(300)
+        for _ in range(3):
+            if self._code_complete(boxes, code, length):
+                return True
+            for i, ch in enumerate(code[:length]):
+                box = boxes.nth(i)
+                if (box.input_value() or "").upper() != ch.upper():
+                    box.click()
+                    box.press("Control+A")
+                    box.press("Backspace")
+                    box.press(ch)
+                    page.wait_for_timeout(120)
+        return self._code_complete(boxes, code, length)
 
     def _after_click(self, page, root, url0: str, btn, own: bool, before: set, posted: list) -> SubmitResult:
         end, gone, t0, pressed_again, code_done, press_at = time.time() + 60, 0, time.time(), False, False, time.time()

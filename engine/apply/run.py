@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, confirm, ledger, notify, policy, steps, tap, verify, writer
+from . import adapters, brain, confirm, cover, ledger, notify, policy, steps, tap, verify, writer
 from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
@@ -262,6 +262,17 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             except Exception as e:  # noqa: BLE001
                 attached = f"{type(e).__name__}: {str(e)[:120]}"
 
+        if attached is True:   # a required cover-letter upload: a letter built from bank.yaml only (engine/apply/cover.py)
+            again = bool(re.search(r"cover letter is required|required cover letter", (row.get("note") or ""), re.I))
+            for f, a in decided:
+                if f.kind == "file" and (cover.wanted(f) or (again and cover.COVER_RX.search(f"{f.label} {f.id}"))):
+                    try:
+                        path = cover.write(row)
+                        attach_file(page, f, path)
+                        entry["note"] += f"cover letter attached (from your experience file: {os.path.basename(path)}); "
+                    except Exception as e:  # noqa: BLE001
+                        entry["note"] += f"the cover letter could not be attached ({type(e).__name__}); "
+
         entry["answers"] = [{"id": f.id, "label": f.label[:160], "required": f.required, "source": a.source,
                              "value": ("***" if MASK.search(f.label) and a.value else
                                        (a.value if isinstance(a.value, (bool, list)) else str(a.value or "")[:400])),
@@ -355,9 +366,12 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             elif (result.message or "").startswith("verification code"):
                 # the board e-mailed a code and nobody could read it: nothing was submitted. The row waits
                 # (code_pending) until the inbox credentials exist, then goes again by itself
-                entry.update(status="needs_you", code_pending=True,
-                             note=entry["note"] + result.message + ". Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) "
-                                                  "and this row goes again by itself; or reply with the code on Telegram next time it asks.")
+                unread = "could not be read" in (result.message or "")
+                hint = (". Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) and this row goes again by itself; "
+                        "or reply with the code on Telegram next time it asks.") if unread and not verify.imap_configured() else (
+                        ". Goes again by itself with a new code." if unread else
+                        ". The code was read; the page did not take it, so this row goes again by itself with a new code.")
+                entry.update(status="needs_you", code_pending=True, note=entry["note"] + result.message + hint)
             else:
                 entry.update(status="needs_you", note=entry["note"] + "submit did not confirm: " + (result.message or "; ".join(errs) or "unknown"))
                 if not errs and not (result.message or "").startswith(("no submit button", "could not click")):
@@ -440,6 +454,34 @@ def keep_evidence(key: str, shot: str) -> None:
                 old.unlink()
     except Exception:  # noqa: BLE001
         pass
+
+
+def attach_file(page, f, path: str) -> None:
+    """Put a file into one field's upload: its own file input, else the Attach button in its block (file chooser)."""
+    loc = f.locator.first if hasattr(f.locator, "first") else f.locator
+    is_input = False
+    try:
+        is_input = bool(loc.evaluate("el => el.tagName === 'INPUT' && el.type === 'file'"))
+    except Exception:  # noqa: BLE001
+        pass
+    if is_input:
+        loc.set_input_files(path)
+    else:
+        inp = loc.locator('input[type="file"]')
+        if inp.count():
+            inp.first.set_input_files(path)
+        else:
+            btn = loc.get_by_role("button", name=re.compile(r"attach|upload|choose|browse", re.I)).first
+            with page.expect_file_chooser(timeout=10000) as fc:
+                btn.click()
+            fc.value.set_files(path)
+    name = os.path.basename(path)
+    end = time.time() + 15
+    while time.time() < end:   # the board shows the file name once it has the file
+        if page.get_by_text(name[:24], exact=False).count():
+            return
+        page.wait_for_timeout(300)
+    raise RuntimeError("the file name did not show on the page")
 
 
 def reopen_unblocked(answers: dict) -> int:

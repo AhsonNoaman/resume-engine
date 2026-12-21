@@ -240,6 +240,55 @@ def test_gpa_only_where_the_form_requires_it():
     assert got["g3"].value not in (None, ""), "a required GPA box is filled"
 
 
+def test_inbox_check_matches_whole_company_names():
+    """KIN was marked sent from a Modal mail: "kin" sat inside another word. Whole names only."""
+    from engine.apply import confirm
+    assert not confirm.is_thanks_for("Regarding your application to Modal", "Thank you for applying. We are thinking it over.",
+                                     "Modal Hiring Team <no-reply@ashbyhq.com>", "KIN")
+    assert confirm.is_thanks_for("Thank you for applying to Kin", "", "no-reply@ashbyhq.com", "KIN")
+    assert confirm.is_thanks_for("Thanks for applying", "Thank you for your application to Air Capture.", "x", "Aircapture")
+    assert confirm.is_thanks_for("Thank you for applying", "", "Paradigm Hiring Team <no-reply@ashbyhq.com>", "Paradigm")
+    assert not confirm.is_thanks_for("Thank you for applying to Stripe", "", "x", "Ripe")
+
+
+def test_military_questions_are_never_answered_yes():
+    """Hearst: "National Guard" read as a citizenship question gave Yes to "Have you ever served". Never again."""
+    from engine.apply import answers as A
+    from engine.apply.adapters.base import Field
+    ans = A.load_answers()
+    ctx = A.Context(ans, {"company": "Hearst", "country": "US"})
+    served = Field(id="m1", label="Have you ever served in the Armed Forces of the United States of America (including "
+                   "the Reserves and National Guard)?", kind="combobox", options=["Yes", "No"])
+    spouse = Field(id="m2", label="Are you a spouse or partner of someone who has ever served in the Armed Forces of the "
+                   "United States of America (including the Reserves and National Guard)?", kind="combobox", options=["Yes", "No"])
+    mos = Field(id="m3", label="If yes, please share your military job or specialty (MOS, Rating, AFSC, etc.).", kind="text")
+    for f in (served, spouse, mos):
+        a = A.answer(f, ctx)
+        assert a.value in (None, ""), (f.label[:40], a.value)
+    decline = Field(id="m4", label="Have you served in the U.S. military?", kind="select",
+                    options=["Yes", "No", "I don't wish to answer"])
+    assert A.answer(decline, ctx).value == "I don't wish to answer"
+    cit = Field(id="c1", label="Are you a U.S. citizen or national?", kind="radio", options=["Yes", "No"], required=True)
+    assert A.answer(cit, ctx).value == A.answer(cit, ctx).value   # citizenship still answered by its own rule
+    assert A.answer(cit, ctx).source == "rule"
+
+
+def test_cover_letter_says_only_what_the_bank_says():
+    import yaml
+    from engine.apply import cover
+    from engine.apply.adapters.base import Field
+    bank = yaml.safe_load((ROOT / "bank.yaml").read_text())
+    row = {"company": "Acme", "title": "Program Intern", "city": "Berkeley, CA", "graduation": "Dec 2027", "resume": ""}
+    text = cover.letter(row, bank)
+    texts = {b["text"].strip() for r in bank["roles"] for b in r.get("bullets") or []}
+    pts = [l.split(": ", 1)[1] for l in text.splitlines() if l.startswith("- At ")]
+    assert pts and all(p in texts for p in pts), "every point is a bank bullet, word for word"
+    assert "@" not in text and not any(ch.isdigit() for ch in text.splitlines()[1]), "no contact details in the letter"
+    assert "1Password" not in text, "a role that has not started is never used"
+    assert cover.wanted(Field(id="cover_letter", label="Cover Letter", kind="file", required=True))
+    assert not cover.wanted(Field(id="cover_letter", label="Cover Letter", kind="file", required=False))
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

@@ -38,17 +38,35 @@ def _key(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
+GENERIC = {"inc", "llc", "ltd", "corp", "corporation", "co", "company", "the", "group", "holdings", "plc", "gmbh",
+           "job", "jobs", "board", "careers", "career", "hiring", "recruiting", "talent", "team"}   # "Rubrik Job Board" is Rubrik
+
+
+def name_pattern(company: str) -> re.Pattern | None:
+    """The company's name as whole words ("KIN" must not match inside "thinking"); generic suffixes dropped."""
+    words = [w for w in re.findall(r"[a-z0-9]+", (company or "").lower()) if w not in GENERIC] or \
+            re.findall(r"[a-z0-9]+", (company or "").lower())
+    if not words or len("".join(words)) < 3:
+        return None
+    return re.compile(r"(?<![a-z0-9])" + r"[^a-z0-9]{0,3}".join(map(re.escape, words)) + r"(?![a-z0-9])")
+
+
 def is_thanks_for(subject: str, body: str, sender: str, company: str, title: str = "") -> bool:
-    """A confirmation for this company: thank-you wording, and the company named in the subject, the body's start
-    or the sender's name (ATS mails come from no-reply@ashbyhq.com with "Paradigm Hiring Team" as the name)."""
+    """A confirmation for this company: thank-you wording, and the company named as whole words in the subject, the
+    body's start or the sender's name (ATS mails come from no-reply@ashbyhq.com with "Paradigm Hiring Team" as the name).
+    "AirCapture" also matches "Air Capture" and the other way round."""
     text = f"{subject}\n{body[:1500]}"
     if not THANKS.search(text):
         return False
-    c = _key(company)
-    if len(c) < 3:
+    pat = name_pattern(company)
+    if pat is None:
         return False
-    hay = _key(subject + " " + body[:1500] + " " + sender)
-    return c in hay or (len(c) >= 6 and c[:6] in hay)
+    hay = f"{subject} {body[:1500]} {sender}".lower()
+    if pat.search(hay):
+        return True
+    key = _key(company)   # a name written as one word in the mail ("aircapture") or split there ("air capture")
+    toks = re.findall(r"[a-z0-9]+", hay)
+    return len(key) >= 5 and any("".join(toks[i:i + n]) == key for n in (1, 2, 3) for i in range(len(toks)))
 
 
 def open_rows(rows: list[dict]) -> list[dict]:

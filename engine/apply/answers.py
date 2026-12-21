@@ -619,6 +619,18 @@ def _eeo(ctx: Context, f: Field, key: str) -> Answer:
     return Answer(v, "rule")
 
 
+def _military(ctx: Context, f: Field) -> Answer:
+    """A direct question about his or a partner's military service. Never a Yes: the decline option when the list has
+    one, else left empty when optional and left for him when required. The EEO veteran-status picker keeps _eeo."""
+    if f.options:
+        for alt in ("Decline to self-identify", "I don't wish to answer", "Prefer not to say", "I do not wish to answer",
+                    "I prefer not to answer", "Decline to answer"):
+            o = match_option(alt, f.options)
+            if o:
+                return Answer(o, "rule")
+    return Answer(None, "skip" if not f.required else "unknown", "military service: only you answer this one")
+
+
 def _employed_here(ctx: Context, f: Field) -> Answer:
     table = _g(ctx.a, "standard", "previously_employed_here", default={}) or {}
     co = norm(ctx.row.get("company") or "")
@@ -776,7 +788,11 @@ RULES: list[tuple[str, object]] = [
     (r"sponsor", lambda c, f: _auth(c, f, "needs_sponsorship")),
     (r"visa (status|type|support)|immigration|work permit|require .*visa", lambda c, f: _auth(c, f, "needs_sponsorship")),
     (r"authori[sz]ed|legally (able|eligible|permitted)|eligib(le|ility) to work|right to work|work authorization|lawfully", lambda c, f: _auth(c, f, "authorized")),
-    (r"citizen|permanent resident|green card|national|u\.?s\.? person|export control", _citizenship),
+    # military service asked directly ("Have you ever served in the Armed Forces ... National Guard?", a spouse who
+    # served, the MOS code): before citizenship, whose "national" would read "National Guard" as a citizenship question
+    (r"(served|serving|service member|spouse|partner|military (job|specialty|occupation|branch|status)|\bmos\b).{0,160}"
+     r"(armed forces|military|national guard|reserves?\b)|^(if yes, )?please share your military", _military),
+    (r"citizen|permanent resident|green card|national(?! guard)|u\.?s\.? person|export control", _citizenship),
     (r"security clearance|clearance", lambda c, f: _yesno(c, f, "No")),
     # location and address (street before city, country before location)
     (r"street|address line|^address$|mailing address|home address", _address),
