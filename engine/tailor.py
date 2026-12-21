@@ -277,6 +277,8 @@ def run(job: dict, use_ai: bool = True, hold: bool = False) -> dict:
     bank = B.load_bank()
     jd = job.get("jd") or fetch_jd(job)
     family = job.get("family") or "strategy_ops"
+    if re.search(r"\bdeploy(ment|ed)\s+strateg|\bforward[- ]deployed\b(?!.*\bengineer)", job.get("title") or "", re.I):
+        family = "deployment"   # deployment strategist roles get their own preset (bank.yaml presets.deployment)
     plan = B.select(bank, family, jd, job.get("company", ""), job.get("title", ""))
     if use_ai and ai_available() and jd:
         plan = ai_refine(bank, plan, job, jd)

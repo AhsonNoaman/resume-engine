@@ -22,6 +22,7 @@ rules:
   location: posting_city          # header shows the posting's city; "home" shows the home city instead
   date_dash: "-"                  # plain hyphen in date ranges, never a dash character
   include_projects: false         # GitHub projects stay off unless a posting clearly wants them
+  site_in_header: true            # the website after LinkedIn in the header (false: LinkedIn only)
   upcoming_role: helps            # the 1Password finance term, with its future dates. "helps": only where it reads as a
                                   # step toward the job (finance titles yes; product, design, sales and growth titles no;
                                   # otherwise the preset's `upcoming`). "always" or "never" to force it.
@@ -462,6 +463,13 @@ skills:
 # roles come along, and which skills lines print. `upcoming: false` leaves the 1Password
 # finance term off that kind of role (rules.upcoming_role).
 presets:
+  deployment:   # Deployment Strategist and forward deployed roles: customer problems, shipped tools, the projects
+    tags: {strategy: 3, ops: 3, stakeholder: 3, program: 2, launch: 2, automation: 3, ai: 3, analytics: 2, sql: 2, product: 2, marketplace: 1, risk: 1}
+    upcoming: false
+    projects: 2
+    extra: [hottakes]
+    skills: [Strategy and Operations, AI, Data and Tools, Product]
+    coursework: default
   strategy_ops:
     tags: {strategy: 3, sizing: 3, ops: 3, program: 2, analytics: 2, sql: 2, launch: 2, stakeholder: 2, marketplace: 2, dashboards: 1, experiment: 1, automation: 1, ai: 1}
     extra: [books, hottakes]
