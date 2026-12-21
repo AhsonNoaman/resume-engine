@@ -189,6 +189,7 @@ def apply_steps(pw, row: dict, answers: dict, where: str, adapter, launch, shot,
                                                "on Workday's review page; the Telegram card could not be sent"))
             return entry
         entry["tapped"] = True
+        tap.consume(key)   # one tap, one press: never pressed again by a later run
         result = adapter.submit(page)
         entry["shots"].append(shot(page, key, "aftersubmit"))
         if result.ok:
