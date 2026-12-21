@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Paccar_Pricing_Sales_Analytics_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Paccar_Pricing_Sales_Analytics_Intern.tex",
+ "company": "Paccar",
+ "title": "Pricing & Sales Analytics Intern",
+ "city": "Bellevue, WA",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.991,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_stock",
+   "g_collections_data",
+   "g_lead"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_courier",
+   "u_llm",
+   "u_results"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Finance",
+  "Strategy and Operations",
+  "Data and Tools"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 551,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
