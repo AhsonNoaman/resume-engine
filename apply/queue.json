@@ -6697,8 +6697,8 @@
   "jd": "Hearst Television is hiring an in-office Associate Product Manager to help shape the next generation of local news. You will be part of a small team, contributing to the day-to-day execution and optimization of our mature mobile and app suite. You will help ensure that when news breaks, our users receive a high-performance, reliable, and immersive streaming experience.\nReporting to the Sr. Technical Product Lead, you will serve as a key bridge between technical feasibility and user experience. You enjoy the challenges of shipping a unified experience across multiple platforms, using behavioral analytics to drive engagement and retention for a truly habit-forming product.\n Core Responsibilities \n Lifecycle & Agile Execution: Contribute to the end-to-end delivery of features. Serve in a Product Owner capacity for engineering and design teams, engaging with testing and release team members as needed.\n Backlog & Requirements: Translate complex stakeholder needs and newsroom requirements into actionable user stories with clear technical acceptance criteria.\n Operational Excellence: Monitor critical streaming KPIs and QoE metrics (crash rates, rebuffering, video start time). Assist prioritization and triage platform-specific bugs during high-traffic breaking news or severe weather events.\n Data-Driven Optimization: Use A/B testing and behavioral data to refine the user funnel, focusing on converting app downloads into daily active users.\n Stakeholder Liaison: Partner with Digital C",
   "built": "2026-12-21T19:42",
   "note": "verification code typed, could not press submit again (TimeoutError). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) and this row goes again by itself; or reply with the code on Telegram next time it asks.",
-  "updated": "2026-12-21T20:47:37Z",
-  "code_pending": "2026-12-21T20:47:37Z"
+  "updated": "2026-12-21T22:45:45Z",
+  "code_pending": "2026-12-21T22:45:45Z"
  },
  {
   "key": "wd:nc:jr-131040",
@@ -6875,5 +6875,36 @@
   "built": "2026-12-21T21:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-21T21:43:28Z"
+ },
+ {
+  "key": "sr:744000168305709",
+  "status": "needs_you",
+  "company": "CapTech Consulting",
+  "title": "User Experience Associate Consultant (Graduating Dec. 2026 - Summer 2027)",
+  "location": "Richmond, VA, United States",
+  "url": "https://jobs.smartrecruiters.com/CapTechConsulting/744000168305709",
+  "apply_url": "https://jobs.smartrecruiters.com/CapTechConsulting/744000168305709",
+  "ats": "smartrecruiters",
+  "board": "CapTechConsulting",
+  "country": "US",
+  "tier": 0,
+  "geo": "US",
+  "family": "consulting",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1797883689.572,
+  "resume": "out/Ahson_Noaman_Resume_CapTech_Consulting_User_Experience_Associate_Consultant_Graduating_Dec_2026_Sum.pdf",
+  "city": "Richmond, VA",
+  "graduation": "Dec 2027",
+  "upcoming": "on: consulting roles, where the finance term reads as adjacent",
+  "notes": [
+   "posting mentions a graduate degree",
+   "posting mentions sponsorship: check the work authorization answer"
+  ],
+  "jd": "Company Description\n CapTech is an award-winning consulting firm that collaborates with clients to achieve what’s possible through the power of technology. At CapTech, we’re passionate about the work we do and the results we achieve for our clients. From the outset, our founders shared a collective passion to create a consultancy centered on strong relationships that would stand the test of time. Today we work alongside clients that include Fortune 100 companies, mid-sized enterprises, and government agencies, a list that spans across the country. Learn more at captechconsulting.com.\nJob Description\n Please note: we are primarily hiring for this position in Atlanta, Charlotte, and Richmond. You will be able to designate your location preference upon application. A portfolio of related work is required in order to be considered. \n As a recent graduate joining our Customer Experience (CX) team at CapTech as a User Experience (UX) Associate Consultant, you will help create intuitive, impactful, and accessible digital experiences. Our UX Consultants are passionate problem solvers who strive to produce elegant solutions to complex business challenges, all while honing their craft and growing in their careers. They stay up to date with the latest tools and methods for designing digital products and services, and they approach additional training in these areas with curiosity and enthusiasm. \n Our consultants have opportunities to work with Fortune 500 corporations across a variety ",
+  "built": "2026-12-21T22:43",
+  "note": "smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-21T22:45:45Z"
  }
 ]
