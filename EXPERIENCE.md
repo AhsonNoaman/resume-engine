@@ -4,7 +4,7 @@ Generated from `bank.yaml`. Edit that file, then run `python engine/doc.py`.
 
 ## Contact
 
-- 212-555-0147 | resume@example.com | linkedin.com/in/ahson-noaman | ahsonnoaman.vercel.app
+- ${APPLICANT_PHONE} | ${RESUME_EMAIL} | linkedin.com/in/ahson-noaman | ahsonnoaman.vercel.app
 - Home base: New York, NY until 2026-12-18; then Toronto, ON
 
 ## Rules every resume follows

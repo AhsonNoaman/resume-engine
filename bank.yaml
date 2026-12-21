@@ -7,8 +7,8 @@
 
 person:
   name: Ahson Noaman
-  phone: 212-555-0147
-  email: resume@example.com
+  phone: "${APPLICANT_PHONE}"       # from the APPLICANT_PHONE secret (or .env on your Mac)
+  email: "${RESUME_EMAIL}"         # from the RESUME_EMAIL secret: the e-mail printed on the resume
   linkedin: linkedin.com/in/ahson-noaman
   site: ahsonnoaman.vercel.app
   github: github.com/AhsonNoaman      # off the header by default

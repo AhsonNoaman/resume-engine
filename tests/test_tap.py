@@ -192,6 +192,33 @@ def test_confirmation_mails_are_matched_to_their_company():
         assert not confirm.is_thanks_for(subject, body, sender, company), subject
 
 
+def test_personal_details_come_from_secrets_and_stay_out_of_the_log():
+    from engine.apply import answers as A
+    import yaml
+    raw = yaml.safe_load((ROOT / "apply" / "answers.yaml").read_text())
+    assert raw["identity"]["phone"] == "${APPLICANT_PHONE}" and raw["location"]["street_address"] == "${APPLICANT_STREET_ADDRESS}"
+    saved = {k: os.environ.pop(k, None) for k in ("APPLICANT_PHONE", "APPLICANT_EMAIL")}
+    try:
+        a = A.load_answers()
+        assert a["identity"]["phone"] == "SET_ME" and a["identity"]["email"] == "SET_ME", "a missing secret stops forms, never blank"
+        os.environ["APPLICANT_PHONE"], os.environ["APPLICANT_EMAIL"] = "555-010-0199", "x@example.com"
+        a = A.load_answers()
+        assert a["identity"]["phone"] == "555-010-0199" and a["identity"]["email"] == "x@example.com"
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    with Tmp():
+        ledger.append({"key": "gh:1", "status": "submitted", "answers": [
+            {"label": "Phone Number", "value": "555-010-0199"}, {"label": "Email", "value": "x@example.com"},
+            {"label": "Address Line 1", "value": "1 Test Street"}, {"label": "First Name", "value": "Ahson"}]})
+        logged = (ledger.APPLY / "log.jsonl").read_text()
+        assert "555-010-0199" not in logged and "x@example.com" not in logged and "1 Test Street" not in logged
+        assert "Ahson" in logged
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

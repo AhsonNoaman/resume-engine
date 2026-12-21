@@ -9,8 +9,8 @@ identity:
   first_name: Ahson
   last_name: Noaman
   preferred_name: Ahson
-  email: applicant@example.com      # the application e-mail: the inbox the e-mailed verification codes are read from (GMAIL_USER)
-  phone: "212-555-0147"
+  email: "${APPLICANT_EMAIL}"      # the application e-mail: the inbox the e-mailed verification codes are read from (GMAIL_USER)
+  phone: "${APPLICANT_PHONE}"
   phone_country_code: "+1"
   linkedin: https://linkedin.com/in/ahson-noaman
   citizenship: [United States]        # the only source for citizenship and US-person (export control) questions
@@ -21,10 +21,10 @@ identity:
 location:
   current_city: POSTING               # POSTING = the posting's city (you are open to relocating anywhere; the resume header says the same)
   country: POSTING                    # POSTING = the posting's country: Canada for a Canadian posting, United States for a US one
-  street_address: "1 Example Street"   # typed only when a form will not submit without a street address
+  street_address: "${APPLICANT_STREET_ADDRESS}"   # typed only when a form will not submit without a street address
   address_city: "New York, NY"        # the city, state and postal code that belong to that street address (the real one)
   address_country: "United States"
-  postal_code: "00000"                # typed only when a form requires it
+  postal_code: "${APPLICANT_POSTAL_CODE}"                # typed only when a form requires it
   willing_to_relocate: "Yes"
   work_setting: "No preference"       # answer for onsite / hybrid / remote questions (matched to the options offered)
 

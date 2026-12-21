@@ -55,6 +55,12 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      # Your personal details (bank.yaml and apply/answers.yaml read them as ${NAME}; this repository is public)
+      APPLICANT_EMAIL: ${{ secrets.APPLICANT_EMAIL }}                    # the e-mail typed into application forms
+      APPLICANT_PHONE: ${{ secrets.APPLICANT_PHONE }}                    # phone, on forms and on the resume
+      APPLICANT_STREET_ADDRESS: ${{ secrets.APPLICANT_STREET_ADDRESS }}  # typed only when a form insists
+      APPLICANT_POSTAL_CODE: ${{ secrets.APPLICANT_POSTAL_CODE }}        # typed only when a form insists
+      RESUME_EMAIL: ${{ secrets.RESUME_EMAIL }}                          # the e-mail printed on the resume
       GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # the e-mailed verification code some boards ask for at submit (Greenhouse):
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}  # read from this inbox over IMAP (a Google app password); else asked for on Telegram
       IMAP_HOST: ${{ vars.IMAP_HOST }}                       # only for a non-Gmail inbox

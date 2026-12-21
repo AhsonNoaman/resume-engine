@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+import os
 import yaml
 
 from .adapters.base import Field
@@ -27,8 +28,36 @@ class Answer:
     note: str = ""
 
 
+_ENV_RX = re.compile(r"\$\{([A-Z][A-Z0-9_]*)\}")
+
+
+def from_env(obj, missing: list):
+    """Personal details live in secrets, not in this public repository: a value written as ${NAME} is read from the
+    environment (GitHub Actions secrets in the cloud, .env on your Mac). A missing one is collected in `missing`."""
+    if isinstance(obj, dict):
+        return {k: from_env(v, missing) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [from_env(v, missing) for v in obj]
+    if isinstance(obj, str) and "${" in obj:
+        def sub(m):
+            v = os.environ.get(m.group(1), "").strip()
+            if not v:
+                missing.append(m.group(1))
+                return "SET_ME"
+            return v
+        return _ENV_RX.sub(sub, obj)
+    return obj
+
+
 def load_answers(path: Path | None = None) -> dict:
-    return yaml.safe_load((path or ROOT / "apply" / "answers.yaml").read_text())
+    """answers.yaml with its ${NAME} values read from the environment. A missing secret becomes SET_ME, so any form
+    that needs it stops with that key named in Telegram: nothing is ever typed blank or made up."""
+    missing: list = []
+    out = from_env(yaml.safe_load((path or ROOT / "apply" / "answers.yaml").read_text()), missing)
+    if missing:
+        print(f"::warning::answers.yaml: no value for {', '.join(sorted(set(missing)))} (add them as repository secrets, "
+              "or to .env on your Mac); forms that need them stop for you", flush=True)
+    return out
 
 
 def _g(d: dict, *keys, default=None):

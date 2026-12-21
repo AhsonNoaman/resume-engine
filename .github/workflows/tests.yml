@@ -14,6 +14,12 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:   # stand-ins for the personal-detail secrets, so the tests never need the real ones
+      APPLICANT_EMAIL: test.applicant@example.com
+      APPLICANT_PHONE: "555-010-0100"
+      APPLICANT_STREET_ADDRESS: "1 Test Street"
+      APPLICANT_POSTAL_CODE: "00000"
+      RESUME_EMAIL: test.applicant@example.com
     timeout-minutes: 25          # the browser adapter tests alone take about 12 minutes on a GitHub runner
     steps:
       - uses: actions/checkout@v4

@@ -126,7 +126,7 @@ def test_location_follows_the_posting():
               fld("Zip Code", required=True), fld("Country", "select", ["Canada", "United States"]), fld("Location (City)")]
     got = {f.label: a for f, a in A.plan(fields, us)}
     assert got["Street Address"].value == ANS["location"]["street_address"]
-    assert got["City"].value == "New York, NY" and got["State"].value == "New York" and got["Zip Code"].value == "00000"
+    assert got["City"].value == "New York, NY" and got["State"].value == "New York" and got["Zip Code"].value == ANS["location"]["postal_code"]
     assert got["Country"].value == "United States" and got["Location (City)"].value == "San Jose, CA"
 
 
