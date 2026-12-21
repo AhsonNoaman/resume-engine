@@ -219,6 +219,27 @@ def test_personal_details_come_from_secrets_and_stay_out_of_the_log():
         assert "Ahson" in logged
 
 
+def test_gpa_only_where_the_form_requires_it():
+    from engine.apply import answers as A, brain
+    from engine.apply.adapters.base import Field
+    ans = A.load_answers(ROOT / "apply" / "answers.yaml")
+    row = {"key": "gh:7", "company": "Acme", "title": "PM Intern", "city": "Toronto, ON", "country": "CA",
+           "graduation": "Dec 2027", "status": "ready", "notes": [], "tier": 0, "url": "https://x"}
+    opt = Field(id="g1", label="GPA", kind="text", required=False)
+    opt2 = Field(id="g2", label="Cumulative GPA (optional)", kind="number", required=False)
+    req = Field(id="g3", label="What is your GPA?", kind="text", required=True)
+    old = brain.ask
+    brain.ask = lambda row, qs, answers, text: {x["id"]: {"kind": "short", "value": "3.9", "why": ""} for x in qs}
+    try:
+        d, _ = run.decide_answers([opt, opt2, req], A.Context(ans, row), row, ans,
+                                  cached={"GPA": {"value": "3.9", "source": "llm"}})
+    finally:
+        brain.ask = old
+    got = {f.id: a for f, a in d}
+    assert got["g1"].value in (None, "") and got["g2"].value in (None, ""), "an optional GPA box stays empty"
+    assert got["g3"].value not in (None, ""), "a required GPA box is filled"
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

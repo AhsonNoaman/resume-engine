@@ -30,6 +30,7 @@ from .browser import launch
 ROOT = ledger.ROOT
 SHOTS = ROOT / "apply" / "shots"
 MASK = re.compile(r"street|address|postal|zip", re.I)
+GPA_RX = re.compile(r"\bc?gpa\b|grade point|grade average|cumulative average|academic average", re.I)
 
 
 def shot(page, key: str, stage: str) -> str:
@@ -150,10 +151,15 @@ def decide_answers(fields, ctx, row: dict, answers: dict, cached: dict | None = 
                 v = assume_any(ctx, f)
                 if v is not None and v.value not in (None, ""):
                     a.value, a.source, a.note = v.value, "assumed", v.note or "assumed, no rule and no Claude answer"
+    for f, a in decided:
+        # Your GPA goes only where a form requires it: an optional GPA box stays empty whoever filled it
+        # (a rule, Claude, a draft or a saved answer).
+        if not f.required and GPA_RX.search(f.label or "") and a.value not in (None, ""):
+            a.value, a.source, a.note = None, "skip", "GPA only when required"
     if cached:
         for f, a in decided:
             c = cached.get(f.label[:160])
-            if isinstance(c, dict) and c.get("value") not in (None, "") and a.source not in ("rule", "set_me", "protected") \
+            if isinstance(c, dict) and c.get("value") not in (None, "") and a.source not in ("rule", "set_me", "protected", "skip") \
                     and not is_protected(f.label):
                 a.value, a.source = c["value"], c.get("source") or a.source
     return decided, drafts_used
