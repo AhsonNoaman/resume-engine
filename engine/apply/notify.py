@@ -58,14 +58,16 @@ def _ntfy(text: str, url: str | None, silent: bool) -> bool:
         return False
 
 
-def send(text: str, photo: str | None = None, url: str | None = None, silent: bool = False) -> bool:
+def send(text: str, photo: str | None = None, url: str | None = None, silent: bool = False,
+         markup: dict | None = None) -> bool:
     """Telegram: the screenshot with a short caption (the first lines), then the rest of the text in full,
     split under Telegram's limit. ntfy, when configured, gets the headline only."""
     token, chat = _creds()
     if not (token and chat):
         print("[notify] " + text.replace("\n", " | ")[:300], flush=True)
         return _ntfy(text, url, silent)
-    markup = {"inline_keyboard": [[{"text": "Open posting", "url": url}]]} if url else None
+    if markup is None:   # a caller's own buttons (tap.py's card) replace the default "Open posting" one
+        markup = {"inline_keyboard": [[{"text": "Open posting", "url": url}]]} if url else None
     ok = False
     try:
         rest = text
@@ -101,7 +103,7 @@ def result_message(row: dict, status: str, note: str, answered: list[dict], wher
     head = {"submitted": "✅ Applied", "needs_you": "✋ Needs you", "needs_local": "💻 Needs your computer",
             "closed": "🚫 Closed", "capped": "⏸ Cap reached", "duplicate": "↩️ Already applied",
             "deferred": "⏳ Deferred", "error": "⚠️ Error", "filled": "📝 Filled, not submitted",
-            "skipped": "⏭ Skipped"}.get(status, status)
+            "skipped": "⏭ Skipped", "awaiting_tap": "👆 Waiting for your tap"}.get(status, status)
     lines = [f"<b>{head}</b> · {esc(row.get('company'))}: {esc(row.get('title'))}",
              f"📍 {esc(row.get('city') or row.get('location') or '')} · grad {esc(row.get('graduation') or '')} · {where}"]
     if note:

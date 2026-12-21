@@ -38,6 +38,7 @@ It runs on each dispatch and every two hours (the sweep). Minutes: about 3 per a
 | `submitted` | done, confirmation seen |
 | `needs_you` | filled as far as possible; a `SET_ME` answer, an eligibility flag, a question nobody can answer for you, a never-submit company, or a system with no adapter. The screenshot and the reason are in Telegram. |
 | `needs_local` | a CAPTCHA appeared; the local runner on your Mac takes it (`apply/local.sh`) |
+| `awaiting_tap` | filled on your Mac to the last step (Workday and other systems with no adapter); a Telegram card shows every answer and the terms. "Accept terms and submit" submits on the Mac's next run, only if the form still matches the card. See `engine/apply/tap.py`. |
 | `closed`, `duplicate`, `capped`, `skipped` | posting gone; already applied; a company cap; policy skip |
 | `error` | the run crashed on it (a page that did not load, an upload that failed). It is tried again on the next two runs by itself; after the third failure it stays `needs_you` with the error in `note`. To try again: `python -m engine.apply.ledger mark <key> ready`. |
 

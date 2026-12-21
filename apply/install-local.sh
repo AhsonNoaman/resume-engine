@@ -2,6 +2,8 @@
 # macOS: run apply/local.sh four times a day while the Mac is awake (launchd).
 #   bash apply/install-local.sh           # install or update: CAPTCHA leftovers (needs_local) only
 #   bash apply/install-local.sh all       # the Mac also takes the ready and check rows (the cloud's work)
+#   bash apply/install-local.sh tap       # the Mac also fills Workday and other handed-over rows for your tap in Telegram
+#   bash apply/install-local.sh all tap   # both
 #   bash apply/install-local.sh remove    # stop and remove
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -10,7 +12,10 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 mkdir -p "$HOME/Library/LaunchAgents" "$REPO/apply/logs"
 
 EXTRA=""
-if [ "${1:-}" = "all" ]; then EXTRA="<string>--all</string>"; fi
+for a in "$@"; do   # "all": the cloud's ready rows too; "tap": Workday and other handed-over rows, sent to Telegram for your tap
+  if [ "$a" = "all" ]; then EXTRA="$EXTRA<string>--all</string>"; fi
+  if [ "$a" = "tap" ]; then EXTRA="$EXTRA<string>--tap</string>"; fi
+done
 if [ "${1:-}" = "remove" ]; then
   launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
   rm -f "$PLIST"; echo "removed $LABEL"; exit 0

@@ -1,0 +1,48 @@
+name: tap
+
+# Your tap on a Telegram card ("Accept terms and submit" or "Skip"). The watcher's bot (job-watcher/tools/bot.py)
+# sends it here as a job-tap dispatch. This only writes the tap to apply/taps.json (and marks a Skip as skipped);
+# your Mac's next run submits a tapped row, and only when the form still matches the card you tapped.
+
+on:
+  repository_dispatch:
+    types: [job-tap]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline           # the same group as the pipeline, so the two never push over each other
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Record the tap
+        env:
+          TAP_KEY: ${{ github.event.client_payload.key }}
+          TAP_FP: ${{ github.event.client_payload.fp }}
+          TAP_ACTION: ${{ github.event.client_payload.action }}
+        run: |
+          pip install -q PyYAML requests
+          python -m engine.apply.tap record --key "$TAP_KEY" --fp "$TAP_FP" --action "$TAP_ACTION"
+      - name: Save
+        run: |
+          git config user.name "resume-engine"
+          git config user.email "resume-engine@users.noreply.github.com"
+          git add apply/taps.json apply/queue.json apply/QUEUE.md 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "tap: $(date -u +%FT%RZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash || { python engine/merge_state.py && GIT_EDITOR=true git rebase --continue || git rebase --abort; }
+            git push -q && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not push the tap after 4 tries"
+          exit 1

@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, ledger, notify, policy, verify, writer
+from . import adapters, brain, confirm, ledger, notify, policy, steps, tap, verify, writer
 from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
@@ -85,6 +85,86 @@ def _wait_for_human(page, adapter, minutes: int = 8) -> bool:
     return False
 
 
+def decide_answers(fields, ctx, row: dict, answers: dict, cached: dict | None = None):
+    """Every answer for the fields on the page: the rules, then Claude for the rest, then the bank's drafts, then the
+    assumed answers (policy.assume_defaults). Returns (decided, drafts_used). `cached` (label -> value, from an
+    earlier run of the same form in the tap path) keeps Claude's and the drafted answers the same from run to run,
+    so the card you tapped still matches."""
+    decided = plan(fields, ctx)
+    cached = cached or {}
+
+    # ask Claude about what the rules could not settle
+    open_q = [(f, a) for f, a in decided if a.source == "unknown" and f.kind != "file"]
+    llm = {}
+    if open_q:
+        qs = [{**f.summary(), "help": f.help} for f, _ in open_q]
+        llm = brain.ask(row, qs, answers, posting_text(row))
+    drafts_used = []
+    for f, a in open_q:
+        got = llm.get(f.id)
+        if not got or got["kind"] == "unsure" or not got["value"]:
+            a.source, a.note = "unknown", (got or {}).get("why", a.note) or a.note
+            continue
+        if got["kind"] == "freetext":
+            if not policy.may_draft_freetext(answers):
+                a.source, a.note = "unknown", "needs a written answer (policy.freetext is review)"
+                continue
+            a.value, a.source = brain.clean_freetext(got["value"]), "draft"
+            drafts_used.append(f.id)
+        else:
+            if f.options:
+                from .forms import match_option
+                pick = match_option(got["value"], f.options)
+                if not pick:
+                    a.source, a.note = "unknown", f"Claude chose {got['value']!r}, not an option"
+                    continue
+                got["value"] = pick
+            a.value, a.source, a.note = got["value"], "llm", got.get("why", "")
+    for f, a in decided:
+        # never a Claude answer for work status or an address, whatever the model said (the rules are the only source)
+        if a.source in ("llm", "draft") and is_protected(f.label):
+            a.value, a.source, a.note = None, "protected", "only you answer this one"
+        # nothing Claude wrote may carry a banned word or a dash
+        if a.source in ("llm", "draft") and isinstance(a.value, str) and brain.banned_in(a.value):
+            a.note = f"Claude's text used a banned word ({brain.banned_in(a.value)!r})"
+            a.value, a.source = None, "unknown"
+        # a SET_ME value that slipped through a rule stops the application like any other
+        if a.source != "set_me" and "SET_ME" in str(a.value or ""):
+            a.value, a.source = None, "set_me"
+    if policy.may_draft_freetext(answers):
+        # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank;
+        # a required box always gets one (the general frame), an optional one only when a frame fits the question
+        for f, a in decided:
+            if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
+                    and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
+                text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label))))
+                if text:
+                    a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
+                    drafts_used.append(f.id)
+    if (answers.get("policy") or {}).get("assume_defaults", True):
+        # the last resort for a required question nobody could answer: the answer that keeps the application
+        # moving ("No" to anything disqualifying, "Yes" to ability, willingness and acknowledgements, the option
+        # closest to the posting for the rest, N/A for a short box), marked "assumed" so he sees it in Telegram
+        for f, a in decided:
+            if f.required and a.source in ("unknown", "skip") and a.value in (None, "") and f.kind != "file":
+                v = assume_any(ctx, f)
+                if v is not None and v.value not in (None, ""):
+                    a.value, a.source, a.note = v.value, "assumed", v.note or "assumed, no rule and no Claude answer"
+    if cached:
+        for f, a in decided:
+            c = cached.get(f.label[:160])
+            if isinstance(c, dict) and c.get("value") not in (None, "") and a.source not in ("rule", "set_me", "protected") \
+                    and not is_protected(f.label):
+                a.value, a.source = c["value"], c.get("source") or a.source
+    return decided, drafts_used
+
+
+def remembered(decided) -> dict:
+    """The answers a later run must repeat word for word for the tap card to still match (Claude's, drafted, assumed)."""
+    return {f.label[:160]: {"value": a.value, "source": a.source} for f, a in decided
+            if a.source in ("llm", "draft", "assumed") and a.value not in (None, "") and f.kind != "file"}
+
+
 def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, headed: bool | None = None,
               led: list[dict] | None = None) -> dict:
     """Returns the ledger entry written (or that would be written in a dry run)."""
@@ -97,6 +177,12 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         entry.update(status=decision.status_if_blocked, note="; ".join(decision.reasons))
         return entry
     adapter = adapters.pick(row)
+    stepper = adapters.step_adapter(row) if adapter is None else None
+    if stepper is not None and where == "local" and tap.enabled() and decision.submit:
+        # Workday on your Mac: step by step, with your tap before an account, a terms box and the submit
+        # (engine/apply/steps.py). A row held back for any other reason (never-submit, a flag) goes on as before.
+        return steps.apply_steps(pw, row, answers, where, stepper, launch, shot, masked_shot, decide_answers, remembered,
+                                 dry_run=dry_run)
     if adapter is None:
         # Workday, iCIMS, a company's own form: fill what can be filled with the generic adapter and
         # leave it for a person (never submitted), or do not open it at all (policy.unknown_forms: skip).
@@ -137,65 +223,7 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             entry.update(status="needs_you", note=entry["note"] + "no form fields found on the page")
             entry["shots"].append(shot(page, key, "nofields"))
             return entry
-        decided = plan(fields, ctx)
-
-        # ask Claude about what the rules could not settle
-        open_q = [(f, a) for f, a in decided if a.source == "unknown" and f.kind != "file"]
-        llm = {}
-        if open_q:
-            qs = [{**f.summary(), "help": f.help} for f, _ in open_q]
-            llm = brain.ask(row, qs, answers, posting_text(row))
-        drafts_used = []
-        for f, a in open_q:
-            got = llm.get(f.id)
-            if not got or got["kind"] == "unsure" or not got["value"]:
-                a.source, a.note = "unknown", (got or {}).get("why", a.note) or a.note
-                continue
-            if got["kind"] == "freetext":
-                if not policy.may_draft_freetext(answers):
-                    a.source, a.note = "unknown", "needs a written answer (policy.freetext is review)"
-                    continue
-                a.value, a.source = brain.clean_freetext(got["value"]), "draft"
-                drafts_used.append(f.id)
-            else:
-                if f.options:
-                    from .forms import match_option
-                    pick = match_option(got["value"], f.options)
-                    if not pick:
-                        a.source, a.note = "unknown", f"Claude chose {got['value']!r}, not an option"
-                        continue
-                    got["value"] = pick
-                a.value, a.source, a.note = got["value"], "llm", got.get("why", "")
-        for f, a in decided:
-            # never a Claude answer for work status or an address, whatever the model said (the rules are the only source)
-            if a.source in ("llm", "draft") and is_protected(f.label):
-                a.value, a.source, a.note = None, "protected", "only you answer this one"
-            # nothing Claude wrote may carry a banned word or a dash
-            if a.source in ("llm", "draft") and isinstance(a.value, str) and brain.banned_in(a.value):
-                a.note = f"Claude's text used a banned word ({brain.banned_in(a.value)!r})"
-                a.value, a.source = None, "unknown"
-            # a SET_ME value that slipped through a rule stops the application like any other
-            if a.source != "set_me" and "SET_ME" in str(a.value or ""):
-                a.value, a.source = None, "set_me"
-        if policy.may_draft_freetext(answers):
-            # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank;
-            # a required box always gets one (the general frame), an optional one only when a frame fits the question
-            for f, a in decided:
-                if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
-                        and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
-                    text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label))))
-                    if text:
-                        a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
-                        drafts_used.append(f.id)
-        if (answers.get("policy") or {}).get("assume_defaults", True):
-            # the last resort for a required question nobody could answer: the answer that keeps the application
-            # moving ("No" to anything disqualifying, "Yes" to ability, willingness and acknowledgements, the option
-            # closest to the posting for the rest, N/A for a short box), marked "assumed" so he sees it in Telegram
-            for f, a in decided:
-                if f.required and a.source in ("unknown", "skip") and a.value in (None, "") and f.kind != "file":
-                    v = assume_any(ctx, f)
-                    if v is not None and v.value not in (None, ""):
-                        a.value, a.source, a.note = v.value, "assumed", v.note or "assumed, no rule and no Claude answer"
+        decided, drafts_used = decide_answers(fields, ctx, row, answers, cached=row.get("tap_answers"))
         # what is still open after every pass (an assumed or drafted answer is an answer)
         unresolved = [f for f, a in decided if f.required and f.kind != "file" and (a.source in ("protected", "unknown") or a.value in (None, ""))]
         set_me = [f for f, a in decided if a.source == "set_me" and (f.required or f.kind in ("text", "select", "combobox"))]
@@ -269,7 +297,33 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         if dry_run:
             entry.update(status="filled", note=entry["note"] + f"dry run: {filled} fields filled, not submitted")
             return entry
-        if not decision.submit:
+        tapped = False
+        if not decision.submit and _tap_path(decision, where):
+            # Tap-to-submit (engine/apply/tap.py): a system with no adapter, filled on your Mac. The card shows every
+            # answer and the terms; only your tap, matched to this exact form, ticks the terms boxes and submits.
+            terms = tap.terms_items(page, [f for f, _ in decided])
+            fp = tap.fingerprint(key, entry["answers"], terms)
+            entry["tap_fp"] = fp
+            entry["tap_answers"] = remembered(decided)
+            earlier = tap.tap_for(key)
+            if tap.matches(key, fp):
+                tap.tick_terms(adapter, page, [f for f, _ in decided], terms)
+                entry["note"] += "you tapped Accept terms and submit; "
+                entry["tapped"] = True
+                tapped = True
+            else:
+                why = "the form changed since your tap, so here is a new card" if earlier and earlier.get("action") == "submit" else ""
+                sysname = adapters.system_name(row)
+                sent = tap.send_card(row, entry["answers"], terms, sysname, fp,
+                                     photo=next((s for s in reversed(entry["shots"]) if s), None))
+                entry.update(status=tap.STATUS if sent else "needs_you",
+                             note=entry["note"] + (why + "; " if why else "") +
+                             ("filled to the last step; waiting for your tap in Telegram" if sent else
+                              "filled to the last step; the Telegram card could not be sent, so finish it by hand"))
+                if earlier:
+                    tap.consume(key)   # an old tap never submits a different form
+                return entry
+        if not decision.submit and not tapped:
             entry.update(status="needs_you", note=entry["note"] + "filled but not submitted: " + "; ".join(decision.reasons))
             return entry
         try:
@@ -322,6 +376,19 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             pass
 
 
+def _tap_path(decision, where: str) -> bool:
+    """The tap path takes a row only when the one thing holding the submit back is a missing adapter (a system the
+    machine does not submit to by itself), on your Mac. A never-submit company, a flagged posting, auto_submit none
+    or a check row keeps its own verdict and is never offered as a tap."""
+    return (tap.enabled() and where == "local" and bool(decision.reasons)
+            and all(str(r).startswith("no adapter for ") for r in decision.reasons))
+
+
+def _handed_over(r: dict) -> bool:
+    """A row the cloud handed over without opening it (no adapter there): the Mac can fill it for a tap."""
+    return r.get("status") == "needs_you" and "no automatic adapter" in (r.get("note") or "") and not r.get("submit_pressed")
+
+
 def pick_rows(args) -> list[dict]:
     if args.url:
         return [{"key": args.key or args.url, "url": args.url, "apply_url": args.url, "company": args.company or "",
@@ -335,7 +402,10 @@ def pick_rows(args) -> list[dict]:
         want = {"ready", "check", "needs_local"}   # the Mac does the cloud's work too
     if args.status:
         want = set(args.status.split(","))
-    rows = [r for r in rows if r.get("status") in want]
+    taps = tap.read_taps() if args.where == "local" else {}
+    rows = [r for r in rows if r.get("status") in want
+            or (args.where == "local" and r.get("status") == tap.STATUS and (taps.get(r.get("key")) or {}).get("action") == "submit")
+            or (args.where == "local" and getattr(args, "tap", False) and _handed_over(r))]
     if args.dry_run:
         rows = [r for r in rows if not r.get("rehearsed")]  # each row is rehearsed once
     rows.sort(key=lambda r: (int(r.get("priority") or 3), -(r.get("posted") or 0), r.get("built") or ""))
@@ -416,6 +486,8 @@ def main(argv=None) -> int:
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--answers", help="alternative answers.yaml (tests)")
     ap.add_argument("--all", action="store_true", help="local: also take the ready and check rows, not only CAPTCHA leftovers")
+    ap.add_argument("--tap", action="store_true", help="local: also fill the rows the cloud handed over (Workday and other "
+                    "systems with no adapter) and send each one to Telegram for your tap")
     args = ap.parse_args(argv)
 
     if args.where == "local":   # the Mac honours the same two switches as the cloud (from .env)
@@ -426,6 +498,11 @@ def main(argv=None) -> int:
             args.dry_run = True
     answers = load_answers(Path(args.answers)) if args.answers else load_answers()
     if not args.url:
+        if not args.dry_run and verify.imap_configured():
+            try:   # "submit pressed, no confirmation" rows: settled from the inbox before anything else
+                confirm.settle()
+            except Exception as e:  # noqa: BLE001
+                print(f"[apply] confirmation check skipped ({type(e).__name__})", flush=True)
         reopen_unblocked(answers)
     rows = pick_rows(args)
     if not rows:
@@ -488,8 +565,17 @@ def main(argv=None) -> int:
                     extra["submit_pressed"] = ledger.now()   # never pressed again by a machine
                 if entry.get("code_pending"):
                     extra["code_pending"] = ledger.now()     # goes again by itself once the inbox can be read
+                if entry.get("tap_fp"):
+                    extra["tap_fp"] = entry["tap_fp"]        # the card's fingerprint: a tap must match it
+                    extra["tap_answers"] = entry.get("tap_answers") or {}   # the next run repeats these answers exactly
+                if entry.get("terms_ok"):
+                    extra["terms_ok"] = entry["terms_ok"]    # terms boxes you tapped through (Workday steps)
+                if entry["status"] == "submitted" and entry.get("tapped"):
+                    tap.consume(row.get("key") or "")
                 ledger.update_queue(row.get("key"), status=entry["status"], note=entry["note"][:300], **extra)
-            if entry["status"] == "submitted" or (args.where == "local" and entry["status"] not in ("deferred", "duplicate", "skipped")):
+            if entry["status"] == tap.STATUS:
+                pass   # the card is its Telegram message already
+            elif entry["status"] == "submitted" or (args.where == "local" and entry["status"] not in ("deferred", "duplicate", "skipped")):
                 # a submitted application gets its own message with every answer, to look over afterwards
                 notify.send(notify.result_message(row, entry["status"], entry["note"], entry.get("answers", []), args.where),
                             photo=next((s for s in reversed(entry.get("shots", [])) if s), None), url=row.get("url"))

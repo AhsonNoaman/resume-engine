@@ -297,7 +297,11 @@ def select(bank: dict, family: str, jd: str = "", company: str = "", title: str 
 
     plan = {"family": family, "roles": {}, "extra": list(preset.get("extra", [])), "skills": list(preset["skills"]),
             "coursework": preset.get("coursework", "default"), "discreet": discreet, "weights": weights,
-            "upcoming": upcoming_choice(bank, family, title, company)}
+            "upcoming": upcoming_choice(bank, family, title, company),
+            # a preset may print projects (deployment roles: the things he built and shipped), best fit first
+            "projects": preset.get("projects"),
+            "projects_order": sorted(bank.get("projects") or [], key=lambda p: -sum(sorted(
+                (weights.get(t, 0) for t in p.get("tags", [])), reverse=True)[:3]))}
     for r in bank["roles"]:
         ranked = sorted(r["bullets"], key=score, reverse=True)
         plan["roles"][r["id"]] = [{"id": b["id"], "score": score(b), "short": b.get("short"),
@@ -338,7 +342,7 @@ def layout(bank: dict, plan: dict, counts: dict, job: dict) -> dict:
     if counts.get("_projects"):
         sections.append({"title": "Projects", "kind": "projects", "entries": [
             {"a": tex(p["name"]), "d": tex(p["when"]), "bullets": [tex(p["text"])]}
-            for p in bank["projects"][: counts["_projects"]]]})
+            for p in (plan.get("projects_order") or bank["projects"])[: counts["_projects"]]]})
     if entries["leadership"]:
         sections.append({"title": "Leadership", "kind": "entries", "entries": entries["leadership"]})
     sections.append({"title": "Education", "kind": "entries", "entries": [{
@@ -347,8 +351,10 @@ def layout(bank: dict, plan: dict, counts: dict, job: dict) -> dict:
     sections.append({"title": "Skills", "kind": "skills",
                      "lines": [(tex(k), tex(bank["skills"][k])) for k in plan["skills"][: counts.get("_skills", 4)]]})
     p = bank["person"]
+    site = p.get("site") if bank["rules"].get("site_in_header") else ""
     return {"name": tex(p["name"]), "city": tex(job["city"]), "phone": tex(p["phone"]), "email": tex(p["email"]),
             "email_raw": p["email"], "linkedin": tex(p["linkedin"]), "linkedin_raw": p["linkedin"],
+            "site": tex(site or ""), "site_raw": site or "",
             "sections": sections,
             "target": tex(f"{job.get('company', '')}, {job.get('title', '')}, {job['city']}")}
 
@@ -416,7 +422,7 @@ def start_counts(bank: dict, plan: dict) -> dict:
     """Bullets per role before fitting: the upcoming role only where the plan says it helps."""
     extra = [x for x in plan["extra"] if x in plan["roles"]]
     counts = {"gemini": 5, "uber": 5, "fund": 1, "_skills": 4, "_awards": 2,
-              "_projects": 3 if bank["rules"].get("include_projects") else 0}
+              "_projects": plan["projects"] if plan.get("projects") is not None else (3 if bank["rules"].get("include_projects") else 0)}
     if (plan.get("upcoming") or upcoming_choice(bank, plan.get("family", ""))).get("show"):
         for r in bank["roles"]:
             if r.get("upcoming"):

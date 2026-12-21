@@ -534,10 +534,37 @@ class Greenhouse(Adapter):
     @staticmethod
     def _fill_text(f: Field, text: str) -> None:
         loc = f.locator
+
+        def same(got: str, want: str) -> bool:
+            if got == want:
+                return True
+            if f.kind == "tel" and re.sub(r"\D", "", got) == re.sub(r"\D", "", want):
+                return True
+            # a form that tidies spaces or line endings as you type still holds the same answer
+            return re.sub(r"\s+", " ", got).strip() == re.sub(r"\s+", " ", want).strip()
+
+        # A box with a character limit: cut the answer at the last whole word that fits, so the form keeps a
+        # readable answer instead of rejecting it (only free-text answers are ever that long).
+        try:
+            limit = int(loc.get_attribute("maxlength") or 0)
+        except (TypeError, ValueError):
+            limit = 0
+        if limit > 0 and len(text) > limit and (f.kind == "textarea" or len(text.split()) >= 8):
+            cut = text[:limit]
+            text = cut.rsplit(" ", 1)[0].rstrip(" ,;:") if " " in cut else cut
         loc.fill("")
         loc.fill(text)
-        got = loc.input_value()
-        if got != text and not (f.kind == "tel" and re.sub(r"\D", "", got) == re.sub(r"\D", "", text)):
+        if same(loc.input_value(), text):
+            return
+        # Some forms only keep what arrives as key presses (a controlled input that resets a pasted value):
+        # type it character by character once, then check again.
+        try:
+            loc.fill("")
+            loc.press_sequentially(text, delay=12)
+            loc.page.wait_for_timeout(200)
+        except Exception:  # noqa: BLE001
+            pass
+        if not same(loc.input_value(), text):
             raise RuntimeError(f"{f.label[:60]}: the typed value did not stick")
 
     @staticmethod
@@ -599,6 +626,14 @@ class Greenhouse(Adapter):
             shorter = typed.split(",")[0].strip() if "," in typed else typed.split()[0]
             if shorter and shorter != typed:
                 pick = self._try_type(page, f, shorter, value)
+            # a school or employer list that names it differently ("Wilfrid Laurier" for "Wilfrid Laurier University"):
+            # the name without the generic words, then its first two words. The pick must still match the answer.
+            if not pick and "," not in typed:
+                core = re.sub(r"\b(the|university|college|of|inc\.?|llc|ltd\.?|corp\.?|corporation|company)\b", " ", typed, flags=re.I)
+                core = re.sub(r"\s+", " ", core).strip()
+                for attempt in (core, " ".join(typed.split()[:2])):
+                    if not pick and attempt and attempt not in (typed, shorter) and len(attempt) >= 3:
+                        pick = self._try_type(page, f, attempt, value)
         if not pick:
             self._close_menu(page, loc)
             raise RuntimeError(f"{f.label[:60]}: the dropdown offered no option for the answer")
@@ -612,8 +647,29 @@ class Greenhouse(Adapter):
             nx, npk = norm(x), norm(pick)
             return bool(nx) and (npk in nx or nx in npk or any(len(w) >= 2 and w in npk for w in nx.split()))
         ok = any(norm(pick) == norm(x) for x in shown) if multi else any(short(x) for x in shown)
+        for _ in range(4):   # a control that shows the choice a moment after the click (a slow re-render)
+            if ok:
+                break
+            page.wait_for_timeout(400)
+            shown = self._shown_values(loc)
+            ok = any(norm(pick) == norm(x) for x in shown) if multi else any(short(x) for x in shown)
         if not ok:
             raise RuntimeError(f"{f.label[:60]}: the chosen option is not shown in the control")
+
+    @staticmethod
+    def _shown_values(loc) -> list[str]:
+        """What the control shows as chosen: the rendered value, the input's own value, and a hidden input that
+        carries the choice for the form (some typeaheads render the place only there)."""
+        try:
+            return loc.evaluate("""el => { const c = el.closest('.select__control, [class*="__control"], [class*="control"]') || el.parentElement;
+                const box = el.closest('.field, .select, [class*="field"], [class*="question"]') || c || el.parentElement;
+                const p = [...(c || el).querySelectorAll('[class*="single-value"], [class*="multi-value__label"], [class*="selected-value"], [aria-selected="true"]')]
+                  .map(x => x.textContent.trim());
+                p.push((el.value || '').trim(), (el.getAttribute('data-selected') || '').trim());
+                if (box) [...box.querySelectorAll('input[type=hidden]')].forEach(h => p.push((h.value || '').trim()));
+                return p.filter(Boolean); }""") or []
+        except Exception:  # noqa: BLE001
+            return []
 
     def _group_box(self, f: Field, i: int):
         d = f.raw
