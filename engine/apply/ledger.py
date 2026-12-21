@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 APPLY = ROOT / "apply"
-STATUSES = ("submitted", "needs_you", "needs_local", "closed", "capped", "duplicate", "deferred", "skipped", "error", "filled")
+STATUSES = ("submitted", "needs_you", "needs_local", "closed", "capped", "duplicate", "deferred", "skipped", "error", "filled", "awaiting_tap")
 
 
 def now() -> str:

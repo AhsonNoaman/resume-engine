@@ -72,6 +72,8 @@ def reason(r: dict) -> str:
         if "could not be attached" in n:
             return "resume upload failed in the cloud: your computer"
         return "your computer"
+    if st == "awaiting_tap":
+        return "tap Accept terms and submit in Telegram"
     if st != "needs_you":
         return ""
     if r.get("submit_pressed"):
