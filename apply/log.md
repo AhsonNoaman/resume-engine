@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-21 20:47 | needs_you | Santander | [Digital Product Management Intern](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Boston/XMLNAME-2027-Digital-Product-Management-Summer-Intern_Req1643005) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-21 20:47 | needs_you | Santander | [Risk Model Development Intern](https://santander.wd3.myworkdayjobs.com/SantanderCareers/job/Boston/XMLNAME-2027-Risk-Model-Development-Summer-Intern_Req1643055) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-21 20:47 | needs_you | Hearst | [Associate Product Manager - Digital Mobile & Streaming](https://job-boards.greenhouse.io/hearst/jobs/4561923009) | cloud | verification code typed, could not press submit again (TimeoutError). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) and this row goes again by its |
+| 2026-12-21 20:46 | needs_you | Aircapture | [Technical Program Management Intern](https://job-boards.greenhouse.io/aircapture/jobs/4737862006) | cloud | submit did not confirm: Attach: Cover Letter is required. |
 | 2026-12-21 19:45 | needs_you | NC | [Statewide Apprenticeship Program Manager](https://nc.wd108.myworkdayjobs.com/nc_careers/job/Wake-County-NC/Statewide-Apprenticeship-Program-Manager_JR-131040) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-21 19:45 | needs_you | Hearst | [Associate Product Manager - Digital Mobile & Streaming](https://job-boards.greenhouse.io/hearst/jobs/4561923009) | cloud | verification code typed, could not press submit again (TimeoutError). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) and this row goes again by its |
 | 2026-12-21 19:44 | submitted | Tapestry | [2027 Intern, Business Operations: Finance & Operations](https://job-boards.greenhouse.io/tapestryenergy/jobs/8994292002) | cloud | Thank you for applying. We have received your application and appreciate your interest in Tapestry. Our team reviews applications thoughtfully against the needs |
@@ -392,6 +396,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-21T20:47 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
+
+- Please tell us how you heard about this job:: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
+
+</details>
 
 <details><summary>2026-12-21T19:45 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
 
