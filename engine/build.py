@@ -21,6 +21,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import os
 import yaml
 from jinja2 import Environment, FileSystemLoader
 
@@ -81,8 +82,36 @@ AWAY_TITLE = re.compile(r"\b(product|design(ers?|ing)?|ux|ui|user research|gtm|g
 
 
 # ------------------------------------------------------------------ helpers
+_ENV_RX = re.compile(r"\$\{([A-Z][A-Z0-9_]*)\}")
+
+
+def from_env(obj, missing: list):
+    """Personal details live in secrets, not in this public repository: a value written as ${NAME} is read from the
+    environment (GitHub Actions secrets in the cloud, .env on your Mac). A missing one is collected in `missing`."""
+    if isinstance(obj, dict):
+        return {k: from_env(v, missing) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [from_env(v, missing) for v in obj]
+    if isinstance(obj, str) and "${" in obj:
+        def sub(m):
+            v = os.environ.get(m.group(1), "").strip()
+            if not v:
+                missing.append(m.group(1))
+                return "SET_ME"
+            return v
+        return _ENV_RX.sub(sub, obj)
+    return obj
+
+
 def load_bank(path: Path | None = None) -> dict:
-    return yaml.safe_load((path or ROOT / "bank.yaml").read_text())
+    """bank.yaml with its ${NAME} values read from the environment. A missing one stops the build loudly: a resume is
+    never made without your phone or e-mail."""
+    missing: list = []
+    out = from_env(yaml.safe_load((path or ROOT / "bank.yaml").read_text()), missing)
+    if missing:
+        raise RuntimeError(f"bank.yaml needs {', '.join(sorted(set(missing)))}: add them as repository secrets "
+                           "(Settings, Secrets and variables, Actions), or to .env on your Mac")
+    return out
 
 
 def tex(s: str) -> str:

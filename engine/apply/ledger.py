@@ -31,10 +31,26 @@ def read_ledger(path: Path | None = None) -> list[dict]:
     return out
 
 
+import re as _re
+
+# This repository is public: the log keeps which questions were answered, never your phone, e-mail or address.
+LOG_MASK = _re.compile(r"street|address|postal|zip|phone|mobile|cell|e-?mail", _re.I)
+
+
+def _masked(entry: dict) -> dict:
+    out = dict(entry)
+    if isinstance(out.get("answers"), list):
+        out["answers"] = [{**a, "value": "***"} if isinstance(a, dict) and LOG_MASK.search(str(a.get("label") or ""))
+                          and a.get("value") not in (None, "", False) else a for a in out["answers"]]
+    if isinstance(out.get("tap_answers"), dict):
+        out["tap_answers"] = {k: ({**v, "value": "***"} if LOG_MASK.search(k) else v) for k, v in out["tap_answers"].items()}
+    return out
+
+
 def append(entry: dict, path: Path | None = None) -> None:
     p = path or APPLY / "log.jsonl"
     p.parent.mkdir(parents=True, exist_ok=True)
-    entry = {"at": now(), **entry}
+    entry = {"at": now(), **_masked(entry)}
     with p.open("a") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False, separators=(",", ":")) + "\n")
     render_md(read_ledger(p), p.with_suffix(".md"))
