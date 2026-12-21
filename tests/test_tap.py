@@ -175,6 +175,23 @@ def test_cached_answers_keep_the_card_stable():
     assert d3[0][1].value == v1["q2"], "work authorization comes from answers.yaml only"
 
 
+def test_confirmation_mails_are_matched_to_their_company():
+    from engine.apply import confirm
+    yes = [("Paradigm: Thank you for Applying!", "Hi Ahson Thank you for applying to the Business Operations Associate position!",
+            "Paradigm Hiring Team <no-reply@ashbyhq.com>", "Paradigm"),
+           ("Thank you for applying to Rubrik", "Your application has been received and will be reviewed.",
+            "no-reply@us.greenhouse-mail.io", "Rubrik Job Board"),
+           ("Got your application for Strategy & Operations Working Student (remote) at Clera", "Application received",
+            "Daniel <daniel@clera-talents.com>", "Clera")]
+    for subject, body, sender, company in yes:
+        assert confirm.is_thanks_for(subject, body, sender, company), company
+    no = [("Thank you for applying to Navan", "Your application has been received.", "no-reply@greenhouse-mail.io", "Rubrik"),
+          ("Your Rubrik interview", "Let's set a time.", "recruiting@rubrik.com", "Rubrik"),
+          ("Security code for your application to Roblox", "Enter this code", "no-reply@greenhouse-mail.io", "Roblox")]
+    for subject, body, sender, company in no:
+        assert not confirm.is_thanks_for(subject, body, sender, company), subject
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

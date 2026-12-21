@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, ledger, notify, policy, steps, tap, verify, writer
+from . import adapters, brain, confirm, ledger, notify, policy, steps, tap, verify, writer
 from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
@@ -498,6 +498,11 @@ def main(argv=None) -> int:
             args.dry_run = True
     answers = load_answers(Path(args.answers)) if args.answers else load_answers()
     if not args.url:
+        if not args.dry_run and verify.imap_configured():
+            try:   # "submit pressed, no confirmation" rows: settled from the inbox before anything else
+                confirm.settle()
+            except Exception as e:  # noqa: BLE001
+                print(f"[apply] confirmation check skipped ({type(e).__name__})", flush=True)
         reopen_unblocked(answers)
     rows = pick_rows(args)
     if not rows:
