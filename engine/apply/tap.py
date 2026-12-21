@@ -100,10 +100,25 @@ def tick_terms(adapter, page, fields, terms: list[dict]) -> int:
 
 
 # ------------------------------------------------------------------ the Telegram card
-def card_text(row: dict, answers: list[dict], terms: list[dict], system: str) -> str:
+STAGES = {   # what a tap on the card does: (headline, the button, the closing line)
+    "submit": ("Ready for your tap", "✅ Accept terms and submit",
+               "Accept terms and submit: your tap agrees to the terms above and submits these answers as yours. "
+               "It goes on your Mac's next run, and only if nothing on the form changed."),
+    "terms": ("A terms box needs your tap", "✅ Accept terms and continue",
+              "Accept terms and continue: your tap agrees to the terms above, and your Mac's next run carries on to the "
+              "review page. Nothing is submitted yet: you get one more card with every answer first."),
+    "account": ("New account needs your tap", "✅ Create account and continue",
+                "Create account and continue: your tap makes this site's account with the e-mail above and agrees to its "
+                "terms, on your Mac's next run. Nothing is submitted yet."),
+}
+
+
+def card_text(row: dict, answers: list[dict], terms: list[dict], system: str, stage: str = "submit") -> str:
     esc = notify.esc
-    lines = [f"<b>👆 Ready for your tap</b> · {esc(row.get('company'))}: {esc(row.get('title'))}",
-             f"📍 {esc(row.get('city') or row.get('location') or '')} · {esc(system)} · filled to the last step, not submitted"]
+    head, _, closing = STAGES.get(stage, STAGES["submit"])
+    where = "filled to the last step, not submitted" if stage == "submit" else "not submitted"
+    lines = [f"<b>👆 {head}</b> · {esc(row.get('company'))}: {esc(row.get('title'))}",
+             f"📍 {esc(row.get('city') or row.get('location') or '')} · {esc(system)} · {where}"]
     shown = [a for a in answers if a.get("value") not in (None, "", False)]
     key_ones = [a for a in shown if KEY_RX.search(a.get("label") or "") or a.get("source") == "assumed"]
     rest = [a for a in shown if a not in key_ones]
@@ -126,18 +141,18 @@ def card_text(row: dict, answers: list[dict], terms: list[dict], system: str) ->
                 lines.append(f"<blockquote expandable>{esc(t['text'][:3000])}</blockquote>")
     else:
         lines += ["", "No terms box on this form."]
-    lines += ["", "Accept terms and submit: your tap agrees to the terms above and submits these answers as yours. "
-                  "It goes on your Mac's next run, and only if nothing on the form changed."]
+    lines += ["", closing]
     return "\n".join(lines)
 
 
-def send_card(row: dict, answers: list[dict], terms: list[dict], system: str, fp: str, photo: str | None = None) -> bool:
+def send_card(row: dict, answers: list[dict], terms: list[dict], system: str, fp: str, photo: str | None = None,
+              stage: str = "submit") -> bool:
     key = row.get("key") or ""
-    buttons = [[{"text": "✅ Accept terms and submit", "callback_data": callback("submit", key, fp)}],
+    buttons = [[{"text": STAGES.get(stage, STAGES["submit"])[1], "callback_data": callback("submit", key, fp)}],
                [{"text": "⏭ Skip", "callback_data": callback("skip", key, fp)}]]
     if row.get("url"):
         buttons.append([{"text": "Open posting", "url": row["url"]}])
-    return notify.send(card_text(row, answers, terms, system), photo=photo, url=row.get("url"), markup={"inline_keyboard": buttons})
+    return notify.send(card_text(row, answers, terms, system, stage), photo=photo, url=row.get("url"), markup={"inline_keyboard": buttons})
 
 
 # ------------------------------------------------------------------ taps

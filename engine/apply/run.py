@@ -23,7 +23,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, ledger, notify, policy, tap, verify, writer
+from . import adapters, brain, ledger, notify, policy, steps, tap, verify, writer
 from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
 
@@ -177,6 +177,12 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
         entry.update(status=decision.status_if_blocked, note="; ".join(decision.reasons))
         return entry
     adapter = adapters.pick(row)
+    stepper = adapters.step_adapter(row) if adapter is None else None
+    if stepper is not None and where == "local" and tap.enabled() and decision.submit:
+        # Workday on your Mac: step by step, with your tap before an account, a terms box and the submit
+        # (engine/apply/steps.py). A row held back for any other reason (never-submit, a flag) goes on as before.
+        return steps.apply_steps(pw, row, answers, where, stepper, launch, shot, masked_shot, decide_answers, remembered,
+                                 dry_run=dry_run)
     if adapter is None:
         # Workday, iCIMS, a company's own form: fill what can be filled with the generic adapter and
         # leave it for a person (never submitted), or do not open it at all (policy.unknown_forms: skip).
@@ -557,6 +563,8 @@ def main(argv=None) -> int:
                 if entry.get("tap_fp"):
                     extra["tap_fp"] = entry["tap_fp"]        # the card's fingerprint: a tap must match it
                     extra["tap_answers"] = entry.get("tap_answers") or {}   # the next run repeats these answers exactly
+                if entry.get("terms_ok"):
+                    extra["terms_ok"] = entry["terms_ok"]    # terms boxes you tapped through (Workday steps)
                 if entry["status"] == "submitted" and entry.get("tapped"):
                     tap.consume(row.get("key") or "")
                 ledger.update_queue(row.get("key"), status=entry["status"], note=entry["note"][:300], **extra)

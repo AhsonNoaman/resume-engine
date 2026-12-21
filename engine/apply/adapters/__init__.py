@@ -48,3 +48,11 @@ def system_name(row: dict) -> str:
             return name
     ats = (row.get("ats") or "").lower()
     return ats if ats and ats not in ("simplify", "unknown", "other", "") else "the company's own site"
+
+
+def step_adapter(row: dict):
+    """A multi-step adapter for your Mac (Workday), or None. Never in ADAPTERS: the cloud never opens these sites,
+    and pick() keeps answering None for them, so everything the cloud does stays as it was."""
+    from .workday import Workday
+    url, ats = (row.get("apply_url") or row.get("url") or "").lower(), (row.get("ats") or "").lower()
+    return Workday() if Workday.matches(url, ats) else None

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Product Manager Intern | Acme Careers</title>
+<style>body{font-family:sans-serif} .modal{border:1px solid #888;padding:8px} [data-automation-id="click_filter"]{position:absolute;inset:0}
+.btnwrap{position:relative;display:inline-block} [role="listbox"]{border:1px solid #999}</style></head>
+<body>
+<!-- A copy of Workday's application flow, built from the data-automation-id attributes Workday uses on every tenant.
+     Hash flags: acct = an account already exists for the e-mail; slow = the step text changes late. -->
+<div id="root"></div>
+<script>
+const flags = new URLSearchParams(location.hash.slice(1).replace(/,/g, '&'));
+const root = document.getElementById('root');
+const state = {account: flags.has('acct'), uploaded: false, values: {}};
+const h = (html) => { root.innerHTML = html; };
+const field = (id, label, inner, req) => `<div data-automation-id="formField-${id}"><label for="${id}">${label}${req ? '<abbr>*</abbr>' : ''}</label>${inner}</div>`;
+const nextBtn = (text) => `<div data-automation-id="pageFooter"><button data-automation-id="bottom-navigation-next-button">${text}</button></div>`;
+const err = (msgs) => { const e = document.getElementById('errs'); e.innerHTML = msgs.map(m => `<div data-automation-id="errorMessage">${m}</div>`).join(''); };
+
+function job() {
+  h(`<h2 data-automation-id="jobPostingHeader">Product Manager Intern</h2><p>Build things.</p>
+     <a role="button" data-automation-id="adventureButton" href="#" id="apply">Apply</a><div id="modal"></div>`);
+  document.getElementById('apply').onclick = (e) => { e.preventDefault();
+    document.getElementById('modal').innerHTML = `<div class="modal"><a role="button" data-automation-id="autofillWithResume" href="#">Autofill with Resume</a>
+      <a role="button" data-automation-id="applyManually" href="#" id="manual">Apply Manually</a></div>`;
+    document.getElementById('manual').onclick = (ev) => { ev.preventDefault(); signin(); }; };
+}
+function signin(msg) {
+  h(`<h2>Sign In</h2><div id="errs">${msg ? `<div data-automation-id="errorMessage">${msg}</div>` : ''}</div>
+     <input data-automation-id="email" type="email" aria-label="Email Address">
+     <input data-automation-id="password" type="password" aria-label="Password">
+     <div class="btnwrap"><button data-automation-id="signInSubmitButton">Sign In</button><div data-automation-id="click_filter" id="cf"></div></div>
+     <a href="#" data-automation-id="createAccountLink" id="cal">Create Account</a>`);
+  document.getElementById('cf').onclick = () => {
+    const em = document.querySelector('[data-automation-id="email"]').value, pw = document.querySelector('[data-automation-id="password"]').value;
+    if (state.account && em && pw) step(0); else signin('Wrong email address or password. Try again, or create an account.'); };
+  document.getElementById('cal').onclick = (e) => { e.preventDefault(); create(); };
+}
+function create() {
+  h(`<h2>Create Account</h2><div id="errs"></div>
+     <input data-automation-id="email" type="email" aria-label="Email Address">
+     <input data-automation-id="password" type="password" aria-label="Password">
+     <input data-automation-id="verifyPassword" type="password" aria-label="Verify New Password">
+     <div><input type="checkbox" id="cac" data-automation-id="createAccountCheckbox">
+       <label for="cac">Yes, I have read and consent to the <a href="https://example.com/acme-privacy">Acme Candidate Privacy Policy</a></label></div>
+     <div class="btnwrap"><button data-automation-id="createAccountSubmitButton">Create Account</button><div data-automation-id="click_filter" id="cf"></div></div>`);
+  document.getElementById('cf').onclick = () => {
+    const pw = document.querySelector('[data-automation-id="password"]').value, vp = document.querySelector('[data-automation-id="verifyPassword"]').value;
+    if (!document.getElementById('cac').checked) return err(['You must agree to the terms.']);
+    if (!pw || pw !== vp) return err(['Passwords must match.']);
+    state.account = true; step(0); };
+}
+const STEPS = [
+  {title: 'My Information', html: () =>
+    field('legalNameSection_firstName', 'First Name', '<input type="text" id="legalNameSection_firstName">', 1) +
+    field('legalNameSection_lastName', 'Last Name', '<input type="text" id="legalNameSection_lastName">', 1) +
+    field('email', 'Email', '<input type="email" id="email">', 1) +
+    field('phone-number', 'Phone Number', '<input type="tel" id="phone-number">', 1) +
+    field('countryDropdown', 'Country', '<button type="button" aria-haspopup="listbox" id="countryDropdown">Select One</button>', 1) +
+    field('source', 'How Did You Hear About Us?', '<div data-automation-id="multiselectInputContainer"><input type="text" id="source" data-uxi-widget-type="selectinput" placeholder="Search"></div><div class="chosen"></div>', 1) +
+    `<div data-automation-id="formField-candidateIsPreviousWorker"><fieldset><legend>Have you previously worked for Acme?<abbr>*</abbr></legend>
+       <input type="radio" name="prev" id="prevY" value="Yes"><label for="prevY">Yes</label>
+       <input type="radio" name="prev" id="prevN" value="No"><label for="prevN">No</label></fieldset></div>`,
+   check: () => ['legalNameSection_firstName', 'legalNameSection_lastName', 'email', 'phone-number'].filter(i => !document.getElementById(i).value)
+     .concat(document.getElementById('countryDropdown').innerText === 'Select One' ? ['Country'] : [])
+     .concat(document.querySelector('[data-automation-id="formField-source"] .chosen').innerText ? [] : ['How Did You Hear About Us?'])
+     .concat(document.querySelector('input[name=prev]:checked') ? [] : ['previous worker'])},
+  {title: 'My Experience', html: () =>
+    `<div data-automation-id="formField-resume"><label>Resume/CV<abbr>*</abbr></label>
+       <input type="file" data-automation-id="file-upload-input-ref" id="resumeFile"><div id="up"></div></div>` +
+    field('linkedinQuestion', 'LinkedIn', '<input type="text" id="linkedinQuestion">', 0),
+   check: () => state.uploaded ? [] : ['Resume is required']},
+  {title: 'Application Questions', html: () =>
+    field('q1', 'Are you legally authorized to work in the United States?', '<button type="button" aria-haspopup="listbox" id="q1">Select One</button>', 1) +
+    field('q2', 'Why are you interested in this role at Acme?', '<textarea id="q2"></textarea>', 1),
+   check: () => (document.getElementById('q1').innerText === 'Select One' ? ['authorization'] : []).concat(document.getElementById('q2').value ? [] : ['Why'])},
+  {title: 'Voluntary Disclosures', html: () =>
+    field('gender', 'Gender', '<button type="button" aria-haspopup="listbox" id="gender">Select One</button>', 0) +
+    `<div data-automation-id="formField-agreementCheckbox"><input type="checkbox" id="agree">
+       <label for="agree">I have read and consent to the <a href="https://example.com/acme-terms">Terms and Conditions</a><abbr>*</abbr></label></div>`,
+   check: () => document.getElementById('agree').checked ? [] : ['You must accept the terms and conditions']},
+];
+const LISTS = {countryDropdown: ['Select One', 'Canada', 'United States of America'], q1: ['Select One', 'Yes', 'No'],
+               gender: ['Select One', 'Male', 'Female', 'I do not wish to answer']};
+function wire() {
+  document.querySelectorAll('button[aria-haspopup="listbox"]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[role="listbox"]').forEach(x => x.remove());
+    const lb = document.createElement('ul'); lb.setAttribute('role', 'listbox');
+    LISTS[b.id].forEach(o => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o;
+      li.onclick = () => { b.innerText = o; lb.remove(); }; lb.appendChild(li); });
+    document.body.appendChild(lb); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('[role="listbox"]').forEach(x => x.remove()); });
+  const src = document.getElementById('source');
+  if (src) src.addEventListener('keydown', e => { if (e.key !== 'Enter') return;
+    document.querySelectorAll('[data-automation-id="promptOption"]').forEach(x => x.remove());
+    const q = src.value.toLowerCase(), box = document.createElement('div');
+    ['Company careers page', 'LinkedIn', 'Referral'].filter(o => o.toLowerCase().includes(q.split(' ')[0])).forEach(o => {
+      const d = document.createElement('div'); d.setAttribute('data-automation-id', 'promptOption'); d.textContent = o;
+      d.onclick = () => { document.querySelector('[data-automation-id="formField-source"] .chosen').innerText = o; box.remove(); src.value = ''; };
+      box.appendChild(d); });
+    document.body.appendChild(box); });
+  const f = document.getElementById('resumeFile');
+  if (f) f.onchange = () => { state.uploaded = true;
+    document.getElementById('up').innerHTML = '<div data-automation-id="file-upload-successful">Successfully Uploaded!</div>'; };
+}
+function step(i) {
+  if (i >= STEPS.length) return review();
+  const s = STEPS[i];
+  h(`<h2 data-automation-id="pageHeader">${s.title}</h2><div id="errs"></div>${s.html()}${nextBtn('Save and Continue')}`);
+  wire();
+  document.querySelector('[data-automation-id="bottom-navigation-next-button"]').onclick = () => {
+    const bad = s.check();
+    if (bad.length) return err(bad.map(b => 'Error: ' + b));
+    if (flags.has('slow')) setTimeout(() => step(i + 1), 600); else step(i + 1); };
+}
+function review() {
+  h(`<h2 data-automation-id="pageHeader">Review</h2><p>Check your application before you submit it.</p>${nextBtn('Submit')}`);
+  document.querySelector('[data-automation-id="bottom-navigation-next-button"]').onclick = () =>
+    h('<div data-automation-id="congratulationsPopup"><h2>Application Submitted</h2><p>Thank you for applying.</p></div>');
+}
+if (flags.has('closed')) h('<p>The page you are looking for doesn\'t exist.</p>'); else job();
+</script></body></html>
