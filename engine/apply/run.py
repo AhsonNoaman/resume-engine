@@ -264,14 +264,23 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
 
         if attached is True:   # a required cover-letter upload: a letter built from bank.yaml only (engine/apply/cover.py)
             again = bool(re.search(r"cover letter is required|required cover letter", (row.get("note") or ""), re.I))
+            done_cover = False
             for f, a in decided:
                 if f.kind == "file" and (cover.wanted(f) or (again and cover.COVER_RX.search(f"{f.label} {f.id}"))):
+                    done_cover = True
                     try:
                         path = cover.write(row)
                         attach_file(page, f, path)
                         entry["note"] += f"cover letter attached (from your experience file: {os.path.basename(path)}); "
                     except Exception as e:  # noqa: BLE001
                         entry["note"] += f"the cover letter could not be attached ({type(e).__name__}); "
+            if not done_cover and hasattr(adapter, "upload_cover"):   # an upload the field scan does not list (hidden input)
+                try:
+                    path = cover.write(row)
+                    if adapter.upload_cover(page, path, only_required=not again):
+                        entry["note"] += f"cover letter attached (from your experience file: {os.path.basename(path)}); "
+                except Exception as e:  # noqa: BLE001
+                    entry["note"] += f"the cover letter could not be attached ({type(e).__name__}); "
 
         entry["answers"] = [{"id": f.id, "label": f.label[:160], "required": f.required, "source": a.source,
                              "value": ("***" if MASK.search(f.label) and a.value else

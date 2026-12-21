@@ -6730,7 +6730,7 @@
  },
  {
   "key": "gh:4737862006",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Aircapture",
   "title": "Technical Program Management Intern",
   "location": "Berkeley, CA",
@@ -6753,8 +6753,8 @@
   "notes": [],
   "jd": "At Aircapture, we’re creating and scaling a circular carbon economy to solve what we believe to be the challenge of our lifetime: the climate crisis. We supply commercial and industrial customers with clean CO₂ captured directly from the atmosphere, transforming a climate threat into a valuable resource. Solving a challenge of this scale takes people with different backgrounds, experiences, and ways of thinking. We value those differences and believe they make us a stronger team. \n As a part time spring Technical Program Management Intern, you will be instrumental in supporting the development of Direct Air Capture “DAC” systems onsite at our facility in Berkeley, California . You will leverage your technical background, strong organizational skills, and attention to detail to help drive projects across our engineering, research, and shop teams. If you are inherently detail oriented, highly organized, and love propelling projects to completion, this is the role for you!\n This role is onsite at our Berkeley headquarters approximately 20 hours per week during the spring semester–your work hours can be adjusted to fit your class schedule (within normal business hours). \n As part of your application, Please include a cover letter explaining what draws you to Technical Program Management, how you see yourself leveraging your technical background in this role, and an example of when you have taken ownership of moving a project or team effort forward. \n Pay rate: $25 per hour \n What",
   "built": "2026-12-21T20:43",
-  "note": "submit did not confirm: Attach: Cover Letter is required.",
-  "updated": "2026-12-21T23:10:31Z"
+  "note": "a required cover letter is now attached (built from bank.yaml); trying again",
+  "updated": "2026-12-21T23:19:13Z"
  },
  {
   "key": "wd:santander:req1643055",

@@ -178,6 +178,15 @@ def test_upload_resume():
     page.close()
 
 
+def test_upload_cover_letter():
+    a, page = opened()
+    assert a.upload_cover(page, pdf(), only_required=True) is False, "an optional cover letter stays empty"
+    assert page.evaluate("() => document.getElementById('cover_letter').files.length") == 0
+    assert a.upload_cover(page, pdf(), only_required=False) is True
+    assert page.evaluate("() => document.getElementById('cover_letter').files.length") == 1
+    page.close()
+
+
 def test_captcha_present():
     a, page = opened()
     assert a.captcha_present(page) is False, "the invisible badge must not count"
@@ -456,7 +465,7 @@ TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_") and ca
 
 if __name__ == "__main__":
     failed = 0
-    order = ["test_matches_and_urls", "test_open_and_discovery", "test_fill_each_kind", "test_upload_resume", "test_captcha_present",
+    order = ["test_matches_and_urls", "test_open_and_discovery", "test_fill_each_kind", "test_upload_resume", "test_upload_cover_letter", "test_captcha_present",
              "test_submit_missing_required", "test_submit_ok", "test_closed_not_found_no_form", "test_legacy_board"]
     order += [n for n in sorted(globals()) if n.startswith("test_") and n not in order]   # variant tests
     for name in order:

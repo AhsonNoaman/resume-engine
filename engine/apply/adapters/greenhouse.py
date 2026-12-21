@@ -744,6 +744,39 @@ class Greenhouse(Adapter):
             page.wait_for_timeout(300)
         raise RuntimeError("the resume upload did not show the file name on the page")
 
+    def upload_cover(self, page, path: str, only_required: bool = True) -> bool:
+        """The cover-letter upload, when the form has one (and, with only_required, when it is marked required: an
+        asterisk on its label, or required on the input). False when there is none to fill; raises when it would not take."""
+        root = self._form(page)
+        scope = root if root is not None else page
+        inputs = scope.locator('input[type="file"]')
+        found = None
+        for i in range(inputs.count()):
+            d = inputs.nth(i).evaluate("""el => {
+                const blk = el.closest('[class*="upload"], [class*="file"], [class*="attach"], fieldset, li, .field') || el.parentElement;
+                const own = [el.id, el.name, el.getAttribute('aria-label') || ''].join(' ');
+                const head = ((blk.querySelector('label, [class*="label"], legend') || blk).innerText || '').slice(0, 80);
+                return {own, head, req: el.required || el.getAttribute('aria-required') === 'true' || /[*]/.test(head)}; }""")
+            if re.search(r"cover|motivation", d["own"], re.I) or re.match(r"\s*(cover|motivation)", d["head"], re.I):
+                found = (i, d)
+                break
+        if found is None or (only_required and not found[1]["req"]):
+            return False
+        i = found[0]
+        handle = inputs.nth(i).element_handle(timeout=5000)
+        inputs.nth(i).set_input_files(path)
+        name = os.path.basename(path)
+        t0 = time.time()
+        while time.time() < t0 + 20:
+            try:
+                st = handle.evaluate(UPLOAD_STATE_JS, name)
+            except Exception:  # noqa: BLE001  (the input was swapped for the file name)
+                st = {"busy": False, "shown": bool(page.get_by_text(name[:24], exact=False).count()), "files": 0}
+            if not st["busy"] and (st["shown"] or (st["files"] and time.time() > t0 + 2)):
+                return True
+            page.wait_for_timeout(300)
+        raise RuntimeError("the cover letter upload did not show the file name on the page")
+
     @staticmethod
     def _upload_state(page, blk, name: str) -> dict:
         """The upload's state when the file input itself is gone: the block it sat in, else any upload-like block."""
