@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-21 23:10 | needs_you | Aircapture | [Technical Program Management Intern](https://job-boards.greenhouse.io/aircapture/jobs/4737862006) | cloud | submit did not confirm: Attach: Cover Letter is required. |
 | 2026-12-21 23:03 | needs_you | KIN | [Strategy & Operations Associate (Rotational)](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) | inbox | correction: the 17:45Z 'confirmed by e-mail' row matched a Modal mail by mistake; not confirmed |
 | 2026-12-21 22:45 | needs_you | CapTech Consulting | [User Experience Associate Consultant (Graduating Dec. 2026 - Summer 2027)](https://jobs.smartrecruiters.com/CapTechConsulting/744000168305709) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-21 22:45 | needs_you | Hearst | [Associate Product Manager - Digital Mobile & Streaming](https://job-boards.greenhouse.io/hearst/jobs/4561923009) | cloud | verification code typed, could not press submit again (TimeoutError). Set GMAIL_USER and GMAIL_APP_PASSWORD (SETUP.md, section 7) and this row goes again by its |
