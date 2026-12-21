@@ -1,0 +1,33 @@
+Hearst Television is hiring an in-office Associate Product Manager to help shape the next generation of local news. You will be part of a small team, contributing to the day-to-day execution and optimization of our mature mobile and app suite. You will help ensure that when news breaks, our users receive a high-performance, reliable, and immersive streaming experience.
+Reporting to the Sr. Technical Product Lead, you will serve as a key bridge between technical feasibility and user experience. You enjoy the challenges of shipping a unified experience across multiple platforms, using behavioral analytics to drive engagement and retention for a truly habit-forming product.
+ Core Responsibilities 
+ Lifecycle & Agile Execution: Contribute to the end-to-end delivery of features. Serve in a Product Owner capacity for engineering and design teams, engaging with testing and release team members as needed.
+ Backlog & Requirements: Translate complex stakeholder needs and newsroom requirements into actionable user stories with clear technical acceptance criteria.
+ Operational Excellence: Monitor critical streaming KPIs and QoE metrics (crash rates, rebuffering, video start time). Assist prioritization and triage platform-specific bugs during high-traffic breaking news or severe weather events.
+ Data-Driven Optimization: Use A/B testing and behavioral data to refine the user funnel, focusing on converting app downloads into daily active users.
+ Stakeholder Liaison: Partner with Digital Content and Sales/Ad-Ops to balance editorial urgency with technical feasibility and advertising impact.
+ Preferred Technical Competencies & Skills 
+ Mobile UI/UX: An eye for mobile UI/UX, with experience collaborating with design and engineering to build, test, and refine native app experiences on both iOS and Android, applying platform-specific guidelines (Apple Human Interface Guidelines, Material Design) to drive usability and polish.
+ Mobile & OTT Ecosystems: Familiarity with submission and lifecycle management for the Apple App Store, Google Play, Roku Publishing, and Amazon Developer Console.
+ Streaming & Ad-Tech: An understanding of digital advertising standards (VAST/VMAP), including Server-Side Ad Insertion (SSAI).
+ Data & Prototyping Tools: Experience with platforms such as GA4, Conviva or Looker. Familiarity with AI-assisted prototyping tools (e.g., Cursor, Figma AI) for rapid prototyping and documentation.
+ Experience & Qualifications 
+ Experience: 1-3 years in Product Management; experience within digital media, news, or streaming preferred.
+ Analytical Mindset: Ability to leverage data to diagnose product friction, optimize the user funnel, and justify roadmap prioritization through quantitative storytelling.
+ Toolset Proficiency: Comfort with Jira/Confluence, monday.com, Google Workspace, Microsoft 365, and AI assistants for day-to-day work.
+ Education: Bachelor’s degree in Computer Science, Information Systems, Business, Design, or equivalent experience.
+ Communication: Exceptional ability to draft technical documentation plus executive briefs and release notes for non-technical stakeholders.
+ Adaptability: Ability to quickly pivot as business priorities, news cycle or market shifts.
+ Compensation
+ The salary for this role is $70,000-$95,000. The actual base pay offered is dependent upon many factors, such as transferable skills, work experience, business needs, market demands and conditions, including geographic location where the work will be performed, and other factors permitted by law. The base pay range is subject to change and may be modified in the future.
+ Values in Action 
+ At Hearst Television, we tell stories every day. Stories about people of all backgrounds, perspectives, and identities. That’s why, behind the scenes, we believe in being an organization that fosters collaboration and open communication, ensuring that the content we create is authentic, accurate, and connected to the communities we serve.
+ Benefits 
+ Hearst’s benefit programs are modern, flexible and designed to focus on you. As a Hearst employee, you and your spouse, partner or dependents would have access to the following benefits.
+ Medical | Dental | Vision
+ 401(k) matching
+ Emotional wellness support
+ Paid time off
+ Paid parental leave
+ LGBTQ+ health services
+ Additional benefits to meet your and your family’s needs
