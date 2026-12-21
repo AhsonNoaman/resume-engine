@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Setpoint_Medical_Corporation_Program_Management_Internship_Co_Op.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Setpoint_Medical_Corporation_Program_Management_Internship_Co_Op.tex",
+ "company": "Setpoint Medical Corporation",
+ "title": "Program Management Internship/Co-Op",
+ "city": "Valencia, CA",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.984,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_prior",
+   "g_stock",
+   "g_stock_design",
+   "g_launch"
+  ],
+  "uber": [
+   "u_airport",
+   "u_llm",
+   "u_courier",
+   "u_capstone",
+   "u_model",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_req",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 562,
+ "angle": "",
+ "upcoming": "off: product roles, where a move to finance reads as moving away",
+ "ok": true
+}
