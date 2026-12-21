@@ -85,6 +85,86 @@ def _wait_for_human(page, adapter, minutes: int = 8) -> bool:
     return False
 
 
+def decide_answers(fields, ctx, row: dict, answers: dict, cached: dict | None = None):
+    """Every answer for the fields on the page: the rules, then Claude for the rest, then the bank's drafts, then the
+    assumed answers (policy.assume_defaults). Returns (decided, drafts_used). `cached` (label -> value, from an
+    earlier run of the same form in the tap path) keeps Claude's and the drafted answers the same from run to run,
+    so the card you tapped still matches."""
+    decided = plan(fields, ctx)
+    cached = cached or {}
+
+    # ask Claude about what the rules could not settle
+    open_q = [(f, a) for f, a in decided if a.source == "unknown" and f.kind != "file"]
+    llm = {}
+    if open_q:
+        qs = [{**f.summary(), "help": f.help} for f, _ in open_q]
+        llm = brain.ask(row, qs, answers, posting_text(row))
+    drafts_used = []
+    for f, a in open_q:
+        got = llm.get(f.id)
+        if not got or got["kind"] == "unsure" or not got["value"]:
+            a.source, a.note = "unknown", (got or {}).get("why", a.note) or a.note
+            continue
+        if got["kind"] == "freetext":
+            if not policy.may_draft_freetext(answers):
+                a.source, a.note = "unknown", "needs a written answer (policy.freetext is review)"
+                continue
+            a.value, a.source = brain.clean_freetext(got["value"]), "draft"
+            drafts_used.append(f.id)
+        else:
+            if f.options:
+                from .forms import match_option
+                pick = match_option(got["value"], f.options)
+                if not pick:
+                    a.source, a.note = "unknown", f"Claude chose {got['value']!r}, not an option"
+                    continue
+                got["value"] = pick
+            a.value, a.source, a.note = got["value"], "llm", got.get("why", "")
+    for f, a in decided:
+        # never a Claude answer for work status or an address, whatever the model said (the rules are the only source)
+        if a.source in ("llm", "draft") and is_protected(f.label):
+            a.value, a.source, a.note = None, "protected", "only you answer this one"
+        # nothing Claude wrote may carry a banned word or a dash
+        if a.source in ("llm", "draft") and isinstance(a.value, str) and brain.banned_in(a.value):
+            a.note = f"Claude's text used a banned word ({brain.banned_in(a.value)!r})"
+            a.value, a.source = None, "unknown"
+        # a SET_ME value that slipped through a rule stops the application like any other
+        if a.source != "set_me" and "SET_ME" in str(a.value or ""):
+            a.value, a.source = None, "set_me"
+    if policy.may_draft_freetext(answers):
+        # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank;
+        # a required box always gets one (the general frame), an optional one only when a frame fits the question
+        for f, a in decided:
+            if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
+                    and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
+                text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label))))
+                if text:
+                    a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
+                    drafts_used.append(f.id)
+    if (answers.get("policy") or {}).get("assume_defaults", True):
+        # the last resort for a required question nobody could answer: the answer that keeps the application
+        # moving ("No" to anything disqualifying, "Yes" to ability, willingness and acknowledgements, the option
+        # closest to the posting for the rest, N/A for a short box), marked "assumed" so he sees it in Telegram
+        for f, a in decided:
+            if f.required and a.source in ("unknown", "skip") and a.value in (None, "") and f.kind != "file":
+                v = assume_any(ctx, f)
+                if v is not None and v.value not in (None, ""):
+                    a.value, a.source, a.note = v.value, "assumed", v.note or "assumed, no rule and no Claude answer"
+    if cached:
+        for f, a in decided:
+            c = cached.get(f.label[:160])
+            if isinstance(c, dict) and c.get("value") not in (None, "") and a.source not in ("rule", "set_me", "protected") \
+                    and not is_protected(f.label):
+                a.value, a.source = c["value"], c.get("source") or a.source
+    return decided, drafts_used
+
+
+def remembered(decided) -> dict:
+    """The answers a later run must repeat word for word for the tap card to still match (Claude's, drafted, assumed)."""
+    return {f.label[:160]: {"value": a.value, "source": a.source} for f, a in decided
+            if a.source in ("llm", "draft", "assumed") and a.value not in (None, "") and f.kind != "file"}
+
+
 def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, headed: bool | None = None,
               led: list[dict] | None = None) -> dict:
     """Returns the ledger entry written (or that would be written in a dry run)."""
@@ -137,65 +217,7 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             entry.update(status="needs_you", note=entry["note"] + "no form fields found on the page")
             entry["shots"].append(shot(page, key, "nofields"))
             return entry
-        decided = plan(fields, ctx)
-
-        # ask Claude about what the rules could not settle
-        open_q = [(f, a) for f, a in decided if a.source == "unknown" and f.kind != "file"]
-        llm = {}
-        if open_q:
-            qs = [{**f.summary(), "help": f.help} for f, _ in open_q]
-            llm = brain.ask(row, qs, answers, posting_text(row))
-        drafts_used = []
-        for f, a in open_q:
-            got = llm.get(f.id)
-            if not got or got["kind"] == "unsure" or not got["value"]:
-                a.source, a.note = "unknown", (got or {}).get("why", a.note) or a.note
-                continue
-            if got["kind"] == "freetext":
-                if not policy.may_draft_freetext(answers):
-                    a.source, a.note = "unknown", "needs a written answer (policy.freetext is review)"
-                    continue
-                a.value, a.source = brain.clean_freetext(got["value"]), "draft"
-                drafts_used.append(f.id)
-            else:
-                if f.options:
-                    from .forms import match_option
-                    pick = match_option(got["value"], f.options)
-                    if not pick:
-                        a.source, a.note = "unknown", f"Claude chose {got['value']!r}, not an option"
-                        continue
-                    got["value"] = pick
-                a.value, a.source, a.note = got["value"], "llm", got.get("why", "")
-        for f, a in decided:
-            # never a Claude answer for work status or an address, whatever the model said (the rules are the only source)
-            if a.source in ("llm", "draft") and is_protected(f.label):
-                a.value, a.source, a.note = None, "protected", "only you answer this one"
-            # nothing Claude wrote may carry a banned word or a dash
-            if a.source in ("llm", "draft") and isinstance(a.value, str) and brain.banned_in(a.value):
-                a.note = f"Claude's text used a banned word ({brain.banned_in(a.value)!r})"
-                a.value, a.source = None, "unknown"
-            # a SET_ME value that slipped through a rule stops the application like any other
-            if a.source != "set_me" and "SET_ME" in str(a.value or ""):
-                a.value, a.source = None, "set_me"
-        if policy.may_draft_freetext(answers):
-            # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank;
-            # a required box always gets one (the general frame), an optional one only when a frame fits the question
-            for f, a in decided:
-                if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
-                        and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
-                    text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label))))
-                    if text:
-                        a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
-                        drafts_used.append(f.id)
-        if (answers.get("policy") or {}).get("assume_defaults", True):
-            # the last resort for a required question nobody could answer: the answer that keeps the application
-            # moving ("No" to anything disqualifying, "Yes" to ability, willingness and acknowledgements, the option
-            # closest to the posting for the rest, N/A for a short box), marked "assumed" so he sees it in Telegram
-            for f, a in decided:
-                if f.required and a.source in ("unknown", "skip") and a.value in (None, "") and f.kind != "file":
-                    v = assume_any(ctx, f)
-                    if v is not None and v.value not in (None, ""):
-                        a.value, a.source, a.note = v.value, "assumed", v.note or "assumed, no rule and no Claude answer"
+        decided, drafts_used = decide_answers(fields, ctx, row, answers, cached=row.get("tap_answers"))
         # what is still open after every pass (an assumed or drafted answer is an answer)
         unresolved = [f for f, a in decided if f.required and f.kind != "file" and (a.source in ("protected", "unknown") or a.value in (None, ""))]
         set_me = [f for f, a in decided if a.source == "set_me" and (f.required or f.kind in ("text", "select", "combobox"))]
@@ -276,6 +298,7 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
             terms = tap.terms_items(page, [f for f, _ in decided])
             fp = tap.fingerprint(key, entry["answers"], terms)
             entry["tap_fp"] = fp
+            entry["tap_answers"] = remembered(decided)
             earlier = tap.tap_for(key)
             if tap.matches(key, fp):
                 tap.tick_terms(adapter, page, [f for f, _ in decided], terms)
@@ -533,6 +556,7 @@ def main(argv=None) -> int:
                     extra["code_pending"] = ledger.now()     # goes again by itself once the inbox can be read
                 if entry.get("tap_fp"):
                     extra["tap_fp"] = entry["tap_fp"]        # the card's fingerprint: a tap must match it
+                    extra["tap_answers"] = entry.get("tap_answers") or {}   # the next run repeats these answers exactly
                 if entry["status"] == "submitted" and entry.get("tapped"):
                     tap.consume(row.get("key") or "")
                 ledger.update_queue(row.get("key"), status=entry["status"], note=entry["note"][:300], **extra)

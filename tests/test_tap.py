@@ -147,6 +147,34 @@ def test_board_reason():
     assert "Telegram" in board.reason({"status": "awaiting_tap"})
 
 
+def test_cached_answers_keep_the_card_stable():
+    """Claude may word an answer differently on the next run; the tap path repeats the first run's words."""
+    from engine.apply import answers as A, brain, forms
+    from engine.apply.adapters.base import Field
+    ans = A.load_answers(ROOT / "apply" / "answers.yaml")
+    row = {"key": "wd:9", "company": "Acme", "title": "PM Intern", "city": "Toronto, ON", "country": "CA",
+           "graduation": "Dec 2027", "status": "ready", "notes": [], "tier": 0, "url": "https://x"}
+    q = Field(id="q1", label="What excites you about Acme's product?", kind="textarea", required=True)
+    auth = Field(id="q2", label="Are you legally authorized to work in Canada?", kind="select", required=True, options=["Yes", "No"])
+    words = iter(["First wording.", "Second wording."])
+    old = brain.ask
+    brain.ask = lambda row, qs, answers, text: {x["id"]: {"kind": "freetext", "value": next(words), "why": ""} for x in qs}
+    try:
+        d1, _ = run.decide_answers([q, auth], A.Context(ans, row), row, ans)
+        mem = run.remembered(d1)
+        assert list(mem) == [q.label[:160]], f"only Claude's, drafted and assumed answers are remembered: {mem}"
+        d2, _ = run.decide_answers([q, auth], A.Context(ans, row), row, ans, cached=mem)
+    finally:
+        brain.ask = old
+    v1 = {f.id: a.value for f, a in d1}
+    v2 = {f.id: a.value for f, a in d2}
+    assert v1["q1"] == v2["q1"] == "First wording.", (v1, v2)
+    assert v1["q2"] == v2["q2"], "a rule answer is never overridden"
+    # a remembered value never replaces a protected question
+    d3, _ = run.decide_answers([auth], A.Context(ans, row), row, ans, cached={auth.label: {"value": "No", "source": "llm"}})
+    assert d3[0][1].value == v1["q2"], "work authorization comes from answers.yaml only"
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":
