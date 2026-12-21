@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_The_New_York_Times_Program_Operations_Intern_Global_Security.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_The_New_York_Times_Program_Operations_Intern_Global_Security.tex",
+ "company": "The New York Times",
+ "title": "Program Operations Intern, Global Security",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_launch",
+   "g_linear",
+   "g_metrics"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_airport",
+   "u_model",
+   "u_problem",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Risk",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 560,
+ "angle": "",
+ "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+ "ok": true
+}

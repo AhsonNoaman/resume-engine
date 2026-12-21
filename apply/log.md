@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-21 16:43 | needs_you | Marsh | [Government Health Consulting Financial Intern](https://mmc.wd1.myworkdayjobs.com/mmc/job/Minneapolis---South-Seventh/Government-Health-Consulting-Financial-Summer-Intern---College-Program-2027_R_362071) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-21 16:43 | needs_you | The New York Times | [Program Operations Intern, Global Security](https://job-boards.greenhouse.io/thenewyorktimes/jobs/4766224005) | cloud | questions I could not answer: Legal Address: |
+| 2026-12-21 16:43 | needs_you | Roark Capital | [Associate Product Manager](https://job-boards.greenhouse.io/roarkcapitalgroup/jobs/5508840008) | cloud | submit did not confirm: Attach: Cover Letter is required. |
 | 2026-12-21 14:44 | needs_local | SharkNinja | [Summer 2027: Product Development Intern, Ninja (May to August)](https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4731398006) | cloud | fields the cloud browser could not fill: Which college did you attend?; your computer can do this one |
 | 2026-12-21 01:42 | needs_you | Setpoint Medical Corporation | [Program Management Internship/Co-Op](https://recruiting.paylocity.com/recruiting/Jobs/Details/4746023) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-20 01:43 | needs_you | Legacy National Bank | [Credit Analyst Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4746082) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

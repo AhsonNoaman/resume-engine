@@ -1,0 +1,49 @@
+Being a good investor and being a good firm are two different things. We want to be both.
+ We are an Atlanta-based private equity firm with $43 billion in assets under management specializing in franchise and franchise-like business models. Our portfolio companies span multiple sectors including restaurants, business and consumer services, health and wellness, and education and youth activities.
+ Since our founding in 2001, we have been guided by the same core values – do what’s right and long-term smart, regardless of conventional wisdom…even when it’s hard, and even when no one’s looking.
+ We view investing as a team sport. Our goal is shared success – for customers, employees, franchisees, strategic partners, service providers, management teams, and shareholders. We have a focused investment strategy that provides pattern recognition and a deep belief in win-win partnerships.
+ We partner with market-leading companies and management teams and believe in value creation through operational excellence. Currently, they generate $100 billion in annual system sales from 117,000+ locations across the globe.
+ About the Role: 
+ Roark’s in-house Data and Analytics (DnA) team leverages advanced analytics, AI, and strategic insights to  inform investment decisions and drive growth across Roark’s portfolio companies. Within DnA, the Product team develops and delivers technology that enhances how Roark’s investment team and business stakeholders access information, solve problems, and make decisions. Our products include:
+ Dashboard platforms that make  data and insights accessible and actionable across the firm.
+ AI agents  and agent management platforms that help investment professionals and business teams solve problems faster and more consistently.
+  AI evaluations (evals) and quality controls that ensure the reliability and accuracy of our products.
+ We are seeking an Associate Product Manager to join the Product team and  lead the development and execution of innovative data and AI products in support of Roark’s investment team and broader business.
+ This is a hands-on product management role that combines strategic problem-solving, technical execution, and end-to-end product ownership. You will own a product platform from discovery and scoping through development, launch, and continuous improvement, partnering closely with business users, analytics stakeholders, and engineering.
+ You will leverage AI coding tools such as Claude Code and Codex within our Google Cloud Platform (GCP) environment to prototype, develop, and enhance products that directly support investment decisions and portfolio company performance.
+ The ideal candidate combines sound product judgment with hands-on execution, technical fluency, clear communication, and  intellectual curiosity. You should be comfortable  structuring ambiguous business problems, translating user needs into scalable product solutions, and adopting new technologies to improve how products are developed and delivered. You should also be motivated by the opportunity to grow in a high-performing, entrepreneurial environment.
+ Key Responsibilities: 
+ Product Strategy & Execution 
+ Develop and manage product  roadmaps and backlogs,  prioritizing features and development efforts based on user needs, business value, and technical feasibility.
+ Own product delivery from ideation and discovery through launch, adoption, and post-launch monitoring and improvement.
+  Leverage user research, stakeholder input, and analytics to challenge assumptions, identify underlying business problems, and develop thoughtful product recommendations.
+ Write clear and comprehensive requirements, acceptance criteria, test cases, and  evals; personally validate products end to end and use results to guide improvements.
+  Build prototypes, shape the user experience, and own quality assurance and quality control throughout the product lifecycle.
+ Define success measures such as adoption, task completion, time saved, quality, and user feedback, and monitor product performance against them.
+ Communication & Stakeholder Partnership 
+  Partner directly with business users to develop a deep understanding of their workflows, pain points, and emerging needs.
+  Translate ambiguous business needs into clearly defined product opportunities, actionable requirements, and development priorities.
+  Drive product adoption and effectively communicate product recommendations, priorities, trade-offs, progress, and results to stakeholders across the firm, including senior leadership.
+   Cross-Functional Collaboration 
+  Collaborate closely with Engineering throughout the development process, actively managing dependencies, addressing technical and business requirements, and contributing to sprint and release planning.
+  Partner with DnA’s Strategy & Analytics and Engineering teams to establish consistent metric definitions and ensure the accuracy, quality, and reliability of the data underlying our products.
+   AI, Innovation & Continuous Improvement 
+  Establish feedback loops and leverage product performance data to identify, prioritize, and measure opportunities for continuous improvement.
+  Leverage AI tools such as Claude Code, Codex, and ChatGPT to accelerate analysis, build prototypes, automate  workflows, and improve  product quality.
+ Proactively identify opportunities to leverage emerging AI capabilities to enhance existing products and develop new solutions.
+  Develop scalable tools, methodologies, and best practices that strengthen the Product team’s capabilities while incorporating data access, privacy, and governance considerations.
+ Qualifications : 
+ At least five years of professional experience  in product management, consulting, or a related role, with demonstrated experience owning and delivering products.
+ Hands-on experience working with engineers in an Agile or Scrum environment, including experience with Agile tools such as Jira or Rally.
+ Experience  taking web applications, APIs, or data products from discovery through development and launch.
+ Experience managing  product roadmaps, prioritizing competing development needs, and contributing to release planning.
+ Experience developing and delivering analytics products for business users, such as dashboards, self-service reporting, or data tools.
+ Working knowledge of SQL and  the underlying data structures and pipelines that support analytics products.
+ Knowledge of cloud data concepts and familiarity with one or more relevant platforms: GCP BigQuery, Bigtable, or Google Cloud Storage; AWS Redshift, Keyspaces, DynamoDB, or S3; or equivalent services.
+ Experience building or managing AI agents, writing evals, or setting up quality checks for AI products.
+ Experience writing product requirements, acceptance criteria,  and test cases, as well as validating products end to end.
+  Demonstrated ability to independently own product design and quality assurance, including prototyping, shaping the user experience, and testing releases without dedicated designers or QA testers.
+ Strong stakeholder communication and collaboration skills, including the ability to effectively manage competing priorities, resolve disagreements, and influence without formal authority.
+  Strong intellectual curiosity, attention to detail, and an entrepreneurial mindset, with the ability to independently drive work forward, anticipate barriers, and take ownership of outcomes.
+ Hands-on experience with AI tools such as Claude Code, Codex, or ChatGPT,  with demonstrated ability to apply these tools effectively and exercise sound judgment in evaluating AI-generated outputs.
+ Preferred: Product experience supporting finance or investment teams, such as private equity, asset management, or investment banking.

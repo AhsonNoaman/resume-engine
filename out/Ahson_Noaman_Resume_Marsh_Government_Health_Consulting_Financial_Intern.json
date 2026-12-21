@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Marsh_Government_Health_Consulting_Financial_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Marsh_Government_Health_Consulting_Financial_Intern.tex",
+ "company": "Marsh",
+ "title": "Government Health Consulting Financial Intern",
+ "city": "Seattle, WA",
+ "graduation": "Dec 2027",
+ "family": "consulting",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_lead",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_results",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_forecast"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 555,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
