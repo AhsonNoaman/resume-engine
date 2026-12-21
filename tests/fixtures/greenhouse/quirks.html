@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Quirks | Product Intern</title>
+<style>.select__control{border:1px solid #aaa;min-height:34px;display:flex;align-items:center;padding:0 6px}
+.select__menu{border:1px solid #888}.select__option{padding:4px}</style></head>
+<body>
+<div id="app"><h1 class="app-title">Product Intern</h1>
+<form id="application-form">
+  <div class="field"><label for="employer">Who is your current or previous employer?<span>*</span></label>
+    <input type="text" id="employer" name="employer" aria-required="true"></div>
+  <div class="field"><label for="why">Why do you want this role?</label>
+    <textarea id="why" name="why" maxlength="60"></textarea></div>
+  <div class="field" id="slow-field"><label id="slow-label" for="slow">Location (slow)<span>*</span></label>
+    <div class="select" data-select="slow"><div class="select__control"><div class="select__value-container">
+      <input class="select__input" id="slow" role="combobox" aria-labelledby="slow-label" aria-required="true" autocomplete="off">
+    </div></div><input type="hidden" name="slow_value"></div></div>
+  <div class="field" id="school-field"><label id="school-label" for="school">School<span>*</span></label>
+    <div class="select" data-select="school"><div class="select__control"><div class="select__value-container">
+      <input class="select__input" id="school" role="combobox" aria-labelledby="school-label" aria-required="true" autocomplete="off">
+    </div></div></div></div>
+  <button type="submit" id="submit_app">Submit application</button>
+</form></div>
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+// a controlled box that throws away a value that did not come from key presses (fill sends no keydown)
+let keyed = 0;
+$('#employer').addEventListener('keydown', () => { keyed = Date.now(); });
+$('#employer').addEventListener('input', e => { if (Date.now() - keyed > 300) e.target.value = ''; });
+// a typeahead whose menu lists options for 2+ characters, and that shows the choice only after 700 ms
+function typeahead(input, all, slow) {
+  const control = input.closest('.select__control'), vc = input.parentElement, root = input.closest('.select');
+  const close = () => { const m = $('.select__menu', root); if (m) m.remove(); input.setAttribute('aria-expanded','false'); };
+  const open = () => {
+    close();
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) return;
+    const hits = all.filter(o => o.toLowerCase().includes(q));
+    if (!hits.length) return;
+    const m = document.createElement('div'); m.className = 'select__menu'; m.setAttribute('role','listbox');
+    hits.forEach(h => { const d = document.createElement('div'); d.className = 'select__option'; d.setAttribute('role','option');
+      d.textContent = h; d.addEventListener('mousedown', ev => { ev.preventDefault(); choose(h); }); m.appendChild(d); });
+    root.appendChild(m); input.setAttribute('aria-expanded','true');
+  };
+  const choose = h => {
+    close(); input.value = '';
+    vc.querySelectorAll('.select__single-value').forEach(x => x.remove());
+    const show = () => { const d = document.createElement('div'); d.className = 'select__single-value'; d.textContent = h; vc.prepend(d);
+      const hid = root.querySelector('input[type=hidden]'); if (hid) hid.value = h; };
+    if (slow) setTimeout(show, 700); else show();
+  };
+  input.addEventListener('input', open);
+  control.addEventListener('mousedown', () => input.focus());
+}
+typeahead($('#slow'), ['Toronto, Ontario, Canada', 'Toronto, Ohio, United States'], true);
+typeahead($('#school'), ['Wilfrid Laurier', 'University of Waterloo', 'University of Toronto'], false);
+</script></body></html>
