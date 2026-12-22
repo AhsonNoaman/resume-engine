@@ -517,3 +517,50 @@ def test_verify_code_unreadable(monkeypatch):
     assert a._code_pending is True and a._submit_clicked is False
     assert page.locator("form#application-form").count() == 1
     page.close()
+
+
+def _code_stub(codes):
+    """verify.fetch stand-in: the next code not yet tried, as the inbox would give the newest mail."""
+    calls = []
+    def fetch(company, since, email_addr="", length=8, log=print, exclude=(), **kw):
+        calls.append(tuple(exclude))
+        for c in codes:
+            if c not in exclude:
+                return c, "inbox"
+        return None, "no code in the inbox"
+    return fetch, calls
+
+
+def test_verify_code_refused_silently(monkeypatch):
+    """Hearst, Dec 21: the board refused the code with no message and emptied the boxes, and the bot waited a minute
+    and gave up with nothing sent. Now: empty boxes after a typed code are a refusal; a newer code is read and typed."""
+    from engine.apply import verify
+    fetch, calls = _code_stub(["ZZ99ZZ99", "EF56GH78"])
+    monkeypatch.setattr(verify, "fetch", fetch)
+    a, page = opened(VERIFY + "?silent")
+    a._row = {"company": "Test Co"}
+    fs = by_id(a.fields(page))
+    _fill_required(a, page, fs)
+    a.upload_resume(page, pdf())
+    r = a.submit(page)
+    assert r.ok is True and "Thank you for applying" in r.message, r
+    assert calls == [(), ("ZZ99ZZ99",)], calls
+    page.close()
+
+
+def test_verify_code_board_sends_itself(monkeypatch):
+    """A board that sends the form once the last box is filled: the bot must not send the code a second time (a second
+    send is refused and empties the boxes)."""
+    from engine.apply import verify
+    fetch, calls = _code_stub(["AB12CD34"])
+    monkeypatch.setattr(verify, "fetch", fetch)
+    a, page = opened(VERIFY + "?auto")
+    a._row = {"company": "Test Co"}
+    fs = by_id(a.fields(page))
+    _fill_required(a, page, fs)
+    a.upload_resume(page, pdf())
+    r = a.submit(page)
+    assert r.ok is True and "Thank you for applying" in r.message, r
+    assert not page.evaluate("() => window.__refuseNow"), "the code was sent twice"
+    assert calls == [()], calls
+    page.close()

@@ -272,6 +272,8 @@
 <footer>Powered by Greenhouse</footer>
 
 <script>
+const MODE = location.search;   // '', '?silent' or '?auto'
+window.__valid = 'AB12CD34';
 (function () {
   const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
   // ---- cookie banner
@@ -436,11 +438,34 @@
       btn.parentNode.insertBefore(v, btn);
       const boxes = [...v.querySelectorAll('.code-box')];
       const update = () => { btn.disabled = !boxes.every(b => b.value.length === 1); };
-      boxes.forEach((b, i) => b.addEventListener('input', () => { if (b.value && i < 7) boxes[i + 1].focus(); update(); }));
+      boxes.forEach((b, i) => b.addEventListener('input', () => {
+        if (b.value && i < 7) boxes[i + 1].focus(); update();
+        // ?auto: the board sends the form by itself once the last box is filled (a real board's behaviour)
+        if (MODE.includes('auto') && boxes.every(x => x.value.length === 1)) setTimeout(() => form.requestSubmit(), 50);
+      }));
       return;
     }
+    if (window.__sending) {   // a second send of the same code while the first is in flight: refused, boxes emptied
+      window.__refuseNow = true; return;
+    }
     const code = [...box.querySelectorAll('.code-box')].map(b => b.value).join('');
-    if (code !== 'AB12CD34') { box.querySelector('.field-error').textContent = 'The code is incorrect. Please try again.'; return; }
+    const clear = () => { box.querySelectorAll('.code-box').forEach(b => { b.value = ''; }); btn.disabled = true; };
+    if (code !== window.__valid) {
+      // ?silent: a refused code empties the boxes with no message, and a new code is e-mailed (Hearst, Dec 21)
+      if (MODE.includes('silent')) { window.__valid = 'EF56GH78'; clear(); return; }
+      box.querySelector('.field-error').textContent = 'The code is incorrect. Please try again.'; return;
+    }
+    if (MODE.includes('auto')) {
+      window.__sending = true; btn.disabled = true;
+      setTimeout(() => {
+        if (window.__refuseNow) { window.__sending = false; window.__refuseNow = false; window.__valid = 'EF56GH78'; clear(); return; }
+        document.getElementById('application').innerHTML =
+          '<div id="application_confirmation" class="application-confirmation"><h2>Thank you for applying</h2>' +
+          '<p>Your application has been submitted.</p></div>';
+        location.hash = '#/confirmation';
+      }, 1500);
+      return;
+    }
     btn.disabled = true; btn.textContent = 'Submitting…';
     setTimeout(() => {
       document.getElementById('application').innerHTML =

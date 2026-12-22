@@ -255,11 +255,12 @@ def from_telegram(prompt: str, timeout: int = 360, length: int = 8, log=print, p
             board.waiting(False)
 
 
-def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log=print, exclude=()) -> tuple[str | None, str]:
+def fetch(company: str, since: float, email_addr: str = "", length: int = 8, log=print, exclude=(),
+          timeout: int = 480) -> tuple[str | None, str]:
     """The code, from the inbox first, then from him on Telegram; (None, why) when neither gives one in time."""
     reasons = []
     if imap_configured():
-        code, how = from_inbox(since, company, length, log=log, exclude=exclude)
+        code, how = from_inbox(since, company, length, timeout=timeout, log=log, exclude=exclude)
         if code:
             _used.add(code)
             return code, how

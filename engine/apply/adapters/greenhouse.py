@@ -315,6 +315,10 @@ def _iso_date(value: str, month_only: bool = False) -> str:
     return v
 
 
+def log_note(msg: str) -> None:
+    print(msg, flush=True)
+
+
 class Greenhouse(Adapter):
     name = "greenhouse"
     upload_first = False   # the new form has "Enter manually", it does not autofill from the resume: fill, then upload
@@ -858,6 +862,7 @@ class Greenhouse(Adapter):
             except Exception:  # noqa: BLE001
                 pass
         page.on("request", on_request)
+        self._posted = posted
         try:
             btn.scroll_into_view_if_needed(timeout=5000)
             self._click(page, btn, 10000)
@@ -878,13 +883,14 @@ class Greenhouse(Adapter):
         except Exception:  # noqa: BLE001
             return None
 
-    def _enter_code(self, page, info: dict, pressed_at: float, exclude=()) -> SubmitResult | None:
+    def _enter_code(self, page, info: dict, pressed_at: float, exclude=(), timeout: int | None = None) -> SubmitResult | None:
         """The e-mailed code: read it (inbox, then Telegram), type it into the boxes, press submit again.
         None when it went in (the caller keeps waiting for the confirmation), a SubmitResult when it could not."""
         row = getattr(self, "_row", {}) or {}
         length = int(info.get("length") or 8)
         email_addr = info.get("email") or row.get("email") or os.environ.get("GMAIL_USER") or ""
-        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, email_addr, length, exclude=exclude)
+        kw = {"timeout": timeout} if timeout else {}
+        code, how = verify.fetch(row.get("company") or "", pressed_at - 30, email_addr, length, exclude=exclude, **kw)
         if not code:
             self._code_pending = True
             return SubmitResult(False, f"verification code: the board e-mailed a {length}-character code to "
@@ -901,13 +907,33 @@ class Greenhouse(Adapter):
                 return SubmitResult(False, f"verification code: the page asked for a code but showed no box to type it in")
         except Exception as e:  # noqa: BLE001
             return SubmitResult(False, f"verification code: could not type it ({type(e).__name__})")
-        page.wait_for_timeout(600)
+        self._codes_tried = list(getattr(self, "_codes_tried", [])) + [code]
+        # Some boards send the form by themselves once the last box is filled. A press on top of that sends the
+        # same code twice, and the second is refused (the boxes empty out, no message: Hearst, Dec 21). So watch for
+        # a moment: a request sent, a confirmation, or the boxes taken away means the board is already on it.
+        posted = getattr(self, "_posted", None)
+        own = lambda: sum(1 for u in (posted or []) if "greenhouse" in u and "recaptcha" not in u)   # the board's own requests
+        n0 = own()
+        t_end = time.time() + 2.5
+        while time.time() < t_end:
+            page.wait_for_timeout(250)
+            if self._confirmation(page) or own() > n0 or not self._code_complete(boxes, code, length):
+                self._submit_clicked = True
+                self._code_entered = f"the e-mailed code was read from the {how} and typed in; the page sent it by itself"
+                log_note(f"[verify] code typed ({length}/{length}); the page sent it by itself")
+                return None
         btn = self._submit_button(page, self._form(page))
         if btn is None:
             return SubmitResult(False, "verification code typed, but no submit button to press again")
         try:
             end = time.time() + 10
-            while time.time() < end and not btn.is_enabled():
+            while time.time() < end:
+                if self._confirmation(page):   # the board finished on its own while we waited
+                    self._submit_clicked = True
+                    self._code_entered = f"the e-mailed code was read from the {how} and typed in; the page sent it by itself"
+                    return None
+                if btn.is_enabled():
+                    break
                 page.wait_for_timeout(300)
             if not btn.is_enabled():
                 # the page took the code and is already sending the form (the button greys out while it does), or the
@@ -915,7 +941,6 @@ class Greenhouse(Adapter):
                 if self._confirmation(page) or self._code_complete(boxes, code, length):
                     self._submit_clicked = True
                     self._code_entered = f"the e-mailed code was read from the {how} and typed in; the page sent the form itself"
-                    self._codes_tried = list(getattr(self, "_codes_tried", [])) + [code]
                     return None
                 return SubmitResult(False, "verification code typed, but the submit button stayed disabled")
             self._dismiss(page)
@@ -924,8 +949,19 @@ class Greenhouse(Adapter):
             return SubmitResult(False, f"verification code typed, could not press submit again ({type(e).__name__})")
         self._submit_clicked = True
         self._code_entered = f"the e-mailed code was read from the {how} and typed in"
-        self._codes_tried = list(getattr(self, "_codes_tried", [])) + [code]
+        log_note(f"[verify] code typed ({length}/{length}) and submit pressed")
         return None
+
+    @staticmethod
+    def _code_refused(page) -> bool:
+        """The code step went back to the start: the boxes are still there and every one is empty."""
+        try:
+            boxes = page.locator("[data-gh-code-box]")
+            n = boxes.count()
+            return n >= 4 and all(not (boxes.nth(i).input_value() or "") for i in range(n)) and \
+                all(boxes.nth(i).is_visible() for i in range(min(n, 2)))
+        except Exception:  # noqa: BLE001
+            return False
 
     @staticmethod
     def _code_complete(boxes, code: str, length: int) -> bool:
@@ -956,6 +992,7 @@ class Greenhouse(Adapter):
 
     def _after_click(self, page, root, url0: str, btn, own: bool, before: set, posted: list) -> SubmitResult:
         end, gone, t0, pressed_again, code_done, press_at = time.time() + 60, 0, time.time(), False, False, time.time()
+        cleared = 0
         self._codes_tried = []
         while time.time() < end:
             page.wait_for_timeout(500)
@@ -990,6 +1027,22 @@ class Greenhouse(Adapter):
                             return res
                         end, pressed_again = time.time() + 60, True
                         continue
+                if not errs and code_done and len(self._codes_tried) < 3 and not self._confirmation(page) and self._code_refused(page):
+                    cleared = cleared + 1
+                    if cleared >= 4:   # two seconds of empty boxes: not a page on its way to the thank-you screen
+                        cleared = 0
+                        log_note(f"[verify] the page emptied the code boxes without a message (code {len(self._codes_tried)} refused)")
+                        info = self._verify_prompt(page)
+                        if info and info.get("boxes"):
+                            self._submit_clicked = False
+                            res = self._enter_code(page, info, time.time() - 5, exclude=tuple(self._codes_tried), timeout=180)
+                            if res is not None:
+                                res.message = "the board refused the e-mailed code and emptied the boxes; " + res.message
+                                return res
+                            end, pressed_again = time.time() + 60, True
+                            continue
+                else:
+                    cleared = 0
                 if errs:
                     return SubmitResult(False, "; ".join(errs)[:300])
                 msg = self._confirmation(page)
@@ -1015,7 +1068,10 @@ class Greenhouse(Adapter):
             errs = []
         if errs:
             return SubmitResult(False, "; ".join(errs)[:300])
-        return SubmitResult(False, "no confirmation" + (" (the form was sent)" if posted else " (nothing was sent)") + self._diagnosis(page, btn))
+        state = ""
+        if code_done:
+            state = f" (e-mailed codes typed: {len(self._codes_tried)}" + ("; the boxes are empty again" if self._code_refused(page) else "") + ")"
+        return SubmitResult(False, "no confirmation" + (" (the form was sent)" if posted else " (nothing was sent)") + state + self._diagnosis(page, btn))
 
     def _diagnosis(self, page, btn) -> str:
         """What the page shows when a submit confirmed nothing: the URL, the button's state, visible alerts, challenge
