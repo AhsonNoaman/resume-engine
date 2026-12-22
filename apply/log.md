@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-22 19:53 | needs_you | Selfhelp | [Community Engagement Strategy & Research Intern](https://selfhelp.wd108.myworkdayjobs.com/self_help_careers/job/WA-Pasco/Community-Engagement-Strategy---Research-Intern-_R-100581) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 17:48 | needs_you | RBC | [Summer 2027 – GRM, Financial Crimes Reporting Intern (4 months)](https://rbc.wd3.myworkdayjobs.com/rbcearlytalent1/job/TORONTO-Ontario-Canada/Summer-2027---GRM--Financial-Crimes-Reporting-Intern--4-months-_R-0000195925-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 17:48 | needs_local | ZOOX | [Strategic Operations Analyst](https://jobs.lever.co/zoox/8918884d-4ea5-45da-9634-84e57e4fa5b3) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-22 16:47 | needs_you | RBC | [2027 CAE, Summer Model Risk Analyst (4 months)](https://rbc.wd3.myworkdayjobs.com/rbcearlytalent1/job/TORONTO-Ontario-Canada/XMLNAME-2027-CAE--Summer-Model-Risk-Analyst--4-months-_R-0000195800) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
