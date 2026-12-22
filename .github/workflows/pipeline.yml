@@ -100,7 +100,9 @@ jobs:
           echo "jobs=$n" >> "$GITHUB_OUTPUT"
           echo "waiting=$waiting" >> "$GITHUB_OUTPUT"
           if [ "$n" != "0" ] || [ -n "${IN_URL:-}" ]; then tailor=true; else tailor=false; fi
-          if [ "$tailor" = "true" ] || [ "$waiting" != "0" ]; then work=true; else work=false; fi
+          # a row that stopped on an e-mailed code goes again an hour later; count it, or a quiet run would never retry it
+          retry=$(python -c "import json,pathlib,datetime as d;p=pathlib.Path('apply/queue.json');now=d.datetime.now(d.timezone.utc);print(sum(1 for r in (json.loads(p.read_text()) if p.exists() else []) if r.get('status')=='needs_you' and isinstance(r.get('code_pending'),str) and (now-d.datetime.fromisoformat(r['code_pending'].replace('Z','+00:00'))).total_seconds()>3600))")
+          if [ "$tailor" = "true" ] || [ "$waiting" != "0" ] || [ "$retry" != "0" ]; then work=true; else work=false; fi
           echo "tailor=$tailor" >> "$GITHUB_OUTPUT"
           echo "work=$work" >> "$GITHUB_OUTPUT"
           echo "inbox: $n new job(s), $waiting row(s) already waiting, tailor=$tailor work=$work"
