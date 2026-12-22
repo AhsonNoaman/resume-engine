@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anduril_Industries_Growth_Operations_Analyst.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anduril_Industries_Growth_Operations_Analyst.tex",
+ "company": "Anduril Industries",
+ "title": "Growth Operations Analyst",
+ "city": "Costa Mesa, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_stock",
+   "g_collections_data",
+   "g_metrics"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_courier",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "books": [
+   "b_recon"
+  ],
+  "hottakes": [
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Risk",
+  "Data and Tools"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 557,
+ "angle": "",
+ "upcoming": "off: a growth title, where a move to finance reads as moving away",
+ "ok": true
+}

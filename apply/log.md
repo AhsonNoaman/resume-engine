@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-22 01:44 | needs_you | Western Midstream | [Operations Intern](https://careers.westernmidstream.com/job/Longmont-Operations-Intern-CO-80504/1454725100/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-22 01:44 | submitted | Anduril Industries | [Growth Operations Analyst](https://boards.greenhouse.io/andurilindustries/jobs/5333947007?gh_jid=5333947007) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to |
 | 2026-12-22 00:47 | needs_you | Hearst | [Associate Product Manager - Digital Mobile & Streaming](https://job-boards.greenhouse.io/hearst/jobs/4561923009) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://job-boards.greenhouse.io/hearst/jobs/4561923009 button visible=True enabled=False text= |
 | 2026-12-21 23:44 | submitted | Aircapture | [Technical Program Management Intern](https://job-boards.greenhouse.io/aircapture/jobs/4737862006) | cloud | cover letter attached (from your experience file: Ahson_Noaman_Cover_Letter_Aircapture.txt); Thank you for applying to Aircapture. We’ve received your resume an |
 | 2026-12-21 23:10 | needs_you | Aircapture | [Technical Program Management Intern](https://job-boards.greenhouse.io/aircapture/jobs/4737862006) | cloud | submit did not confirm: Attach: Cover Letter is required. |
