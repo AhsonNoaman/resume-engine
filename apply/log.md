@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-22 00:47 | needs_you | Hearst | [Associate Product Manager - Digital Mobile & Streaming](https://job-boards.greenhouse.io/hearst/jobs/4561923009) | cloud | submit did not confirm: no confirmation (the form was sent) [url=https://job-boards.greenhouse.io/hearst/jobs/4561923009 button visible=True enabled=False text= |
 | 2026-12-21 23:44 | submitted | Aircapture | [Technical Program Management Intern](https://job-boards.greenhouse.io/aircapture/jobs/4737862006) | cloud | cover letter attached (from your experience file: Ahson_Noaman_Cover_Letter_Aircapture.txt); Thank you for applying to Aircapture. We’ve received your resume an |
 | 2026-12-21 23:10 | needs_you | Aircapture | [Technical Program Management Intern](https://job-boards.greenhouse.io/aircapture/jobs/4737862006) | cloud | submit did not confirm: Attach: Cover Letter is required. |
 | 2026-12-21 23:03 | needs_you | KIN | [Strategy & Operations Associate (Rotational)](https://jobs.ashbyhq.com/kin/06840aac-4926-49c0-a388-22d886d8d236) | inbox | correction: the 17:45Z 'confirmed by e-mail' row matched a Modal mail by mistake; not confirmed |
@@ -403,6 +404,12 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-22T00:47 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
+
+- Please tell us how you heard about this job:: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
+
+</details>
 
 <details><summary>2026-12-21T22:45 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
 
