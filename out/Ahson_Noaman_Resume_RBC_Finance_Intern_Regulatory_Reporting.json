@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_RBC_Finance_Intern_Regulatory_Reporting.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_RBC_Finance_Intern_Regulatory_Reporting.tex",
+ "company": "RBC",
+ "title": "Finance Intern, Regulatory Reporting",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "finance",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_metrics",
+   "g_collections_data",
+   "g_lead"
+  ],
+  "uber": [
+   "u_model",
+   "u_dash",
+   "u_capstone",
+   "u_ratings",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_forecast",
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Finance",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 553,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
