@@ -461,30 +461,40 @@ def test_closed_page_with_talent_form():
     page.close()
 
 
-TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+class _Patch:
+    """monkeypatch for the plain runner (python tests/test_greenhouse.py), which calls tests with no arguments."""
+    def __init__(self):
+        self.saved = []
 
-if __name__ == "__main__":
-    failed = 0
-    order = ["test_matches_and_urls", "test_open_and_discovery", "test_fill_each_kind", "test_upload_resume", "test_upload_cover_letter", "test_captcha_present",
-             "test_submit_missing_required", "test_submit_ok", "test_closed_not_found_no_form", "test_legacy_board"]
-    order += [n for n in sorted(globals()) if n.startswith("test_") and n not in order]   # variant tests
-    for name in order:
+    def setattr(self, obj, name, value):
+        self.saved.append((obj, name, getattr(obj, name)))
+        setattr(obj, name, value)
+
+    def undo(self):
+        for obj, name, value in reversed(self.saved):
+            setattr(obj, name, value)
+        self.saved = []
+
+
+def _patched(fn):
+    """Run a test written for pytest's monkeypatch under the plain runner too, and always undo the patches."""
+    import functools
+
+    @functools.wraps(fn)
+    def run(monkeypatch=None):
+        mp = monkeypatch or _Patch()
         try:
-            globals()[name]()
-            print(f"PASS {name}")
-        except Exception:  # noqa: BLE001
-            failed += 1
-            print(f"FAIL {name}\n{traceback.format_exc()}")
-    if _browser is not None:
-        _browser.close()
-        _pw.stop()
-    print(f"{len(order) - failed}/{len(order)} passed")
-    sys.exit(1 if failed else 0)
+            return fn(mp)
+        finally:
+            if monkeypatch is None:
+                mp.undo()
+    return run
 
 
 VERIFY = (ROOT / "tests" / "fixtures" / "greenhouse" / "verify.html").as_uri()
 
 
+@_patched
 def test_verify_code_step(monkeypatch):
     """The first press shows 'A verification code was sent to ...' and eight boxes: the code is read (here: a stub),
     typed in, submit pressed again, and the confirmation seen. Nothing counts as pressed until the code is in."""
@@ -503,6 +513,7 @@ def test_verify_code_step(monkeypatch):
     page.close()
 
 
+@_patched
 def test_verify_code_unreadable(monkeypatch):
     """No inbox, no reply: the row waits with code_pending; nothing was submitted, so it is never a duplicate."""
     from engine.apply import verify
@@ -531,6 +542,7 @@ def _code_stub(codes):
     return fetch, calls
 
 
+@_patched
 def test_verify_code_refused_silently(monkeypatch):
     """Hearst, Dec 21: the board refused the code with no message and emptied the boxes, and the bot waited a minute
     and gave up with nothing sent. Now: empty boxes after a typed code are a refusal; a newer code is read and typed."""
@@ -548,6 +560,7 @@ def test_verify_code_refused_silently(monkeypatch):
     page.close()
 
 
+@_patched
 def test_verify_code_board_sends_itself(monkeypatch):
     """A board that sends the form once the last box is filled: the bot must not send the code a second time (a second
     send is refused and empties the boxes)."""
@@ -564,3 +577,24 @@ def test_verify_code_board_sends_itself(monkeypatch):
     assert not page.evaluate("() => window.__refuseNow"), "the code was sent twice"
     assert calls == [()], calls
     page.close()
+
+
+TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+
+if __name__ == "__main__":
+    failed = 0
+    order = ["test_matches_and_urls", "test_open_and_discovery", "test_fill_each_kind", "test_upload_resume", "test_upload_cover_letter", "test_captcha_present",
+             "test_submit_missing_required", "test_submit_ok", "test_closed_not_found_no_form", "test_legacy_board"]
+    order += [n for n in sorted(globals()) if n.startswith("test_") and n not in order]   # variant tests
+    for name in order:
+        try:
+            globals()[name]()
+            print(f"PASS {name}")
+        except Exception:  # noqa: BLE001
+            failed += 1
+            print(f"FAIL {name}\n{traceback.format_exc()}")
+    if _browser is not None:
+        _browser.close()
+        _pw.stop()
+    print(f"{len(order) - failed}/{len(order)} passed")
+    sys.exit(1 if failed else 0)
