@@ -7025,5 +7025,35 @@
   "built": "2026-12-22T02:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-22T02:44:54Z"
+ },
+ {
+  "key": "wd:kbi:r-20261218-0007",
+  "status": "needs_you",
+  "company": "KBI",
+  "title": "Summer Intern - Wrangler Special Projects & Collabs Design",
+  "location": "Greensboro, NC",
+  "url": "https://kbi.wd5.myworkdayjobs.com/kontoor/job/Greensboro-NC/Summer-Intern---Wrangler-Special-Projects---Collabs-Design_R-20261218-0007",
+  "apply_url": "https://kbi.wd5.myworkdayjobs.com/kontoor/job/Greensboro-NC/Summer-Intern---Wrangler-Special-Projects---Collabs-Design_R-20261218-0007",
+  "ats": "workday",
+  "board": "kbi|wd5|kontoor",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1797925068.5271745,
+  "resume": "out/Ahson_Noaman_Resume_KBI_Summer_Intern_Wrangler_Special_Projects_Collabs_Design.pdf",
+  "city": "Greensboro, NC",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a design title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-22T07:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-22T07:46:17Z"
  }
 ]

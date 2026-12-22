@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-22 07:46 | needs_you | KBI | [Summer Intern - Wrangler Special Projects & Collabs Design](https://kbi.wd5.myworkdayjobs.com/kontoor/job/Greensboro-NC/Summer-Intern---Wrangler-Special-Projects---Collabs-Design_R-20261218-0007) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 02:44 | needs_you | Selfhelp | [Community Engagement Strategy and Research Intern](https://selfhelp.wd108.myworkdayjobs.com/self_help_careers/job/FL-Deland/Community-Engagement-Strategy-and-Research-Intern_R-100594) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 02:44 | needs_you | Selfhelp | [DEI Program Management Intern](https://selfhelp.wd108.myworkdayjobs.com/self_help_careers/job/NC-Durham-301-W-Main/DEI-Program-Management-Intern_R-100577) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 01:44 | needs_you | Western Midstream | [Operations Intern](https://careers.westernmidstream.com/job/Longmont-Operations-Intern-CO-80504/1454725100/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
