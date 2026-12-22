@@ -7561,5 +7561,37 @@
   "built": "2026-12-22T22:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-22T22:51:16Z"
+ },
+ {
+  "key": "ab:5925a75f-1022-4ea0-8564-9a5ebbbe9210",
+  "status": "needs_local",
+  "company": "Hadrian Automation",
+  "title": "Strategy & Operations Intern",
+  "location": "Los Angeles, CA",
+  "url": "https://jobs.ashbyhq.com/hadrian-automation/5925a75f-1022-4ea0-8564-9a5ebbbe9210",
+  "apply_url": "https://jobs.ashbyhq.com/hadrian-automation/5925a75f-1022-4ea0-8564-9a5ebbbe9210/application",
+  "ats": "ashby",
+  "board": "hadrian-automation",
+  "country": "United States",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1797979640.983,
+  "resume": "out/Ahson_Noaman_Resume_Hadrian_Automation_Strategy_Operations_Intern.pdf",
+  "city": "Los Angeles, CA",
+  "graduation": "Dec 2027",
+  "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+  "notes": [
+   "posting mentions a graduate degree",
+   "posting mentions citizenship, clearance or export control",
+   "posting names graduation years ['2028']; this resume says Dec 2027"
+  ],
+  "jd": "HADRIAN - MANUFACTURING THE FUTURE\nHadrian is building autonomous factories to reindustrialize America. By combining AI, advanced software, robotics, and full-stack manufacturing, we help aerospace and defense companies build rockets, satellites, aircraft, ships, and other mission-critical systems up to 10x faster and at significantly lower cost.\nFollowing our $1.37B Series D at a $7.87B valuation, Hadrian is rapidly expanding our manufacturing footprint, launching new capabilities across welding, casting, forging, electronics, additive manufacturing, and more, while scaling our Factory-as-a-Service platform to transform how critical products are built.\nBacked by leading investors including JPMorgan Chase, Valor Equity Partners, Andreessen Horowitz, Founders Fund, 137 Ventures, Lux Capital, T. Rowe Price, and Morgan Stanley, we’re building the future of American manufacturing—and looking for exceptional people to help make it happen.\nIf you’re ready to take on the most challenging and rewarding work of your career while helping create American manufacturing jobs for generations to come, you’re exactly who we’re looking for.\nThe Role \nAs a Strategy & Operations Intern, you will help launch and scale new Hadrian programs and factories with our customers. You'll work directly with engineering, quality, and factory development teams to support programs from early customer engagement through execution.\nThis is a hands-on internship for rising seniors and first-year MBA students. O",
+  "built": "2026-12-22T23:42",
+  "note": "fields the cloud browser could not fill: How did you hear about Hadrian?; your computer can do this one",
+  "updated": "2026-12-22T23:50:54Z"
  }
 ]

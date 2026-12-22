@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Hadrian_Automation_Strategy_Operations_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Hadrian_Automation_Strategy_Operations_Intern.tex",
+ "company": "Hadrian Automation",
+ "title": "Strategy & Operations Intern",
+ "city": "Los Angeles, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_size",
+   "g_launch",
+   "g_stock",
+   "g_collections_data",
+   "g_linear"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_airport",
+   "u_problem",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 566,
+ "angle": "",
+ "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+ "ok": true
+}
