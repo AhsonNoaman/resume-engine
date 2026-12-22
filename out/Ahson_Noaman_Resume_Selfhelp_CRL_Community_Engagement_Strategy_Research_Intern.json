@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Selfhelp_CRL_Community_Engagement_Strategy_Research_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Selfhelp_CRL_Community_Engagement_Strategy_Research_Intern.tex",
+ "company": "Selfhelp",
+ "title": "CRL Community Engagement Strategy & Research Intern",
+ "city": "DC, WA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_launch",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem",
+   "u_courier"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "books": [
+   "b_recon"
+  ],
+  "hottakes": [
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 563,
+ "angle": "",
+ "upcoming": "off: a community title, where a move to finance reads as moving away",
+ "ok": true
+}
