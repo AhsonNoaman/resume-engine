@@ -1,0 +1,28 @@
+The Procurement & Strategic Partnerships (PSP) team at Zoox builds the sourcing, contracting, and supplier relationships that keep our autonomous vehicle mission moving forward. Procurement Operations (ProcOps) improves how PSP buys, with a focus on process, policy, procedures, and tools.
+This role has two primary responsibilities. The first is reporting and analytics: you will take over an established reporting function and operate it independently, with support from BizApps and the centralized data team. The second is project management, a new capability for the team: you will use the data to identify corrective and improvement actions, take on assigned projects, propose new ones, and manage them end to end, including the administrative work.
+In this role, you will: 
+ Responsibility 1: Reporting and analytics 
+ Independently own spend analytics, KPIs, and dashboards covering spend, cycle time, PO delays and rejections, compliance, and supplier performance, with support from BizApps and the centralized data team for data access and platforms 
+ Own data quality and reporting accuracy across procurement systems, working with BizApps, Finance, and the data team on source data and definitions 
+ Support automation of spend analytics and refresh of the category taxonomy 
+ Responsibility 2: Project management 
+ Analyze the data to identify corrective and improvement actions, such as process breakdowns, delays, and compliance gaps, and recommend them to the team with supporting evidence 
+ Take on assigned improvement projects and propose new ones, managing each end to end, including requirements gathering, process mapping, testing, documentation, and rollout 
+ Handle the administrative work for those projects, including tracking scope, milestones, risks, and status reporting across the ProcOps project portfolio 
+Qualifications: 
+ 4+ years of experience in procurement operations, procurement analytics, finance operations, or a related analytical role 
+ Strong skills in spreadsheets and SQL, plus experience with a BI or dashboard tool such as Tableau, Looker, or Power BI 
+ Experience supporting or managing projects, including planning, status reporting, and stakeholder coordination 
+ Ability to own recurring reporting independently and turn raw data into clear findings and recommendations for non-technical audiences 
+ Strong organization, attention to detail, and written communication 
+Bonus Qualifications: 
+ Bachelor's degree in business, supply chain, finance, analytics, or a related field 
+ Familiarity with P2P platforms such as Zip, Ariba, or Coupa, and with ERP data such as SAP 
+ Experience with process mapping, Lean or Six Sigma methods, or a project management certification 
+About Zoox
+Zoox is developing the first ground-up, fully autonomous vehicle fleet and the supporting ecosystem required to bring this technology to market. Sitting at the intersection of robotics, machine learning, and design, Zoox aims to provide the next generation of mobility-as-a-service in urban environments. We’re looking for top talent that shares our passion and wants to be part of a fast-moving and highly execution-oriented team.
+Follow us on LinkedIn
+Accommodations
+If you need an accommodation to participate in the application or interview process please reach out to accommodations@zoox.com or your assigned recruiter.
+A Final Note:
+You do not need to match every listed expectation to apply for this position. Here at Zoox, we know that diverse perspectives foster the innovation we need to be successful, and we are committed to building a team that encompasses a variety of backgrounds, experiences, and skills.
