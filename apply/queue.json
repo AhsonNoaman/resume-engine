@@ -8193,5 +8193,33 @@
   "built": "2026-12-23T09:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-23T12:12:37Z"
+ },
+ {
+  "key": "wd:vanguard:184713",
+  "status": "ready",
+  "company": "Vanguard",
+  "title": "Investment Strategy Analyst",
+  "location": "3 Locations",
+  "url": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/Investment-Strategy-Analyst_184713-1",
+  "apply_url": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/Investment-Strategy-Analyst_184713-1",
+  "ats": "workday",
+  "board": "vanguard|wd5|vanguard_external",
+  "country": "",
+  "tier": 2,
+  "geo": "UNKNOWN",
+  "family": "strategy_ops",
+  "level": "entry",
+  "priority": 2,
+  "score": 78,
+  "posted": 1798038560.666937,
+  "resume": "out/Ahson_Noaman_Resume_Vanguard_Investment_Strategy_Analyst.pdf",
+  "city": "Toronto, ON",
+  "graduation": "Dec 2027",
+  "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-23T15:43"
  }
 ]
