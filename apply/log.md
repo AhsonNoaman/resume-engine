@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-23 18:47 | needs_local | OceanX | [Office of the CEO Intern](https://job-boards.greenhouse.io/oceanx/jobs/6301924004) | cloud | fields the cloud browser could not fill: Location (City); Are you, a relative , partner, or member of your household: ; your computer can do this one |
+| 2026-12-23 18:45 | needs_local | DFO Referrals | [Office of the CEO Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6301925004) | cloud | fields the cloud browser could not fill: Location (City); Are you, a relative , partner, or member of your household: ; your computer can do this one |
 | 2026-12-23 17:43 | needs_you | Vanguard | [Investment Strategy Analyst](https://vanguard.wd5.myworkdayjobs.com/vanguard_external/job/Malvern-PA/Investment-Strategy-Analyst_184713-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 17:43 | needs_you | INNIO | [Product Management Intern](https://jobs.jobvite.com/innio/job/oJHfBfw0?nl=1&nl=1&fr=false) | cloud | jobvite: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 17:43 | needs_you | tarte cosmetics | [Summer 2027 Marketing Operations Internship](https://apply.workable.com/j/3B13FC879C) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
