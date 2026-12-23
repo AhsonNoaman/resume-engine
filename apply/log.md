@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-23 04:15 | needs_you | Valleyhealthlink | [Outcomes Intern, Quality Strategy and Coordination - Part Time First Shift](https://valleyhealthlink.wd115.myworkdayjobs.com/valleyhealthcareers/job/Winchester-VA/Outcomes-Intern--Quality-Strategy-and-Coordination---Part-Time-First-Shift_JR110207) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 02:48 | needs_you | Thomson Reuters | [Revenue Operations Analyst](https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/Brazil-So-Paulo-So-Paulo/Revenue-Operations-Analyst_JREQ206606) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 01:50 | needs_you | Falcomm | [Operations Intern](https://apply.workable.com/j/156AD9A12B) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 01:50 | needs_you | Path Construction | [Project Management Internship - Construction (Summer 2027)](https://apply.workable.com/j/A141E8F2D9) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
