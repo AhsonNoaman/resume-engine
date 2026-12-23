@@ -3,7 +3,8 @@
 When the button was pressed but no thank-you page showed (status needs_you with submit_pressed), the application
 may well have gone through. Before anything else, every run (cloud and Mac) looks in the inbox for the company's
 own "thank you for applying" mail sent after the press. Found: the row becomes submitted, with the mail's subject
-in the note. Not found after three days: the row says so, so you know to apply again by hand. Nothing is pressed.
+in the note. Not found after three days: the row says so, so you know to apply again by hand, and it is not searched
+for again after the fourth. The check reads newest mail first and stops after two minutes. Nothing is pressed.
 
 Needs the inbox the codes are read from (GMAIL_USER + GMAIL_APP_PASSWORD, engine/apply/verify.py).
 
@@ -25,6 +26,8 @@ from . import ledger, verify
 THANKS = re.compile(r"thank(s| you) for (applying|your application|your interest)|application (has been |was )?(received|submitted)|"
                     r"we('ve| have) received your application|got your application|you applied for|received your application", re.I)
 GIVE_UP_DAYS = 3
+SEARCH_DAYS = GIVE_UP_DAYS + 1   # presses older than this are not searched for again: they were given up on
+SCAN_SECONDS = 120               # the whole inbox check; it runs before every apply step, so it must stay short
 
 
 def _ts(iso: str) -> float:
@@ -73,8 +76,9 @@ def open_rows(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r.get("status") == "needs_you" and r.get("submit_pressed") and r.get("company")]
 
 
-def scan(rows: list[dict], log=print) -> dict:
-    """key -> subject of the confirmation found, for the rows given. Reads the inbox, changes nothing there."""
+def scan(rows: list[dict], log=print, budget: float = SCAN_SECONDS) -> dict:
+    """key -> subject of the confirmation found, for the rows given. Reads the inbox, changes nothing there.
+    Newest mail first, and never longer than `budget` seconds: what is left is read on the next run."""
     user = os.environ.get("GMAIL_USER") or os.environ.get("IMAP_USER") or ""
     password = os.environ.get("GMAIL_APP_PASSWORD") or os.environ.get("IMAP_PASSWORD") or ""
     host = os.environ.get("IMAP_HOST") or "imap.gmail.com"
@@ -84,10 +88,13 @@ def scan(rows: list[dict], log=print) -> dict:
                 for r in rows)
     since_day = time.strftime("%d-%b-%Y", time.gmtime(since - 86400))
     found: dict = {}
+    deadline, read, out_of_time = time.time() + budget, 0, False
     try:
         box = imaplib.IMAP4_SSL(host, timeout=30)
         box.login(user, password)
-        for folder in ("INBOX", "[Gmail]/All Mail", "[Gmail]/Spam"):
+        for folder in ("INBOX", "[Gmail]/Spam", "[Gmail]/All Mail"):   # All Mail last: it repeats the inbox
+            if out_of_time:
+                break
             try:
                 ok, _ = box.select(f'"{folder}"', readonly=True)
             except Exception:  # noqa: BLE001
@@ -98,6 +105,11 @@ def scan(rows: list[dict], log=print) -> dict:
             if ok != "OK" or not data or not data[0]:
                 continue
             for mid in reversed(data[0].split()[-400:]):
+                if time.time() > deadline:
+                    out_of_time = True
+                    log(f"[confirm] inbox: stopped after {budget:.0f} s and {read} message(s); the rest on the next run")
+                    break
+                read += 1
                 ok, raw = box.fetch(mid, "(RFC822)")
                 if ok != "OK" or not raw or not isinstance(raw[0], tuple):
                     continue
@@ -130,7 +142,11 @@ def settle(log=print, now: float | None = None) -> int:
     todo = open_rows(rows)
     if not todo:
         return 0
-    found = scan(todo, log=log)
+    def pressed(r: dict) -> float:   # 0.0 when the press time is unknown
+        return _ts(r["submit_pressed"]) if isinstance(r.get("submit_pressed"), str) else 0.0
+    # Older presses were given up on (the note says so): searching for them only widens the window every run.
+    recent = [r for r in todo if not pressed(r) or now - pressed(r) <= SEARCH_DAYS * 86400]
+    found = scan(recent, log=log) if recent else {}
     n = 0
     for r in todo:
         k = r.get("key")

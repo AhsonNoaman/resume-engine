@@ -289,6 +289,51 @@ def test_cover_letter_says_only_what_the_bank_says():
     assert not cover.wanted(Field(id="cover_letter", label="Cover Letter", kind="file", required=False))
 
 
+def test_inbox_check_is_bounded_and_skips_given_up_presses():
+    """The inbox check runs before every apply step: old presses are not searched for, and it stops in time."""
+    from engine.apply import confirm
+    now = confirm._ts("2026-12-23T16:00:00+00:00")
+    rows = [{"key": "ash:old", "status": "needs_you", "company": "OldCo", "title": "PM", "submit_pressed": "2026-12-11T20:44:00Z"},
+            {"key": "ash:edge", "status": "needs_you", "company": "EdgeCo", "title": "PM", "submit_pressed": "2026-12-20T04:00:00Z"},
+            {"key": "ash:new", "status": "needs_you", "company": "NewCo", "title": "PM", "submit_pressed": "2026-12-23T15:00:00Z"}]
+    seen, saved_scan = [], confirm.scan
+    with Tmp() as t:
+        (t.dir / "queue.json").write_text(json.dumps(rows))
+        confirm.scan = lambda rs, log=print, budget=confirm.SCAN_SECONDS: seen.extend(r["key"] for r in rs) or {}
+        try:
+            confirm.settle(log=lambda *a: None, now=now)
+        finally:
+            confirm.scan = saved_scan
+        notes = {r["key"]: r.get("note", "") for r in ledger.read_queue()}
+    assert sorted(seen) == ["ash:edge", "ash:new"], f"only presses from the last {confirm.SEARCH_DAYS} days are searched: {seen}"
+    assert "no confirmation e-mail" in notes["ash:old"] and "no confirmation e-mail" in notes["ash:edge"]
+    assert "no confirmation e-mail" not in notes["ash:new"], "a fresh press is not given up on"
+
+    clock = [1000.0]
+    class Box:   # an inbox of 50 unrelated mails per folder, 10 seconds a fetch
+        def __init__(self, host, timeout=30): pass
+        def login(self, user, password): return "OK", []
+        def select(self, folder, readonly=True): return "OK", [b"50"]
+        def search(self, charset, criteria): return "OK", [b" ".join(str(i).encode() for i in range(1, 51))]
+        def fetch(self, mid, what):
+            clock[0] += 10
+            return "OK", [(b"1 (RFC822)", b"From: news@example.com\r\nSubject: Weekly digest\r\n\r\nNothing here.")]
+        def logout(self): return "OK", []
+    saved = (confirm.imaplib, confirm.time, {k: os.environ.get(k) for k in ("GMAIL_USER", "GMAIL_APP_PASSWORD")})
+    confirm.imaplib = SimpleNamespace(IMAP4_SSL=Box)
+    confirm.time = SimpleNamespace(time=lambda: clock[0], strftime=confirm.time.strftime, gmtime=confirm.time.gmtime)
+    os.environ.update(GMAIL_USER="me@example.com", GMAIL_APP_PASSWORD="x")
+    logged: list[str] = []
+    try:
+        found = confirm.scan(rows[2:], log=logged.append, budget=30)
+    finally:
+        confirm.imaplib, confirm.time = saved[0], saved[1]
+        for k, v in saved[2].items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    assert found == {} and clock[0] - 1000.0 <= 40, f"stopped near the budget, not after all 150 mails ({clock[0] - 1000.0:.0f} s)"
+    assert any("stopped after 30 s" in m for m in logged), logged
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":
