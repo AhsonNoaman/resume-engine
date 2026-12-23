@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Attain_Sports_Summer_2027_Stadium_Operations_Intern_Frederick_Keys.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Attain_Sports_Summer_2027_Stadium_Operations_Intern_Frederick_Keys.tex",
+ "company": "Attain Sports",
+ "title": "Summer 2027 Stadium Operations Intern - Frederick Keys",
+ "city": "Frederick, MD",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_collections"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem",
+   "u_results"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 558,
+ "angle": "",
+ "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+ "ok": true
+}
