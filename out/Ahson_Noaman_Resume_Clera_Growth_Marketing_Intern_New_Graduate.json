@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Clera_Growth_Marketing_Intern_New_Graduate.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Clera_Growth_Marketing_Intern_New_Graduate.tex",
+ "company": "Clera",
+ "title": "Growth & Marketing Intern / New Graduate",
+ "city": "San Francisco, CA",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.983,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_size",
+   "g_lead",
+   "g_launch",
+   "g_collections_data"
+  ],
+  "uber": [
+   "u_courier",
+   "u_capstone",
+   "u_model",
+   "u_llm",
+   "u_results",
+   "u_airport"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_gtm",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 580,
+ "angle": "",
+ "upcoming": "off: a growth title, where a move to finance reads as moving away",
+ "ok": true
+}
