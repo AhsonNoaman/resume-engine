@@ -1,7 +1,5 @@
 # Application log
-
 Newest first. Every attempt is here; `apply/log.jsonl` is the same record for programs.
-
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
 | 2026-12-23 12:05 | needs_you | Olemiss | [Program Manager, Student Leadership Programs](https://olemiss.wd12.myworkdayjobs.com/external__staff/job/University-MS/Program-Manager--Student-Leadership-Programs_JR103673) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
@@ -446,173 +444,52 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:28 | needs_you | Lucid Motors | [Intern, AI Strategy and Governance, Summer 2027](https://lucidmotors.com/careers/search/5290803007?gh_jid=5290803007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 | 2026-12-09 20:27 | needs_you | Anduril Industries | [Operations Associate, Corporate Technology (Rotational Program)](https://boards.greenhouse.io/andurilindustries/jobs/5308393007?gh_jid=5308393007) | cloud | submit did not confirm: no confirmation |
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
-
 ## Answers Claude chose
-
 <details><summary>2026-12-22T00:47 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
-
 - Please tell us how you heard about this job:: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
 </details>
-
 <details><summary>2026-12-21T22:45 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
-
-- Please tell us how you heard about this job:: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
-</details>
-
 <details><summary>2026-12-21T20:47 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
-
-- Please tell us how you heard about this job:: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
-</details>
-
 <details><summary>2026-12-21T19:45 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
-
-- Please tell us how you heard about this job:: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
-</details>
-
 <details><summary>2026-12-18T18:43 Anthropic: Associate Applied AI, Rotational Program (submitted)</summary>
-
 - Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
-</details>
-
 <details><summary>2026-12-18T16:43 M Booth: Summer 2027 Intern, Strategic Partnerships (submitted)</summary>
-
 - Were you referred by a current M Booth or M Booth Health employee? If yes, please list who referred you.: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-
-</details>
-
 <details><summary>2026-12-18T02:43 PIKA: Growth Analytics Intern, Applied AI (needs_local)</summary>
-
 - What excites you about Pika?: The go-to-market work at PIKA is where I want to spend Summer 2027: the Growth Analytics Intern, Applied AI role asks for exactly the kind of work I have done and want more of. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I al
-
-</details>
-
 <details><summary>2026-12-17T21:45 Major League Baseball: Baseball Operations Intern - Development & Analysis (submitted)</summary>
-
 - We want to hear your answers in your own voice, so we kindly ask that you do not use AI to write your responses. The goa: The strategy and operations work at Major League Baseball is where I want to spend Summer 2027: the Baseball Operations Intern Development & Analysis role asks for exactly the kind of work I have done and want more of. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation
 - Describe a time you changed your mind about something (in baseball or otherwise). What lead you to change your view? (10: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating rider counts), rebuilt it in SQL on true signu
-
-</details>
-
 <details><summary>2026-12-17T18:45 Stripe: Finance & Strategy Intern (needs_local)</summary>
-
 - As part of our commitment to understanding candidates' backgrounds, we invite you to share your SAT or ACT score if you : Three things. I get the numbers right: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. I ship: There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating
 - Tell us a little bit about you and why you think you would be a good fit at Stripe?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
 - Who is your current or previous employer?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
 - What is your current or previous job title?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-
-</details>
-
 <details><summary>2026-12-17T18:44 Stripe: Finance & Strategy Analyst Rotational Program (needs_local)</summary>
-
-- As part of our commitment to understanding candidates' backgrounds, we invite you to share your SAT or ACT score if you : Three things. I get the numbers right: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. I ship: There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating
-- Tell us a little bit about you and why you think you would be a good fit at Stripe?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-- Who is your current or previous employer?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-- What is your current or previous job title?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-
-</details>
-
 <details><summary>2026-12-14T21:44 TRI: Robotics Intern, Program Management and Operations (needs_local)</summary>
-
 - In 1-3 sentences, tell us about one thing TRI is working on that you find exciting?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
-</details>
-
 <details><summary>2026-12-14T20:43 Stripe: Finance & Strategy Analyst, Crypto (needs_local)</summary>
-
-- Who is your current or previous employer?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-- What is your current or previous job title?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-
-</details>
-
 <details><summary>2026-12-14T09:44 Vocca: Founder Associate to the CEO - Internship - New York ($4K/month) (needs_you)</summary>
-
 - We’re looking for driven, hardworking, and ambitious people. What makes you one of them?: Three things. I get the numbers right: At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. I ship: There I also found that the national market-penetration model steering a seven-figure marketing budget was wrong (commuter traffic was inflating
-
-</details>
-
 <details><summary>2026-12-11T20:44 KIN: Strategy & Operations Associate (Rotational) (needs_you)</summary>
-
 - Describe a tool, automation, or workflow you built with AI that you or others use repeatedly. What problem did it solve,: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
 - Describe the hardest ambiguous problem you’ve owned. How did you break it down, what did you recommend, and what was the: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
-
-</details>
-
 <details><summary>2026-12-11T01:45 Galaxy: Risk Intern (submitted)</summary>
-
 - Why are you interested in Galaxy Digital?: The risk work at Galaxy is where I want to spend Summer 2027: the Risk Intern role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery service. There I also led p
-
-</details>
-
 <details><summary>2026-12-09T22:54 MongoDB: 2027 - Finance Intern, San Francisco (submitted)</summary>
-
 - Why are you interested in this role at MongoDB?: The finance work at MongoDB is where I want to spend Summer 2027: the Finance Intern, San Francisco role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery servi
-
-</details>
-
 <details><summary>2026-12-09T22:53 Anthropic: GTM Support & Automation Analyst (submitted)</summary>
-
 - Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
-
-</details>
-
 <details><summary>2026-12-09T22:43 MongoDB: 2027 - Finance Intern, San Francisco (needs_you)</summary>
-
-- Why are you interested in this role at MongoDB?: The finance work at MongoDB is where I want to spend Summer 2027: the Finance Intern, San Francisco role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery servi
-
-</details>
-
 <details><summary>2026-12-09T22:42 Anthropic: GTM Support & Automation Analyst (needs_you)</summary>
-
-- Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
-
-</details>
-
 <details><summary>2026-12-09T22:35 MongoDB: 2027 - Finance Intern, San Francisco (needs_you)</summary>
-
-- Why are you interested in this role at MongoDB?: The finance work at MongoDB is where I want to spend Summer 2027: the Finance Intern, San Francisco role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery servi
-
-</details>
-
 <details><summary>2026-12-09T22:34 Anthropic: GTM Support & Automation Analyst (needs_you)</summary>
-
-- Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
-
-</details>
-
 <details><summary>2026-12-09T21:32 MongoDB: 2027 - Finance Intern, San Francisco (needs_you)</summary>
-
-- Why are you interested in this role at MongoDB?: The finance work at MongoDB is where I want to spend Summer 2027: the Finance Intern, San Francisco role asks for exactly the kind of work I have done and want more of. At Gemini I sized a negative-balance book of about $165M in Databricks SQL: $9.2M/yr in losses after $7.6M/yr recovered, six months of outcomes by balance band, and a $3.8M/yr upside that made the case to rebuild the recovery servi
-
-</details>
-
 <details><summary>2026-12-09T21:30 Anthropic: GTM Support & Automation Analyst (needs_you)</summary>
-
-- Why Anthropic?: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
-
-</details>
-
 <details><summary>2026-12-09T21:26 Cfsenergy: Intern - Business Strategy - Summer 2027 (needs_local)</summary>
-
 - Please tell us what interested you to apply to CFS: The strategy and operations work at Cfsenergy is where I want to spend Summer 2027: the Business Strategy Intern role asks for exactly the kind of work I have done and want more of. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I a
-- Please tell us what interested you to apply to CFS: The strategy and operations work at Cfsenergy is where I want to spend Summer 2027: the Business Strategy Intern role asks for exactly the kind of work I have done and want more of. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I a
-
-</details>
-
 <details><summary>2026-12-09T20:32 RAVE Aerospace LLC: Intern - Hardware Technical Project Management (needs_you)</summary>
-
 - Summary: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Gemini I led product for the rebuild of Gemini's negative-balance recovery service through its November 2026 launch: wrote the PRD, success criteria, and the roadmap Engineering, Risk, and Legal adopted as the 6 to 9 month plan, and led the daily standup for a
-
-</details>
-
 <details><summary>2026-12-09T20:30 Cfsenergy: Intern - Business Strategy - Summer 2027 (needs_you)</summary>
-
-- Please tell us what interested you to apply to CFS: The strategy and operations work at Cfsenergy is where I want to spend Summer 2027: the Business Strategy Intern role asks for exactly the kind of work I have done and want more of. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I a
-- Please tell us what interested you to apply to CFS: The strategy and operations work at Cfsenergy is where I want to spend Summer 2027: the Business Strategy Intern role asks for exactly the kind of work I have done and want more of. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I a
-
-</details>
-
+| 2026-12-23 12:12 | needs_you | Olemiss | [Program Manager, Student Leadership Programs](https://olemiss.wd12.myworkdayjobs.com/external__staff/job/University-MS/Program-Manager--Student-Leadership-Programs_JR103673) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-23 12:12 | submitted | AppLovin | [Creator Operations Intern](https://boards.greenhouse.io/applovin/jobs/4738367006?gh_jid=4738367006) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at AppLovin Back to job post  |
