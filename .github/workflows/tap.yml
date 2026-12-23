@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the newest main, not the commit the tap was sent at (see pipeline.yml)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

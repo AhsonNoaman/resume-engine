@@ -77,7 +77,12 @@ jobs:
       APPLY_LIMIT: ${{ vars.APPLY_LIMIT || '12' }}
       NO_AI: ${{ vars.NO_AI }}
     steps:
+      # The newest main when the job starts. Without ref, a run that waited behind another one
+      # (concurrency: pipeline) starts from the commit it was triggered at, misses what that run
+      # just saved, and can submit the same application again.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
