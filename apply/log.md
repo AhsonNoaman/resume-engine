@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-23 00:49 | needs_you | Crane Co. | [Operations Analyst Intern](https://cranecompany.wd5.myworkdayjobs.com/Careers/job/Lynnwood-Washington/Operations-Analyst-Intern_JR103198) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 23:50 | needs_local | Hadrian Automation | [Strategy & Operations Intern](https://jobs.ashbyhq.com/hadrian-automation/5925a75f-1022-4ea0-8564-9a5ebbbe9210) | cloud | fields the cloud browser could not fill: How did you hear about Hadrian?; your computer can do this one |
 | 2026-12-22 22:51 | needs_you | Selfhelp | [Real Estate Project Management Intern](https://selfhelp.wd108.myworkdayjobs.com/self_help_careers/job/CA-Oakland-1970-Broadway/Real-Estate-Project-Management-Intern_R-100619) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-22 22:51 | submitted | Margaux | [Product Development Intern](https://job-boards.greenhouse.io/margaux/jobs/5519013008) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Margaux Back to job post T |
