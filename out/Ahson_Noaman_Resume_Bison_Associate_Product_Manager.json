@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Bison_Associate_Product_Manager.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Bison_Associate_Product_Manager.tex",
+ "company": "Bison",
+ "title": "Associate Product Manager",
+ "city": "Winnipeg, MB",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.981,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_research"
+  ],
+  "uber": [
+   "u_airport",
+   "u_llm",
+   "u_courier",
+   "u_capstone",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_req",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 560,
+ "angle": "",
+ "upcoming": "off: a product title, where a move to finance reads as moving away",
+ "ok": true
+}

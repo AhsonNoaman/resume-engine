@@ -8105,5 +8105,35 @@
   "built": "2026-12-23T03:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-23T04:15:55Z"
+ },
+ {
+  "key": "wd:bison:r7808",
+  "status": "needs_you",
+  "company": "Bison",
+  "title": "Associate Product Manager",
+  "location": "Winnipeg, MB",
+  "url": "https://bison.wd3.myworkdayjobs.com/bisonnon-drivingcareers/job/Winnipeg-MB/Associate-Product-Manager_R7808",
+  "apply_url": "https://bison.wd3.myworkdayjobs.com/bisonnon-drivingcareers/job/Winnipeg-MB/Associate-Product-Manager_R7808",
+  "ats": "workday",
+  "board": "bison|wd3|bisonnon-drivingcareers",
+  "country": "",
+  "tier": 0,
+  "geo": "CA",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1798006296.397494,
+  "resume": "out/Ahson_Noaman_Resume_Bison_Associate_Product_Manager.pdf",
+  "city": "Winnipeg, MB",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-23T06:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-23T06:43:38Z"
  }
 ]
