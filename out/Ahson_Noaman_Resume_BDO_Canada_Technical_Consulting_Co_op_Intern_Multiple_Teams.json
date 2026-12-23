@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_BDO_Canada_Technical_Consulting_Co_op_Intern_Multiple_Teams.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_BDO_Canada_Technical_Consulting_Co_op_Intern_Multiple_Teams.tex",
+ "company": "BDO Canada",
+ "title": "Technical Consulting Co-op Intern - Multiple Teams",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "consulting",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_lead",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_results",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_forecast"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 557,
+ "angle": "",
+ "upcoming": "on: consulting roles, where the finance term reads as adjacent",
+ "ok": true
+}

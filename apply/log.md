@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-23 20:42 | needs_you | BDO Canada | [Technical Consulting Co-op Intern - Multiple Teams](https://bdo.wd3.myworkdayjobs.com/BDO/job/Toronto---Bay-St/Co-op-or-Intern--Technical-Consulting--Data-Engineering--DevOps-Engineering--Full-Stack-Development----May-2027_JR7558) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-23 20:42 | needs_you | TE Connectivity | [Product Management Intern](https://careers.te.com/job/MIDDLETOWN-Product-Management-Intern-PA-17057-3172/1461044900/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 19:43 | needs_local | Crusoe | [FP&A Intern, Summer 2027](https://jobs.ashbyhq.com/Crusoe/ace18f53-5eb1-4701-8d94-08d0bdd6bc80) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-23 18:47 | needs_local | OceanX | [Office of the CEO Intern](https://job-boards.greenhouse.io/oceanx/jobs/6301924004) | cloud | fields the cloud browser could not fill: Location (City); Are you, a relative , partner, or member of your household: ; your computer can do this one |
 | 2026-12-23 18:45 | needs_local | DFO Referrals | [Office of the CEO Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6301925004) | cloud | fields the cloud browser could not fill: Location (City); Are you, a relative , partner, or member of your household: ; your computer can do this one |
