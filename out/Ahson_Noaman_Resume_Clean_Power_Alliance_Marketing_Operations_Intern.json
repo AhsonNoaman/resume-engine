@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Clean_Power_Alliance_Marketing_Operations_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Clean_Power_Alliance_Marketing_Operations_Intern.tex",
+ "company": "Clean Power Alliance",
+ "title": "Marketing Operations Intern",
+ "city": "Los Angeles, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_launch",
+   "g_stock"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "books": [
+   "b_cycle"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 555,
+ "angle": "",
+ "upcoming": "off: a marketing title, where a move to finance reads as moving away",
+ "ok": true
+}
