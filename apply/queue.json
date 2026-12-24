@@ -441,36 +441,6 @@
   "note": "workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF"
  },
  {
-  "key": "gh:5308393007",
-  "status": "submitted",
-  "company": "Anduril Industries",
-  "title": "Operations Associate, Corporate Technology (Rotational Program)",
-  "location": "Costa Mesa, California, United States",
-  "url": "https://boards.greenhouse.io/andurilindustries/jobs/5308393007?gh_jid=5308393007",
-  "apply_url": "https://boards.greenhouse.io/andurilindustries/jobs/5308393007?gh_jid=5308393007",
-  "ats": "greenhouse",
-  "board": "andurilindustries",
-  "country": "",
-  "tier": 1,
-  "geo": "US",
-  "family": "strategy_ops",
-  "level": "student",
-  "priority": 1,
-  "score": 105,
-  "posted": 1796757572.0,
-  "resume": "out/Ahson_Noaman_Resume_Anduril_Industries_Operations_Associate_Corporate_Technology_Rotational_Program.pdf",
-  "city": "Costa Mesa, CA",
-  "graduation": "Dec 2027",
-  "notes": [
-   "posting mentions citizenship, clearance or export control"
-  ],
-  "jd": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century’s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril’s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, sensor fusion, and networking technology to the military in months, not years.\n About the Team \n The Corporate Technology (CorpTech) organization builds Anduril's internal software applications and business processes, owns information and product security, manages the company-wide analytics platform, runs IT infrastructure, and drives cross-functional technical and operational projects. The CorpTech Operations team sits within the CIO Office and owns the operating systems that make CorpTech run—planning, financial management, project oversight, and organizational effectiveness. We are the connective tissue of a 700+ person global technology organization.\n About the Rotational Program\n We’re hiring Operations professionals into a structured, two-year rotational program on the CorpTech Operations team. This is a job for people who want to own pr",
-  "built": "2026-12-09T19:01",
-  "updated": "2026-12-09T22:39:46Z",
-  "rehearsed": "2026-12-09T19:39:03Z",
-  "note": "Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Anduril Industries Back to job post Track your application Sign in (the e-mailed code was read from the inbox and typed in)"
- },
- {
   "key": "lv:493f191c-7e8b-4b07-b8f7-400baa7a793c",
   "status": "needs_local",
   "company": "Cfsenergy",
@@ -8767,5 +8737,35 @@
   "built": "2026-12-23T23:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-23T23:43:04Z"
+ },
+ {
+  "key": "wd:adobe:r173510",
+  "status": "needs_you",
+  "company": "Adobe",
+  "title": "GTM AI Product Management Intern",
+  "location": "San Jose, CA",
+  "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---GTM-AI-Product-Management-Intern_R173510",
+  "apply_url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---GTM-AI-Product-Management-Intern_R173510",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 2,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 1,
+  "score": 100,
+  "posted": 1797984000.0,
+  "resume": "out/Ahson_Noaman_Resume_Adobe_GTM_AI_Product_Management_Intern.pdf",
+  "city": "San Jose, CA",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a GTM title, where a move to finance reads as moving away",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-24T00:32",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-24T00:32:52Z"
  }
 ]
