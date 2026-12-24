@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-24 01:42 | needs_you | Marsdd | [Intern, Growth Services - Summer 2027](https://marsdd.bamboohr.com/careers/139) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-24 01:42 | needs_you | Fourinc | [Operations Intern](https://fourinc.bamboohr.com/careers/140) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 00:32 | needs_you | Adobe | [GTM AI Product Management Intern](https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---GTM-AI-Product-Management-Intern_R173510) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 23:43 | needs_you | Thomson Reuters | [Business Operations & Planning Specialist](https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/Mexico-Mexico-City/Business-Operations---Planning-Specialist_JREQ203993) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-23 22:48 | needs_you | BDO | [Co-op or Intern, Management Consulting - May 2027](https://bdo.wd3.myworkdayjobs.com/bdo/job/Toronto---Bay-St/Co-op-or-Intern--Management-Consulting---May-2027_JR7562) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
