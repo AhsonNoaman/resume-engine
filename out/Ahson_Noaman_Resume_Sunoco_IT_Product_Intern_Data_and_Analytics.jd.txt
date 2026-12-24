@@ -1,0 +1,44 @@
+IT Product Intern - Data and Analytics - May 2027 (4-Month Term)
+Calgary, Alberta
+ Sunoco LP is a leading energy infrastructure and fuel distribution master limited partnership operating across 33 countries and territories in North America, the Greater Caribbean, and Europe. The Partnership’s midstream operations include an extensive network of approximately 14,000 miles of pipeline and over 170 terminals. This critical infrastructure complements the Partnership’s fuel distribution operations, which distribute over 15 billion gallons annually to approximately 11,000 Sunoco and partner-branded retail locations, as well as independent dealers and commercial customers. Sunoco is a proud member of the Energy Transfer family of partnerships.
+ What we offer: 
+ We value all of our employees who make our growth and success possible.  We are proud to offer industry leading compensation, comprehensive benefits, 401(k) match with additional profit sharing, PTO and abundant career opportunities. 
+&#xa; The Opportunity: 
+ The Data Product Intern will support the Data Products and Analytics team in defining, delivering, and improving trusted data products that address real business needs. Working alongside the Senior Product Leads for Retail Data & Analytics and Supply & Operations Data & Analytics, the student will collaborate with BI developers, data engineers, technical analysts, business stakeholders, and platform partners across two cross-functional delivery squads. 
+ The intern will contribute to product discovery, requirements and backlog development, data analysis and validation, product documentation, user acceptance testing, and adoption activities. This role offers hands-on experience at the intersection of data, analytics, technology, Agile product management, and business operations, with mentorship and guidance from experienced product and technical team members. 
+ Responsibilities: 
+ Product discovery and stakeholder supportSupport the Senior Product Leads in understanding business problems, user needs, expected outcomes, and measures of success for assigned data products.Prepare for and participate in stakeholder interviews, workshops, and working sessions.Document current processes, user pain points, business requirements, decisions, and opportunities for data, reporting, analytics, or AI-enabled solutions.Help translate business needs into clear and actionable requirements for technical delivery teams.  
+ Backlog and Agile delivery supportDraft and refine epics, user stories, acceptance criteria, dependencies, and release notes under the guidance of the Senior Product Leads.Help maintain product documentation and ensure backlog items contain the information required by BI developers, data engineers, and other delivery partners.Participate in backlog refinement, sprint planning, demonstrations, retrospectives, and delivery-status discussions.Track actions, decisions, risks, and dependencies and help communicate progress to relevant stakeholders.  
+ Data analysis, testing, and validationExplore and profile data using approved tools such as SQL, Excel, Power BI, Python, or Databricks notebooks.Assist with data validation, reconciliation, dashboard and report testing, and user acceptance testing.Investigate data or reporting issues, document findings, and work with technical team members to support resolution.Help confirm that delivered data products and analytics outputs align with documented business requirements and acceptance criteria.  
+ Data quality, documentation, and adoptionSupport the documentation of business definitions, data ownership, lineage, quality rules, controls, and product service expectations.Create and maintain process flows, data documentation, decision logs, training materials, release communications, and other product artifacts.Collect and summarize product usage information, quality measures, user feedback, and improvement opportunities.Support release readiness, stakeholder communications, training, and other product-adoption activities.Complete defined analysis or improvement assignments that contribute to the team’s product roadmap and delivery priorities.  
+ Education: 
+ Currently enrolled in a post-secondary program in Information Technology, Computer Science, Data Science, Data Analytics, Information Systems, Software Engineering, Business Analytics, Business Management, Mathematics, Statistics, or a related field.  
+ Preference will be given to students in their 3rd, 4th, or 5th year of study 
+ Requirements: 
+ Available for a 4-month work term beginning May 2027. 
+ Interest in data products, analytics, artificial intelligence, data engineering, business analysis, product management, or digital technology.  
+ Foundational understanding of data concepts such as databases, data models, data quality, reporting, dashboards, or the analytics lifecycle.  
+ Strong analytical and problem-solving skills, with curiosity, attention to detail, and a willingness to investigate data and business-process issues.  
+ Ability to communicate clearly with technical and non-technical audiences and organize information into useful documentation.  
+ Ability to collaborate effectively, manage assigned priorities, seek feedback, and learn in a team environment.  
+ Ability to handle confidential, sensitive, or regulated information responsibly.  
+ Occasional participation in workshops, demonstrations, or release activities outside regular team routines may be required.  
+ Assets: 
+ Experience with one or more of SQL, Excel, Power BI, Python, R, Databricks, cloud platforms, or data-visualization tools through coursework, personal projects, internships, or prior employment.  
+ Familiarity with Agile or Scrum practices, user stories, acceptance criteria, or product-management concepts.  
+ Experience completing a data, analytics, software, or business-analysis project in a team environment.  
+ Exposure to data testing, reconciliation, dashboard development, requirements gathering, or process documentation.  
+ Interest in retail, marketing, loyalty, supply chain, transportation, finance, operations, or energy-sector data.  
+ &#xa; Fine print: 
+ Candidates must be legally authorized to work in the country in which they applied. 
+ Final candidates may be required to undergo confidential pre-employment verifications. Depending on the location and requirements of the position, such verifications may include, where legally permitted, pre-employment background checks, including but not limited to verification of education and employment, criminal background screening, credit check, drug and alcohol testing, and/or a fitness for duty assessment.
+ An equal opportunity employer/disability/vet 
+ Sunoco is an equal employment opportunity employer and does not discriminate against qualified applicants on the basis of any actual or perceived legally protected characteristics under federal, provincial, state, or local law.
+ For US, to view a notice describing federal equal opportunity laws click here .
+ In US, Sunoco participates in the E-Verify program . 
+ The nature and frequency of the above working conditions and requirements may vary depending on individual operational circumstances. The Partnership is committed to providing equal employment opportunities and will make reasonable accommodations for qualified individuals with disabilities and other protected needs, consistent with applicable laws, to enable them to perform the essential duties of the job. 
+ DISCLAIMER: The statements listed in this job posting are subject to change and intended only to describe the general nature and level of work being performed by people assigned to this job. They are not intended to be an exhaustive list of all responsibilities, duties and skills required of personnel so classified.
+ AI Disclosure 
+ The use of artificial intelligence (AI) tools may be used to support recruitment activities such as application review and candidate screening. Such tools are used to assist, not replace, human decision-making. 
+ If, because of a medical condition or disability, you need a reasonable accommodation for any part of the application process, please contact the EEO Coordinator at 713-989-2247. This number is for reasonable accommodation requests only.
+&#xa;
