@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-24 02:43 | needs_you | Consumers Credit Union | [Product Management Intern](https://recruiting2.ultipro.com/CON1054CONCO/JobBoard/a658f01c-f89f-4b34-9b92-d0362df70fb4/OpportunityDetail?opportunityId=96be8e4a-eef6-4e2f-9b41-c5fde0e6cd22) | cloud | ultipro: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 01:42 | needs_you | Marsdd | [Intern, Growth Services - Summer 2027](https://marsdd.bamboohr.com/careers/139) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 01:42 | needs_you | Fourinc | [Operations Intern](https://fourinc.bamboohr.com/careers/140) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 00:32 | needs_you | Adobe | [GTM AI Product Management Intern](https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---GTM-AI-Product-Management-Intern_R173510) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
