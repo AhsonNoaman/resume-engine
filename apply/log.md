@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-24 20:30 | needs_you | The Wonderful Company | [Wonderful CSR Internship, Strategy](https://jobs.smartrecruiters.com/TheWonderfulCompany/744000168919069) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-24 20:30 | submitted | Roark Capital | [Associate Product Manager](https://job-boards.greenhouse.io/roarkcapitalgroup/jobs/5508840008) | cloud | cover letter attached (from your experience file: Ahson_Noaman_Cover_Letter_Roark_Capital.pdf); Thank you for applying. Your application has been received. If t |
 | 2026-12-24 05:43 | needs_local | Skydio | [Technical Trainer, Generalist](https://jobs.ashbyhq.com/skydio/5d677dce-5b67-48de-bd83-b99d9c37d132) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-24 02:43 | needs_you | Consumers Credit Union | [Product Management Intern](https://recruiting2.ultipro.com/CON1054CONCO/JobBoard/a658f01c-f89f-4b34-9b92-d0362df70fb4/OpportunityDetail?opportunityId=96be8e4a-eef6-4e2f-9b41-c5fde0e6cd22) | cloud | ultipro: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 01:42 | needs_you | Marsdd | [Intern, Growth Services - Summer 2027](https://marsdd.bamboohr.com/careers/139) | cloud | bamboohr: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
