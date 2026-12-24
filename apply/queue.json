@@ -6328,7 +6328,7 @@
  },
  {
   "key": "gh:5508840008",
-  "status": "needs_you",
+  "status": "ready",
   "company": "Roark Capital",
   "title": "Associate Product Manager",
   "location": "Atlanta, GA",
@@ -6351,8 +6351,8 @@
   "notes": [],
   "jd": "Being a good investor and being a good firm are two different things. We want to be both.\n We are an Atlanta-based private equity firm with $43 billion in assets under management specializing in franchise and franchise-like business models. Our portfolio companies span multiple sectors including restaurants, business and consumer services, health and wellness, and education and youth activities.\n Since our founding in 2001, we have been guided by the same core values – do what’s right and long-term smart, regardless of conventional wisdom…even when it’s hard, and even when no one’s looking.\n We view investing as a team sport. Our goal is shared success – for customers, employees, franchisees, strategic partners, service providers, management teams, and shareholders. We have a focused investment strategy that provides pattern recognition and a deep belief in win-win partnerships.\n We partner with market-leading companies and management teams and believe in value creation through operational excellence. Currently, they generate $100 billion in annual system sales from 117,000+ locations across the globe.\n About the Role: \n Roark’s in-house Data and Analytics (DnA) team leverages advanced analytics, AI, and strategic insights to  inform investment decisions and drive growth across Roark’s portfolio companies. Within DnA, the Product team develops and delivers technology that enhances how Roark’s investment team and business stakeholders access information, solve problems, and ma",
   "built": "2026-12-21T16:43",
-  "note": "submit did not confirm: Attach: Cover Letter is required.",
-  "updated": "2026-12-21T16:43:26Z"
+  "note": "a required cover letter is now attached (built from bank.yaml); trying again at your word",
+  "updated": "2026-12-24T20:28:26Z"
  },
  {
   "key": "gh:4766224005",
