@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_IBM_Digital_Product_and_Delivery_Consultant_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_IBM_Digital_Product_and_Delivery_Consultant_Intern.tex",
+ "company": "IBM",
+ "title": "Digital Product and Delivery Consultant Intern",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "consulting",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_lead",
+   "g_stock",
+   "g_collections"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_results",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "books": [
+   "b_forecast"
+  ],
+  "lpc": [
+   "lpc_models"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 559,
+ "angle": "",
+ "upcoming": "off: a product title, where a move to finance reads as moving away",
+ "ok": true
+}
