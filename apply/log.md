@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-25 03:42 | needs_you | Hilco Vision | [Associate Product Manager](https://recruiting.ultipro.com/hil1002hilsi/JobBoard/f7653c37-e48e-46f2-a00f-3047f02f0932/OpportunityDetail?opportunityId=a0713054-7c77-467f-b366-12ae1e3871ad) | cloud | ultipro: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-25 01:43 | needs_you | Servco | [2027 Summer Intern - Chief of Staff](https://servco.wd5.myworkdayjobs.com/servco_careers/job/Honolulu/XMLNAME-2027-Summer-Intern---Chief-of-Staff_R4077) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-25 01:43 | needs_you | PURIS | [Corporate Development Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4747974) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-25 01:43 | needs_you | Amazon | [Technical Product Manager Intern](https://amazon.jobs/en/jobs/10637588/product-manager-technical-pmt-intern-summer-2027) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
