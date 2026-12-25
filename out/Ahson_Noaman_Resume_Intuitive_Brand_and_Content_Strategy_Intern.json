@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Intuitive_Brand_and_Content_Strategy_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Intuitive_Brand_and_Content_Strategy_Intern.tex",
+ "company": "Intuitive",
+ "title": "Brand and Content Strategy Intern",
+ "city": "Sunnyvale, CA",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_stock",
+   "g_collections_data",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "books": [
+   "b_recon"
+  ],
+  "hottakes": [
+   "h_req"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 560,
+ "angle": "",
+ "upcoming": "off: a brand title, where a move to finance reads as moving away",
+ "ok": true
+}
