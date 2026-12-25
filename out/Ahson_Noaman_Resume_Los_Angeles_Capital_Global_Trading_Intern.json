@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Los_Angeles_Capital_Global_Trading_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Los_Angeles_Capital_Global_Trading_Intern.tex",
+ "company": "Los Angeles Capital",
+ "title": "Global Trading Intern",
+ "city": "Los Angeles, CA",
+ "graduation": "Dec 2027",
+ "family": "markets",
+ "pages": 1,
+ "fill": 0.992,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_policy",
+   "g_collections",
+   "g_lead",
+   "g_admin"
+  ],
+  "uber": [
+   "u_model",
+   "u_dash",
+   "u_airport",
+   "u_llm"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Markets",
+  "Data and Tools",
+  "Finance",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 528,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
