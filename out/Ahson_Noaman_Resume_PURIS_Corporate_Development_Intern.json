@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_PURIS_Corporate_Development_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_PURIS_Corporate_Development_Intern.tex",
+ "company": "PURIS",
+ "title": "Corporate Development Intern",
+ "city": "Minneapolis, MN",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_lead",
+   "g_collections_data",
+   "g_launch",
+   "g_stock",
+   "g_collections"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_airport",
+   "u_problem"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 562,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}

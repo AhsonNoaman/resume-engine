@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-25 01:43 | needs_you | Servco | [2027 Summer Intern - Chief of Staff](https://servco.wd5.myworkdayjobs.com/servco_careers/job/Honolulu/XMLNAME-2027-Summer-Intern---Chief-of-Staff_R4077) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-25 01:43 | needs_you | PURIS | [Corporate Development Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4747974) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-25 01:43 | needs_you | Amazon | [Technical Product Manager Intern](https://amazon.jobs/en/jobs/10637588/product-manager-technical-pmt-intern-summer-2027) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 20:42 | needs_you | Sunoco | [IT Product Intern - Data and Analytics](https://energytransfer.wd503.myworkdayjobs.com/sunoco/job/Calgary-Alberta/IT-Product-Intern---Data-and-Analytics---May-2027--4-Month-Term-_JR101443-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 20:30 | needs_you | The Wonderful Company | [Wonderful CSR Internship, Strategy](https://jobs.smartrecruiters.com/TheWonderfulCompany/744000168919069) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-24 20:30 | submitted | Roark Capital | [Associate Product Manager](https://job-boards.greenhouse.io/roarkcapitalgroup/jobs/5508840008) | cloud | cover letter attached (from your experience file: Ahson_Noaman_Cover_Letter_Roark_Capital.pdf); Thank you for applying. Your application has been received. If t |
