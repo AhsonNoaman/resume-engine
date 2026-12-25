@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-25 21:25 | needs_you | Randa Apparel & Accessories | [IT Product/Project Management Intern](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4583e43c-c0b5-42d9-ae01-059f09dd5450&jobId=9201470902827_1&requisitionId=9201470902827_1) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-25 20:43 | needs_you | BetaNXT | [Product Management Intern](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=21b5e71b-5e64-4d33-b8de-26ea145e664a&jobId=9200856169709_105&requisitionId=9200856169709_105) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-25 20:43 | needs_you | Autodesk | [Product Management Intern - Manufacturing](https://autodesk.eightfold.ai/careers/job/1443154162149) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-25 20:43 | needs_you | Los Angeles Capital | [Global Trading Intern](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4b4de8fd-ec2b-4b8c-b39d-cc22c7092625&jobId=9201071660235_30&requisitionId=9201071660235_30) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
