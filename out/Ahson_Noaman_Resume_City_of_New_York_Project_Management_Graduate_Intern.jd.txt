@@ -1,0 +1,19 @@
+Company Description
+Job Description
+ NYC Department of Finance (DOF) is responsible for administering the tax revenue laws of the city fairly, efficiently, and transparently to instill public confidence and encourage compliance while providing exceptional customer service.
+DOF’s Finance Information Technology (FIT) Division designs, builds, and supports all facets of DOF’s computer systems, including hardware, software, applications, infrastructure, telephone, and data security. FIT delivers and administers tax-related payment programs for the City of New York by providing the information technology solutions needed to achieve its mission of collecting revenue while ensuring an efficient and improved customer experience. FIT is also responsible for the systems and websites which enable citywide payments, land records, property assessment, parking adjudications, customer service, and the Sheriff’s public safety work.
+The Solutions Delivery Office is seeking a Project Management Graduate Intern. In this role, the selected candidate will learn about innovative projects operating in a Fin Tech organization providing market-leading solutions for the City of New York. This role not only provides a strong foundation in project management principles but also equips the candidate with skills that are transferable to various other career paths. This position will give the candidate the opportunity to familiarize yourself with different facets of the software development lifecycle building a DevOps strategy and an enterprise testing framework.
+Reporting to the Director of Project Management, responsibilities will include but not be limited to the following:
+- Assist with developing project activation plans outlining tasks, timelines and resource requirements
+- Maintain and communicate project changes, risks and dependencies across different departments in the City of New York
+- Track and manage key business outcomes and Key performance indicators
+- Support the adoption of department DevOps strategy, integration tools and AI Models
+- Document project workflows, findings, and recommendations.
+- Participate in team meetings, shadow senior project managers on collaborations with different departments within the City of New York.
+Additional Information:
+In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification document form upon hire.
+SUMMER GRADUATE INTERN - 10232
+Qualifications
+ Candidates must be currently enrolled in a graduate degree program in an accredited college, university or law school.
+Additional Information
+ The City of New York is an inclusive equal opportunity employer committed to recruiting and retaining a diverse workforce and providing a work environment that is free from discrimination and harassment based upon any legally protected status or protected characteristic, including but not limited to an individual's sex, race, color, ethnicity, national origin, age, religion, disability, sexual orientation, veteran status, gender identity, or pregnancy.
