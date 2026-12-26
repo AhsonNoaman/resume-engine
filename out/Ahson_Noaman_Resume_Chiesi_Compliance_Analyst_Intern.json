@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Chiesi_Compliance_Analyst_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Chiesi_Compliance_Analyst_Intern.tex",
+ "company": "Chiesi",
+ "title": "Compliance Analyst Intern",
+ "city": "Cary, NC",
+ "graduation": "Dec 2027",
+ "family": "risk",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_collections",
+   "g_metrics",
+   "g_admin"
+  ],
+  "uber": [
+   "u_model",
+   "u_capstone",
+   "u_dash",
+   "u_airport"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "arenax": [
+   "a_fraud"
+  ]
+ },
+ "skills": [
+  "Risk",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 540,
+ "angle": "",
+ "upcoming": "on: risk roles, where the finance term reads as adjacent",
+ "ok": true
+}

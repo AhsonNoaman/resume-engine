@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Hubbell_Finance_Pricing_Data_Analytics_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Hubbell_Finance_Pricing_Data_Analytics_Intern.tex",
+ "company": "Hubbell",
+ "title": "Finance \u2013 Pricing Data Analytics Intern",
+ "city": "St. Louis, MO",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.993,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_stock",
+   "g_size",
+   "g_lead",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_courier",
+   "u_model",
+   "u_llm",
+   "u_results",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Finance",
+  "Strategy and Operations",
+  "Data and Tools"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 552,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
