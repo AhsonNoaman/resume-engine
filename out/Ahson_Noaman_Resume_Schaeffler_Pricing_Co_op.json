@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Schaeffler_Pricing_Co_op.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Schaeffler_Pricing_Co_op.tex",
+ "company": "Schaeffler",
+ "title": "Pricing Co-op",
+ "city": "Fort Mill, SC",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.993,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_stock",
+   "g_collections_data",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_courier",
+   "u_model",
+   "u_results",
+   "u_llm"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 548,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}

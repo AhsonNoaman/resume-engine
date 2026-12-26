@@ -1,9 +1,9 @@
 {
- "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anduril_Industries_2027_New_Grad_Product_Manager.pdf",
- "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Anduril_Industries_2027_New_Grad_Product_Manager.tex",
- "company": "Anduril Industries",
- "title": "2027 New Grad Product Manager",
- "city": "Costa Mesa, CA",
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Boats_Group_Product_Manager_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Boats_Group_Product_Manager_Intern.tex",
+ "company": "Boats Group",
+ "title": "Product Manager Intern",
+ "city": "Miami, FL",
  "graduation": "Dec 2027",
  "family": "product",
  "pages": 1,
@@ -15,14 +15,14 @@
    "g_stock",
    "g_prior",
    "g_stock_design",
-   "g_admin"
+   "g_research"
   ],
   "uber": [
    "u_llm",
+   "u_courier",
    "u_airport",
    "u_capstone",
-   "u_courier",
-   "u_problem"
+   "u_model"
   ],
   "fund": [
    "l_alloc"
@@ -34,14 +34,14 @@
  },
  "skills": [
   "Product",
-  "Risk",
   "Data and Tools",
-  "AI"
+  "AI",
+  "Interests"
  ],
  "ats_ok": true,
  "ats_problems": [],
  "fact_problems": [],
- "words": 558,
+ "words": 560,
  "angle": "",
  "upcoming": "off: a product title, where a move to finance reads as moving away",
  "ok": true
