@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-27 10:41 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 09:42 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 09:02 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 08:42 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
