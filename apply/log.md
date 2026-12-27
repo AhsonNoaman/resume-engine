@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-27 04:59 | needs_you | Accenture | [Consultor(a) SAP PS/PP/PM/QM/APM/PLM](https://accenture.wd103.myworkdayjobs.com/accenturecareers/job/Pernambuco---Recife/Pessoa-Analista-e-Consultora--SAP-PP-PM-QM_R00253057) | local | this posting is in Pernambuco - Recife, Brazil, not in the US or Canada (the queue said New York, NY): nothing was started; apply by hand if you want it |
 | 2026-12-27 04:43 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 04:43 | submitted | CLEAR - Corporate | [Product Intern, Travel](https://job-boards.greenhouse.io/clear/jobs/8507148) | cloud | Thank you for applying to CLEAR. If your background is a match for this role, a member of our team will reach out to you in order to discuss next steps. View mo |
 | 2026-12-27 04:43 | needs_you | Stripe | [Finance & Strategy Intern](https://stripe.com/jobs/search?gh_jid=8496305) | cloud | Stripe is on your never-submit list: not opened, apply by hand |
