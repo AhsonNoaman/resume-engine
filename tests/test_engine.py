@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import inspect
 import json
 import os
 import sys
@@ -110,24 +111,62 @@ def test_rules_never_invent_address():
     assert A.answer(fld("Street Address", required=True), ctx).value == ANS["location"]["street_address"]
 
 
-def test_location_follows_the_posting():
-    """current_city / country = POSTING: a standalone location question gets the posting's city and country;
-    the City, State and Country that belong to a street address get the real address."""
+def test_location_is_home_and_the_country_follows_the_posting():
+    """Where you live is location.current_city, whatever city the posting is in. A plain Country picker follows the posting
+    (country = POSTING); the City, State and Country that belong to a street address get the real address."""
     ca = A.Context(ANS, row(location="Toronto, ON", country="CA", city="Toronto, ON"))
     us = A.Context(ANS, row(location="San Jose, CA", country="US", city="San Jose, CA"))
-    assert A.answer(fld("Location (City)"), ca).value == "Toronto, ON"
-    assert A.answer(fld("Location (City)"), us).value == "San Jose, CA"
+    home = "Waterloo, Ontario, Canada"
+    assert ANS["location"]["current_city"] == home
+    for ctx in (ca, us):
+        for label in ("Location (City)", "Current location", "Where are you currently located?"):
+            assert A.answer(fld(label), ctx).value == home, label
+        assert A.answer(fld("Current city"), ctx).value == "Waterloo"
+        assert A.answer(fld("What city and state do you live in?"), ctx).value == "Waterloo, Ontario"
+        assert A.answer(fld("Which country do you live in?", "select", ["Canada", "United States"]), ctx).value == "Canada"
+        assert A.answer(fld("State", "select", ["California", "New York", "Ontario"]), ctx).value == "Ontario"
     assert A.answer(fld("Country", "select", ["Canada", "United States", "Other"]), ca).value == "Canada"
     assert A.answer(fld("Country", "select", ["Canada", "United States", "Other"]), us).value == "United States"
-    assert A.answer(fld("State", "select", ["California", "New York", "Ontario"]), us).value == "California"
-    assert A.answer(fld("Province", "select", ["Ontario", "Quebec"]), ca).value == "Ontario"
-    assert A.answer(fld("State"), us).value == "CA"
+    # the place typeahead: home among the suggestions, never the nearest-sounding one
+    assert A.answer(fld("Location", "select", ["Waterloo, Iowa, United States", "Waterloo, ON, Canada"]), us).value == "Waterloo, ON, Canada"
     fields = [fld("Street Address", required=True), fld("City", required=True), fld("State", "select", ["California", "New York"]),
               fld("Zip Code", required=True), fld("Country", "select", ["Canada", "United States"]), fld("Location (City)")]
     got = {f.label: a for f, a in A.plan(fields, us)}
     assert got["Street Address"].value == ANS["location"]["street_address"]
-    assert got["City"].value == "New York, NY" and got["State"].value == "New York" and got["Zip Code"].value == ANS["location"]["postal_code"]
-    assert got["Country"].value == "United States" and got["Location (City)"].value == "San Jose, CA"
+    assert got["City"].value == "New York" and got["State"].value == "New York" and got["Zip Code"].value == ANS["location"]["postal_code"]
+    assert got["Country"].value == "United States" and got["Location (City)"].value == home
+
+
+def test_plain_united_states():
+    """Every spelling of the country, and never "United States Minor Outlying Islands"."""
+    isles = "United States Minor Outlying Islands"
+    for opts, want in ((["United Kingdom", isles, "United States"], "United States"), ([isles, "United States of America"], "United States of America"),
+                       ([isles, "USA"], "USA"), ([isles, "Virgin Islands, U.S.", "United States +1"], "United States +1"), ([isles, "Uruguay"], None),
+                       (["Outside the United States", "United States (USA)"], "United States (USA)")):
+        assert forms.pick_country("United States", opts) == want and forms.match_option("United States", opts) == want, opts
+    assert forms.pick_shown("United States", [isles]) is None and forms.pick_shown("Company careers page", ["Careers"]) == "Careers"
+    us = A.Context(ANS, row(country="US", city="Austin, TX"))
+    assert A.answer(fld("Country", "select", ["Canada", isles, "United States of America"]), us).value == "United States of America"
+    assert A.answer(fld("Phone country code", "select", ["Canada (+1)", isles + " (+1)", "United States (+1)"]), us).value != isles + " (+1)"
+
+
+def test_living_and_working_somewhere():
+    """Living in the posting's area: no. Moving there, commuting, onsite, hybrid, remote: yes. Sanctioned countries: no."""
+    ctx = A.Context(ANS, row(location="San Francisco, CA", country="US", city="San Francisco, CA"))
+    ask = lambda label, options=("Yes", "No"), kind="select": A.answer(fld(label, kind, options), ctx).value
+    for label in ("Do you currently live in the San Francisco Bay Area?", "Are you local to the Bay Area?", "Are you currently based in the United States?",
+                  "Do you reside in or maintain an established permanent residence in any of the following countries: Cuba, Iran, North Korea, Syria?",
+                  "Are you a citizen or resident of, or ordinarily located in, Iran, Cuba, North Korea, Syria or the Crimea region?",
+                  "Are you currently subject to any sanctions or connected to a sanctioned country?"):
+        assert ask(label) == "No", label
+    for label in ("Are you willing to relocate to the Bay Area?", "Are you willing to relocate?", "Are you open to working onsite in San Francisco five days a week?",
+                  "Are you able to work a hybrid schedule?", "Are you comfortable working remotely?", "Are you able to commute to our San Francisco office?"):
+        assert ask(label) == "Yes", label
+    assert ask("This role is based out of our Headquarters in SF and has a 5 days in-office expectation. Are you comfortable with this schedule?",
+               ["Yes", "No", "No, due to reasonable accommodations"]) == "Yes"
+    assert ask("Do you live in or are you willing to relocate to this job's location?", ["I currently live in this job's location.",
+               "I am willing to relocate to this job's location.", "I am not willing to relocate."]) == "I am willing to relocate to this job's location."
+    assert ask("What is your preferred work setting?", ["Remote", "Hybrid", "Onsite", "No preference"]) == "No preference"
 
 
 def test_heard_and_employed():
@@ -139,6 +178,34 @@ def test_heard_and_employed():
     ctx = A.Context(ANS, row(company="Acme"))
     a = A.answer(fld("Have you ever worked for Acme before?", "radio", ["Yes", "No"]), ctx)
     assert a.value == "No", a
+    # worked here before: yes for the four past employers only
+    for company, want in (("Gemini", "Yes"), ("Uber", "Yes"), ("HotTakes", "Yes"), ("ArenaX Labs", "Yes"), ("1Password", "No"), ("Stripe", "No")):
+        at = A.Context(ANS, row(company=company))
+        assert A.answer(fld("Have you worked here before?", "select", ["Yes", "No"]), at).value == want, company
+        assert A.answer(fld(f"Have you previously been employed by {company}?", "select", ["Yes", "No"]), at).value == want, company
+        assert A.answer(fld(f"Are you currently employed by {company}?", "select", ["Yes", "No"]), at).value == "No", company
+    # how did you hear: the careers page, or Other when the list has nothing like it
+    assert A.answer(fld("How did you hear about us?"), ctx).value == "Company careers page"
+    assert A.answer(fld("How did you hear about us?", "select", ["LinkedIn", "Indeed", "Other"]), ctx).value == "Other"
+
+
+def test_employer_and_title_boxes_get_a_name_and_a_title():
+    """Never a paragraph, not even where the box is large or the writer has something to say."""
+    from engine.apply import run as R
+    os.environ["NO_AI"] = "1"
+    past = {e["company"]: e["title"] for e in ANS["experience"]}
+    assert past == {"Gemini": "Product Manager Intern", "Uber": "Strategy & Operations Intern", "HotTakes": "Product Operations & Strategy Intern",
+                    "ArenaX Labs": "AI Operations & Automation Analyst"}
+    ctx = A.Context(ANS, row(), today=dt.date(2026, 12, 26))
+    names, titles = set(past) | {ANS["education"]["school"]}, set(past.values()) | {"Student (BBA)"}
+    ask = [("Employer", names), ("Company name", names), ("Most recent employer", names), ("Current or most recent company", names), ("Current employer", names),
+           ("Who is your current or previous employer?", names), ("Job title", titles), ("Most recent job title", titles), ("Current title", titles),
+           ("What is your current or previous job title?", titles)]
+    for kind in ("text", "textarea"):
+        fields = [Field(id=str(i), label=q, kind=kind, required=True) for i, (q, _) in enumerate(ask)]
+        decided, _ = R.decide_answers(fields, ctx, row(), ANS)
+        for (q, ok), (_, a) in zip(ask, decided):
+            assert a.value in ok, (kind, q, a)
 
 
 def test_policy():
@@ -146,8 +213,13 @@ def test_policy():
     led = []
     d = policy.precheck(row(), ANS, led, today)
     assert d.proceed and d.submit, d
-    d = policy.precheck(row(company="Ramp"), ANS, led, today)
-    assert d.proceed and not d.submit, d
+    for name in ("Ramp", "Stripe", "Figure AI", "Palantir Technologies", "Robinhood", "Uber", "Kalshi", "Polymarket"):
+        d = policy.precheck(row(company=name), ANS, led, today)
+        assert not d.proceed and not d.submit and d.status_if_blocked == "needs_you" and "never-submit" in d.reasons[0], (name, d)
+    for name in ("Stripes Group", "Trampoline", "Configure", "Acme"):   # only the company itself
+        assert not policy.never_submit(row(company=name), ANS), name
+    for url in ("https://stripe.com/jobs/listing/intern/123", "https://jobs.ashbyhq.com/ramp/1f", "https://job-boards.greenhouse.io/figureai/jobs/1"):
+        assert bool(policy.never_submit(row(company="", url=url), ANS)) == ("figureai" not in url), url   # no company name on the row
     d = policy.precheck(row(company="Coinbase"), ANS, led, today)
     assert not d.proceed and d.status_if_blocked == "capped", d
     d = policy.precheck(row(notes=["posting asks for an MBA"]), ANS, led, today)
@@ -358,8 +430,8 @@ def test_protected_questions_and_set_me():
 
 
 def test_assumed_answers():
-    """The standard eligibility questions get the answers he gives every time; the last-resort assumption only
-    touches a Yes/No choice and never a protected question."""
+    """The standard eligibility questions get the same answers every time; the last-resort assumption builds only on what is
+    saved, and never touches a protected question."""
     ctx = A.Context(ANS, row(location="Austin, TX", country="US", city="Austin, TX"))
     yn = ["Yes", "No"]
     def ask(label, kind="select", options=yn, req=True):
@@ -385,14 +457,14 @@ def test_assumed_answers():
     assert a.value == "Yes" and a.source == "rule", a
     assert ask("Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities?", "select", ["Yes", "No", "I don't wish to answer"]).value == "I don't wish to answer"
     assert ask("Chosen Name", "text", None).value == ANS["identity"].get("preferred_name") or ask("Chosen Name", "text", None).value == ANS["identity"]["first_name"]
-    assert ask("How did you hear about Bevi?", "select", ["LinkedIn", "Indeed", "Referral", "Other"]).value == "LinkedIn"
+    assert ask("How did you hear about Bevi?", "select", ["LinkedIn", "Indeed", "Referral", "Other"]).value == "Other"
     assert ask("Email", "email", None).value == ANS["identity"]["email"] and ask("Work Email Address", "email", None).value == ANS["identity"]["email"]
     assert ask("Major", "text", None).value == ANS["education"]["major"]
     assert ask("GRE Score", "select", ["N/A", "300-310"]).value == "N/A"
     assert A.assume_default("HISTORY WITH ANDURIL", yn) == "No" and A.assume_default("Are you open to a hybrid schedule?", yn) == "Yes"
-    assert A.assume_default("What is your favourite colour?", yn) == "Yes" and A.assume_default("Do you have a visa?", ["A", "B"]) is None
-    assert A.assume_default("Have you ever been terminated from a job?", yn) == "No" and A.assume_default("Have you read the job description?", yn) == "Yes"
-    assert A.assume_default("Do you have a valid driver's license?", yn) == "Yes" and A.assume_default("Were you referred by an employee?", yn) == "No"
+    assert A.assume_default("What is your favourite colour?", yn) is None and A.assume_default("Do you have a visa?", ["A", "B"]) is None
+    assert A.assume_default("Have you ever been terminated from a job?", yn) is None and A.assume_default("Have you read the job description?", yn) == "Yes"
+    assert A.assume_default("Do you have a valid driver's license?", yn) is None and A.assume_default("Were you referred by an employee?", yn) == "No"
     # the live SpaceX form (Dec 2026): sentence options, a citizenship picker, a worded authorization question
     hist = ["I have never worked for SpaceX, SpaceXAI/SI, xAI, X, or Twitter", "I am a former SpaceX, SpaceXAI/SI, xAI, X, or Twitter employee",
             "I am a current SpaceX employee", "I am a current or former SpaceX, SpaceXAI/SI, xAI, X, or Twitter Intern",
@@ -412,8 +484,8 @@ def test_assumed_answers():
     la = lambda label, kind="select", options=None: A.assume_any(ctx, Field(id="q", label=label, kind=kind, options=list(options or []), required=True))
     assert la("Which office would you prefer?", "select", ["New York", "Austin", "Remote"]).value == "Austin"
     assert la("Which term are you applying for?", "select", ["Fall 2026", "Summer 2027", "Winter 2027"]).value == "Summer 2027"
-    assert la("Years of relevant experience", "select", ["5+ years", "2-4 years", "Less than 2 years"]).value == "Less than 2 years"
-    assert la("What is your T-shirt size?", "select", ["S", "M", "L"]).value == "S"
+    assert ask("Years of relevant experience", "select", ["5+ years", "2-4 years", "Less than 2 years"]).value == "Less than 2 years"
+    assert la("What is your T-shirt size?", "select", ["S", "M", "L"]) is None   # nothing saved says it
     assert la("Please specify", "text").value == "N/A" and la("Hours per week you can work", "number").value == "40"
     assert la("I certify that the information above is accurate", "checkbox").value is True
     assert la("Earliest start", "date").value == ANS["availability"]["start_date"]
@@ -455,29 +527,9 @@ def test_writer_drafts():
     assert writer._role("Product Management Intern (2027) - Austin, TX") == "Product Management Intern"
 
 
-def main():
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
-    failed = 0
-    for t in tests:
-        try:
-            t()
-            print(f"ok   {t.__name__}")
-        except Exception as e:  # noqa: BLE001
-            failed += 1
-            import traceback
-            print(f"FAIL {t.__name__}: {e}")
-            traceback.print_exc()
-    print(f"{len(tests) - failed}/{len(tests)} passed")
-    return 1 if failed else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-
-
-def test_apply_one_never_stops_on_a_question(monkeypatch):
-    """A required question no rule knows gets an assumed answer, a required open box gets a draft, a required
-    'Please specify' gets N/A, and the application reaches the submit step (here: a rehearsal, 'filled')."""
+def test_apply_one_stops_only_on_a_fact_nothing_saved_answers(monkeypatch):
+    """A required open box gets a draft, a required 'Please specify' gets N/A, work status comes from the file, and a
+    required question about you that nothing saved answers is left open and named: nothing is guessed."""
     from playwright.sync_api import sync_playwright
     from engine.apply import run as R
     monkeypatch.setenv("NO_AI", "1")
@@ -494,13 +546,12 @@ def test_apply_one_never_stops_on_a_question(monkeypatch):
     with sync_playwright() as pw:
         entry = R.apply_one(pw, row, ANS, "cloud", dry_run=True, led=[])
     by_label = {a["label"]: a for a in entry["answers"]}
-    assert entry["status"] == "filled", entry
     fan = by_label["Are you a fan of our cold brew?"]
-    assert fan["source"] == "assumed" and fan["value"] in ("I am a fan", "I am not a fan"), fan
+    assert fan["source"] == "unknown" and not fan["value"], fan
+    assert "questions I could not answer" in entry["note"] and "cold brew" in entry["note"], entry["note"]
     assert by_label["Describe your ideal workspace"]["source"] == "draft" and len(by_label["Describe your ideal workspace"]["value"]) > 40
     assert by_label["Please specify"]["value"] == "N/A"
     assert by_label["Are you legally authorized to work in Canada?"]["source"] == "rule"
-    assert "questions I could not answer" not in entry["note"]
 
 
 def test_more_eligibility_defaults():
@@ -528,7 +579,9 @@ def test_review_round_findings():
     a = A.answer(Field(id="q", label="Uber Employment History", kind="select", required=True,
                        options=["I am a current employee", "I am a former employee or intern", "I have never been employed by Uber"]), uber)
     assert a.value == "I am a former employee or intern", a
-    assert ask("Uber Employment History", "select", ["I am a current employee", "I am a former employee", "I have never been employed by Uber"]).value == "I have never been employed by Uber"
+    history = lambda name: ["I am a current employee", "I am a former employee", f"I have never been employed by {name}"]
+    assert ask("Lyft Employment History", "select", history("Lyft")).value == "I have never been employed by Lyft"
+    assert ask("Uber Employment History", "select", history("Uber")).value == "I am a former employee"   # a past employer, whoever asks
     sp = ["I am a U.S. citizen or permanent resident and do not need sponsorship", "Visa holder - will not require sponsorship", "I will need sponsorship now or in the future"]
     assert ask("Will you now or in the future require sponsorship?", "select", sp).value == sp[0]
     assert ask("Citizenship Status", "select", ["U.S. Citizen / Permanent Resident", "Non-U.S. Citizen", "Other"]).value == "U.S. Citizen / Permanent Resident"
@@ -649,7 +702,7 @@ def test_telegram_code_reader_never_confirms(monkeypatch):
 
 
 def test_code_ask_needs_the_board_signal(monkeypatch):
-    """No waiting line on a board means the bot could take his reply: post a board and try again, else do not ask."""
+    """No waiting line on a board means the bot could take the reply: post a board and try again, else do not ask."""
     from engine.apply import verify as V, board as B
     asked = []
     monkeypatch.setattr(V, "_tg", lambda method, **p: {"ok": True, "result": []})
@@ -666,3 +719,166 @@ def test_code_ask_needs_the_board_signal(monkeypatch):
     code, how = V.from_telegram("ask", timeout=5, poll=0.01)
     assert code is None and "could not be sent" in how and signals == [True, False]
     assert B.reason({"status": "error"}).startswith("the engine gave up")
+
+
+def test_degree_certifications_and_gpa():
+    """The BBA with a Computer Science minor, not a double degree; the four certifications and no other; a GPA only where the
+    form requires one."""
+    from engine.apply import writer
+    ctx = A.Context(ANS, row(location="Austin, TX", country="US", city="Austin, TX"))
+    ask = lambda label, kind="text", options=None, req=True: A.answer(Field(id="q", label=label, kind=kind, options=list(options or []), required=req), ctx)
+    yn = ["Yes", "No"]
+    assert ask("Are you pursuing a double degree?", "select", yn).value == "No"
+    assert ask("School").value == "Wilfrid Laurier University" and ask("Minor").value == "Computer Science"
+    assert ask("What degree are you pursuing?").value == "Bachelor of Business Administration"
+    certs = ask("Please list any certifications you hold").value
+    assert all(c in certs for c in ("SQL (TestDome)", "Blue Prism RPA Professional", "Google Analytics", "TCPS 2")), certs
+    for label, want in (("Are you Google Analytics certified?", "Yes"), ("Are you certified in Blue Prism?", "Yes"), ("Do you have any certifications?", "Yes"),
+                        ("Do you have a certification in SQL?", "Yes"), ("Do you hold a CPA?", "No"), ("Are you a licensed CFA charterholder?", "No"),
+                        ("Do you have an active PMP certification?", "No"), ("Do you have a Microsoft SQL Server certification?", "No"),
+                        ("Do you hold the certifications listed in the job description?", None), ("Are you pursuing the CFA?", None)):
+        assert ask(label, "select", yn).value == want, label
+    assert ask("GPA", req=False).source == "skip" and not ask("Cumulative GPA (optional)", req=False).value
+    assert ask("GPA").value == str(ANS["education"]["gpa_4"]) or ask("GPA").value == str(ANS["education"]["gpa"])
+    assert ask("What is your cumulative GPA in percentage?", "select", ["60% to 69%", "80% to 89%"]).value is None   # not saved: not guessed
+    for text in [writer.draft(q, row(family="strategy_ops"), ANS) for q in ("Tell us about yourself", "Why should we hire you?")]:
+        assert "GPA" not in text and "double degree" not in text.lower(), text
+
+
+def test_salary():
+    """Blank when optional; required: the midpoint of the posted range, Negotiable without one, and a number-only box with
+    no range is yours."""
+    def ask(label, kind="text", req=True, posting="", options=None):
+        ctx = A.Context(ANS, row(location="Austin, TX", country="US", city="Austin, TX"))
+        ctx.posting = posting
+        return A.answer(Field(id="q", label=label, kind=kind, options=list(options or []), required=req), ctx)
+    hourly = "The base pay range for this internship is $28.00 - $36.00 per hour, plus housing."
+    yearly = "Compensation: the expected salary range is $80,000 to $100,000 per year."
+    assert ask("What are your salary expectations?", req=False, posting=hourly).value in (None, "")
+    assert ask("What are your salary expectations?", posting=hourly).value == "$32 per hour"
+    assert ask("Desired salary", posting=yearly).value == "$90,000 per year"
+    assert ask("Desired salary", "number", posting=yearly).value == "90000"
+    assert ask("What are your salary expectations?").value == "Negotiable"
+    assert ask("Desired salary", "number").value in (None, "")
+    assert ask("What are your salary expectations?", posting="We raised $50M and serve 3,000,000 customers.").value == "Negotiable"
+
+
+def test_facts_about_you_are_never_assumed():
+    """A required question about your history, skills, credentials or home that nothing saved settles: no answer, no guess,
+    no paragraph. The same question is answered once its line in answers.yaml is filled in."""
+    from engine.apply import run as R
+    os.environ["NO_AI"] = "1"
+    yn = ["Yes", "No"]
+    asks = [("Are you at least 21 years old?", "select", yn), ("Do you have a valid driver's license?", "select", yn),
+            ("Have you ever served in the military?", "select", yn), ("Have you ever been fired or asked to resign from a job?", "select", yn),
+            ("What languages do you speak fluently?", "text", []), ("Do you have experience with nonprofit work?", "select", yn),
+            ("Do you have at least 3 years of experience in body shop repair?", "select", yn), ("What is your favourite colour?", "text", []),
+            ("What is your T-shirt size?", "select", ["S", "M", "L"])]
+    ctx = A.Context(ANS, row(country="US", city="Austin, TX"))
+    decided, _ = R.decide_answers([Field(id=str(i), label=q, kind=k, options=o, required=True) for i, (q, k, o) in enumerate(asks)], ctx, row(), ANS)
+    for (q, _, _), (_, a) in zip(asks, decided):
+        assert a.value in (None, "", "No") and (a.value != "No" or "3 years" in q), (q, a)
+    filled = _with(ANS, **{"standard.over_21": "Yes", "standard.drivers_license": "No", "standard.military_service": "No", "standard.ever_dismissed": "No",
+                           "standard.languages": ["English", "French"]})
+    ctx = A.Context(filled, row(country="US", city="Austin, TX"))
+    got = [A.answer(Field(id="q", label=q, kind=k, options=o, required=True), ctx).value for q, k, o in asks[:5]]
+    assert got == ["Yes", "No", "No", "No", "English, French"], got
+
+
+def test_declining_is_not_self_describing():
+    opts = ["Male", "Female", "I prefer to self-describe", "I don't wish to answer"]
+    assert forms.match_option("Decline to self-identify", opts) == "I don't wish to answer"
+    assert forms.match_option("Decline to self-identify", ["Male", "Female", "I prefer to self-describe"]) is None
+
+
+def test_paragraphs_only_for_open_questions():
+    from engine.apply import writer
+    for q in ("Why do you want to work here?", "Tell us about a project you are proud of", "Describe a time you led a team"):
+        assert writer.wants_sentences(q, "textarea") and writer.wants_sentences(q, "text"), q
+    for q in ("Employer", "Most recent job title", "Who is your current or previous employer?", "How did you hear about us?", "If other, please specify",
+              "What is your expected graduation date?", "Please list your certifications", "Who referred you?"):
+        assert not writer.wants_sentences(q, "text") and not writer.wants_sentences(q, "textarea"), q
+
+
+def test_never_submit_companies_are_announced_and_never_opened(monkeypatch):
+    """A real run takes every waiting row of a never-submit company off the list before a browser is up: one Telegram
+    message with the link each, once. A rehearsal and a row asked for by key open nothing either."""
+    from engine.apply import ledger, notify, run as R, tap
+    tmp = Path(tempfile.mkdtemp())
+    sent = []
+    monkeypatch.setattr(ledger, "APPLY", tmp)
+    monkeypatch.setattr(tap, "TAPS", tmp / "taps.json")
+    monkeypatch.setattr(notify, "send", lambda text, **kw: sent.append((text, kw.get("url"))) or True)
+    monkeypatch.setattr(R, "launch", lambda *a, **k: (_ for _ in ()).throw(AssertionError("a browser was opened")))
+    monkeypatch.setattr(R.verify, "imap_configured", lambda: False)
+    for k in ("APPLY_DRY_RUN", "APPLY_ENABLED"):
+        monkeypatch.delenv(k, raising=False)
+    handed = {"note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF"}
+    queue = [row(key="gh:1", company="Stripe", url="https://stripe.com/jobs/1"), row(key="gh:2", company="Ramp", status="needs_local", url="https://ramp.com/2"),
+             row(key="gh:3", company="Coinbase", url="https://coinbase.com/3"), row(key="wd:4", company="Figure", status="needs_you", url="https://figure.ai/4", **handed)]
+    ledger.write_queue(queue)
+    assert [r["key"] for r in R.pick_rows(R.argparse.Namespace(url=None, key=None, status=None, where="local", tap=True, all=True, dry_run=False, limit=9), ANS)
+            if r["key"] == "wd:4"] == [], "a handed-over row of such a company is not taken by the tap run"
+    monkeypatch.setattr(sys, "argv", ["run"])
+    assert R.main(["--where", "cloud", "--dry-run"]) == 0
+    assert [u for t, u in sent if "REHEARSAL" not in t] == [], "a rehearsal announces nothing"
+    sent.clear()
+    assert R.main(["--where", "cloud"]) == 0
+    status = {r["key"]: r["status"] for r in ledger.read_queue()}
+    assert status == {"gh:1": "needs_you", "gh:2": "needs_you", "gh:3": "capped", "wd:4": "needs_you"}, status
+    assert sorted(u for t, u in sent if "never-submit" in t) == ["https://ramp.com/2", "https://stripe.com/jobs/1"], sent
+    sent.clear()
+    assert R.main(["--where", "local", "--tap", "--all"]) == 0 and sent == [], "announced once"
+    assert R.main(["--where", "local", "--key", "gh:1"]) == 0
+    assert next(r for r in ledger.read_queue() if r["key"] == "gh:1")["status"] == "needs_you"
+
+
+class Patch:
+    """What these tests use of pytest's monkeypatch, for `python tests/test_engine.py`."""
+    def __init__(self):
+        self.back = []
+
+    def setattr(self, obj, name, value):
+        self.back.append((obj, name, getattr(obj, name)))
+        setattr(obj, name, value)
+
+    def setenv(self, name, value):
+        self.back.append((None, name, os.environ.get(name)))
+        os.environ[name] = value
+
+    def delenv(self, name, raising=True):
+        self.back.append((None, name, os.environ.get(name)))
+        os.environ.pop(name, None)
+
+    def undo(self):
+        for obj, name, old in reversed(self.back):
+            if obj is not None:
+                setattr(obj, name, old)
+            elif old is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = old
+        self.back.clear()
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for t in tests:
+        patch = Patch()
+        try:
+            t(patch) if "monkeypatch" in inspect.signature(t).parameters else t()
+            print(f"ok   {t.__name__}")
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            import traceback
+            print(f"FAIL {t.__name__}: {e}")
+            traceback.print_exc()
+        finally:
+            patch.undo()
+    print(f"{len(tests) - failed}/{len(tests)} passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

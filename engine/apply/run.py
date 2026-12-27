@@ -72,6 +72,27 @@ def posting_text(row: dict) -> str:
     return p.read_text() if p.exists() else ""
 
 
+def full_posting(row: dict, page=None) -> str:
+    """The whole posting, for the questions that need more than its first lines (a required salary: the posted range): the
+    text saved with the resume, else the posting read again from its public page, else what the open page shows."""
+    p = ROOT / "out" / (Path(row.get("resume") or "none").stem + ".jd.txt")
+    saved = p.read_text() if p.exists() else ""
+    if len(saved) > 400:   # shorter is only the page's title: the posting could not be read that day
+        return saved
+    text = row.get("jd") or saved
+    try:
+        from .. import tailor
+        text = tailor.fetch_jd(row) or text
+    except Exception:  # noqa: BLE001
+        pass
+    if len(text) < 1600 and page is not None:
+        try:
+            text += "\n" + page.locator("body").inner_text(timeout=4000)
+        except Exception:  # noqa: BLE001
+            pass
+    return text
+
+
 def _wait_for_human(page, adapter, minutes: int = 8) -> bool:
     """Local mode: a CAPTCHA appeared; give the person time to solve it in the headed browser."""
     notify.send("🧩 A CAPTCHA came up. Solve it in the browser window within 8 minutes and the run continues.")
@@ -134,18 +155,19 @@ def decide_answers(fields, ctx, row: dict, answers: dict, cached: dict | None = 
             a.value, a.source = None, "set_me"
     if policy.may_draft_freetext(answers):
         # a written answer for an open question Claude did not draft (no backend, or unsure): from the bank;
-        # a required box always gets one (the general frame), an optional one only when a frame fits the question
+        # a required box always gets one (the general frame), an optional one only when a frame fits the question.
+        # Only for a question that wants sentences: a name, a title, a date or "how did you hear" never gets a paragraph
         for f, a in decided:
-            if a.source in ("unknown", "skip") and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
-                    and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
+            if a.source == "unknown" and f.kind in ("textarea", "text") and not f.options and not is_protected(f.label) \
+                    and writer.wants_sentences(f.label, f.kind) and (f.required or writer.kind_of(f.label)) and a.value in (None, ""):
                 text = writer.draft(f.label, row, answers, force=bool(f.required and (f.kind == "textarea" or writer.kind_of(f.label))))
                 if text:
                     a.value, a.source, a.note = brain.clean_freetext(text), "draft", "written from the bank (no Claude answer)"
                     drafts_used.append(f.id)
     if (answers.get("policy") or {}).get("assume_defaults", True):
-        # the last resort for a required question nobody could answer: the answer that keeps the application
-        # moving ("No" to anything disqualifying, "Yes" to ability, willingness and acknowledgements, the option
-        # closest to the posting for the rest, N/A for a short box), marked "assumed" so he sees it in Telegram
+        # the last resort for a required question nobody could answer: what follows from a saved answer, a standing no,
+        # a yes to willingness and acknowledgements, the option closest to the posting for a preference, marked "assumed"
+        # so you see it in Telegram. A fact about you that nothing saved settles is not guessed: the form stops and asks
         for f, a in decided:
             if f.required and a.source in ("unknown", "skip") and a.value in (None, "") and f.kind != "file":
                 v = assume_any(ctx, f)
@@ -186,7 +208,7 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
     stepper = adapters.step_adapter(row) if adapter is None else None
     if stepper is not None and where == "local" and tap.enabled() and decision.submit:
         # Workday on your Mac: step by step, with your tap before an account, a terms box and the submit
-        # (engine/apply/steps.py). A row held back for any other reason (never-submit, a flag) goes on as before.
+        # (engine/apply/steps.py). A row held back for any other reason (a flag, auto_submit) goes on as before.
         return steps.apply_steps(pw, row, answers, where, stepper, launch, shot, masked_shot, decide_answers, remembered,
                                  dry_run=dry_run)
     if adapter is None:
@@ -208,6 +230,7 @@ def apply_one(pw, row: dict, answers: dict, where: str, dry_run: bool = False, h
     ctx = Context(answers, row)
     browser, context = launch(pw, where, headed if headed is not None else None)
     page = context.new_page()
+    ctx.posting_source = lambda: full_posting(row, page)   # read only when a question needs it
     page.set_default_timeout(20000)
     try:
         opened = adapter.open(page, row)
@@ -418,7 +441,32 @@ def _handed_over(r: dict) -> bool:
     return r.get("status") == "needs_you" and "no automatic adapter" in (r.get("note") or "") and not r.get("submit_pressed")
 
 
-def pick_rows(args) -> list[dict]:
+BY_HAND = ("ready", "check", "needs_local", tap.STATUS)
+
+
+def hand_over_never_submit(answers: dict, led: list[dict], where: str) -> int:
+    """Every waiting row of a never-submit company, at the start of a run: not opened, one Telegram message each with the
+    link, and the row is yours from then on (so it is announced once). The resume was built and sent as usual."""
+    n = 0
+    for row in ledger.read_queue():
+        if row.get("status") not in BY_HAND or not row.get("key") or not policy.never_submit(row, answers):
+            continue
+        decision = policy.precheck(row, answers, led)
+        if decision.proceed or decision.status_if_blocked != "needs_you":
+            continue   # already applied, or a cap: the run gives that verdict as for any other row
+        note = "; ".join(decision.reasons)
+        entry = {"key": row["key"], "company": row.get("company"), "title": row.get("title"), "url": row.get("url"), "where": where,
+                 "status": "needs_you", "note": note, "answers": [], "shots": [], "seconds": 0}
+        led.append({"at": ledger.now(), **entry})
+        ledger.append(entry)
+        ledger.update_queue(row["key"], status="needs_you", note=note)
+        notify.send(notify.result_message(row, "needs_you", note, [], where), url=row.get("url") or row.get("apply_url"))
+        print(f"[apply] {row.get('company')}: {row.get('title')}: {note}", flush=True)
+        n += 1
+    return n
+
+
+def pick_rows(args, answers: dict | None = None) -> list[dict]:
     if args.url:
         return [{"key": args.key or args.url, "url": args.url, "apply_url": args.url, "company": args.company or "",
                  "title": args.title or "", "city": args.city or "", "graduation": args.graduation or "",
@@ -434,7 +482,7 @@ def pick_rows(args) -> list[dict]:
     taps = tap.read_taps() if args.where == "local" else {}
     rows = [r for r in rows if r.get("status") in want
             or (args.where == "local" and r.get("status") == tap.STATUS and (taps.get(r.get("key")) or {}).get("action") == "submit")
-            or (args.where == "local" and getattr(args, "tap", False) and _handed_over(r))]
+            or (args.where == "local" and getattr(args, "tap", False) and _handed_over(r) and not policy.never_submit(r, answers or {}))]
     if args.dry_run:
         rows = [r for r in rows if not r.get("rehearsed")]  # each row is rehearsed once
     rows.sort(key=lambda r: (int(r.get("priority") or 3), -(r.get("posted") or 0), r.get("built") or ""))
@@ -561,7 +609,9 @@ def main(argv=None) -> int:
             except Exception as e:  # noqa: BLE001
                 print(f"[apply] confirmation check skipped ({type(e).__name__})", flush=True)
         reopen_unblocked(answers)
-    rows = pick_rows(args)
+        if not args.dry_run and not args.key:
+            hand_over_never_submit(answers, ledger.read_ledger() + ledger.manual_entries(), args.where)
+    rows = pick_rows(args, answers)
     if not rows:
         print("[apply] nothing to do", flush=True)
         return 0

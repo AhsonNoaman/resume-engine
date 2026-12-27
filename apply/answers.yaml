@@ -2,8 +2,10 @@
 # SET_ME lines are yours: until they are filled, any application that needs one
 # stops with status needs_you and a Telegram message telling you which line.
 # Everything else is answered by a rule, by Claude, by the writer (open questions) or, as the last resort,
-# by an assumption that keeps the application moving (policy.assume_defaults): no application stops on a
-# question. Assumed answers are listed in the Telegram message of each submitted application, to look over.
+# by an assumption (policy.assume_defaults). An assumption about you may build only on what is saved here or in
+# bank.yaml: a question about your history, skills, credentials or where you live that neither settles stops that
+# application, and Telegram names the question. Assumed answers are listed in the Telegram message of each
+# submitted application, to look over.
 
 identity:
   first_name: Ahson
@@ -19,14 +21,15 @@ identity:
   pronouns: ""                        # blank = the question is left unanswered
 
 location:
-  current_city: POSTING               # POSTING = the posting's city (you are open to relocating anywhere; the resume header says the same)
-  country: POSTING                    # POSTING = the posting's country: Canada for a Canadian posting, United States for a US one
+  current_city: "Waterloo, Ontario, Canada"   # where you live now: every "current location" question. Never the posting's city
+  country: POSTING                    # a Country picker: plain United States for a US posting (never its outlying islands), Canada for a
+                                      # Canadian one. A question that asks which country you live in now is answered from current_city
   street_address: "${APPLICANT_STREET_ADDRESS}"   # typed only when a form will not submit without a street address
   address_city: "New York, NY"        # the city, state and postal code that belong to that street address (the real one)
   address_country: "United States"
   postal_code: "${APPLICANT_POSTAL_CODE}"                # typed only when a form requires it
-  willing_to_relocate: "Yes"
-  work_setting: "No preference"       # answer for onsite / hybrid / remote questions (matched to the options offered)
+  willing_to_relocate: "Yes"          # anywhere, including the Bay Area
+  work_setting: "Yes to all"          # onsite, hybrid and remote: yes to each one (a picker gets "No preference" or the posting's own setting)
 
 work_authorization:
   # What you can stand behind at the offer stage. The engine never infers these from a posting.
@@ -40,11 +43,15 @@ education:
   degree: Bachelor of Business Administration
   major: Business Administration
   minor: Computer Science
+  double_degree: "No"                 # one degree, the BBA with a minor in Computer Science: not a double degree
+  school_location: "Waterloo, Ontario, Canada"
+  certifications: ["SQL (TestDome)", "Blue Prism RPA Professional", "Google Analytics", "TCPS 2"]   # all of them: any other one is a No
   start: "2023-09"
   graduation_default: "Dec 2027"      # the queue row carries the date printed on that company's resume; this is the fallback
   year_of_study: "3rd year"
   gpa: "${APPLICANT_GPA}"                         # Laurier 12-point scale; typed only when a form requires a GPA
   gpa_4: "${APPLICANT_GPA_4}"                        # the 4.0-scale GPA some US forms ask for
+  gpa_percent: ""                     # your average in percent ("84"), for the few forms that want it that way; blank = such a form stops
 
 availability:
   start_date: "2027-05-03"            # earliest start for a Summer 2027 role (ISO date)
@@ -54,7 +61,8 @@ standard:
   how_did_you_hear: "Company careers page"
   referred_by: ""
   previously_applied: "No"
-  previously_employed_here: {Uber: "Yes", Gemini: "Yes", 1Password: "Yes", default: "No"}
+  previously_employed_here: {Gemini: "Yes", Uber: "Yes", HotTakes: "Yes", ArenaX Labs: "Yes", default: "No"}   # Yes for these four only
+  sanctioned_country_ties: "No"       # living in, a citizen of or tied to Iran, Cuba, North Korea, Syria or any other sanctioned country
   current:                            # what to put for "current employer" on the day you apply
     timeline:
       - {until: "2026-12-18", company: Gemini, title: Product Manager Intern}
@@ -64,8 +72,22 @@ standard:
   years_of_experience: "1"            # internships since 2022, about a year full-time equivalent
   over_18: "Yes"
   background_check_consent: "Yes"
-  salary_expectation: ""              # blank = left empty when optional; a form that insists gets "Negotiable", the lowest
-                                      # range offered, or an entry-level figure (number boxes), marked "assumed" in Telegram
+  # Fill any of these in and every form that asks is answered for you. Blank = nothing is claimed: a form that insists on
+  # one stops, and Telegram names the question.
+  over_21: ""                         # "Yes" or "No": 21 or older
+  drivers_license: ""                 # "Yes" or "No": a valid driver's licence
+  military_service: ""                # "Yes" or "No": ever served in the armed forces
+  ever_dismissed: ""                  # "Yes" or "No": ever fired, dismissed or asked to resign
+  languages: []                       # every language you speak, English included: [English, French]
+  salary_expectation: ""              # blank = left empty when optional; a form that insists gets the midpoint of the range the posting
+                                      # gives, or "Negotiable" when it gives none (a box that takes only a number then waits for you)
+
+experience:                           # past employers, newest first. Employer and job-title boxes get exactly these names and titles,
+                                      # never a paragraph; "current" ones go by standard.current above
+  - {company: Gemini, title: "Product Manager Intern", location: "New York, NY", start: "2026-09", end: "2026-12"}
+  - {company: Uber, title: "Strategy & Operations Intern", location: "Toronto, ON", start: "2026-05", end: "2026-08"}
+  - {company: HotTakes, title: "Product Operations & Strategy Intern", location: Remote, start: "2024-09", end: "2024-12"}
+  - {company: ArenaX Labs, title: "AI Operations & Automation Analyst", location: Remote, start: "2022-12", end: "2023-09"}
 
 self_identification:
   default: "Decline to self-identify"
@@ -78,13 +100,15 @@ self_identification:
 policy:
   auto_submit: all                    # none = never press submit | unknown = only companies the watcher does not tier-list | all
   never_submit_companies: [Stripe, Ramp, Figure, Palantir, Coinbase, Robinhood, Uber, Kalshi, Polymarket]
+                                      # their application is never opened: Telegram gives you the job and its link, to apply by hand
   freetext: auto                      # auto = Claude drafts open answers (max 150 words, facts only) and they are sent to you
                                       # review = any open question stops the application for you
   notes_block_submit: false           # a posting flagged by the resume step (MBA, clearance, other grad year) is still submitted; the flag is in Telegram
-  assume_defaults: true               # a required question no rule and no Claude answer could settle gets the assumed answer:
-                                      # No to anything disqualifying or about the past, Yes to ability, willingness and
-                                      # acknowledgements, the option closest to the posting for other pickers, a drafted
-                                      # paragraph for an open box, N/A for a short one; marked "assumed" in Telegram.
+  assume_defaults: true               # a required question no rule and no Claude answer could settle gets an assumed answer, marked
+                                      # "assumed" in Telegram, when it follows from something saved: Yes to willingness and
+                                      # acknowledgements, Yes to a skill only when it is in bank.yaml, the option closest to the
+                                      # posting for a preference (office, team, term), a drafted paragraph for an open question.
+                                      # Anything else about you is never guessed: the application stops and names the question.
                                       # Never for work status or an address (those come from this file only).
                                       # Texts about the application (SMS / WhatsApp consent): Yes. Marketing: No.
   unknown_forms: fill                 # systems with no adapter (Workday, iCIMS, a company's own form) on YOUR computer:

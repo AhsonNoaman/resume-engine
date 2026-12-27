@@ -54,6 +54,28 @@ def polarity(option: str) -> str | None:
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
           "november", "december"]
 
+# The two countries the answers name, as lists spell them, plainest first.
+US_NAMES = ["united states", "united states of america", "the united states", "the united states of america", "usa", "us",
+            "u s", "u s a", "united states usa", "united states us"]
+CANADA_NAMES = ["canada", "ca", "can"]
+# Territories that sit next to "United States" in an alphabetical list ("United States Minor Outlying Islands" even comes
+# before "United States of America"). A plain United States answer never lands on one.
+TERRITORY_RX = re.compile(r"outlying|virgin islands|american samoa|mariana islands|\bguam\b|puerto rico", re.I)
+
+
+def country_option(names: list[str], options: list[str]) -> str | None:
+    """The option that is this country: its exact name wherever it sits in the list, else the shortest longer form of it
+    ("United States of America (USA)", "United States +1"). Never a territory, never "outside the United States"."""
+    normed = [(o, norm(o)) for o in options]
+    for n in names:
+        for o, no in normed:
+            if no == n:
+                return o
+    near = [(o, no) for o, no in normed
+            if any((len(n) > 3 and re.search(rf"\b{re.escape(n)}\b", no)) or no.startswith(n + " +") for n in names)
+            and not TERRITORY_RX.search(o) and not re.search(r"\b(outside|not|non|other than|except|excluding)\b", no)]
+    return min(near, key=lambda x: len(x[1]))[0] if near else None
+
 
 def match_option(value, options: list[str]) -> str | None:
     """Pick the option that means `value`. Handles Yes/No, decline-to-answer,
@@ -70,6 +92,13 @@ def match_option(value, options: list[str]) -> str | None:
     for o in options:
         if norm(o) == nv:
             return o
+    if nv in US_NAMES:   # plain United States, however the list spells it, and never one of its island territories
+        o = country_option(US_NAMES, options)
+        if o:
+            return o
+        options = [o for o in options if not TERRITORY_RX.search(o or "")]
+        if not options:
+            return None
     # month names against "Dec", "12", "12 - December"
     if nv in MONTHS:
         i = MONTHS.index(nv) + 1
@@ -98,9 +127,10 @@ def match_option(value, options: list[str]) -> str | None:
         return None
     # decline / prefer not to say
     if any(w in v.lower() for w in DECLINE_WORDS):
-        for o in options:
-            if any(w in o.lower() for w in DECLINE_WORDS):
-                return o
+        hits = [o for o in options if any(w in o.lower() for w in DECLINE_WORDS)]
+        hits = [o for o in hits if "describe" not in o.lower() or re.search(r"\b(not|decline)\b", o, re.I)]   # "I prefer to self-describe" is an answer
+        if hits:
+            return hits[0]
     # containment either way (long option names like "Bachelor's Degree (BA, BS)")
     cands = [o for o in options if nv in norm(o) or (norm(o) and norm(o) in nv and len(norm(o)) >= 4)]
     if len(cands) == 1:
@@ -125,7 +155,35 @@ REGION_NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansa
                 "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
                 "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia", "ON": "Ontario", "BC": "British Columbia",
                 "QC": "Quebec", "AB": "Alberta", "MB": "Manitoba", "SK": "Saskatchewan", "NS": "Nova Scotia",
-                "NB": "New Brunswick"}
+                "NB": "New Brunswick", "NL": "Newfoundland and Labrador", "PE": "Prince Edward Island"}
+CANADA_CODES = {"ON", "BC", "QC", "AB", "MB", "SK", "NS", "NB", "NL", "PE"}
+
+
+def split_place(text: str) -> tuple[str, str, str]:
+    """'Waterloo, Ontario, Canada' or 'New York, NY' -> (city, region in full, country in full)."""
+    parts = [p.strip() for p in (text or "").split(",") if p.strip()]
+    city = parts[0] if parts else ""
+    region = parts[1] if len(parts) > 1 else ""
+    country = parts[2] if len(parts) > 2 else ""
+    code = region_code(region)
+    if code:
+        region = REGION_NAMES[code]
+        country = country or ("Canada" if code in CANADA_CODES else "United States")
+    elif len(parts) == 2:   # "Paris, France"
+        region, country = "", region
+    if norm(country) in US_NAMES:
+        country = "United States"
+    elif norm(country) in CANADA_NAMES:
+        country = "Canada"
+    return city, region, country
+
+
+def region_code(region: str) -> str:
+    """'Ontario' or 'ON' -> 'ON'; '' when it is no state or province."""
+    r = (region or "").strip()
+    if r.upper() in REGION_NAMES:
+        return r.upper()
+    return next((k for k, v in REGION_NAMES.items() if v.lower() == r.lower()), "")
 
 
 def match_place(value: str, options: list[str]) -> str | None:
@@ -136,12 +194,14 @@ def match_place(value: str, options: list[str]) -> str | None:
         return None
     city, region = m.group(1).strip(), (m.group(2) or "").strip()
     region_full = REGION_NAMES.get(region.upper(), region)
-    nc = norm(city)
+    nc, code = norm(city), region_code(region).lower()
     cands = [o for o in options if norm(o) == nc or norm(o).startswith(nc + " ")]
     if not cands:
         return None
-    if region_full:
+    if region_full:   # the state or province in full, else its two letters ("Waterloo, ON, Canada")
         exact = [o for o in cands if norm(region_full) in norm(o)]
+        if not exact and code:
+            exact = [o for o in cands if re.search(rf"\b{code}\b", norm(o)[len(nc):])]
         if exact:
             return exact[0]
     here = [o for o in cands if re.search(r"united states|canada", o, re.I)]
@@ -149,15 +209,21 @@ def match_place(value: str, options: list[str]) -> str | None:
 
 
 def pick_country(country: str, options: list[str]) -> str | None:
-    aliases = {"united states": ["united states", "united states of america", "usa", "us"],
-               "canada": ["canada", "ca"]}
+    """The option for a country. United States is always the plain country, never its outlying islands."""
     key = norm(country)
-    for canon, names in aliases.items():
+    for names in (US_NAMES, CANADA_NAMES):
         if key in names:
-            for o in options:
-                if norm(o) in names or norm(o).startswith(canon):
-                    return o
+            return country_option(names, options)
     return match_option(country, options)
+
+
+def pick_shown(value, options: list[str]) -> str | None:
+    """The option to press in a list a search has just narrowed: the one that means `value`, else the only one left. An
+    island territory left alone by a search for "United States" is not the United States."""
+    pick = match_option(value, options)
+    if pick is None and len(options) == 1 and not (norm(str(value)) in US_NAMES and TERRITORY_RX.search(options[0])):
+        pick = options[0]
+    return pick
 
 
 def month_name(m: int) -> str:

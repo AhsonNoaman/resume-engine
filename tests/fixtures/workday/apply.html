@@ -78,7 +78,7 @@ const STEPS = [
        <label for="agree">I have read and consent to the <a href="https://example.com/acme-terms">Terms and Conditions</a><abbr>*</abbr></label></div>`,
    check: () => document.getElementById('agree').checked ? [] : ['You must accept the terms and conditions']},
 ];
-const LISTS = {countryDropdown: ['Select One', 'Canada', 'United States of America'], q1: ['Select One', 'Yes', 'No'],
+const LISTS = {countryDropdown: ['Select One', 'Canada', 'United States Minor Outlying Islands', 'United States of America'], q1: ['Select One', 'Yes', 'No'],
                gender: ['Select One', 'Male', 'Female', 'I do not wish to answer']};
 function wire() {
   document.querySelectorAll('button[aria-haspopup="listbox"]').forEach(b => b.onclick = () => {

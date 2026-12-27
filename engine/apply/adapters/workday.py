@@ -21,7 +21,7 @@ import time
 
 from .base import Field, OpenResult, SubmitResult
 from .generic import Generic
-from ..forms import match_option, norm
+from ..forms import match_option, norm, pick_shown
 
 WD_URL = re.compile(r"myworkday(jobs|site)\.com|\.wd\d+\.myworkday", re.I)
 CONFIRM_RE = re.compile(r"application (has been |was )?submitted|thank you for (applying|your application)|congratulations|"
@@ -283,10 +283,11 @@ class Workday(Generic):
             inp.press("Enter")
             page.wait_for_selector('[data-automation-id="promptOption"]', timeout=6000)
             opts = [t.strip() for t in page.locator('[data-automation-id="promptOption"]').all_inner_texts()]
-            pick = match_option(value, opts) or (opts[0] if len(opts) == 1 else None)
+            pick = pick_shown(value, opts)
             if not pick:
                 raise RuntimeError(f"{f.label[:60]}: the list offered no option for the answer")
-            page.locator('[data-automation-id="promptOption"]').filter(has_text=pick).first.click(timeout=4000)
+            # by its place in the list, never by its words: "United States" is also in "United States Minor Outlying Islands"
+            page.locator('[data-automation-id="promptOption"]').nth(opts.index(pick)).click(timeout=4000)
             page.wait_for_timeout(200)
             if norm(pick) not in norm(box.inner_text()):
                 raise RuntimeError(f"{f.label[:60]}: the chosen option is not shown in the control")

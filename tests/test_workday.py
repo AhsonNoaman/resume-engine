@@ -131,6 +131,35 @@ def test_closed_posting():
     page.close()
 
 
+def test_country_is_plain_united_states():
+    """The United States answer lands on the country itself, in a list and in a search box, never on "United States Minor
+    Outlying Islands", which sits before "United States of America" in Workday's list."""
+    page = browser().new_page()
+    a = Workday()
+    assert a.open(page, row("acct")).ok and a.sign_in(page, "someone@example.com", "pw")[0]
+    f = next(x for x in a.fields(page) if x.id == "countryDropdown")
+    assert "United States Minor Outlying Islands" in f.options
+    a.fill(page, f, "United States")
+    assert page.locator("#countryDropdown").inner_text() == "United States of America"
+    search = """<div data-automation-id="formField-country"><label>Country</label>
+        <div data-automation-id="multiselectInputContainer"><input type="text"></div><div class="chosen"></div></div>
+        <script>document.querySelector('input').addEventListener('keydown', e => { if (e.key !== 'Enter') return;
+          LIST.forEach(o => { const d = document.createElement('div'); d.setAttribute('data-automation-id', 'promptOption');
+            d.textContent = o; d.onclick = () => { document.querySelector('.chosen').innerText = o; }; document.body.appendChild(d); }); });</script>"""
+    for shown, want in ((["United States Minor Outlying Islands", "United States of America"], "United States of America"),
+                        (["United States Minor Outlying Islands", "United States"], "United States"),
+                        (["United States Minor Outlying Islands"], "")):
+        page.set_content(search.replace("LIST", json.dumps(shown)))
+        f = a.fields(page)[0]
+        assert f.kind == "combobox", f
+        try:
+            a.fill(page, f, "United States")
+        except RuntimeError as e:
+            assert not want and "no option" in str(e), (shown, e)
+        assert page.locator(".chosen").inner_text() == want, shown
+    page.close()
+
+
 # ------------------------------------------------------------------ the whole flow, with taps
 def test_account_terms_and_submit_each_wait_for_a_tap():
     with Env() as env:

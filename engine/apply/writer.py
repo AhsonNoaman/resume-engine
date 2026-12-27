@@ -103,6 +103,45 @@ def _cut(text: str, max_words: int) -> str:
     return " ".join(out) if out else " ".join(text.split()[:max_words]).rstrip(",;:") + "."
 
 
+# A question that wants a written answer. Everything else gets a fact, or nothing: a paragraph about the applicant once
+# landed in "Who is your current or previous employer?" and in "Please tell us how you heard about this job".
+OPEN_RX = re.compile(
+    r"\bwhy\b|\bdescribe\b|\bexplain\b|\btell (us|me)\b|walk (us|me) through|"
+    r"\bhow (would|do|did|have|could|can|has|does|will) (you|your)\b(?! (hear|first hear|initially hear|find|learn about|come across|pronounce|identify|rate|describe your (gender|rac|sexual|ethnic)))|"
+    r"\bwhat('s|\u2019s| is| are| was| were)? (your|the) ([\w-]+ ){0,3}(plan|approach|proudest|greatest|biggest|hardest|most|strengths?|weakness\w*|goals?|motivation|interest in|philosophy|superpower|passion)|"
+    r"\bwhat\b[^?]{0,70}\b(excites?|interests?|interested|motivates?|motivated|draws?|drew|attracts?|attracted|appeals?|makes? you|made you|sets? you|"
+    r"would you (do|build|change|improve|test|bring|add|create|launch|say|prioriti\w+)|do you (bring|want to|hope|like|love|enjoy|admire|think|believe)|"
+    r"have you (built|learned|done|made|shipped|created)|are you (most )?(proud|passionate|excited|curious|looking|hoping))\b|"
+    r"\b(state|share|give|provide) (us )?(with us )?(an? |one |some |your )?([\w-]+ ){0,2}(example|story|time|instance|thoughts|perspective|reasons?)\b|"
+    r"\bin (\d|one|two|three|a few)[^.?]{0,14}(sentences?|words|paragraphs?|lines)\b|\b\d{2,4} ?-?(words?|characters)\b|"
+    r"about yourself|about you\b|introduce yourself|^(professional )?(summary|bio|profile summary|headline|personal statement|statement of (interest|purpose))\b|"
+    r"\bcover letter\b|motivation(al)? letter|message to the hiring|^\s*if (you|we) (had to|could|were)\b|"
+    r"\b(experience|background|familiar\w*|knowledge|skills?)\b.{0,160}\b(elaborate|in detail|more details?|examples?)\b", re.I)
+CLOSED_RX = re.compile(
+    r"how you (first |initially |originally )?(heard|found|learned|learnt|discovered)|\bhea(r|rd) about\b|\breferr(ed|er|al)\b|\bvisa\b|sponsor|citizen|authori[sz]|salary|compensation|\bgpa\b|"
+    r"\b(sat|act|gre|gmat|lsat|mcat)\b.{0,30}score|\bdeadlines?\b|(active|competing|outstanding|existing|pending) offers?\b|timeline considerations|"
+    r"^\s*if\b(?! (you|we) (had to|could|were (to|given|a|an|the|in|our)|joined|got|ran)\b)", re.I)
+
+
+def is_open(label: str) -> bool:
+    """A question that wants sentences ("Why us?", "Describe a project"), not a name, a date or a place."""
+    return bool(OPEN_RX.search(label or "")) and not CLOSED_RX.search(label or "")
+
+
+FACT_RX = re.compile(r"\b(who|whom|when|where|which|how (many|much|long|often|soon)|names?|list|dates?|deadlines?|links?|urls?|website|address|phone|e-?mail|titles?|employers?|"
+                     r"school|universit\w+|languages?|certif\w+|licen[cs]es?|courses?|coursework|references?|availab\w*|schedule|notice|location|city|country|confirm|acknowledge|"
+                     r"agree|consent|signature|n/a)\b", re.I)
+
+
+def wants_sentences(label: str, kind: str = "textarea") -> bool:
+    """An open question, or a large box whose question asks for no name, date, list or yes: a paragraph belongs there."""
+    if is_open(label):
+        return True
+    ask = (label or "").strip()
+    return kind == "textarea" and len(ask.split()) >= 5 and not CLOSED_RX.search(ask) and not FACT_RX.search(ask) \
+        and not re.search(r"(?:^|[.!:]\s+)(do|does|did|are|is|was|were|have|has|had|will|can|should|may)\s+(you|your|the|this|any)\b", ask, re.I)
+
+
 def kind_of(label: str) -> str | None:
     for name, rx in KINDS:
         if rx.search(label or ""):
@@ -111,8 +150,8 @@ def kind_of(label: str) -> str | None:
 
 
 def draft(label: str, row: dict, answers: dict | None = None, bank: dict | None = None, posting: str = "", force: bool = False) -> str:
-    """A written answer for a free-text question, or '' when the question is not one the frames fit
-    (with force=True the general frame is used for any question: a required box must not stay empty)."""
+    """A written answer for an open question (is_open), or '' when the question is not one the frames fit
+    (with force=True the general frame is used for any open question: a required box must not stay empty)."""
     bank = bank or _bank()
     answers = answers or {}
     kind = kind_of(label) or ("other" if (len(label) > 25 and ("?" in label or re.search(r"tell us|describe|explain|share", label, re.I))) else None)

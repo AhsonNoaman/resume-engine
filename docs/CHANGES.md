@@ -216,6 +216,29 @@ to the cloud browser at submit, and those rows go to his Mac (`needs_local`).
 - Built on request this way: Solcoa (Special Projects, Alameda; 1Password on) and Prosper AI (GTM Strategy &
   Operations Associate, New York; 1Password off), with Claude's tailoring checked by the engine line by line.
 
+## Your own answers, and nothing guessed about you (Dec 26)
+
+The bot used to fill gaps with whatever kept a form moving: it lived in every posting's city, had every licence and skill a
+form asked for, and wrote a paragraph into an employer box. Now:
+
+- A company on the never-submit list is not opened at all. Each of its jobs comes to Telegram once, with the link. A row
+  without a company name is recognised by the posting's address.
+- `answers.yaml` holds the answers from your sheet: where you live (Waterloo, Ontario, Canada), relocation and every work
+  setting (yes), sanctioned countries (no), the four past employers with their titles and dates, the degree and its minor,
+  the four certifications, "Company careers page", and the salary rule (blank, else the midpoint of the posted range, else
+  "Negotiable").
+- An assumption about you builds only on something saved. A required question about your history, skills, credentials or home
+  that nothing settles stops that application and is named in Telegram. The lines `over_21`, `drivers_license`, `languages`,
+  `military_service`, `ever_dismissed` and `gpa_percent` are there to fill in; blank means nothing is claimed.
+- Never answered for you: a company's statement about using AI in the application, and whether a machine is applying.
+- Employer and job-title boxes get a name and a title. A drafted paragraph goes only into a question that asks for sentences.
+- "United States" is always the plain country, in every kind of picker, never "United States Minor Outlying Islands".
+- "Decline to self-identify" no longer lands on "I prefer to self-describe".
+- Claude gets the same rules, sees your saved answers first, and is no longer shown the GPA.
+- `python3 tests/test_engine.py` now runs every test in the file (seven below its last line were skipped).
+
+Work authorization, sponsorship and citizenship answers are unchanged: compared question by question on 157 real forms.
+
 ## Still yours
 
 - Done at 22:38: `GMAIL_USER` / `GMAIL_APP_PASSWORD` for the alternate inbox (applicant@example.com), which the

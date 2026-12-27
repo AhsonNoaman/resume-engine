@@ -78,6 +78,8 @@ def reason(r: dict) -> str:
         return ""
     if r.get("submit_pressed"):
         return "submit was pressed: check your e-mail before applying again"
+    if "never-submit list" in n:
+        return "on your never-submit list: apply by hand"
     if r.get("code_pending") or "verification code" in n:
         return "e-mailed code not read yet"
     if "made on request" in n:

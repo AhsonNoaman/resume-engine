@@ -31,10 +31,11 @@ Everything in this package is built and tested; nothing is deployed until these 
 4. **Start it**: on the `job-watcher` repo, Actions → "watch" → Run workflow. The first Telegram message says the
    watcher is live; from then on it runs every 10 minutes by itself, and the resume repo wakes up per match.
 
-No application stops on a question: what no rule, Claude or the writer can answer gets an assumption that keeps
-the form moving (No to anything disqualifying, Yes to ability and acknowledgements, the option closest to the
-posting, a drafted paragraph, N/A), listed under "Assumed" in the Telegram message of that application. Work
-status, citizenship and your address come from `answers.yaml` only.
+What no rule, Claude or the writer can answer gets an assumption when it follows from something you saved (Yes to
+willingness and acknowledgements, the option closest to the posting for a preference, a drafted paragraph for an open
+question, N/A for "please specify"), listed under "Assumed" in the Telegram message of that application. A required
+question about you that nothing saved settles is not guessed: that application stops, and Telegram names the question.
+Work status, citizenship and your address come from `answers.yaml` only.
 
 Fastest way through the rest: open this folder in Claude Code and say "follow SETUP.md". By hand, you need a
 GitHub account and the `gh` command (`brew install gh`, then `gh auth login`).
@@ -53,7 +54,10 @@ Telegram carries the alerts, every PDF, and a screenshot of every filled applica
 
 | Key | Value | Meaning |
 |---|---|---|
-| `location.current_city`, `location.country` | `POSTING` | a form's "where are you located" and "country" get the posting's city and country (you are open to relocating; the resume header says the same) |
+| `location.current_city` | `Waterloo, Ontario, Canada` | every "where are you located" and "where do you live" question, whatever city the posting is in; relocating is a Yes everywhere |
+| `location.country` | `POSTING` | a Country picker gets the posting's country: plain United States for a US posting, Canada for a Canadian one |
+| `experience` | your four past employers | employer and job-title boxes, and "have you worked here before" |
+| `standard.over_21`, `drivers_license`, `languages`, `military_service`, `ever_dismissed`, `education.gpa_percent` | blank | nothing is claimed: a form that insists on one stops and asks you. Fill a line in once and it is answered from then on |
 | `location.street_address`, `address_city`, `postal_code` | your New York address | typed only when a form will not submit without a street address; the City/State/Zip of an address block use it too |
 | `work_authorization.us.authorized` | `Yes` | |
 | `work_authorization.us.needs_sponsorship` | `SET_ME` | yours to set: `Yes` or `No` |
@@ -144,12 +148,14 @@ to you (`needs_you`):
 
 - the resume passed every check (one page, every number in `bank.yaml`, no banned words);
 - no `SET_ME` answer was needed (there are none left in `answers.yaml` today);
-- the company is not in `policy.never_submit_companies` and its cap in `policy.caps` is not used up;
+- the company is not in `policy.never_submit_companies` (those are never opened: Telegram gives you the job and its link)
+  and its cap in `policy.caps` is not used up;
+- every required question about you is settled by something saved;
 - the form could be filled and the submit confirmed (a CAPTCHA goes to your computer, see 6; a form that
   the cloud browser cannot attach the resume to goes there too).
 
-Every question is answered: by a rule, by Claude, by the writer (open questions, 150 words or fewer) or, as the
-last resort, by an assumption that keeps the application moving. Each submitted application gets its own
+Questions are answered by a rule, by Claude, by the writer (open questions, 150 words or fewer) or, as the last
+resort, by an assumption that follows from something you saved. Each submitted application gets its own
 Telegram message: the screenshot, then every written and assumed answer, so you can correct `answers.yaml`
 when one was wrong. Everything that did not go through in a run comes in one digest message with the reason
 and the link. `apply/log.md` is the full history; `apply/log.jsonl` the same for programs. Work authorization,

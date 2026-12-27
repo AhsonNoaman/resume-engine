@@ -36,7 +36,7 @@ It runs on each dispatch and every two hours (the sweep). Minutes: about 3 per a
 | `ready` | resume built, waiting for the apply step |
 | `check` | resume built but failed a check (see `notes`); filled, never submitted |
 | `submitted` | done, confirmation seen |
-| `needs_you` | filled as far as possible; a `SET_ME` answer, an eligibility flag, a question nobody can answer for you, a never-submit company, or a system with no adapter. The screenshot and the reason are in Telegram. |
+| `needs_you` | filled as far as possible; a `SET_ME` answer, an eligibility flag, a question nobody can answer for you, or a system with no adapter. The screenshot and the reason are in Telegram. Also a never-submit company: its form is never opened, and Telegram gives you the job and its link. |
 | `needs_local` | a CAPTCHA appeared; the local runner on your Mac takes it (`apply/local.sh`) |
 | `awaiting_tap` | filled on your Mac to the last step (Workday and other systems with no adapter); a Telegram card shows every answer and the terms. "Accept terms and submit" submits on the Mac's next run, only if the form still matches the card. See `engine/apply/tap.py`. |
 | `closed`, `duplicate`, `capped`, `skipped` | posting gone; already applied; a company cap; policy skip |
@@ -72,13 +72,18 @@ A build that fails a check is still saved, marked `check` in the queue, and says
 ## What every application guarantees
 
 - Only values from `answers.yaml` for work authorization, sponsorship, citizenship and address. Never guessed.
+- Facts about you come from what is saved: where you live (`location.current_city`, never the posting's city), past employers and
+  titles (`experience`), certifications, skills in `bank.yaml`. A required question that nothing saved settles stops the
+  application and is named in Telegram. Only preferences, consents and willingness are assumed.
+- Employer and job-title boxes get a name and a title, never a paragraph. A GPA only where the form requires one. Salary stays
+  blank when optional; required, it is the midpoint of the posted range, or "Negotiable" without one.
 - A `SET_ME` answer stops the application with the key named in Telegram.
 - Claude answers only from `EXPERIENCE.md` and `answers.yaml`; every answer it chose is in the Telegram message
   (after the screenshot) and under the attempt in `apply/log.md`. It is never asked about work authorization,
   sponsorship, citizenship or an address, and an answer of its own for one of those is thrown away.
 - Free-text answers: at most 150 words, no dashes, no banned words (checked against `bank.yaml` before anything is
   typed), drafted from facts in the bank.
-- One submission per posting, one company per day, caps per company, never the never-submit list.
+- One submission per posting, one company per day, caps per company. A company on the never-submit list is not even opened.
 - Nothing is submitted in a dry run, for `check` rows, for flagged postings, or when a CAPTCHA is up.
 
 ## Secrets and variables (Settings, Secrets and variables, Actions)
@@ -106,7 +111,9 @@ A build that fails a check is still saved, marked `check` in the queue, and says
 
 - New accomplishment: add a fact and a bullet under the role in `bank.yaml`.
 - Different default graduation date: `rules.graduation.default`.
-- A company that must never be auto-submitted, or a cap: `policy` in `apply/answers.yaml`.
+- A company you apply to by hand (never opened, you get the link), or a cap: `policy` in `apply/answers.yaml`.
+- A question that keeps stopping forms (21 or older, a driver's licence, languages, military service, ever dismissed, an average in
+  percent): fill in its line in `apply/answers.yaml` once, and every form that asks is answered.
 - Review every free-text answer before it goes: `policy.freetext: review`.
 - Home city instead of the posting's city: `rules.location: home`.
 - What leads for a kind of role: `presets` at the bottom of `bank.yaml`.

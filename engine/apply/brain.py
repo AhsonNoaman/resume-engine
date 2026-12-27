@@ -47,9 +47,12 @@ SCHEMA = {
 }
 
 PROMPT = """You are filling a job application form for Ahson Noaman. Answer ONLY from the facts below
-(his experience file and his stored answers). Never invent a fact, a date, a number, a skill or an
-address. Never answer questions about work authorization, citizenship, sponsorship or a street address:
-mark those "unsure".
+(the stored answers and the experience file). Where the two differ, the stored answers win. Never invent
+or guess a fact, a date, a number, a skill, a credential, a language or an address: what neither of them
+settles is "unsure". The applicant lives in location.current_city, not in the posting's city, and is willing
+to relocate anywhere. Past employers and job titles are exactly the ones under "experience" in the stored
+answers. Never answer questions about work authorization, citizenship, sponsorship or a street address, or
+about whether AI or automation helped with the application: mark those "unsure". Never mention a GPA.
 
 For each question return one of:
 - kind "fact": a short answer. If the question has options, value MUST be one of the options, copied exactly.
@@ -92,13 +95,15 @@ def _questions_text(questions: list[dict]) -> str:
 
 
 def _scrub(answers: dict) -> dict:
-    """Keep the parts of answers.yaml that help answering; drop policy and any real address."""
-    keep = {k: v for k, v in answers.items() if k in ("identity", "education", "availability", "standard", "location")}
+    """Keep the parts of answers.yaml that help answering; drop policy, any real address and the GPA (it goes only where a
+    form requires it, and the rules type it there)."""
+    keep = {k: v for k, v in answers.items() if k in ("identity", "education", "availability", "standard", "location", "experience")}
     # work_authorization stays out on purpose: Claude never answers those questions, so it need not know the answers
     loc = dict(keep.get("location") or {})
     for k in ("street_address", "postal_code"):
         loc.pop(k, None)
     keep["location"] = loc
+    keep["education"] = {k: v for k, v in (keep.get("education") or {}).items() if k not in ("gpa", "gpa_4")}
     return keep
 
 

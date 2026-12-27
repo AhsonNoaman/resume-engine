@@ -2,7 +2,7 @@
 
 Everything here reads apply/answers.yaml (policy:) and the ledger. The rules:
 - SET_ME values that a form needs stop that application (status needs_you).
-- never_submit_companies are filled but never submitted by the machine.
+- never_submit_companies are not opened at all: the job and its link go to Telegram, to apply by hand.
 - auto_submit: none | unknown | all. "unknown" submits only to companies that
   are not tier-listed in the watcher (tiers.yaml is not available here, so the
   row's `tier` field from the dispatch payload is used; missing tier = unknown).
@@ -31,6 +31,17 @@ def _company_match(name: str, company: str) -> bool:
     return bool(a and b) and (a == b or (len(a) >= 4 and re.search(rf"\b{re.escape(a)}\b", b) is not None))
 
 
+def never_submit(row: dict, answers: dict) -> str:
+    """The never-submit company a row belongs to ("" = none): by its company name, or by the address of the posting when a
+    row carries no name (stripe.com/jobs, jobs.ashbyhq.com/ramp/...)."""
+    names = [str(n) for n in ((answers.get("policy") or {}).get("never_submit_companies") or [])]
+    company = row.get("company") or ""
+    if company:
+        return next((n for n in names if _company_match(n, company)), "")
+    parts = [x for x in re.split(r"[/.?#&=:]+", (row.get("url") or row.get("apply_url") or "").lower()) if x]
+    return next((n for n in names if norm(n).replace(" ", "") in parts), "")
+
+
 def role_key(row: dict) -> str:
     return f"{norm(row.get('company') or '')}|{norm(row.get('title') or '')}"
 
@@ -54,11 +65,12 @@ def precheck(row: dict, answers: dict, ledger: list[dict], today: dt.date | None
     cooldown = int(pol.get("cooldown_days_same_role", 180))
     if any(role_key(e) == role_key(row) and days_ago(e) <= cooldown for e in submitted):
         return Decision(False, False, [f"same role at {company} submitted in the last {cooldown} days"], "duplicate")
-    # daily limit and one per company per day
+    # daily limit and one per company per day (neither holds back a company you apply to by hand)
+    by_hand = never_submit(row, answers)
     today_rows = [e for e in submitted if days_ago(e) == 0]
-    if len(today_rows) >= int(pol.get("daily_limit", 30)):
+    if not by_hand and len(today_rows) >= int(pol.get("daily_limit", 30)):
         return Decision(False, False, [f"daily limit of {pol.get('daily_limit', 30)} reached"], "deferred")
-    if pol.get("one_per_company_per_day", True) and any(_company_match(company, e.get("company", "")) for e in today_rows):
+    if not by_hand and pol.get("one_per_company_per_day", True) and any(_company_match(company, e.get("company", "")) for e in today_rows):
         return Decision(False, False, [f"already applied to {company} today"], "deferred")
     # caps
     for name, cap in (pol.get("caps") or {}).items():
@@ -69,6 +81,8 @@ def precheck(row: dict, answers: dict, ledger: list[dict], today: dt.date | None
         n = sum(1 for e in submitted if _company_match(name, e.get("company", "")) and days_ago(e) <= int(cap.get("per_days", 365)))
         if n >= int(cap.get("max", 1)):
             return Decision(False, False, [f"{name}: cap of {cap.get('max')} per {cap.get('per_days')} days reached"], "capped")
+    if by_hand:   # not opened, not filled: the job and its link are yours
+        return Decision(False, False, [f"{company or by_hand} is on your never-submit list: not opened, apply by hand"], "needs_you")
 
     reasons: list[str] = []
     submit = True
@@ -77,8 +91,6 @@ def precheck(row: dict, answers: dict, ledger: list[dict], today: dt.date | None
         submit, reasons = False, ["auto_submit is none: you press submit"]
     elif mode == "unknown" and row.get("tier"):
         submit, reasons = False, [f"auto_submit is unknown and {company} is a tier {row.get('tier')} company"]
-    if any(_company_match(n, company) for n in (pol.get("never_submit_companies") or [])):
-        submit, reasons = False, [f"{company} is on your never-submit list"] + reasons
     notes = [n for n in (row.get("notes") or []) if n]
     if notes and pol.get("notes_block_submit", True):
         submit, reasons = False, ["posting needs a look: " + "; ".join(notes)] + reasons
