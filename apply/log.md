@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-27 08:42 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 07:41 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 07:33 | awaiting_tap | RBC | [Summer 2027 – GRM, Financial Crimes Reporting Intern (4 months)](https://rbc.wd3.myworkdayjobs.com/rbcearlytalent1/job/TORONTO-Ontario-Canada/Summer-2027---GRM--Financial-Crimes-Reporting-Intern--4-months-_R-0000195925-1) | local | no Workday account here yet: waiting for your tap to create one |
 | 2026-12-27 07:33 | needs_you | Adobe | [GTM AI Product Management Intern](https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/XMLNAME-2027-Intern---GTM-AI-Product-Management-Intern_R173510) | local | Workday questions I could not answer: Do you have any competing offer deadlines? |
