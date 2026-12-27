@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_CLEAR_Corporate_Product_Intern_C1.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_CLEAR_Corporate_Product_Intern_C1.tex",
+ "company": "CLEAR - Corporate",
+ "title": "Product Intern, C1",
+ "city": "New York, NY",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.984,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_launch",
+   "g_research"
+  ],
+  "uber": [
+   "u_airport",
+   "u_capstone",
+   "u_llm",
+   "u_courier",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_req",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 566,
+ "angle": "",
+ "upcoming": "off: a product title, where a move to finance reads as moving away",
+ "ok": true
+}
