@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-28 00:42 | submitted | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | Thank you for applying to CLEAR. If your background is a match for this role, a member of our team will reach out to you in order to discuss next steps. View mo |
 | 2026-12-27 23:42 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 22:41 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
 | 2026-12-27 22:30 | deferred | CLEAR - Corporate | [Product Intern, C1](https://job-boards.greenhouse.io/clear/jobs/8507034) | cloud | already applied to CLEAR - Corporate today |
