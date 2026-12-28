@@ -1,0 +1,46 @@
+ROLE OVERVIEW
+As our Sales Strategy & Operations Analyst, you’ll own the recurring work that keeps Sales running: forecasting, quarterly SIPs and commissions, quota and pipeline target inputs, and the dashboards Sales leadership uses every week. Ashby’s Sales team is scaling fast, and these processes already exist and work well. Your job is to run them reliably, tighten them, and make the data and behind them and insights produced meaningful.
+You’ll join Strategy & Operations inside Revenue Operations and work closely with our Sales Strategy & Operations lead. You will work on scaling existing processes and analysis necessary to help the sales team scale. Day to day you’ll partner with Sales leadership, Finance, Customer Success, Marketing and Enablement.
+WHAT YOU'LL DO AT ASHBY:
+Run the business
+ - Own the Sales operating cadence. Run the recurring processes that already have SOPs: the weekly forecast, quarterly SIPs and commissions inputs, and quota and pipeline target updates. Deliver them on time, every time, and improve them as you go.
+ - Own Sales reporting. Maintain and improve the core GTM performance dashboards and reports in HubSpot, Omni and Google Sheets that Sales leadership relies on.
+ - Keep Sales data clean. Drive data hygiene across the funnel and sales tools. Find the gaps, fix what you can, and specify the rest for RevOps teammates to build.
+ - Support planning cycles. Pull together the historical data, capacity and productivity inputs that Finance and Sales leadership need for headcount, quota and comp decisions.
+Grow the business
+ - Find what’s driving performance. Analyze funnel conversion, sales cycle length and rep productivity by segment, and turn what you find into clear recommendations.
+ - Improve Sales workflows. Spot inefficiencies, ship fixes end to end, and set up KPIs that show whether they’re working.
+ - Write business requirements. Define what Sales needs from its tools and partner with GTM Systems to build it.
+ - Roll out change. Launch new processes and KPIs to the Sales team, partnering with Enablement on larger programs.
+YOU COULD BE A GREAT FIT IF YOU:
+ - Have 4+ years in Sales Ops, RevOps, BizOps, Strategy or Analytics, ideally at a high-growth B2B SaaS company
+ - Have run recurring Sales processes such as forecasting, commissions or SIPs, or quota and territory updates, and know what makes them reliable
+ - Are fluent in CRM reporting (HubSpot preferred), Excel or Google Sheets, and a BI tool such as Omni or Looker
+ - Turn raw data into a clear story and a recommendation, not just a number
+ - Bring SaaS and financial literacy: you know how capacity, quota and comp connect, and you have a view on Sales benchmarks
+ - Are detail-oriented and care about data accuracy and process quality
+ - Run several workstreams at once without heavy oversight
+ - Write and speak clearly; writing is how we share work and make decisions at Ashby
+NICE TO HAVE:
+ - Go-to-market experience in EMEA or on a global Sales team
+ - A consulting, finance or FP&A background
+ - Deep HubSpot reporting experience
+ - SQL
+THIS ROLE MAY NOT BE A FIT IF:
+ - You’d rather report numbers than form a point of view on them
+ - You prefer one project at a time, or working within a single team rather than across many
+INTERVIEW PROCESS
+Our interview process is thorough — we aim to ensure each person joining the team is the right fit for Ashby and will provide ample information to assess if Ashby is the right fit for you. The process for this role is as follows:
+ - Recruiter Screen with Talent Acquisition Team - 30 minutes
+ - Hiring Manager Interview - 60 minutes
+ - Challenge Interview - 30 minutes
+ - Virtual Onsite - 105 minutes, including a project presentation and conversations with Sales leadership 
+BENEFITS
+ - 10-year exercise window for stock options. You shouldn’t feel pressure to purchase stock options if you leave Ashby —do it when you feel financially comfortable.
+ - Unlimited PTO with four weeks recommended per year. Expect “Vacation?” in our one-on-one agenda until you start taking it 😅.
+ - Twelve weeks of fully paid family leave in the US. We plan to expand this to employees in other countries as situations arise.
+ - Generous equipment, software, and office furniture budget. Get what you need to be happy and productive!
+ - $100/month education budget with more expensive items (like conferences) covered with manager approval.
+ - If you’re in the US, top-notch health insurance for you and your dependents, with all premiums covered by us.
+Ashby provides equal employment opportunities (EEO) to all employees and applicants for employment without regard to race, color, religion, sex, national origin, age, disability, genetics, sexual orientation, gender identity, or gender expression. We are committed to a diverse and inclusive workforce and welcome people from all backgrounds, experiences, perspectives, and abilities.
+Ashby is committed to a fair and transparent hiring process. We confirm that this advertisement is for an active, existing vacancy within our organization. Please be advised that we may use artificial intelligence-driven tools to assist our recruitment team in screening, assessing, and selecting candidates for this position.

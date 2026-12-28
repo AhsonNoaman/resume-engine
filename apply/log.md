@@ -4,6 +4,9 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-28 21:59 | needs_you | Lactalis | [Category Management and Data Analysis Intern - 8 months](https://jobs.lactalisexperience.fr/LactalisCanada/job/Longueuil-DC-Stagiaire-en-gestion-des-cat%C3%A9gories-et-analyse-de-donn%C3%A9es-%C3%89t%C3%A9-2027-(8-mois)-Queb-J4G-2V2/1468422433/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-28 21:59 | needs_you | Lactalis | [Category Management & Insights Intern](https://jobs.lactalisexperience.fr/LactalisCanada/job/Longueuil-DC-Category-Management-&-Insights-Intern-Summer-2027-8-months-Queb-J4G-2V2/1468422533/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-28 21:59 | needs_local | Ashby | [Sales Strategy & Operations Analyst](https://jobs.ashbyhq.com/ashby/5fa5ac40-ae29-4a5c-9a61-cc702fe4295d) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-28 20:43 | needs_you | AriensCo | [Product Management Intern](https://arienscompany.wd5.myworkdayjobs.com/external/job/WI---Brillion/Product-Management-Intern_R-04353) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 20:43 | needs_you | Apex Tool Group | [Product Management Intern](https://careers.apextoolgroup.com/job/Hunt-Valley-Product-Management-Intern-GEARWRENCH-MD-21031/1459668300/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 20:43 | needs_you | JLL | [Consulting Summer 2027 Internship – Pleasanton, CA](https://jll.wd1.myworkdayjobs.com/jllcareers/job/San-Francisco-CA/Consulting-Summer-2027-Internship---Pleasanton--CA_REQ554692-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
@@ -558,6 +561,13 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-28T21:59 Ashby: Sales Strategy & Operations Analyst (needs_local)</summary>
+
+- What excites you about the opportunity to join Ashby?: The strategy and operations work at Ashby is where I want to spend Summer 2027: the Sales Strategy & Operations Analyst role asks for exactly the kind of work I have done and want more of. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. Th
+- Describe a specific dashboard or KPI report you built (HubSpot, Looker, Google Sheets, etc.). What was its purpose, how : I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I sized a government mobility market of about $1.3B/yr for the first time from 15+ interviews across Transit, Health, and Uber for Business, and presented the recommendation to Uber Canada leadership. There I also found that the national market-penetratio
+
+</details>
 
 <details><summary>2026-12-28T04:42 super{set} Hive Community: Podcast Operations & Audience Growth Intern (needs_you)</summary>
 

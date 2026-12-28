@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Lactalis_Category_Management_Insights_Intern.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Lactalis_Category_Management_Insights_Intern.tex",
+ "company": "Lactalis",
+ "title": "Category Management & Insights Intern",
+ "city": "Longueuil, QC",
+ "graduation": "Dec 2027",
+ "family": "gtm",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_stock",
+   "g_collections_data",
+   "g_lead"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_courier",
+   "u_results",
+   "u_llm"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_gtm"
+  ]
+ },
+ "skills": [
+  "Go-to-Market",
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 557,
+ "angle": "",
+ "upcoming": "on: gtm roles, where the finance term reads as adjacent",
+ "ok": true
+}
