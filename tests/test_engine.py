@@ -501,6 +501,26 @@ def test_work_status_narrow_corrections():
          ["CPT", "OPT", "H-1B", "E-3/H-1B1", "TN", "J-1", "Other", "I don't know", "Not Applicable"], "Not Applicable"),
         (us, "Are you legally authorised to work in the location you are applying to?", "select",
          ["I have the legal right to work in Lithuania and do not require sponsorship."], "STOP"),
+        (us, "Will you require visa sponsorship?", "select",
+         ["I am authorized to work in the US (requires employer sponsorship)", "Unrestricted work authorization", "Other"], "Unrestricted work authorization"),
+        (us, "What is your work authorization status for the country where this role is based?", "select",
+         ["Authorized to work without employer sponsorship", "Authorized to work now, but will require employer sponsorship in the future (e.g. on a time-limited visa)",
+          "Not currently authorized to work and would require employer sponsorship to begin working"], "Authorized to work without employer sponsorship"),
+        (us, "Work authorization", "select", ["Authorized (no sponsorship required)", "Does not require sponsorship (TN/E-3)", "Requires sponsorship"],
+         "Authorized (no sponsorship required)"),
+        (us, "Will you need CPT or OPT for this internship?", "radio", ["Yes - CPT", "Yes - OPT", "No"], "No"),
+        # the rules' own pick stays unless it claims a need or a doubt; an option with a status, a limit or a second country is never his
+        (us, "Are you legally authorized to work in the United States?", "radio", ["Yes, I am.", "No, I don't have work authorization."], "Yes, I am."),
+        (ca, "Are you legally eligible to work in Canada?", "select", ["Eligible \u2013 no permit required", "Permit required (I don't have the right to work in Canada)"],
+         "Eligible \u2013 no permit required"),
+        (us, "Do you have the right to work in the US and/or the UK?", "select",
+         ["I have the right to work in the US only", "I have the right to work in both the US and the UK", "I have the right to work in the UK only", "Neither"],
+         "I have the right to work in the US only"),
+        (ca, "Do you require a work permit to work in Canada?", "select",
+         ["Canadian Citizen", "Permanent Resident", "I am permitted to work up to 20 hours per week off-campus", "I will need a work permit"], "STOP"),
+        (us, "Will you need CPT or OPT?", "radio", ["Yes, I will need CPT/OPT (F-1 student, non-US citizen)", "No, I am a US citizen or permanent resident"], "STOP"),
+        (us, "Will you need work authorization from your university?", "select", ["Need CPT", "Need OPT", "Not required (green card holder)", "No authorization needed"],
+         "No authorization needed"),
         # kept as the rules answer them (review rounds 2 to 6 found these broken by broader readings)
         (us, "Would you need work authorization to work in New Mexico?", "select", yn, "No"),
         (us, "Will you need work authorization to work from our Lagos office?", "select", yn, "Yes"),
@@ -536,6 +556,10 @@ def test_work_status_narrow_corrections():
           "I require sponsorship to work in the United States", "I am not authorized to work in the United States"], "I am authorized to work in the United States for any employer"),
         (us, "Gender (you may opt not to answer)", "select", ["Male", "Female", "Decline to self-identify"], "Decline to self-identify"),
     ]
+    # a posting abroad (his city on the row, the job in Plovdiv): a label with no place keeps the rules' answer
+    abroad = A.Context(ANS, row(location="Plovdiv, BG", city="Toronto, ON", country="", geo="UNKNOWN"))
+    cases += [(abroad, "Are you legally authorized to work without sponsorship?", "select", yn, "No"),
+              (abroad, "Will you require work authorization?", "radio", yn, "Yes")]
     for ctx, label, kind, options, want in cases:
         got = _decide(ctx, label, kind, ("Yes", "No") if options is None else options)
         assert got == want or (want == "Yes" and got is True) or (want is False and got in (False, "No", "STOP")), (label, options, got, want)
