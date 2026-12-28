@@ -210,7 +210,9 @@ def notify(report: dict, job: dict, notes: list[str]):
 
 
 QUEUE_KEEP = int(os.environ.get("QUEUE_KEEP", "300"))      # rows kept in apply/queue.json
-KEEP_STATUSES = {"ready", "check", "needs_you", "needs_local", "deferred"}  # never dropped by the cap
+# The only rows the cap may drop: nothing is left to do on them. Every other row stays, whatever its status: one
+# waiting for your tap, one that failed, one filled but not sent (the cap once dropped an RBC row awaiting a tap).
+DONE_STATUSES = {"submitted", "closed", "duplicate", "skipped", "capped"}
 
 
 def apply_url(job: dict) -> str:
@@ -256,11 +258,11 @@ def record(report: dict, job: dict, notes: list[str], jd: str = "", hold: bool =
            "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")}
     if hold:
         row["status"], row["note"] = "needs_you", HOLD_NOTE.format(key=key)
-    if old and old.get("status") in ("submitted", "closed", "duplicate", "capped", "skipped"):
+    if old and old.get("status") in DONE_STATUSES:
         row["status"], row["note"] = old["status"], old.get("note", "")   # a rebuild never reopens a finished row
     rows.append(row)
     if len(rows) > QUEUE_KEEP:            # cap: drop the oldest finished rows first
-        finished = [r for r in rows if r.get("status") not in KEEP_STATUSES]
+        finished = [r for r in rows if r.get("status") in DONE_STATUSES]
         drop = {id(r) for r in finished[: len(rows) - QUEUE_KEEP]}
         rows = [r for r in rows if id(r) not in drop]
     q.write_text(json.dumps(rows, indent=1, ensure_ascii=False))   # as ledger.write_queue writes it: no churn between the two

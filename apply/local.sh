@@ -14,13 +14,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
-merge_or_abort() {   # finish a rebase that stopped on apply/ state, or step back and say so
-  if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
-    if python3 engine/merge_state.py && GIT_EDITOR=true git rebase --continue; then return 0; fi
-    git rebase --abort || true
-    return 1
-  fi
-  return 0
+merge_or_abort() {   # finish a rebase that stopped on apply/ state, every replayed commit of it, or step back and say so
+  local i
+  for i in $(seq 1 20); do
+    [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ] || return 0
+    python3 engine/merge_state.py || break
+    if ! GIT_EDITOR=true git rebase --continue; then
+      # it stopped again: on the next unpushed commit (the loop merges that one too), or on one the merge left empty
+      if [ -z "$(git diff --name-only --diff-filter=U)" ] && git diff --cached --quiet; then git rebase --skip || true; fi
+    fi
+  done
+  git rebase --abort || true
+  return 1
 }
 
 if ! git pull -q --rebase --autostash; then

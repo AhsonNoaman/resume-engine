@@ -284,6 +284,151 @@ def test_tailor_record():
     T.ROOT = Path(__file__).resolve().parent.parent
 
 
+def test_queue_cap_keeps_rows_still_in_flight():
+    """The 300-row cap drops only rows with nothing left to do, oldest first. A row waiting for your tap (an RBC Workday row
+    was dropped this way on Dec 28), one that failed, one still to apply or by hand, stays however old it is."""
+    import tailor as T
+    root, keep = T.ROOT, T.QUEUE_KEEP
+    open_ = ["ready", "check", "needs_you", "needs_local", "awaiting_tap", "error", "filled", "deferred"]
+    done = sorted(T.DONE_STATUSES)
+    assert set(done) == {"submitted", "closed", "duplicate", "skipped", "capped"}
+    mk = lambda key, status, built: {"key": key, "status": status, "company": "Co", "title": "Role", "built": built, "city": "",
+                                     "graduation": "", "resume": f"out/{key}.pdf", "url": "https://x"}
+    rows = ([mk(f"old-{s}", s, "2026-12-01T00:00") for s in done] + [mk(f"open-{s}", s, "2026-12-02T00:00") for s in open_]
+            + [mk(f"new-{s}", s, "2026-12-03T00:00") for s in done])
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            T.ROOT, T.QUEUE_KEEP = Path(tmp), len(rows) + 1 - len(done)   # the new row pushes out exactly len(done) rows
+            (T.ROOT / "out").mkdir()
+            (T.ROOT / "apply").mkdir()
+            (T.ROOT / "apply" / "queue.json").write_text(json.dumps(rows))
+            pdf = T.ROOT / "out" / "New.pdf"
+            pdf.write_bytes(b"%PDF")
+            T.record({"pdf": str(pdf), "city": "Toronto, ON", "graduation": "Dec 2027", "ok": True},
+                     {"key": "new", "company": "Co", "title": "New role", "url": "https://y"}, [])
+            keys = [r["key"] for r in json.loads((T.ROOT / "apply" / "queue.json").read_text())]
+            assert not [k for k in keys if k.startswith("old-")], keys                      # the oldest finished rows went
+            assert all(f"open-{s}" in keys for s in open_), keys                            # nothing still in flight did
+            assert all(f"new-{s}" in keys for s in done) and "new" in keys, keys            # nor the newer finished ones
+    finally:
+        T.ROOT, T.QUEUE_KEEP = root, keep
+
+
+def test_merge_state_keeps_the_side_that_changed_a_row():
+    """A rebase conflict in apply/queue.json: a row only one side changed comes from that side (the Mac's card waiting for a
+    tap is not turned back into the cloud's untouched hand-over); a row both changed goes to the side further along."""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import merge_state as M
+    hand = {"key": "wd:rbc:1", "status": "needs_you", "note": "workday: no automatic adapter", "built": "2026-12-22T17:42"}
+    card = dict(hand, status="awaiting_tap", note="waiting for your tap", tap_fp="78596b24")
+    gh_base = {"key": "gh:2", "status": "ready", "built": "2026-12-27T00:00"}
+    base = json.dumps([hand, gh_base])
+    cloud = json.dumps([hand, dict(gh_base, status="submitted")])
+    mac = json.dumps([card, dict(gh_base, status="needs_local")])
+    for a, b in ((cloud, mac), (mac, cloud)):   # either side of the rebase
+        out = {r["key"]: r for r in json.loads(M.merge_queue(a, b, base))}
+        assert out["wd:rbc:1"]["status"] == "awaiting_tap" and out["wd:rbc:1"]["tap_fp"] == "78596b24", out
+        assert out["gh:2"]["status"] == "submitted", out
+    out = {r["key"]: r for r in json.loads(M.merge_queue(cloud, mac))}   # no base: the side further along, as before
+    assert out["gh:2"]["status"] == "submitted" and out["wd:rbc:1"]["status"] == "awaiting_tap", out
+    assert {r["key"] for r in json.loads(M.merge_queue("not json", cloud, base))} == {"wd:rbc:1", "gh:2"}   # a broken side loses nothing
+
+
+def test_merge_state_in_a_real_rebase():
+    """Two clones commit apply/ at the same time, as the cloud run and the Mac do; the second's `git pull --rebase` stops on
+    queue.json, taps.json and a screenshot both wrote, and engine/merge_state.py (stages 1, 2 and 3 as git gives them)
+    finishes it: the Mac's card, both submissions and the new tap survive, and a screenshot no longer stops the merge."""
+    import shutil
+    import subprocess
+    if not shutil.which("git"):
+        return
+    def git(cwd, *args, check=True):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=cwd, capture_output=True, text=True, check=check)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        git(tmp, "init", "-q", "--bare", "-b", "main", "origin.git")
+        git(tmp, "clone", "-q", str(tmp / "origin.git"), "a")
+        a = tmp / "a"
+        (a / "engine").mkdir()
+        shutil.copy(ROOT / "engine" / "merge_state.py", a / "engine" / "merge_state.py")
+        (a / "apply" / "evidence").mkdir(parents=True)
+        q = lambda *rows: json.dumps(list(rows), indent=1)
+        hand = {"key": "wd:rbc:1", "status": "needs_you", "note": "workday: no automatic adapter", "built": "2026-12-01T00:00"}
+        gh_a, gh_c = {"key": "gh:A", "status": "ready", "built": "2026-12-03T00:00"}, {"key": "gh:C", "status": "ready", "built": "2026-12-04T00:00"}
+        (a / "apply" / "queue.json").write_text(q(hand, gh_a, gh_c))
+        (a / "apply" / "taps.json").write_text(json.dumps({"wd:used:0": {"action": "submit", "fp": "11111111", "at": "2026-12-01T00:00Z"}}))
+        (a / "apply" / "evidence" / "gh_C_error.png").write_bytes(b"\x89PNG base")
+        git(a, "add", "-A")
+        git(a, "commit", "-q", "-m", "base")
+        git(a, "push", "-q", "origin", "HEAD:main")
+        git(tmp, "clone", "-q", str(tmp / "origin.git"), "b")
+        b = tmp / "b"
+        # the Mac (b): the RBC card goes out, gh:C submitted, the used tap is consumed, its screenshot
+        (b / "apply" / "queue.json").write_text(q(dict(hand, status="awaiting_tap", note="waiting for your tap", tap_fp="78596b24"),
+                                                   gh_a, dict(gh_c, status="submitted")))
+        (b / "apply" / "taps.json").write_text("{}")
+        (b / "apply" / "evidence" / "gh_C_error.png").write_bytes(b"\x89PNG mac \xff\xfe")
+        git(b, "commit", "-qam", "mac")
+        git(b, "push", "-q", "origin", "HEAD:main")
+        # the cloud (a), from the old base: gh:A submitted, a new row, a new tap arrives, another screenshot
+        (a / "apply" / "queue.json").write_text(q(hand, dict(gh_a, status="submitted"), gh_c, {"key": "gh:D", "status": "ready", "built": "2026-12-05T00:00"}))
+        (a / "apply" / "taps.json").write_text(json.dumps({"wd:used:0": {"action": "submit", "fp": "11111111", "at": "2026-12-01T00:00Z"},
+                                                           "wd:rbc:1": {"action": "submit", "fp": "78596b24", "at": "2026-12-28T00:00Z"}}))
+        (a / "apply" / "evidence" / "gh_C_error.png").write_bytes(b"\x89PNG cloud \xff\xfd")
+        git(a, "commit", "-qam", "cloud")
+        assert git(a, "pull", "-q", "--rebase", check=False).returncode != 0, "the test needs a conflict"
+        r = subprocess.run([sys.executable, "engine/merge_state.py"], cwd=a, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        assert git(a, "-c", "core.editor=true", "rebase", "--continue", check=False).returncode == 0
+        rows = {x["key"]: x for x in json.loads((a / "apply" / "queue.json").read_text())}
+        assert rows["wd:rbc:1"]["status"] == "awaiting_tap" and rows["wd:rbc:1"]["tap_fp"] == "78596b24", rows
+        assert rows["gh:A"]["status"] == "submitted" and rows["gh:C"]["status"] == "submitted" and "gh:D" in rows, rows
+        taps = json.loads((a / "apply" / "taps.json").read_text())
+        assert "wd:rbc:1" in taps and "wd:used:0" not in taps, taps
+        assert (a / "apply" / "evidence" / "gh_C_error.png").read_bytes() == b"\x89PNG mac \xff\xfe"   # the upstream copy, as before
+
+
+def test_local_sh_merges_every_unpushed_commit():
+    """The Mac keeps a commit when its push fails ("goes out next run"). With two such commits, a pull --rebase stops on each
+    one; apply/local.sh's merge_or_abort merges every stop, not only the first (with one, the Mac stayed stuck for good)."""
+    import re as _re
+    import shutil
+    import subprocess
+    if not shutil.which("git") or not shutil.which("bash"):
+        return
+    body = _re.search(r"^merge_or_abort\(\) \{.*?^\}", (ROOT / "apply" / "local.sh").read_text(), _re.S | _re.M).group(0)
+    def git(cwd, *args, check=True):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=cwd, capture_output=True, text=True, check=check)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        git(tmp, "init", "-q", "--bare", "-b", "main", "origin.git")
+        git(tmp, "clone", "-q", str(tmp / "origin.git"), "mac")
+        mac = tmp / "mac"
+        (mac / "engine").mkdir()
+        shutil.copy(ROOT / "engine" / "merge_state.py", mac / "engine" / "merge_state.py")
+        (mac / "apply").mkdir()
+        # one line, so that every change conflicts and each unpushed commit stops the rebase in turn
+        rows = lambda **st: json.dumps([{"key": k, "status": v, "built": f"2026-12-0{i + 1}T00:00"} for i, (k, v) in enumerate(st.items())])
+        (mac / "apply" / "queue.json").write_text(rows(a="ready", b="ready", c="ready"))
+        git(mac, "add", "-A")
+        git(mac, "commit", "-q", "-m", "base")
+        git(mac, "push", "-q", "origin", "HEAD:main")
+        git(tmp, "clone", "-q", str(tmp / "origin.git"), "cloud")
+        cloud = tmp / "cloud"
+        for st in ({"a": "submitted", "b": "ready", "c": "ready"}, {"a": "submitted", "b": "awaiting_tap", "c": "ready"}):   # two unpushed Mac commits
+            (mac / "apply" / "queue.json").write_text(rows(**st))
+            git(mac, "commit", "-qam", "mac")
+        (cloud / "apply" / "queue.json").write_text(rows(a="ready", b="ready", c="submitted"))
+        git(cloud, "commit", "-qam", "cloud")
+        git(cloud, "push", "-q", "origin", "HEAD:main")
+        assert git(mac, "pull", "-q", "--rebase", check=False).returncode != 0, "the test needs a conflict"
+        r = subprocess.run(["bash", "-c", f"set -euo pipefail\n{body}\nmerge_or_abort"], cwd=mac, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        out = {x["key"]: x["status"] for x in json.loads((mac / "apply" / "queue.json").read_text())}
+        assert out == {"a": "submitted", "b": "awaiting_tap", "c": "submitted"}, out
+        assert git(mac, "push", "-q", "origin", "HEAD:main", check=False).returncode == 0
+
+
 def test_ai_refine_rejects_bad_rewrites():
     """A Claude rewrite only lands when every number is in bank.yaml and no banned
     word, dash or first-person pronoun appears. Everything else keeps the original."""
