@@ -521,6 +521,28 @@ def test_work_status_narrow_corrections():
         (us, "Will you need CPT or OPT?", "radio", ["Yes, I will need CPT/OPT (F-1 student, non-US citizen)", "No, I am a US citizen or permanent resident"], "STOP"),
         (us, "Will you need work authorization from your university?", "select", ["Need CPT", "Need OPT", "Not required (green card holder)", "No authorization needed"],
          "No authorization needed"),
+        # review round 8: the option says which country, "USA", a list number, a negated need inside the pick
+        (us, "Are you eligible to work in the US?", "select", ["1. Yes - No Visa required to work in the US.",
+         "2. No - Currently on a visa but will need Duco to renew/re-sponsor for me to work in the US.",
+         "3. No - New Visa sponsorship is required for me to work in the US."], "1. Yes - No Visa required to work in the US."),
+        (us, "Are you legally authorized to work in the United States?", "select", ["Yes, no visa/sponsorship required", "Yes, but I will require sponsorship",
+         "No \u2013 I am authorized to work in Canada and do not require sponsorship", "No"], "Yes, no visa/sponsorship required"),
+        (ca, "What is your current work authorization status?", "select", ["I am authorized to work in the U.S. and do not require sponsorship",
+         "I am authorized to work in Canada and do not require sponsorship", "I require sponsorship to work in the U.S.", "I require sponsorship to work in Canada"],
+         "I am authorized to work in Canada and do not require sponsorship"),
+        (us, "Which of the following best describes your work authorization?", "select", ["Authorized to work in Canada (no sponsorship required)",
+         "Authorized to work in the USA (no sponsorship required)", "Sponsorship required"], "Authorized to work in the USA (no sponsorship required)"),
+        (us, "Work authorization", "select", ["Yes, I am authorized; I will need no sponsorship", "No, I will need sponsorship"],
+         "Yes, I am authorized; I will need no sponsorship"),
+        (ca, "What is your work authorization status in Canada?", "select", ["I will require a work permit or sponsorship",
+         "I am authorized to work in Canada and do not require sponsorship", "I have permanent work authorization in Canada and do not require sponsorship",
+         "I hold a valid work permit"], "I am authorized to work in Canada and do not require sponsorship"),
+        (us, "Are you legally authorized to work in Barcelona?", "select", ["I will require sponsorship or a work permit", "Authorized - no sponsorship needed", "Not sure"],
+         "I will require sponsorship or a work permit"),
+        (us, "Will you need CPT/OPT to work in this country?", "radio", ["CPT", "OPT", "Neither", "Not sure"], "Neither"),
+        (ca, "Would you need CPT or OPT to accept this internship?", "radio", ["Yes, I am a foreign national and will need CPT", "No, I am authorized to work in the US"],
+         "No, I am authorized to work in the US"),
+        (us, "Will you need CPT/OPT to work in the US?", "select", ["CPT", "OPT", "I am authorized to work in Canada"], "STOP"),
         # kept as the rules answer them (review rounds 2 to 6 found these broken by broader readings)
         (us, "Would you need work authorization to work in New Mexico?", "select", yn, "No"),
         (us, "Will you need work authorization to work from our Lagos office?", "select", yn, "Yes"),
@@ -560,6 +582,13 @@ def test_work_status_narrow_corrections():
     abroad = A.Context(ANS, row(location="Plovdiv, BG", city="Toronto, ON", country="", geo="UNKNOWN"))
     cases += [(abroad, "Are you legally authorized to work without sponsorship?", "select", yn, "No"),
               (abroad, "Will you require work authorization?", "radio", yn, "Yes")]
+    # a posting abroad named by its code ("Berlin, DE" is not Delaware), and "this country" on one, keep the rules' answer
+    berlin = A.Context(ANS, row(location="Berlin, DE", city="Toronto, ON", country="", geo="UNKNOWN"))
+    london = A.Context(ANS, row(location="London, United Kingdom", city="New York, NY", country="", geo="OTHER"))
+    cases += [(berlin, "Do you currently have the right to work in the country where this role is based?", "select",
+               ["Yes, but I will require a visa", "I am authorized to work without sponsorship", "No"], "Yes, but I will require a visa"),
+              (london, "Will you require sponsorship to work at Bank of America?", "select", ["I am authorized to work in this country", "I will need sponsorship"], "STOP"),
+              (abroad, "I will not require sponsorship to work in the US, and I am authorized to work in this country.", "radio", yn, "No")]
     for ctx, label, kind, options, want in cases:
         got = _decide(ctx, label, kind, ("Yes", "No") if options is None else options)
         assert got == want or (want == "Yes" and got is True) or (want is False and got in (False, "No", "STOP")), (label, options, got, want)

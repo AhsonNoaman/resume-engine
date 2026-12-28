@@ -347,7 +347,7 @@ _NEG_MOD = (r"to work|to be employed|for employment|" + _PLACE + r"|"
             r"(?:either )?now or (?:at any (?:time|point) )?in the future|at any (?:time|point)(?: during (?:my|the) employment)?|during (?:my|the) employment|"
             r"in the future|at this time|for (?:this|the) (?:role|position|job|internship|opportunity|co-op|program|term)|"
             r"\((?:(?:h-?1b|tn|e-?3|o-?1|l-?1|f-?1|j-?1|opt|cpt|stem opt|ead|green card|etc\.?)[\s,/.]*)+\)|"
-            r"and i am (?:legally )?authori[sz]ed to work(?: for any employer)?(?: " + _PLACE + r")?")
+            r"and i am (?:legally )?authori[sz]ed to work(?: for any employer)?(?: (?:in|within) (?:the )?(?:us|usa|united states(?: of america)?|canada))?")
 _NEGATED_NEED_RX = re.compile(r"^\W*(?:(?:i|you)\s+(?:hereby\s+)?(?:confirm|certify|acknowledge|attest|agree|understand)\s+(?:that\s+)?|"
                               r"(?:can|could)\s+you\s+(?:please\s+)?confirm\s+(?:that\s+)?|please\s+confirm\s+(?:that\s+)?)?"
                               r"(?:i|you)\s+(?:will not|won't|do not|don't|am not going to|are not going to)(?:\s+(?:and|or)\s+(?:will not|won't|do not|don't))?\s+"
@@ -368,35 +368,45 @@ _BARE_YN_RX = re.compile(r"^\W*(?:yes|no)\W*$", re.I)
 _POLAR_RX = re.compile(r"^\W*(?:yes|no|true|false|agree|disagree|i agree|i disagree|i do not agree|i don't agree|correct|incorrect|confirm|confirmed|"
                        r"i confirm|i do not confirm|i don't confirm|accurate|inaccurate)\W*$", re.I)
 # Sentence options. The rules' own pick is kept unless it claims a need or a doubt he doesn't have (or there is none); then the
-# option that says what answers.yaml says, if one does: one built only from these phrases, with nothing else in it (no status,
-# visa, employer, place abroad, time limit or condition). Seven review rounds: a looser reading picked "...for my current
-# employer", "(OPT/CPT)" and "No, I don't have work authorization".
+# option that says what answers.yaml says, if exactly one does: one built only from these phrases for the country asked, with
+# nothing else in it (no status, visa, employer, other country, time limit or condition). Eight review rounds: a looser reading
+# picked "...for my current employer", "(OPT/CPT)", "No, I don't have work authorization" and the other country's option.
 _CLAIMS_A_NEED_RX = re.compile(r"^\W*(?:(?:i|i'll|i\u2019ll)\s+)?(?:will\s+|would\s+)?(?:need|needs|require|requires)\b(?!\s+(?:no|none|not)\b)|"
                                r"^\W*(?:visa\s+|employer\s+|immigration\s+)?sponsorship\s+(?:is\s+)?(?:required|needed)\b", re.I)
 _UNSURE_RX = re.compile(r"^\W*(?:not sure|unsure|i don'?t know|i do not know|don'?t know|unknown)\b", re.I)
-_NEED_IN_PICK_RX = re.compile(r"\b(?:will|would|do|does|i)\s+(?:require|need)\b|\bbut\s+will\b|\b(?:sponsorship|visa|permit)\s+(?:is\s+)?(?:required|needed)\b", re.I)
-_OPT_PLACE = (r"(?:in|within) (?:the )?(?:us|usa|united states(?: of america)?|america|canada|this country|"
+_NO_NEED_PHRASE_RX = re.compile(r"\bno\s+(?:[\w-]+(?:/[\w-]+)*\s+){0,2}(?:[\w-]+/)?(?:sponsorship|visa|permit|authori[sz]ation)s?\s+(?:is\s+|are\s+)?"
+                                r"(?:required|needed|necessary)\b", re.I)
+_NEED_IN_PICK_RX = re.compile(
+    r"\b(?:will|would|do|does)\s+(?:require|need)\s+(?:(?:a|an|any|future|new|employer|visa|immigration|employment-based|company|h-?1-?b|work|employment|"
+    r"university|other)\s+)*(?:sponsorship|visa|authori[sz]ation|permit|cpt|opt)\b|"
+    r"\bbut\s+will\s+(?:require|need|do)\b|"
+    r"^\W*(?:yes\W+)?i\s+(?:require|need)\s+(?:(?:a|an|new|employer|visa|immigration|employment-based)\s+)*(?:sponsorship|visa)\b|"
+    r"(?<!\bno )\b(?:new|employer|immigration)\s+(?:visa\s+)?sponsorship\s+(?:is\s+)?(?:required|needed)\b", re.I)
+_OPT_PLACE = (r"(?:in|within) (?:the )?(?:usa|us|united states(?: of america)?|america|canada|this country|"
               r"the country (?:where )?(?:the|this) (?:job|role|position) (?:was posted|is (?:located|based))|"
-              r"the location where (?:the|this) (?:job|role|position) is (?:located|based))")
+              r"the location where (?:the|this) (?:job|role|position) is (?:located|based))\b")
 _OPT_TIME = r"(?:(?:either )?now or (?:at any (?:time|point) )?(?:in )?the future|at any (?:time|point)(?: in the future)?)"
 # a bracket of examples after "sponsorship" ("(H-1B work visa, OPT, etc.)"), never a status ("(TN/E-3)")
 _OPT_VISA_EG = (r"\((?:(?:e\.g\.,? |such as |including )(?:(?:h-?1-?b|opt|cpt|stem opt|tn|e-?3|l-?1|o-?1|j-?1|f-?1|ead|work visa|visa|etc\.?|and|or)[\s,/.]*)+|"
                 r"(?:(?:h-?1-?b|opt|cpt|stem opt|tn|e-?3|l-?1|o-?1|j-?1|f-?1|ead|work visa|visa|and|or)[\s,/.]*)+etc\.?)\)")
-_OPT_NO_NEED = re.compile(r"\b(?:i )?(?:do not|don't|will not|won't|does not|doesn't|do not and will not|will never|never)(?: (?:now or in the future|currently|ever))* "
+_OPT_NO_NEED = re.compile(r"\b(?:i )?(?:do not|don't|will not|won't|does not|doesn't|do not and will not|will never|never)(?: (?:now or in the future|ever))* "
                           r"(?:require|need)(?: (?:now or in the future|any|future))*(?: (?:employer|visa|immigration|employment-based|company|work))*"
-                          rf"(?: (?:sponsorship|a visa|authori[sz]ation))?(?: {_OPT_VISA_EG})?(?: (?:from|by) [a-z0-9&.'-]+)?"
-                          rf"(?: to (?:legally |lawfully )?work(?: {_OPT_PLACE})?)?(?:,? (?:{_OPT_TIME}|for this (?:role|position|internship|job)))*")
-_OPT_TRUE_PARTS = [
+                          rf"(?: (?:sponsorship|a visa|authori[sz]ation))?(?: {_OPT_VISA_EG})?(?: from (?!(?:then|now|today|graduation)\b)[a-z][a-z0-9&.'-]*)?"
+                          rf"(?: to (?:legally |lawfully )?work(?: {_OPT_PLACE})?)?(?:,? {_OPT_TIME})*")
+_OPT_NO_NEED_PARTS = [
     re.compile(r"\b(?:i )?(?:will not|won't|do not|don't)(?: now or in the future)? require [a-z0-9&.'-]+ to provide (?:any )?(?:employment-based |immigration |visa )*sponsorship"),
     _OPT_NO_NEED,
-    re.compile(r"\bno (?:visa |employer |immigration |work )?(?:sponsorship|authori[sz]ation|visa|permit) (?:is )?(?:needed|required|necessary)\b"),
+    re.compile(rf"\bno (?:visa |visa/|visa or |employer |immigration |work )?(?:sponsorship|authori[sz]ation|visa|permit) (?:is )?(?:needed|required|necessary)"
+               rf"(?: to (?:legally |lawfully )?work(?: {_OPT_PLACE})?)?"),
+    re.compile(r"^\W*(?:none|not) (?:needed|required|necessary)\W*$"),
+]
+_OPT_STATUS_PARTS = [
     re.compile(rf"\b(?:i am |i'm |am )?(?:(?:currently|legally|lawfully|already|fully) )*(?:authori[sz]ed|eligible|permitted) to (?:legally |lawfully )?work"
                rf"(?: (?:legally|lawfully|full[- ]time))?(?: {_OPT_PLACE})?(?: for any (?:us )?employer)?(?: {_OPT_PLACE})?"
                r"(?: without (?:requiring |the need for |needing |any )?(?:employer |visa |immigration )?sponsorship)?(?: (?:with no|without(?: any)?) restrictions?)?"),
     re.compile(rf"\b(?:i )?(?:already )?(?:have|hold) (?:the |a )?(?:legal |permanent |unrestricted )?right to work(?: {_OPT_PLACE})?(?: (?:with no|without(?: any)?) restrictions?)?"),
-    re.compile(rf"\b(?:i )?(?:already )?(?:have|hold) (?:valid |current |unrestricted |permanent )?(?:us )?(?:work|employment) (?:authori[sz]ation|rights)(?: {_OPT_PLACE})?"),
+    re.compile(rf"\b(?:i )?(?:already )?(?:have|hold) (?:unrestricted |permanent )?(?:us )?(?:work|employment) (?:authori[sz]ation|rights)(?: {_OPT_PLACE})?"),
     re.compile(r"\b(?:unrestricted|permanent) (?:us )?(?:work|employment) (?:authori[sz]ation|rights)\b"),
-    re.compile(r"^\W*(?:none|not) (?:needed|required|necessary)\W*$"),
     re.compile(r"(?:^|(?<=[\s,(\u2013\u2014-]))(?:authori[sz]ed|eligible)(?: to work)?(?=$|[\s,.;)\u2013\u2014-])"),
 ]
 _OPT_TIME_RX = re.compile(rf"\b{_OPT_TIME}\b")
@@ -404,35 +414,118 @@ _OPT_FILLER_RX = re.compile(r"\b(?:yes|and|i confirm(?: that)?|that|i)\b|[/.,;:!
 _NOT_APPLICABLE_RX = re.compile(r"^\W*(?:not applicable|n/?a|none|does not apply)\W*$", re.I)
 _FOREIGN_RX = re.compile(r"\b(?:u\.?k\.?|united kingdom|britain|british(?! columbia)|england|scotland|wales|ireland|germany|france|netherlands|spain|italy|"
                          r"portugal|austria|belgium|switzerland|sweden|norway|denmark|finland|poland|czech\w*|hungary|romania|bulgaria|greece|eu|europe\w*|"
-                         r"israel|uae|emirates|dubai|saudi|qatar|egypt|nigeria|kenya|south africa|india|pakistan|china|hong kong|taiwan|japan|korea|singapore|"
-                         r"malaysia|indonesia|philippines|vietnam|thailand|australia|new zealand|mexic\w*|brazil|argentina|chile|colombia|peru|emea|apac|latam|"
-                         r"london|dublin|berlin|paris|amsterdam|munich|zurich|madrid|tokyo|seoul|sydney|bangalore|bengaluru|mumbai|tel aviv|"
-                         r"abroad|overseas|international|foreign|outside|another country|other countr\w+|any country|both)\b", re.I)
+                         r"ukraine|turkey|luxembourg|estonia|latvia|lithuania|israel|uae|emirates|dubai|saudi|qatar|egypt|nigeria|kenya|south africa|africa\w*|"
+                         r"india|pakistan|china|hong kong|taiwan|japan|korea|singapore|malaysia|indonesia|philippines|vietnam|thailand|asia\w*|australia|"
+                         r"new zealand|mexic\w*|brazil|argentina|chile|colombia|peru|uruguay|costa rica|panama|guatemala|jamaica|caribbean|"
+                         r"latin america\w*|south america\w*|central america\w*|middle east\w*|nordic\w*|scandinavia\w*|emea|apac|latam|"
+                         r"london|dublin|berlin|paris|amsterdam|munich|zurich|madrid|barcelona|lisbon|tokyo|seoul|sydney|melbourne|bangalore|bengaluru|"
+                         r"mumbai|hyderabad|shanghai|manila|tel aviv|abroad|overseas|international|foreign|outside|another country|other countr\w+|"
+                         r"any country|both)\b", re.I)
+# a capitalized place after "in", "from", "at our"... must be the US, Canada or one of their states and provinces
+_LABEL_PLACE_RX = re.compile(r"\b(?:(?i:in|within|across|throughout|from|based in)|(?i:at|for) (?i:our|the))\s+(?:(?i:the|our)\s+)?"
+                             r"([A-Z][\w.'\u2019-]*(?:\s+(?:of\s+)?[A-Z][\w.'\u2019-]*)*)")
+_HOME_PLACE_NAMES = frozenset((
+    "us|usa|united states|united states of america|america|canada|alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|"
+    "florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|"
+    "missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|"
+    "pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|"
+    "district of columbia|ontario|quebec|british columbia|alberta|manitoba|saskatchewan|nova scotia|new brunswick|newfoundland and labrador|"
+    "prince edward island").split("|"))
 
 
-def _true_status_option(option: str) -> bool:
-    """An option built only from phrases that say he is authorized and needs nothing ("I am legally authorized to work in
-    Canada and do not require sponsorship."), with nothing left over."""
+def _label_places_home(label: str) -> bool:
+    """Every capitalized place the label names after "in", "from", "at our"... is the US, Canada or a state or province."""
+    for m in _LABEL_PLACE_RX.finditer(label or ""):
+        name = re.sub(r"\s+", " ", m.group(1).replace(".", "")).strip().lower()
+        name = re.sub(r"\s+(?:office|offices|location|locations|team|teams|site|sites|area|region|entity|subsidiary)$", "", name)
+        if name not in _HOME_PLACE_NAMES and name.split(" ")[0] not in ("us", "usa"):
+            return False
+    return True
+
+
+def _true_status_parts(option: str, country: str, asks_need: bool) -> set | None:
+    """What a true-for-him option says ({"status", "no_need"}), or None when anything in it is not true for him: built only
+    from phrases that say he is authorized or needs nothing, for the country asked ("I am legally authorized to work in Canada
+    and do not require sponsorship." on a Canadian question), with nothing left over."""
     t = re.sub(r"\bu\.s\.(?:a\.)?|\bu\.s\b", "us", option.lower().replace("\u2019", "'").replace("\u2018", "'"))
-    t = " " + re.sub(r"\s+", " ", t).strip() + " "
-    core = no_need = False
-    for rx in _OPT_TRUE_PARTS:
-        t, n = rx.subn(" ", t)
-        core = core or bool(n)
-        no_need = no_need or (bool(n) and rx in (_OPT_TRUE_PARTS[0], _OPT_NO_NEED, _OPT_TRUE_PARTS[2]))
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"^\(?(?:\d{1,2}|[a-e])[.)]\s+", "", t)   # "1. Yes - No Visa required to work in the US."
+    if (re.search(r"\b(?:usa|us|united states|america|american)\b", t) and country != "US") or (re.search(r"\bcanad", t) and country != "CA"):
+        return None   # the other country's option
+    if re.search(r"\b(?:permanent\w*|unrestricted|indefinite\w*)\b", t) and country != "US":
+        return None   # a permanent status he holds only in the US
+    if asks_need or re.match(r"^no\s*[,.:;\u2013\u2014-]+\s*(?:i\s+)?(?:will not|won't|do not|don't|never)\s+(?:now or in the future\s+)?(?:require|need)\b", t):
+        t = re.sub(r"^no\s*[,.:;\u2013\u2014-]+\s*", "", t)   # "No, I will not require sponsorship"; on a need question, any "No, ..."
+    t, kinds = " " + t + " ", set()
+    for kind, parts in (("no_need", _OPT_NO_NEED_PARTS), ("status", _OPT_STATUS_PARTS)):
+        for rx in parts:
+            t, n = rx.subn(" ", t)
+            if n:
+                kinds.add(kind)
     t = _OPT_TIME_RX.sub(" ", t)
-    if core:
-        t = re.sub(r"^\W*no\b", " ", t.strip())   # "No, I will not require sponsorship", "No, I already have work authorization"
-    return core and not _OPT_FILLER_RX.sub(" ", t).strip()
+    return kinds if kinds and not _OPT_FILLER_RX.sub(" ", t).strip() else None
+
+
+def _true_status_option(option: str, country: str = "US", asks_need: bool = False) -> bool:
+    return _true_status_parts(option, country, asks_need) is not None
+
+
+def _options_country(options: list[str]) -> str:
+    """The home country every option names ("...in the U.S." in each of Xtillion's two), if every one names the same one."""
+    named = []
+    for o in options:
+        t = re.sub(r"\bu\.s\.(?:a\.)?|\bu\.s\b", "us", o.lower())
+        n = {c for c, rx in (("US", r"\b(?:usa|us|united states|america|american)\b"), ("CA", r"\bcanad")) if re.search(rx, t)}
+        if len(n) != 1:
+            return ""
+        named.append(n.pop())
+    return named[0] if named and len(set(named)) == 1 else ""
+
+
+def _pick_true_option(options: list[str], country: str, asks_need: bool) -> str | None:
+    """The one option that says what answers.yaml says for the country asked; of several, the one that names that country, or
+    the one that says both that he is authorized and that he needs nothing, if only one does; else none."""
+    good = [(o, k) for o in options for k in [_true_status_parts(o, country, asks_need)] if k]
+    if len(good) == 1:
+        return good[0][0]
+    named = [o for o, k in good if (country == "US" and re.search(r"\b(?:usa|us|united states|america)\b", re.sub(r"\bu\.s\.(?:a\.)?|\bu\.s\b", "us", o.lower())))
+             or (country == "CA" and re.search(r"\bcanad", o, re.I))]
+    if len(named) == 1:
+        return named[0]
+    both = [o for o, k in good if k == {"status", "no_need"}]
+    return both[0] if len(both) == 1 else None
+
+
+_ISO3_ABROAD_RX = re.compile(r"\b(?:ESP|DEU|IND|ISR|NLD|BRA|ITA|FRA|GBR|POL|MEX|ARG|COL|PER|CHL|ZAF|TUR|UKR|ROU|BGR|CHE|AUT|BEL|SWE|NOR|DNK|FIN|"
+                             r"IRL|PRT|GRC|CHN|JPN|KOR|SGP|MYS|IDN|PHL|VNM|THA|AUS|NZL|ARE|SAU)\b")
+
+
+def _posting_country(row: dict) -> str:
+    """The posting's own country, US or CA, from its country, the watcher's geo or its location; "" when abroad or unknown."""
+    c, g, loc = (row.get("country") or "").upper(), (row.get("geo") or "").upper(), row.get("location") or ""
+    if _FOREIGN_RX.search(loc) or _ISO3_ABROAD_RX.search(loc):
+        return ""
+    if c in ("US", "USA", "UNITED STATES") or (not c and g == "US"):
+        return "US"
+    if c in ("CA", "CAN", "CANADA") or (not c and g == "CA"):
+        return "CA"
+    us, ca = bool(re.search(r"united states|\busa\b", loc, re.I)), bool(re.search(r"\bcanada\b", loc, re.I))
+    return "US" if us and not ca else "CA" if ca and not us else ""
 
 
 def _posting_at_home(row: dict) -> bool:
-    """The posting itself is in the US or Canada (not only his city)."""
-    c, g = (row.get("country") or "").upper(), (row.get("geo") or "").upper()
-    if c in ("US", "USA", "UNITED STATES", "CA", "CAN", "CANADA") or g in ("US", "CA"):
-        return True
-    return bool(re.search(r"[,-]\s*(?:A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]|"
-                          r"ON|QC|BC|AB|MB|SK|NS|NB|NL|PE)\b|united states|\busa?\b|canada", row.get("location") or ""))
+    """The posting itself is in the US or Canada: its country or the watcher's geo (not his city), unless its location names a
+    place abroad ("Berlin, DE" is not Delaware; a place the watcher misses still passes, as everywhere else in the engine)."""
+    c, g, loc = (row.get("country") or "").upper(), (row.get("geo") or "").upper(), row.get("location") or ""
+    if _FOREIGN_RX.search(loc) or _ISO3_ABROAD_RX.search(loc):
+        return False
+    return c in ("US", "USA", "UNITED STATES", "CA", "CAN", "CANADA") or g in ("US", "CA") or bool(re.search(r"united states|\busa\b|\bcanada\b", loc, re.I))
+
+
+def _home_label(label: str) -> bool:
+    """The label names the US or Canada ("US", "U.S.", United States, America, Canada; not "with us", not Latin America)."""
+    return bool(re.search(r"\bUSA?\b|\bU\.S\.", label or "") or re.search(r"\b(?:in|within|from|to|for|across) the (?:us|u\.s\.?|usa)\b", (label or "").lower()) or
+                re.search(r"united states|(?<!latin )(?<!south )(?<!central )(?<!north )(?<!of )\bamerica\b|\bcanad", (label or "").lower()))   # not Bank of America
 
 
 def _bare_yes_no(f: Field) -> bool:
@@ -462,7 +555,9 @@ def _auth(ctx: Context, f: Field, which: str) -> Answer:
     label = f.label.lower()
     whole = _whole_label(f.label)
     # a label that names the US or Canada, or a posting there: "this country" and a label with no place mean the posting's country
-    home = bool(re.search(r"\bUSA?\b|\bU\.S\.", f.label) or re.search(r"united states|\bamerica\b|\bcanad", whole)) or _posting_at_home(ctx.row)   # not "with us"
+    home = _home_label(f.label) or _posting_at_home(ctx.row)
+    if re.search(r"\bthis country\b|\bthe country (?:where|in which|the)\b|\bthe location where\b", whole) and not _posting_at_home(ctx.row):
+        home = False   # "this country" is the posting's country, whatever else the label names
     reading = None   # (what the label asks, whether it asks it in the negative): only for the wordings above
     if not home:
         pass
@@ -504,36 +599,55 @@ def _auth(ctx: Context, f: Field, which: str) -> Answer:
         free = yes if which == "authorized" else not yes   # authorized there and needs nothing
         a = _yesno(ctx, f, v)
         said = a.value if isinstance(a.value, str) else ""   # what the pick says, without its "no sponsorship needed"
-        said_needs = _NEED_IN_PICK_RX.search(re.sub(r"\bno (?:\w+ ){0,2}(?:sponsorship|visa|permit|authori[sz]ation)s? (?:is |are )?(?:required|needed|necessary)\b", " ", said, flags=re.I))
-        wrong = a.value in (None, "") or bool(said and (_CLAIMS_A_NEED_RX.match(said) or _UNSURE_RX.match(said) or said_needs))
-        if free and wrong and home and not _FOREIGN_RX.search(f.label):
+        said_needs = _NEED_IN_PICK_RX.search(_NO_NEED_PHRASE_RX.sub(" ", said))
+        asks_need = which == "needs_sponsorship" or bool(re.match(r"^\W*(?:[a-z][^,?.;:]{0,80},\s*)?(?:will|would|do|does) you "
+                                                                   r"(?:now or in the future |ever )?(?:need|require)\b", whole))
+        wrong = a.value in (None, "") or bool(said and (_CLAIMS_A_NEED_RX.match(said) or _UNSURE_RX.match(said) or said_needs
+                                                        or (asks_need and re.match(r"^\W*yes\b", said, re.I))))
+        if free and wrong and home and not _FOREIGN_RX.search(f.label) and _label_places_home(f.label):
             # the rules picked a need or a doubt he doesn't have ("I require a Visa", super{set}'s "Need CPT/OPT, university has
             # confirmed"), or nothing: the option that says what answers.yaml says, if one does
             cond = re.match(r"^\W*if you (?:will |would )?(?:require|need)\b", whole) or \
                 re.search(r"\bif you do not (?:require|need)\b[^.?!]*\b(?:select|choose|pick|answer|mark)\s+['\"]?(?:not applicable|n/?a|none)\b", whole)
-            good = [o for o in f.options if _true_status_option(o) or (cond and _NOT_APPLICABLE_RX.match(o))]
-            if good:
-                return Answer(max(good, key=len), "rule")
+            asked = country if (_home_label(f.label) or country == "OTHER") else (_options_country(f.options) or _posting_country(ctx.row) or country)
+            o = _pick_true_option(f.options, asked, asks_need) or \
+                (next((x for x in f.options if _NOT_APPLICABLE_RX.match(x)), None) if cond else None)
+            if o:
+                return Answer(o, "rule")
             if a.value not in (None, ""):
-                return Answer(None, "unknown", "no option says what answers.yaml says")   # never a need or a doubt he doesn't have
+                return Answer(None, "protected", "no option says what answers.yaml says")   # never a need or a doubt he doesn't have
         return a
     return _yesno(ctx, f, v)
 
 
+_CPT_NONE_RX = re.compile(r"^\W*(?:none(?: of the above)?|neither|not applicable|n/?a|does not apply|not (?:needed|required|necessary)|none (?:needed|required))\W*$", re.I)
+_CPT_CLAIM_RX = re.compile(r"^\W*(?:(?:yes|i will need|i'll need|i need|i require|need|needs|requires?|both)\b|(?:stem )?opt\b|cpt\b|ead\b|[fjm]-?1\b|h-?1-?b\b|"
+                           r"international student|i'?m on [fjm]-?1)", re.I)
+
+
 def _cpt_need(ctx: Context, f: Field) -> Answer:
-    """"Would you need CPT/OPT to work in the US?": the sponsorship question in student-visa words (it stopped the form)."""
+    """"Would you need CPT/OPT to work in the US?": CPT and OPT are US work permits for students on a visa, so he needs neither
+    exactly when answers.yaml says he needs no US sponsorship, wherever the posting is."""
     if not _CPT_NEED_LABEL_RX.match(_whole_label(f.label)):
         return Answer(None, PASS)
+    v = ctx.val("work_authorization", "us", "needs_sponsorship")
+    if not v or v == "SET_ME" or is_yes(v):
+        return Answer(None, PASS)
     if _bare_yes_no(f):
-        return _auth(ctx, f, "needs_sponsorship")
-    country = _auth_country(ctx, f.label.lower())
-    v = ctx.val("work_authorization", {"CA": "canada", "US": "us"}.get(country, "other"), "needs_sponsorship") if country else None
-    if v and v != "SET_ME" and not is_yes(v):   # he needs nothing there: a bare "No", else the one option that says so
-        o = next((o for o in f.options if _BARE_YN_RX.match(o) and norm(o) == "no"), None)
-        good = [x for x in f.options if _true_status_option(x)]
-        if o or good:
-            return Answer(o or max(good, key=len), "rule")
-    return Answer(None, PASS)
+        return _yesno(ctx, f, "No")
+    # a bare "No", "None"/"N/A"/"Not needed", else the one option that says he is authorized in the US or needs nothing
+    o = next((o for o in f.options if _BARE_YN_RX.match(o) and norm(o) == "no"), None) or next((o for o in f.options if _CPT_NONE_RX.match(o)), None)
+    if not o and (_home_label(f.label) or _posting_at_home(ctx.row)) and not _FOREIGN_RX.search(f.label) and _label_places_home(f.label):
+        # an option with no place speaks of the country the label names, else the posting's; one that names the US, of the US
+        here = (_auth_country(ctx, f.label.lower()) if _home_label(f.label) else "") or _posting_country(ctx.row) or ctx.country or "US"
+        us_named = [x for x in f.options if re.search(r"\b(?:usa|us|united states)\b", re.sub(r"\bu\.s\.(?:a\.)?|\bu\.s\b", "us", x.lower()))]
+        o = _pick_true_option(f.options, here, True) or _pick_true_option(us_named, "US", True)
+    if o:
+        return Answer(o, "rule")
+    # every option claims CPT/OPT or speaks only of Canada (CPT and OPT are US permits): a stop, never "CPT"
+    if all(_CPT_CLAIM_RX.match(x) or (re.search(r"\bcanad", x, re.I) and not re.search(r"\b(?:usa|us|u\.s\.|united states)\b", x, re.I)) for x in f.options):
+        return Answer(None, "protected", "no option says he needs no CPT/OPT")
+    return Answer(None, PASS)   # the rules after this one, then the assumed last resort, as before
 
 
 def _month_text(f: Field, month: int) -> str:
