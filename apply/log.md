@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-28 04:42 | needs_you | super{set} Hive Community | [Podcast Operations & Audience Growth Intern](https://job-boards.greenhouse.io/superset/jobs/5520363008) | cloud | questions I could not answer: Do you consent to being considered for future opportunities at super{set} and it |
 | 2026-12-28 01:42 | needs_you | Wellsky | [Associate Product Manager - Post-Acute EHR](https://wellsky.wd1.myworkdayjobs.com/wellskycareers/job/Overland-Park-KS/Associate-Solution-Manager---Revenue-Cycle-Management_JR5251) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 01:42 | needs_you | Tacony | [Associate Product Manager](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6c78c9c0-056f-440c-91d2-2fe76f77061b&jobId=9201221153444_94&requisitionId=9201221153444_94) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 01:42 | needs_you | Petmate | [Associate Product Manager - Consumer Goods](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=2c76d2e1-c61d-4510-9dd1-da12bce5a54c&jobId=9201243687224_1&requisitionId=9201243687224_1) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
@@ -546,6 +547,14 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 | 2026-12-09 20:27 | needs_you | Lucid Motors | [Supply Chain Intern - Business Operations, Summer 2027](https://lucidmotors.com/careers/search/5290872007?gh_jid=5290872007) | cloud | questions I could not answer: Would you like to receive communications via SMS and/or WhatsApp to the number p |
 
 ## Answers Claude chose
+
+<details><summary>2026-12-28T04:42 super{set} Hive Community: Podcast Operations & Audience Growth Intern (needs_you)</summary>
+
+- Your work. Share one thing you researched, wrote, made, produced or distributed. Class, campus and personal projects all: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
+- Your guest. Name one person from any field you'd want on Closed Session. Why them, and what might their Minority Report,: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
+- Your growth idea. Pick one existing Closed Session episode or clip. What one change to its title, packaging or distribut: I am a BBA student at Wilfrid Laurier University, graduating Dec 2027, and I have spent the last year inside product and strategy teams. At Uber I set up a Courier acquisition experiment on a $25K budget: forecast redemption rates from past promo data, sized the samples, set the A/B split, and cleared copy through legal and French-language review. There I also built an LLM research tool solo in Py
+
+</details>
 
 <details><summary>2026-12-22T00:47 Hearst: Associate Product Manager - Digital Mobile & Streaming (needs_you)</summary>
 
