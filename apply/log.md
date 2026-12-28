@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-28 19:43 | submitted | Trace3 | [Program Management Intern](https://job-boards.greenhouse.io/trace3/jobs/8517788?gh_jid=8517788) | cloud | Thank you for applying. Your application has been received. We will review your resume and contact you if we believe your background and skills are a good match |
 | 2026-12-28 19:07 | needs_local | Clera | [Operations Intern](https://jobs.ashbyhq.com/Clera/b45df272-e51b-44c6-a301-832c74aa46b0) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2026-12-28 16:43 | needs_you | JLL | [IFM Project Management Summer 2027 Internship - New York, NY](https://jll.wd1.myworkdayjobs.com/jllcareers/job/New-York-NY/IFM-Project-Management-Summer-2027-Internship---New-York--NY_REQ555041) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 11:43 | needs_you | Bank of Montreal | [Product Associate Co-op Intern](https://bmo.wd3.myworkdayjobs.com/Campus/job/Toronto-ON-CAN/Product-Associate--Summer-2027--Co-op-Internship----4-Months_R260031145) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
