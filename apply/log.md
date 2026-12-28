@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-28 09:43 | needs_you | CSWG | [National Project Management Office (NPMO) Intern- Summer 2027](https://cswg.wd1.myworkdayjobs.com/cs_careers/job/Keene-NH/National-Project-Management-Office--NPMO--Intern--Summer-2027_R-269081) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 04:42 | needs_you | super{set} Hive Community | [Podcast Operations & Audience Growth Intern](https://job-boards.greenhouse.io/superset/jobs/5520363008) | cloud | questions I could not answer: Do you consent to being considered for future opportunities at super{set} and it |
 | 2026-12-28 01:42 | needs_you | Wellsky | [Associate Product Manager - Post-Acute EHR](https://wellsky.wd1.myworkdayjobs.com/wellskycareers/job/Overland-Park-KS/Associate-Solution-Manager---Revenue-Cycle-Management_JR5251) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 01:42 | needs_you | Tacony | [Associate Product Manager](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6c78c9c0-056f-440c-91d2-2fe76f77061b&jobId=9201221153444_94&requisitionId=9201221153444_94) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
