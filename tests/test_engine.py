@@ -422,7 +422,9 @@ def test_local_sh_merges_every_unpushed_commit():
         git(cloud, "commit", "-qam", "cloud")
         git(cloud, "push", "-q", "origin", "HEAD:main")
         assert git(mac, "pull", "-q", "--rebase", check=False).returncode != 0, "the test needs a conflict"
-        r = subprocess.run(["bash", "-c", f"set -euo pipefail\n{body}\nmerge_or_abort"], cwd=mac, capture_output=True, text=True)
+        ident = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+        r = subprocess.run(["bash", "-c", f"set -euo pipefail\n{body}\nmerge_or_abort"], cwd=mac, capture_output=True, text=True,
+                           env={**os.environ, **ident})   # the Mac commits as its owner; a CI runner has no git identity of its own
         assert r.returncode == 0, r.stdout + r.stderr
         out = {x["key"]: x["status"] for x in json.loads((mac / "apply" / "queue.json").read_text())}
         assert out == {"a": "submitted", "b": "awaiting_tap", "c": "submitted"}, out
