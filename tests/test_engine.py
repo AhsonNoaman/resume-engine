@@ -431,6 +431,147 @@ def test_local_sh_merges_every_unpushed_commit():
         assert git(mac, "push", "-q", "origin", "HEAD:main", check=False).returncode == 0
 
 
+def _decide(ctx, label, kind="select", options=("Yes", "No"), required=True):
+    """What run.decide_answers ends with when Claude is off: the rule, else the assumed answer, else STOP."""
+    f = Field(id="q", label=label, kind=kind, options=list(options or []), required=required)
+    a = A.plan([f], ctx)[0][1]
+    if a.value not in (None, "") and a.source not in ("unknown", "protected", "set_me"):
+        return a.value
+    b = A.assume_any(ctx, f) if required else None
+    return b.value if b is not None and b.value not in (None, "") else "STOP"
+
+
+def test_work_status_narrow_corrections():
+    """Narrow corrections to the rule that takes a work-status question, each only when the WHOLE label is one known wording
+    and the options are a bare Yes and No (or a box or text): "will you need ... work authorization?" is a need (super{set},
+    Dec 28), "are you authorized to work ... without sponsorship?" is his status (Vocca, Dec 14, had No), "I will not require
+    sponsorship" swaps yes and no, and "would you need CPT/OPT?" is the sponsorship question. Sentence options keep the rules'
+    reading, plus "No authorization needed" among options that name needs, and the one option that says he is authorized or
+    needs nothing when the rules' lists find none (they picked "I require a Visa" and "...but will require sponsorship").
+    Anything else keeps the rules' answer: six review rounds found that reading more of a label broke more forms than it fixed."""
+    us = A.Context(ANS, row(location="San Francisco, CA", country="US", city="San Francisco, CA"))
+    ca = A.Context(ANS, row())
+    uk = A.Context(ANS, row(location="London, United Kingdom", country="GB", city="London"))
+    ss = ["No authorization needed", "Need CPT/OPT, university has confirmed", "Need CPT/OPT, still confirming with my university",
+          "Need other authorization", "Not sure"]
+    yn = None
+    cases = [
+        # fixed
+        (us, "To do this internship in the US, will you need university or other work authorization?", "select", ss, "No authorization needed"),
+        (us, "To do this internship in the US, will you need university or other work authorization?", "combobox", ss, "No authorization needed"),
+        (us, "Work authorization", "select", ss, "No authorization needed"),
+        (us, "Will you need work authorization to work in the US?", "select", yn, "No"),
+        (ca, "Do you require authorization to work in Canada?", "select", yn, "No"),
+        (us, "Will you need work authorization to work in the US?", "radio", ["I have work authorization", "I will need work authorization"], "I have work authorization"),
+        (us, "Do you require authorization to work in the US?", "select", ["Yes, I am authorized to work in the US", "No, I require sponsorship"],
+         "Yes, I am authorized to work in the US"),
+        (us, "Are you legally authorized to work in the United States without requiring visa sponsorship, now or in the future?", "radio", yn, "Yes"),
+        (us, "Are you currently authorized to work in the U.S. on a full-time basis without the need for employer sponsorship?", "select", yn, "Yes"),
+        (us, "Are you able to work in the US without visa sponsorship?", "select", yn, "Yes"),
+        (ca, "Are you eligible to work in Canada without sponsorship?", "select", yn, "Yes"),
+        (us, "I confirm that I will not require visa sponsorship to work in the United States", "select", yn, "Yes"),
+        (us, "Can you confirm that you will not now or in the future require visa sponsorship?", "select", yn, "Yes"),
+        (us, "I will not require sponsorship to work in the US", "checkbox", [], "Yes"),
+        (us, "Would you need CPT/OPT to work in the US?", "select", yn, "No"),
+        (us, "Will you need CPT/OPT authorization to complete this internship?", "select", yn, "No"),
+        (us, "You will not need sponsorship now or in the future, correct?", "select", yn, "Yes"),
+        (us, "I will not require sponsorship (H-1B, TN, etc.) to work in the U.S.", "select", yn, "Yes"),
+        (us, "I will not require sponsorship now or in the future to work in the US.", "select", ["True", "False"], "True"),
+        (us, "I will not require sponsorship to work in the United States.", "select", ["Yes, I will require sponsorship", "No, I will not require sponsorship"],
+         "No, I will not require sponsorship"),
+        (us, "Are you authorized to work in the United States?", "select", ["Yes, but I don't know my exact visa category", "No"],
+         "Yes, but I don't know my exact visa category"),
+        # sentence options where the rules' lists found nothing: the one option that says he is authorized or needs nothing
+        (ca, "What is your current work authorization status in Canada?", "select",
+         ["I am legally authorized to work in Canada and do not require sponsorship.", "I require employer sponsorship."],
+         "I am legally authorized to work in Canada and do not require sponsorship."),
+        (us, "What best describes your right to work status?", "select",
+         ["I would require sponsorship to work in this country", "I don't currently require sponsorship, but will do in the future",
+          "I already have the right to work in this country / I do not require sponsorship"],
+         "I already have the right to work in this country / I do not require sponsorship"),
+        (us, "Do you have the right to work in the location where the position is based or do you require a Visa?", "select",
+         ["I have the Right to Work in the location where the position is based", "I require a Visa"],
+         "I have the Right to Work in the location where the position is based"),
+        (us, "Please select the option that best describes your current U.S. work authorization status:", "select",
+         ["I am currently authorized to work in the United States and do not require employer sponsorship now or in the future.",
+          "I am currently authorized to work in the United States but will require employer sponsorship in the future (e.g., visa transfer or new sponsorship).",
+          "I am not currently authorized to work in the United States and would require employer sponsorship to begin employment."],
+         "I am currently authorized to work in the United States and do not require employer sponsorship now or in the future."),
+        (us, "If you require work authorization, what kind? (If you do not require work authorization sponsorship please select Not Applicable.)", "select",
+         ["CPT", "OPT", "H-1B", "E-3/H-1B1", "TN", "J-1", "Other", "I don't know", "Not Applicable"], "Not Applicable"),
+        (us, "Are you legally authorised to work in the location you are applying to?", "select",
+         ["I have the legal right to work in Lithuania and do not require sponsorship."], "STOP"),
+        # kept as the rules answer them (review rounds 2 to 6 found these broken by broader readings)
+        (us, "Would you need work authorization to work in New Mexico?", "select", yn, "No"),
+        (us, "Will you need work authorization to work from our Lagos office?", "select", yn, "Yes"),
+        (us, "Will you require work authorization to work outside North America?", "select", yn, "Yes"),
+        (us, "Would you need work authorization to work in Lagos and New York?", "select", yn, "Yes"),
+        (us, "Do you require work authorization to work in the US? (i.e., are you legally authorized to work in the US?)", "select", yn, "Yes"),
+        (us, "Are you authorized to work in the US without sponsorship only while on OPT or CPT?", "select", yn, "No"),
+        (us, "I do not require visa sponsorship now or in the future.", "radio", ["Yes (I require sponsorship)", "No (I do not require sponsorship)"],
+         "No (I do not require sponsorship)"),
+        (us, "Can you work in the US without visa sponsorship?", "select", ["Yes, I will need sponsorship", "No"], "No"),
+        (us, "Will you require authorization to work with us in Germany?", "select", yn, "Yes"),
+        (uk, "Can you start working for us in the UK without sponsorship?", "select", yn, "No"),
+        (us, "Will you require work authorization to work in our Lagos office?", "select", yn, "Yes"),
+        (us, "Are you legally authorized to work for us at Beth Israel Deaconess Medical Center?", "select", yn, "Yes"),
+        (us, "Are you legally authorized to work for us in the country where this role is based (e.g., the UK for London roles)?", "select", yn, "Yes"),
+        (us, "I will not require sponsorship until my OPT expires.", "select", yn, "No"),
+        (us, "I will not require sponsorship. Select Yes if you will require sponsorship, No otherwise.", "select", yn, "No"),
+        (us, "I will not require sponsorship to work in our London office.", "checkbox", [], False),
+        (us, "U.S. work authorization is required for this role. Are you legally authorized to work in the United States?", "select", yn, "Yes"),
+        (us, "If you are not a U.S. citizen or permanent resident, will you require visa sponsorship now or in the future?", "select", yn, "No"),
+        (us, "This role is not eligible for visa sponsorship. Will you now or in the future require sponsorship?", "select", yn, "No"),
+        (us, "No sponsorship available for this role. Will you require sponsorship to work in the US?", "select", yn, "No"),
+        (us, "Will you require sponsorship to work in the US (select No if you do not require sponsorship)?", "select", yn, "No"),
+        (us, "Will you require sponsorship to be able to work in the US?", "select", yn, "No"),
+        (us, "Are you currently authorized to work in the United States (whether as a citizen, permanent resident, or on OPT/CPT)?", "select", yn, "Yes"),
+        (us, "Are you a U.S. Citizen? (H-1B and OPT candidates should select No)", "select", yn, "Yes"),
+        (us, "Do you have the right to work in the US, or will you need a visa?", "select", yn, "Yes"),
+        (us, "Will you now or in the future require sponsorship?", "select",
+         ["I am a U.S. citizen or permanent resident and do not need sponsorship", "Visa holder - will not require sponsorship", "I will need sponsorship now or in the future"],
+         "I am a U.S. citizen or permanent resident and do not need sponsorship"),
+        (us, "Are you legally authorized to work in the United States?", "combobox",
+         ["I am authorized to work in the United States for any employer", "I am authorized to work in the United States for my present employer only",
+          "I require sponsorship to work in the United States", "I am not authorized to work in the United States"], "I am authorized to work in the United States for any employer"),
+        (us, "Gender (you may opt not to answer)", "select", ["Male", "Female", "Decline to self-identify"], "Decline to self-identify"),
+    ]
+    for ctx, label, kind, options, want in cases:
+        got = _decide(ctx, label, kind, ("Yes", "No") if options is None else options)
+        assert got == want or (want == "Yes" and got is True) or (want is False and got in (False, "No", "STOP")), (label, options, got, want)
+    # never "Not sure" or a need he does not have when the options do not say what answers.yaml says: the form stops instead
+    got = _decide(us, "Will you need work authorization to work in the US?", "select", ["Will need CPT/OPT", "Will need H-1B", "Not sure"])
+    assert got == "STOP", got
+
+
+def test_consent_to_future_roles_that_mentions_skills():
+    """super{set} (Dec 28): "Do you consent to being considered for future opportunities ... that may align with your skills and
+    experience?" stopped the form as a skills question. It is the opt-in to future roles: No when required, left when optional.
+    A claim stays a claim."""
+    us = A.Context(ANS, row(location="San Francisco, CA", country="US", city="San Francisco, CA"))
+    consent = ("Do you consent to being considered for future opportunities at super{set} and its portfolio companies "
+               "that may align with your skills and experience?")
+    assert _decide(us, consent) == "No"
+    assert _decide(us, consent, required=False) == "STOP"
+    for claim in ("Do you have 2+ years of experience in Python? Do you agree to a coding test?", "I agree that I have 2+ years of experience in SQL",
+                  "Do you agree you're proficient in Java?", "Do you agree that your experience includes SQL and could be applied to future roles at Acme?"):
+        assert _decide(us, claim) in ("No", "STOP"), claim
+    assert _decide(us, "Do you have experience with SQL?") == "Yes"
+    # an agreement the application needs is never turned into a No by a side sentence about future roles, and only a label
+    # that is nothing but the opt-in gets the opt-in answer
+    assert _decide(us, "Do you agree to our privacy policy? We may also contact you about future roles that match your skills.") != "No"
+    for more in ("Do you consent to being considered for future opportunities that match your skills? Selecting No closes your application.",
+                 "Do you consent to being considered for future roles and to Acme keeping your application, skills and experience on file?",
+                 "Do you agree to be considered for other positions in this internship cohort that match your skills?"):
+        assert _decide(us, more) != "No", more
+    # options other than a bare Yes and No keep the old answer (an option can carry an opt-out note or a condition)
+    for opts in (["Yes, I consent (you may opt out at any time)", "I do not consent"], ["Yes - consider me for other roles", "No - this role only"],
+                 ["No objection", "I object"], ["Yes, contact me", "Not sure yet", "Do not contact me"]):
+        assert _decide(us, consent, "select", opts) == "STOP", opts
+    assert _decide(us, "Do you consent to being considered for other roles at Acme (No withdraws this application) that may align with your "
+                       "skills and experience?") != "No"
+
+
 def test_ai_refine_rejects_bad_rewrites():
     """A Claude rewrite only lands when every number is in bank.yaml and no banned
     word, dash or first-person pronoun appears. Everything else keeps the original."""
