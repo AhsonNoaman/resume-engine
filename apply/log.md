@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-29 10:42 | needs_you | SPGI | [2027 Summer Intern - Product (IMPACT)](https://spgi.wd5.myworkdayjobs.com/spgi_internal/job/US---TX---HOUSTON/XMLNAME-2027-Summer-Intern---Product--IMPACT-_333565-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-29 03:05 | needs_you | Progress Rail | [Product Management Intern - Student Support](https://xjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26144&siteid=5496&PageType=JobDetails&jobid=771475) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-29 01:43 | needs_you | WSC | [Environmental Project Management Intern](https://wsc.wd1.myworkdayjobs.com/eoc/job/San-Luis-Obispo-California/Environmental-Project-Management-Intern_JR125762) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-29 01:43 | needs_you | Expeditors | [Business Operations Intern](https://jobs.smartrecruiters.com/expeditors/744000169182789) | cloud | smartrecruiters: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |

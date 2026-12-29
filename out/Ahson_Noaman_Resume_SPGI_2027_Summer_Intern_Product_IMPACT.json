@@ -1,0 +1,48 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_SPGI_2027_Summer_Intern_Product_IMPACT.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_SPGI_2027_Summer_Intern_Product_IMPACT.tex",
+ "company": "SPGI",
+ "title": "2027 Summer Intern - Product (IMPACT)",
+ "city": "HOUSTON, TX",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.982,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_size"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_llm",
+   "u_airport",
+   "u_courier",
+   "u_model"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "hottakes": [
+   "h_req",
+   "h_journey"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Finance",
+  "Risk",
+  "Data and Tools"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 564,
+ "angle": "",
+ "upcoming": "off: a product title, where a move to finance reads as moving away",
+ "ok": true
+}
