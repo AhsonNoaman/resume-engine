@@ -1,0 +1,44 @@
+About AlphaSense:  
+ AlphaSense is the AI platform redefining market intelligence and workflow orchestration, trusted by thousands of leading organizations to drive faster, more confident decisions in business and finance. The platform combines domain-specific AI with a vast content universe of over 500 million premium business documents — including equity research, earnings calls, expert interviews, filings, news, and internal proprietary content. Purpose-built for speed, accuracy, and enterprise-grade security, AlphaSense helps teams extract critical insights, uncover market-moving trends, and automate complex workflows with high-quality outputs. With AI solutions like Generative Search, Generative Grid, and Deep Research, AlphaSense delivers the clarity and depth professionals need to navigate complexity and obtain accurate, real-time information quickly. For more information, visit www.alpha-sense.com . Come join us. 
+ About the Team: 
+ The Content organization is responsible for identifying, creating, licensing and integrating best-in-class unstructured and structured data that is both self-sourced and from third party content providers. The Content teams report to the Chief Content Officer and have strategy, product management, content operations and support responsibilities for each Content Vertical. We have been experiencing a rapid growth cycle across all content sets, including Broker & Market Research, the team to which this position reports. We value and uphold transparency, trust and accountability in our relationships within the team and with external and internal stakeholders.
+ About the Role: 
+ We are looking for a strategic, execution-focused Associate Product Manager – Broker & Market Research to take our content and data function to the next level. You will bring a product mindset to our features, search, tagging, and the tools and workflows that integrate Broker & Market Research providers, so that clients, internal product teams, and AI agents such as SuperAnalyst can discover and use this content in their workflows.
+ You will  have a strong understanding of Broker & Market Research business models and client workflows, ideally from working with a range of providers, and be able to articulate a vision for Broker & Market Research on AlphaSense that delights clients. You are also a Gen AI native who will help drive our “Gen AI First” approach.
+ Who You Are: 
+ 3–5+  years of financial services experience focused on broker research, market research, or an adjacent content set such as expert transcripts, filings, or alternative data.
+ A strong understanding of how buy-side, sell-side, and corporate clients search for, consume, and act on broker and market research and other unstructured content, paired with equal command of the technical solutions behind it: search, tagging, metadata, and entitlements.
+ A clear vision for how clients will use AlphaSense’s SuperAnalyst, our AI agent that works like an expert analyst inside the platform, to get more from broker and market research. You can turn that vision into requirements for content structure, metadata quality, and provider integration so that agents and humans can reliably find and reason over research.
+ Massive Gen AI skills: you use LLMs and AI agents hands-on every day, build reusable AI workflows, and can judge AI output for accuracy and source quality. You automate your own work first and teach others to do the same.
+ Strong working knowledge of content feeds and adjacent document delivery methods (for example SFTP, API, email ingestion, and PDF/metadata packages).
+ A track record of owning projects end to end, setting priorities, staying focused, and meeting deadlines.
+ A track record of taking content from initial provider engagement through to release.
+ Established relationships with broker or market research providers, or the credibility to build them quickly.
+ Effective communication skills when working with broker and market research providers, engineers, and internal stakeholders.
+ Hands-on experience delivering content or features using iterative/agile development methodologies.
+ Strong analytical skills and outstanding attention to detail.
+ Proficiency with Claude, Excel, Word, PowerPoint, and Google Sheets, Docs, and Slides.
+ B2B SaaS and/or enterprise software company experience.
+ What You’ll Do: 
+ Ensure that clients, internal teams, and AI agents such as SuperAnalyst can easily discover and consume Broker & Market Research content and data.
+ Make a significant contribution to the team’s and the company’s “Gen AI First” initiative, which applies Gen AI to all relevant technical and operational processes. Pilot new approaches in areas like provider onboarding, content QA, and tagging, and share what works across the organization.
+ Analyze competing products and engage directly with customers to understand their workflows and pain points, documenting actionable feedback that shapes the roadmap.
+ Build and manage the product roadmap with engineering, weighing costs, benefits, and timelines across every phase of implementation.
+ Apply agile practices, working iteratively with engineers and stakeholders to define scope and ship improvements quickly.
+ Write specifications, requirements, and user stories, and partner closely with engineering to deliver on time.
+ Build and maintain strong relationships with key decision makers and with product and technology teams at Broker & Market Research providers.
+ Own the full life cycle of Broker & Market Research integration and internal content or data initiatives: definition, diligence, implementation, testing, delivery, feedback, and ongoing enhancement.
+ Contribute to successful content launches, including announcements, marketing collateral, documentation, and client and internal training.
+ Track industry trends and deliver competitive intelligence that evolves the product vision.
+ For base compensation, we set standard ranges for all roles based on function and level benchmarked against similar stage growth companies and internal comparables. In order to be compliant with local legislation, as well as to provide greater transparency to candidates, we share salary ranges on all job postings regardless of desired hiring location. Final offer amounts are determined by multiple factors including candidate experience/expertise and may vary from the amounts listed below.
+ You may also be offered a performance-based bonus, equity, and a generous benefits program.
+ Base Compensation Range
+ $120,000 — $150,000 USD 
+ AlphaSense is an equal-opportunity employer. We are committed to a work environment that supports, inspires, and respects all individuals. All employees share in the responsibility for fulfilling AlphaSense’s commitment to equal employment opportunity. AlphaSense does not discriminate against any employee or applicant on the basis of race, color, sex (including pregnancy), national origin, age, religion, marital status, sexual orientation, gender identity, gender expression, military or veteran status, disability, or any other non-merit factor. This policy applies to every aspect of employment at AlphaSense, including recruitment, hiring, training, advancement, and termination. 
+ In addition, it is the policy of AlphaSense to provide reasonable accommodation to qualified employees who have protected disabilities to the extent required by applicable laws, regulations, and ordinances where a particular employee works. 
+ Recruiting Scams and Fraud 
+ We at AlphaSense have been made aware of fraudulent job postings and individuals impersonating AlphaSense recruiters. These scams may involve fake job offers, requests for sensitive personal information, or demands for payment. Please note: 
+ AlphaSense never asks candidates to pay for job applications, equipment, or training. 
+ All official communications will come from an @ alpha-sense.com  email address. 
+ If you’re unsure about a job posting or recruiter, verify it on our  Careers page . 
+ If you believe you’ve been targeted by a scam or have any doubts regarding the authenticity of any job listing purportedly from or on behalf of AlphaSense please contact us. Your security and trust matter to us.
