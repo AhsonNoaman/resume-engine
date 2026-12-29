@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Bank_of_Montreal_Valuation_Product_Controls_Analyst_Co_op_Intern_Summer_2027_.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Bank_of_Montreal_Valuation_Product_Controls_Analyst_Co_op_Intern_Summer_2027_.tex",
+ "company": "Bank of Montreal",
+ "title": "Valuation Product Controls Analyst Co-op Intern - Summer 2027, 8 Months",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "product",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_stock",
+   "g_prior",
+   "g_stock_design",
+   "g_research"
+  ],
+  "uber": [
+   "u_airport",
+   "u_llm",
+   "u_courier",
+   "u_capstone"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "hottakes": [
+   "h_req"
+  ]
+ },
+ "skills": [
+  "Product",
+  "Data and Tools",
+  "AI",
+  "Interests"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 538,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
