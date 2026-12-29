@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-29 00:43 | needs_you | Oath | [Marketing & Growth Intern](https://apply.workable.com/j/6D9F1D1DB3) | cloud | workable: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 21:59 | needs_you | Lactalis | [Category Management and Data Analysis Intern - 8 months](https://jobs.lactalisexperience.fr/LactalisCanada/job/Longueuil-DC-Stagiaire-en-gestion-des-cat%C3%A9gories-et-analyse-de-donn%C3%A9es-%C3%89t%C3%A9-2027-(8-mois)-Queb-J4G-2V2/1468422433/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 21:59 | needs_you | Lactalis | [Category Management & Insights Intern](https://jobs.lactalisexperience.fr/LactalisCanada/job/Longueuil-DC-Category-Management-&-Insights-Intern-Summer-2027-8-months-Queb-J4G-2V2/1468422533/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-28 21:59 | needs_local | Ashby | [Sales Strategy & Operations Analyst](https://jobs.ashbyhq.com/ashby/5fa5ac40-ae29-4a5c-9a61-cc702fe4295d) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
