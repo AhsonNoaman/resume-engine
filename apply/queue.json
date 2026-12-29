@@ -9027,5 +9027,33 @@
   "built": "2026-12-29T01:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-29T01:43:23Z"
+ },
+ {
+  "key": "url:xjobs.brassring.com/tgnewui/search/home/homewithpreload?jobid=771475&partnerid=26144&siteid=5496",
+  "status": "needs_you",
+  "company": "Progress Rail",
+  "title": "Product Management Intern - Student Support",
+  "location": "La Grange, IL",
+  "url": "https://xjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26144&siteid=5496&PageType=JobDetails&jobid=771475",
+  "apply_url": "https://xjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26144&siteid=5496&PageType=JobDetails&jobid=771475",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1798508708.0,
+  "resume": "out/Ahson_Noaman_Resume_Progress_Rail_Product_Management_Intern_Student_Support.pdf",
+  "city": "La Grange, IL",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "Summer 2027 Product Management Intern | Progress Rail Services Corporation, a Caterpillar Company \r\n Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies. \r\n When you visit any website, it may store or retrieve information on your browser, mostly in the form of cookies. This information might be about you, your preferences or your device and is mostly used to make the site work as you expect it to. The information does not usually directly identify you, but it can give you a more personalized web experience. \r\n Statistic cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously. We are not using any statistic cookies. \r\n https://xjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26144&siteid=5496&PageType=JobDetails&jobid=771475\n Skip to main content \r\n Loading \n We're sorry, this link is no longer valid.\n Close \r\n Your session has expired due to inactivity.\n Close the session expired notification \r\n 0\"> {{bellNumber}}\n notifications and messages \r\n 0\" class=\"screenReaderText\">{{bellNumber}} new notifications or messages \r\n 0\" ng-show=\"workFlow != 'apply' && !applyPreLoad && workFlow!='ReferralDetails' && workFlow!='candidateZone' && workFlow != 'createNewAccount'\">\r\n 0 \" tabindex=\"0\" role=\"menu\" aria-label=\"carousel\">\r\n 1\">\r\n ❮\n ❯\n 1 && welcomeState",
+  "built": "2026-12-29T03:05",
+  "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-29T03:05:25Z"
  }
 ]
