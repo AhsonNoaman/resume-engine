@@ -9824,5 +9824,35 @@
   "built": "2026-12-30T19:43",
   "note": "questions I could not answer: Do you meet all the essential qualifications that are listed under the \"You'll B; Are you a participant of the following scholarship, fellowships, or initiatives ; Country; Undergrad GPA: Please convert your GPA to a 4.0 scale.; Masters GPA: Please convert your GPA to a",
   "updated": "2026-12-30T19:55:43Z"
+ },
+ {
+  "key": "wd:granite:unknown",
+  "status": "needs_you",
+  "company": "Granite",
+  "title": "Strategy and Corporate Development Intern",
+  "location": "Watsonville, California",
+  "url": "https://granite.wd1.myworkdayjobs.com/careers/job/Watsonville-California/Corporate-Development--M-A--Intern_R0000008547",
+  "apply_url": "https://granite.wd1.myworkdayjobs.com/careers/job/Watsonville-California/Corporate-Development--M-A--Intern_R0000008547",
+  "ats": "workday",
+  "board": "granite|wd1|careers",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1798663301.3472366,
+  "resume": "out/Ahson_Noaman_Resume_Granite_Strategy_and_Corporate_Development_Intern.pdf",
+  "city": "Watsonville, CA",
+  "graduation": "Dec 2027",
+  "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2026-12-30T21:43",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-30T21:43:15Z"
  }
 ]
