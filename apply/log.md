@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-30 16:43 | needs_you | AXS | [Spring Intern, Product Knowledge (AXS)](https://job-boards.greenhouse.io/axs/jobs/8971826002) | cloud | questions I could not answer: Equal Employment Opportunity Statement AEG believes in equal employment opportun |
 | 2026-12-30 11:43 | needs_you | DC Water | [Summer Intern Project Management Information Systems Analyst](https://elxb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2412) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 06:43 | needs_you | Equinix | [Operations Intern](https://equinix.wd1.myworkdayjobs.com/external/job/Stockholm/Operations-Intern_JR-165519) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 01:43 | needs_you | Tapestry | [Design Apprentice, Special Projects](https://tapestry.wd108.myworkdayjobs.com/tapestry_careers/job/New-York-New-York-USA-Corporate-Headquarters/Design-Apprentice--Special-Projects_JR22292) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
