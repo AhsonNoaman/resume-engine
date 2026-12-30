@@ -1,0 +1,43 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Salesforce_Deployment_Strategist_Spanish_Speaker.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Salesforce_Deployment_Strategist_Spanish_Speaker.tex",
+ "company": "Salesforce",
+ "title": "Deployment Strategist - Spanish Speaker",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "deployment",
+ "pages": 1,
+ "fill": 0.99,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_size",
+   "g_stock",
+   "g_stock_design",
+   "g_launch"
+  ],
+  "uber": [
+   "u_llm",
+   "u_model",
+   "u_airport",
+   "u_capstone"
+  ],
+  "fund": [
+   "l_alloc"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "AI",
+  "Data and Tools",
+  "Product"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 526,
+ "angle": "",
+ "upcoming": "off: deployment roles, where a move to finance reads as moving away",
+ "ok": true
+}
