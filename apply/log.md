@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-30 06:43 | needs_you | Equinix | [Operations Intern](https://equinix.wd1.myworkdayjobs.com/external/job/Stockholm/Operations-Intern_JR-165519) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 01:43 | needs_you | Tapestry | [Design Apprentice, Special Projects](https://tapestry.wd108.myworkdayjobs.com/tapestry_careers/job/New-York-New-York-USA-Corporate-Headquarters/Design-Apprentice--Special-Projects_JR22292) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 01:43 | needs_you | Tapestry | [Summer Global Supply Chain and Product Development Operations Internship](https://tapestry.wd108.myworkdayjobs.com/tapestry_careers/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Global-Supply-Chain-and-Product-Development-Operations-Internship_JR20963) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 01:43 | needs_you | Salesforce | [Deployment Strategist](https://salesforce.wd12.myworkdayjobs.com/external_career_site/job/Argentina---Buenos-Aires/Deployment-Strategist--Strategic-Builder----Colombia_JR350190-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
