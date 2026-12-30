@@ -9615,5 +9615,33 @@
   "built": "2026-12-30T06:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-30T06:43:05Z"
+ },
+ {
+  "key": "url:elxb.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx/job/2412",
+  "status": "needs_you",
+  "company": "DC Water",
+  "title": "Summer Intern Project Management Information Systems Analyst",
+  "location": "Washington, DC",
+  "url": "https://elxb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2412",
+  "apply_url": "https://elxb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2412",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1798626990.0,
+  "resume": "out/Ahson_Noaman_Resume_DC_Water_Summer_Intern_Project_Management_Information_Systems_Analyst.pdf",
+  "city": "Washington, DC",
+  "graduation": "Dec 2027",
+  "upcoming": "off: product roles, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "DC Water Candidate Experience site",
+  "built": "2026-12-30T11:43",
+  "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2026-12-30T11:43:13Z"
  }
 ]
