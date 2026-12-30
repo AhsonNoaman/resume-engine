@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-30 19:55 | needs_you | Rocket Lab Corporation | [Spacecraft Operations Intern Summer 2027](https://job-boards.greenhouse.io/rocketlab/jobs/8246878003) | cloud | questions I could not answer: Do you meet all the essential qualifications that are listed under the "You'll B; Are you a participant of the following scholarsh |
 | 2026-12-30 18:45 | needs_you | Roche | [2027 Summer Intern - Public Affairs & Access: Contract Strategy Implementation](https://roche.wd3.myworkdayjobs.com/rog-a2o-gene/job/South-San-Francisco/XMLNAME-2027-Summer-Intern---Public-Affairs---Access--Contract-Strategy-Implementation_202612-131953-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 18:45 | needs_you | UMB | [Capital Markets Sales Intern](https://umb.wd1.myworkdayjobs.com/umbexternal/job/Kansas-City-MO/Capital-Markets-Sales-Intern_R-9927) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-30 18:45 | needs_you | Muon Space | [Product Management Intern-Information Systems (Summer 2027)](https://job-boards.greenhouse.io/muonspace/jobs/5341005007) | cloud | submit did not confirm: no confirmation (the form was sent) (e-mailed codes typed: 1) [url=https://job-boards.greenhouse.io/muonspace/jobs/5341005007 button vis |

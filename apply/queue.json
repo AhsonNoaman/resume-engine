@@ -9794,5 +9794,35 @@
   "built": "2026-12-30T18:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2026-12-30T18:45:35Z"
+ },
+ {
+  "key": "gh:8246878003",
+  "status": "needs_you",
+  "company": "Rocket Lab Corporation",
+  "title": "Spacecraft Operations Intern Summer 2027",
+  "location": "Littleton, CO",
+  "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8246878003",
+  "apply_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8246878003",
+  "ats": "greenhouse",
+  "board": "rocketlab",
+  "country": "",
+  "tier": 2,
+  "geo": "US",
+  "family": "strategy_ops",
+  "level": "student",
+  "priority": 1,
+  "score": 105,
+  "posted": 1798656413.0,
+  "resume": "out/Ahson_Noaman_Resume_Rocket_Lab_Corporation_Spacecraft_Operations_Intern_Summer_2027.pdf",
+  "city": "Littleton, CO",
+  "graduation": "Dec 2027",
+  "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+  "notes": [
+   "posting mentions citizenship, clearance or export control"
+  ],
+  "jd": "ABOUT ROCKET LAB \n Rocket Lab is the end-to-end space company building rockets, spacecraft, and critical subsystems that keep the world connected, protected, expand humanity’s reach to the Moon, Mars, and beyond. We move fast, build real hardware for meaningful missions, and make the impossible routine. Come shape the future with us.\n As a Spacecraft Operations Intern based at Rocket Lab’s site in Littleton, Colorado, you will accelerate automation and DevOps capabilities that power Rocket Lab’s growing spacecraft fleet. You’ll work hands-on with modern tools like Python, Linux, CI/CD, and HIL/SIL testing while supporting missions from LEO constellations to deep space exploration. Partnering closely with cross‑functional engineering teams, you’ll help enhance both ground and on‑orbit systems in a fast‑paced, vertically integrated environment. The Mission Operation intern will have the chance to contribute directly to mission success and spacecraft performance across all phases of flight. \n WHAT YOU’LL GET TO DO  \n As an intern, you will work closely with your mentor and other employees within the department to apply your knowledge and grow your skills both technically and professionally \n Work with a fast-paced group of professionals to apply engineering and industry concepts to solve real challenges \n Attend frequent 1:1’s with mentors and supervisors to facilitate success and learning while providing progress updates \n Enjoy tech talks and network with other interns and emp",
+  "built": "2026-12-30T19:43",
+  "note": "questions I could not answer: Do you meet all the essential qualifications that are listed under the \"You'll B; Are you a participant of the following scholarship, fellowships, or initiatives ; Country; Undergrad GPA: Please convert your GPA to a 4.0 scale.; Masters GPA: Please convert your GPA to a",
+  "updated": "2026-12-30T19:55:43Z"
  }
 ]
