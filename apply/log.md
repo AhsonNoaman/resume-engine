@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-31 01:42 | needs_you | TE Connectivity | [Product Manager Intern](https://careers.te.com/job/MIDDLETOWN-Product-Manager-Intern-PA-_/1461925800/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-31 01:42 | needs_you | WK Kellogg Co | [Temporary Student Support - Retail Strategy](https://jobs.wkkellogg.com/us/en/job/18406) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
+| 2026-12-31 01:42 | deferred | Dalio Family Office | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004) | cloud | already applied to Dalio Family Office today |
+| 2026-12-31 01:42 | deferred | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to DFO Referrals today |
 | 2026-12-31 01:11 | needs_you | Firstpremier | [PREMIER Digital Innovation & Strategy Internship](https://firstpremier.wd503.myworkdayjobs.com/premier_careers/job/Sioux-Falls-SD/PREMIER-Digital-Innovation---Strategy-Internship_R-551-1) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-31 01:11 | needs_you | IOWA | [AI Generalist Internship Summer 2027](https://recruiting.paylocity.com/recruiting/Jobs/Details/4582006) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2026-12-31 01:11 | needs_you | Westwood Professional Services Inc | [Program Management Intern](https://recruiting.paylocity.com/recruiting/Jobs/Details/4460979) | cloud | paylocity: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
