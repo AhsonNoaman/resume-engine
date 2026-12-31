@@ -2345,6 +2345,58 @@ def _wants_words(label: str) -> bool:
     return asks_for_words(label) or bool(re.match(r"\s*if\b", label, re.I) and not label.rstrip().endswith("?"))
 
 
+# A statement the form only lets you acknowledge ("Yes, I acknowledge.", "I agree", "Acknowledged"): nothing to choose.
+_ACK_OPTION_RX = re.compile(r"^\s*(yes\W*)?(i\s+)?(acknowledge|acknowledged|understand|understood|agree|agreed|accept|accepted|have read)\b", re.I)
+_FIRST_PERSON_RX = re.compile(r"\b(?:i|i['\u2019]m|my|me)\b(?!-)", re.I)   # not the I of "Form I-9"
+_MENTIONS_AI_RX = re.compile(rf"\b{_AI}\b|large language model|generative (software|tools?)", re.I)
+_I_NEED_CLAIM_RX = re.compile(r"\b(?:require|need)\b(?!\s+(?:no|not)\b)[^.;!?]{0,60}\b(?:sponsor\w*|visas?|permit|authori[sz]ation|green card|h-?1-?b|cpt|opt)\b", re.I)
+_NEED_NEGATED_RX = re.compile(r"(?:\bnot|n['\u2019]t|\bnever|\bno longer)\s+(?:\w+\s+){0,2}$", re.I)   # "will not require", "don't need"
+_I_LACK_RX = re.compile(r"\b(?:am|was|is|are)\s+not\b|\b(?:i['\u2019]m\s+not|isn['\u2019]t|aren['\u2019]t|wasn['\u2019]t)\b|"
+                        r"\b(?:do|does|did)\s+not\s+(?:have|hold|possess)\b|\b(?:don|doesn|didn)['\u2019]t\s+(?:have|hold|possess)\b|"
+                        r"\bcan(?:not|['\u2019]t)\b|\bunable\b", re.I)
+
+
+def _claims_a_status(ctx: Context, sentence: str) -> bool:
+    """A sentence in the first person about work status that the applicant could not sign: a need for a visa or sponsorship,
+    "I am not ..." or "I cannot ..." (even after an "if"), a permanent residence or green card, or a citizenship answers.yaml
+    does not hold. "I certify that the answers about my work authorization are true", "if hired I will be required to
+    provide proof of authorization" and "I do not require sponsorship" are fine."""
+    if not (_FIRST_PERSON_RX.search(sentence) and AUTH_RE.search(sentence)):
+        return False
+    t = re.sub(r"\bu\.s\.(?:a\.)?|\bu\.s\b", "us", sentence.lower())
+    if any(not _NEED_NEGATED_RX.search(t[:m.start()]) for m in _I_NEED_CLAIM_RX.finditer(t)):
+        return True
+    if _I_LACK_RX.search(t) or re.search(r"permanent resident|green card|lawful resident", t):
+        return True
+    raw = _g(ctx.a, "identity", "citizenship")
+    mine = [str(c).lower().strip() for c in (raw if isinstance(raw, (list, tuple)) else [raw] if raw else []) if str(c).strip()]
+    if any(re.match(r"(us|usa|united states|america)\b", c) for c in mine):
+        mine += ["us", "usa", "united states", "america"]
+    for m in re.finditer(r"\b(?:citizen|national|citizenship)\s+(?:of|in)\s+(?:the\s+)?([a-z][a-z .'-]{1,40})", t):
+        if not any(re.match(rf"{re.escape(c)}\b", m.group(1)) for c in mine):
+            return True   # "a citizen of the United Kingdom", where answers.yaml says otherwise (or says nothing)
+    return False
+_ACK_REFUSAL_RX = re.compile(r"\bnot\b|n['\u2019]t\b|\bdecline|\bdisagree|\brefuse|\bno\b", re.I)
+
+
+def _acknowledged(ctx: Context, f: Field, label: str) -> Answer | None:
+    """A statement the form only lets you acknowledge, read as a work-status question because of its words ("Company-sponsored
+    educational programs", "candidates must be authorized to work in the United States", "proof of citizenship will be
+    required"): the one answer the form takes. Never for a statement about AI or a private number (only you answer those),
+    and never when the statement itself says something about the applicant's status that answers.yaml contradicts."""
+    opts = [str(o) for o in (f.options or []) if str(o).strip()]
+    if f.kind not in ("select", "radio", "multiselect", "combobox") or not opts:
+        return None
+    if not all(_ACK_OPTION_RX.search(o) and not _ACK_REFUSAL_RX.search(o) for o in opts):
+        return None
+    if re.search(AI_RX, label, re.I) or re.search(_MENTIONS_AI_RX, label) or re.search(PRIVATE_RX, label, re.I) \
+            or any(_false_status(ctx, t, True) for t in [label] + opts):
+        return None   # anything about AI stays the applicant's, even where AI_RX does not see a question in it (Waymo)
+    if any(_claims_a_status(ctx, x) for x in re.split(r"[.;!?]+", label)):
+        return None   # "I acknowledge that I will require sponsorship": a claim about the applicant, not about the company
+    return Answer([opts[0]] if f.kind == "multiselect" else opts[0], "rule", "a statement to acknowledge: the only answer the form takes")
+
+
 def answer(f: Field, ctx: Context) -> Answer:
     """Rule-based answer for one field. Unknown questions return source='unknown'."""
     label = " ".join((f.label or "").split())
@@ -2377,9 +2429,9 @@ def answer(f: Field, ctx: Context) -> Answer:
                     and isinstance(a.value, str) and not match_option(a.value, f.options)):
                 a = Answer(None, "unknown", "the rule's answer fits none of the options")   # let Claude or a person decide
             if prot and a.source not in ("rule", "row", "set_me", "skip"):
-                return Answer(None, "protected", a.note or ONLY_YOU)
+                return _acknowledged(ctx, f, label) or Answer(None, "protected", a.note or ONLY_YOU)
             return a
-    return Answer(None, "protected", ONLY_YOU) if prot else Answer(None, "unknown")
+    return (_acknowledged(ctx, f, label) or Answer(None, "protected", ONLY_YOU)) if prot else Answer(None, "unknown")
 
 
 _JOB_HEAD_RX = re.compile(r"^(name of (the )?)?(company|employer|organi[sz]ation)( name)?\s*[*:]?$", re.I)

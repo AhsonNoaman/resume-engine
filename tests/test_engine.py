@@ -1547,6 +1547,61 @@ def test_never_submit_companies_are_announced_and_never_opened(monkeypatch):
     assert next(r for r in ledger.read_queue() if r["key"] == "gh:1")["status"] == "needs_you"
 
 
+def test_statements_only_to_acknowledge():
+    """A required statement whose only option acknowledges it is acknowledged, even when its words made it look like a
+    work-status question (AEG's EEO statement says "Company-sponsored educational programs"; AXS and AEG stopped on it).
+    Never when the statement has the applicant claim a status answers.yaml does not hold, and never a statement about AI."""
+    ctx = A.Context(ANS, row(country="US", location="Los Angeles, CA", city="Los Angeles, CA"))
+
+    def got(label, options, kind="select"):
+        a = A.plan([fld(label, kind, options)], ctx)[0][1]
+        return a.value, a.source
+    aeg = ("Equal Employment Opportunity Statement AEG believes in equal employment opportunities for all, regardless of race, color, "
+           "religion, sex, gender, national origin, age, sexual orientation, disability, veteran status, genetic information or any other "
+           "legally-protected classification. This policy governs employment and all the Company's terms and conditions of employment, "
+           "including recruitment, hiring, promotion, compensation, benefits, Company-sponsored educational programs, and all other aspects "
+           "of employment.")
+    assert got(aeg, ["Yes, I acknowledge."]) == ("Yes, I acknowledge.", "rule")
+    important = ("Important: Candidates must be authorized to work in the United States and provide valid work authorization documentation "
+                 "throughout their employment in accordance with U.S. immigration requirements. 4D Molecular Therapeutics welcomes candidates "
+                 "who require nonimmigrant visa transfers or extensions; however, the company does not sponsor new nonimmigrant visa status petitions.")
+    assert got(important, ["Acknowledged"]) == ("Acknowledged", "rule")
+    certify = "I certify that all information I have provided regarding my work authorization and sponsorship needs is true and complete."
+    assert got(certify, ["I agree"]) == ("I agree", "rule")
+    assert got(aeg, ["Yes, I acknowledge."], "multiselect") == (["Yes, I acknowledge."], "rule")
+    # the applicant would claim something answers.yaml does not hold: it stops, as before
+    for label in ("I acknowledge that I will require visa sponsorship to work in the United States.",
+                  "I acknowledge that I will now or in the future require sponsorship for employment visa status.",
+                  "I acknowledge that I am a citizen of the United Kingdom.",
+                  "I hold a green card and acknowledge the company's sponsorship policy.",
+                  "I have read and acknowledge that if I am not a citizen of the country in which this role is posted and I am currently in "
+                  "possession of an expired H1-B visa or expired Greencard, that I am ineligible for the role I am applying for and will not be considered."):
+        assert got(label, ["I acknowledge"])[0] is None, label
+    # an option that refuses, or more than acknowledging to choose from: not this rule's to pick
+    assert A._acknowledged(ctx, fld(important, "select", ["I acknowledge", "I do not acknowledge"]), important) is None
+    assert A._acknowledged(ctx, fld(important, "select", ["Yes", "No"]), important) is None
+    assert A._acknowledged(ctx, fld(important, "text"), important) is None
+    # a statement about AI in the application or the interviews is only the applicant's to answer
+    ai = ("Our interview process is designed to evaluate how you think, including your judgment, reasoning, and ability to solve problems "
+          "independently. Unless explicitly permitted for a particular exercise, you may not use generative AI tools (e.g., ChatGPT, Claude, or "
+          "similar large language models), or any other external assistance during interviews or interview-related assessments. Bridgewater "
+          "reserves the right to determine whether unauthorized assistance was used. By selecting \"I Agree\" and continuing, I acknowledge that I "
+          "am signing this acknowledgement electronically.")
+    assert got(ai, ["I agree"])[0] is None
+    waymo = ("To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized "
+             "outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, "
+             "generative software, or third-party resources, unless explicitly authorized by the hiring team.")
+    assert A._acknowledged(ctx, fld(waymo, "select", ["I acknowledge the above policies"]), waymo) is None
+    # the claims it looks for, sentence by sentence
+    for sentence, claims in (("I confirm that I am a citizen of the U.S. and need no sponsorship", False),
+                             ("I confirm that I will not need sponsorship now or in the future", False),
+                             ("I understand that if I am hired, I will be required to provide proof of legal authorization to work", False),
+                             ("Wedgewood will provide the federal government with my Form I-9 Employment Eligibility Verification", False),
+                             ("I understand that I am not authorized to work in the United States", True),
+                             ("I cannot work in the US without a visa", True), ("I do not have work authorization", True)):
+        assert A._claims_a_status(ctx, sentence) is claims, sentence
+
+
 class Patch:
     """What these tests use of pytest's monkeypatch, for `python tests/test_engine.py`."""
     def __init__(self):

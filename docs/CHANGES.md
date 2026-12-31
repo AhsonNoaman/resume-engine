@@ -267,6 +267,20 @@ back: the two boards carry different company names. A third Dalio pair was due o
 - Not covered: a cloud run and a Mac run at the very same time can each take one post of a job, as they could always take
   the same post twice. The first cloud run of the day normally takes the ready posts first.
 
+## A statement with only "I acknowledge" to choose is acknowledged (Dec 31)
+
+AXS and AEG Worldwide stopped on their equal-opportunity statement, a required field whose only option is "Yes, I
+acknowledge.": the statement mentions "Company-sponsored educational programs", so the engine read it as a sponsorship
+question that only you may answer. A required statement whose every option only acknowledges it ("I agree",
+"Acknowledged", "I understand") is now acknowledged, as the form requires.
+
+It still stops, as before, when the statement is about AI (in the application or the interviews), asks for a private
+number, or would have you say, in the first person, something about your status that answers.yaml does not hold: that you
+need sponsorship or a visa, that you are not authorized or cannot work, a green card, or another citizenship.
+
+Checked on 208,308 corpus questions (no answer known to be right changed; 176 stops become the acknowledgment), on 14,509
+live board questions (12 changes, all such statements) and on every question of the application history (no change).
+
 ## Still yours
 
 - Done at 22:38: `GMAIL_USER` / `GMAIL_APP_PASSWORD` for the alternate inbox (applicant@example.com), which the
