@@ -239,6 +239,34 @@ form asked for, and wrote a paragraph into an employer box. Now:
 
 Work authorization, sponsorship and citizenship answers are unchanged: compared question by question on 157 real forms.
 
+## One job on two boards is applied to once (Dec 31)
+
+Some companies post each opening on two Greenhouse boards: Dalio Family Office and OceanX on their own boards and on DFO
+Referrals, ATOMS on two boards, AEG Worldwide and its AXS. Each post has its own id and address, so the engine saw two jobs. Three
+jobs got two applications each: ATOMS Operations Intern (Dec 11 and 12), and Dalio's Programs and Operations Intern
+(Dec 30) and Global Strategic Planning Intern (Dec 31), two minutes apart. The one-company-a-day rule did not hold them
+back: the two boards carry different company names. A third Dalio pair was due on Jan 1.
+
+- Before it decides on anything, the engine asks Greenhouse's public API for the `internal_job_id` of every Greenhouse
+  posting in the run. It is the same on every post of one opening (`engine/apply/jobid.py`). The ledger keeps it as
+  `opening` (with the board), and a second post of a job already applied to (or whose submit was pressed) is a `duplicate`.
+  One opening's posts for several cities count as one job too.
+- Boards that share an opening count as one company for the one-company-a-day rule.
+- Where both posts are waiting, the company's own board goes first and a referrals board second, so the application lands
+  on the company's own posting.
+- Every run first takes off the to-do list the postings whose job was already applied to through another post: by the
+  engine, or by you and recorded with `python -m engine.apply.ledger mark <key> submitted` (which now keeps the opening
+  too). So nobody applies to one job twice by hand either.
+- Applications from before this change are looked up when their title is close to the new posting's, so the old pairs
+  count too. One made through a company's careers page (an address with `gh_jid=`), or whose post has closed since, cannot
+  be looked up again.
+- When Greenhouse does not answer about a posting (or about an earlier application with a close title) and the two could
+  be one job, the row waits for the next run instead of going out unchecked: a duplicate cannot be taken back, an hour
+  can. With nothing close, it goes as before. Three unanswered lookups in a row pause the lookups for a minute.
+- A rehearsal (`--dry-run`) still changes nothing, and does not count a row it held back as rehearsed.
+- Not covered: a cloud run and a Mac run at the very same time can each take one post of a job, as they could always take
+  the same post twice. The first cloud run of the day normally takes the ready posts first.
+
 ## Still yours
 
 - Done at 22:38: `GMAIL_USER` / `GMAIL_APP_PASSWORD` for the alternate inbox (applicant@example.com), which the

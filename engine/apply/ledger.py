@@ -99,19 +99,35 @@ def manual_entries() -> list[dict]:
         if r.get("status") == "submitted" and r.get("key") not in known:
             out.append({"at": r.get("submitted_at") or r.get("updated") or r.get("built") or now(), "key": r.get("key"),
                         "company": r.get("company"), "title": r.get("title"), "url": r.get("url"),
-                        "status": "submitted", "where": "manual", "note": r.get("note", "")})
+                        "status": "submitted", "where": "manual", "note": r.get("note", ""), **_board(r)})
     return out
 
 
+def _board(r: dict) -> dict:
+    """The board of a row (a careers-page address names none), so engine/apply/jobid.py can look its opening up again."""
+    return {k: r[k] for k in ("board", "opening") if r.get(k)}
+
+
 def mark(key: str, status: str, note: str = "", where: str = "manual") -> bool:
-    """Record a row you finished (or skipped) yourself: the log, the queue and log.md all learn about it."""
+    """Record a row you finished (or skipped) yourself: the log, the queue and log.md all learn about it. A submission
+    keeps the job's opening, and the job's other postings leave the to-do list (engine/apply/jobid.py)."""
+    from . import jobid   # here, not at the top: jobid uses this module
     row = next((r for r in read_queue() if r.get("key") == key), None)
     if row is None:
         return False
     entry = {"at": now(), "key": key, "company": row.get("company"), "title": row.get("title"), "url": row.get("url"),
-             "status": status, "where": where, "note": note}
+             "status": status, "where": where, "note": note, **_board(row)}
+    if status == "submitted" and not entry.get("opening"):
+        opening = jobid.opening(row)   # the job behind the posting, while the post is up: its other postings are duplicates
+        if opening:
+            entry["opening"] = opening
     append(entry)
     update_queue(key, status=status, note=note, submitted_at=now() if status == "submitted" else row.get("submitted_at"))
+    if status == "submitted":
+        try:   # the job's other postings leave the to-do list now, not on the next run
+            jobid.retire_applied(read_ledger() + manual_entries(), set())
+        except Exception as e:  # noqa: BLE001
+            print(f"[ledger] taking duplicates off the to-do list skipped ({type(e).__name__})")
     return True
 
 

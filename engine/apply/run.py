@@ -23,9 +23,10 @@ import time
 import traceback
 from pathlib import Path
 
-from . import adapters, brain, confirm, cover, ledger, notify, policy, steps, tap, verify, writer
+from . import adapters, brain, confirm, cover, jobid, ledger, notify, policy, steps, tap, verify, writer
 from .answers import assume_any, Answer, Context, assume_default, is_protected, load_answers, plan
 from .browser import launch
+from .forms import norm
 
 ROOT = ledger.ROOT
 SHOTS = ROOT / "apply" / "shots"
@@ -442,6 +443,16 @@ def _handed_over(r: dict) -> bool:
 
 
 BY_HAND = ("ready", "check", "needs_local", tap.STATUS)
+FINISHED = jobid.FINISHED
+
+
+def safe_retire(led: list[dict], pending: set) -> int:
+    """retire_applied, never in the way of a run: the policy check still stops every duplicate a run reaches."""
+    try:
+        return jobid.retire_applied(led, pending)
+    except Exception as e:  # noqa: BLE001
+        print(f"[apply] taking duplicates off the to-do list skipped ({type(e).__name__}: {str(e)[:120]})", flush=True)
+        return 0
 
 
 def hand_over_never_submit(answers: dict, led: list[dict], where: str) -> int:
@@ -466,6 +477,14 @@ def hand_over_never_submit(answers: dict, led: list[dict], where: str) -> int:
     return n
 
 
+def order(r: dict) -> tuple:
+    """Priority first, then the newest posting. A referrals board (DFO Referrals) goes after the company's own board
+    at the same priority: when one job is posted on both, the application lands on the company's own posting and the
+    referrals one is then a duplicate (engine/apply/jobid.py)."""
+    referrals = bool(re.search(r"referrals?\b", f"{r.get('board') or ''} {r.get('company') or ''}", re.I))   # not "Preferred"
+    return int(r.get("priority") or 3), referrals, -(r.get("posted") or 0), r.get("built") or ""
+
+
 def pick_rows(args, answers: dict | None = None) -> list[dict]:
     if args.url:
         return [{"key": args.key or args.url, "url": args.url, "apply_url": args.url, "company": args.company or "",
@@ -485,7 +504,7 @@ def pick_rows(args, answers: dict | None = None) -> list[dict]:
             or (args.where == "local" and getattr(args, "tap", False) and _handed_over(r) and not policy.never_submit(r, answers or {}))]
     if args.dry_run:
         rows = [r for r in rows if not r.get("rehearsed")]  # each row is rehearsed once
-    rows.sort(key=lambda r: (int(r.get("priority") or 3), -(r.get("posted") or 0), r.get("built") or ""))
+    rows.sort(key=order)
     if args.where == "cloud":
         # the limit is for the rows a browser will work on; a system with no adapter is handed over without a
         # browser (see main) and costs nothing, so every one of those goes in this run
@@ -611,6 +630,10 @@ def main(argv=None) -> int:
         reopen_unblocked(answers)
         if not args.dry_run and not args.key:
             hand_over_never_submit(answers, ledger.read_ledger() + ledger.manual_entries(), args.where)
+        if not args.dry_run:
+            # a job applied to through one of its postings (by the engine, or by hand and recorded with `ledger mark`):
+            # its other postings leave the to-do list before anything is picked (engine/apply/jobid.py)
+            safe_retire(ledger.read_ledger() + ledger.manual_entries(), set())
     rows = pick_rows(args, answers)
     if not rows:
         print("[apply] nothing to do", flush=True)
@@ -620,9 +643,43 @@ def main(argv=None) -> int:
     failures, digest = 0, []
     with sync_playwright() as pw:
         led = ledger.read_ledger() + ledger.manual_entries()   # hand-done rows count for caps and duplicates too
+        # One job posted on two boards is applied to once (engine/apply/jobid.py). The openings of this run's rows, and of
+        # earlier applications with a close title, are looked up before anything is decided, so an employer's boards are
+        # known as one company from the first row on.
+        unanswered = set()
+        for row in rows:
+            got = jobid.lookup(row)
+            row["opening"] = got or ""
+            if got is None:
+                unanswered.add(id(row))
+            jobid.fill_in(led, row)
+        pending = {r.get("key") for r in rows}
+        waiting = [r for r in ledger.read_queue() if r.get("status") not in FINISHED]
         for row in rows:
             t = time.time()
-            if args.where == "cloud" and not args.url and adapters.pick(row) is None:
+            held = False
+            if id(row) in unanswered:   # asked again: a minute or more may have passed
+                got = jobid.lookup(row)
+                row["opening"] = got or ""
+                if got is not None:
+                    unanswered.discard(id(row))
+            if row.get("opening"):
+                jobid.fill_in(led, row)   # again: an earlier application asked during a pause is asked now
+            row["siblings"] = sorted(jobid.siblings(rows + led).get(norm(row.get("company") or ""), ()))
+            unsure = ((id(row) in unanswered and jobid.possible_twin(row, waiting, led))
+                      or (bool(row.get("opening")) and jobid.unresolved(led, row)))
+            held_before = sum(1 for e in led if e.get("key") == row.get("key") and e.get("status") == "deferred"
+                              and str(e.get("note") or "").startswith("Greenhouse did not answer"))
+            # six hours of no answer is not an outage any more: the row goes as it would have before (never held forever)
+            held = unsure and held_before < 6 and not args.url and policy.precheck(row, answers, led).proceed
+            if held:
+                # Greenhouse did not say which job this post (or an earlier application it may be a copy of) belongs to: a
+                # duplicate cannot be taken back, an hour can (the row stays ready and goes on a later run)
+                entry = {"key": row.get("key"), "company": row.get("company"), "title": row.get("title"), "url": row.get("url"),
+                         "where": args.where, "status": "deferred", "answers": [], "shots": [],
+                         "note": "Greenhouse did not answer which job this posting, or an earlier one with a close title, belongs "
+                                 "to: it goes on a later run, so that one job is not applied to twice"}
+            elif args.where == "cloud" and not args.url and adapters.pick(row) is None:
                 # Workday and the other systems without an adapter block datacenter browsers (HTTP 429) or need an
                 # account: no browser is opened in the cloud; the row is his, with the resume PDF already built
                 if args.dry_run:
@@ -636,6 +693,10 @@ def main(argv=None) -> int:
                     entry.update(status=decision.status_if_blocked, note="; ".join(decision.reasons))
             else:
                 entry = apply_one(pw, row, answers, args.where, dry_run=args.dry_run, headed=True if args.headed else None, led=led)
+            if row.get("opening"):
+                entry["opening"] = row["opening"]   # the ledger keeps it: the job's other postings are duplicates
+            if jobid._greenhouse(row)[0] and row.get("board"):
+                entry["board"] = row["board"]       # a careers-page address (gh_jid=) names no board: kept to look it up again
             entry["seconds"] = round(time.time() - t, 1)
             print(json.dumps({k: v for k, v in entry.items() if k not in ("answers", "trace")}, ensure_ascii=False), flush=True)
             for a in entry.get("answers", []):
@@ -655,7 +716,10 @@ def main(argv=None) -> int:
                 failures += 1
             if args.dry_run:
                 # A rehearsal: tell the person what would have happened, remember that this row was
-                # rehearsed (so the next dry run moves on), and record nothing else.
+                # rehearsed (so the next dry run moves on), and record nothing else. A row held back for a Greenhouse
+                # lookup was not rehearsed at all: it is neither stamped nor announced, so a later rehearsal fills it.
+                if held:
+                    continue
                 if not args.url and row.get("key"):
                     ledger.update_queue(row["key"], rehearsed=ledger.now())
                 notify.send("🧪 REHEARSAL (nothing submitted)\n" +
@@ -664,6 +728,9 @@ def main(argv=None) -> int:
                 continue
             led.append({"at": ledger.now(), **{k: v for k, v in entry.items() if k != "trace"}})
             ledger.append({k: v for k, v in entry.items() if k != "trace"})
+            pending.discard(row.get("key"))
+            if row.get("opening") and (entry["status"] == "submitted" or entry.get("submit_pressed")):
+                safe_retire(led, pending)
             if entry["status"] in ("needs_you", "needs_local", "error") and entry.get("shots"):
                 keep_evidence(row.get("key") or "", entry["shots"][-1])
             if entry["status"] not in ("deferred",):

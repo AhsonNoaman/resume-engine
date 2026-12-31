@@ -8,6 +8,9 @@ Everything here reads apply/answers.yaml (policy:) and the ledger. The rules:
   row's `tier` field from the dispatch payload is used; missing tier = unknown).
 - caps, the daily limit, one application per company per day, and a cooldown
   on the same role are enforced from the ledger.
+- one job posted on two boards (one Greenhouse opening, the row's `opening`) is
+  applied to once (engine/apply/jobid.py looks the opening up), and boards that
+  share an opening (the row's `siblings`) count as one company for the day.
 """
 from __future__ import annotations
 
@@ -62,6 +65,13 @@ def precheck(row: dict, answers: dict, ledger: list[dict], today: dt.date | None
     # duplicates
     if any(e.get("key") == key for e in submitted):
         return Decision(False, False, ["already submitted to this posting"], "duplicate")
+    opening = row.get("opening")   # one job posted on two boards (engine/apply/jobid.py); a pressed submit counts too
+    twin = next((e for e in ledger if opening and e.get("opening") == opening and e.get("key") != key
+                 and (e.get("status") == "submitted" or e.get("submit_pressed"))), None)
+    if twin is not None:
+        same = bool(row.get("url")) and twin.get("url") == row.get("url")   # a --url run names a posting by its address
+        return Decision(False, False, ["already submitted to this posting" if same else
+                                       "already applied to this job through another of its postings"], "duplicate")
     cooldown = int(pol.get("cooldown_days_same_role", 180))
     if any(role_key(e) == role_key(row) and days_ago(e) <= cooldown for e in submitted):
         return Decision(False, False, [f"same role at {company} submitted in the last {cooldown} days"], "duplicate")
@@ -70,8 +80,12 @@ def precheck(row: dict, answers: dict, ledger: list[dict], today: dt.date | None
     today_rows = [e for e in submitted if days_ago(e) == 0]
     if not by_hand and len(today_rows) >= int(pol.get("daily_limit", 30)):
         return Decision(False, False, [f"daily limit of {pol.get('daily_limit', 30)} reached"], "deferred")
-    if not by_hand and pol.get("one_per_company_per_day", True) and any(_company_match(company, e.get("company", "")) for e in today_rows):
-        return Decision(False, False, [f"already applied to {company} today"], "deferred")
+    if not by_hand and pol.get("one_per_company_per_day", True):
+        sib = set(row.get("siblings") or ())   # the same employer's other boards (they share an opening): one employer
+        same = next((e for e in today_rows if _company_match(company, e.get("company", "")) or norm(e.get("company") or "") in sib), None)
+        if same is not None:
+            via = "" if _company_match(company, same.get("company", "")) else f" (through {same.get('company')})"
+            return Decision(False, False, [f"already applied to {company} today{via}"], "deferred")
     # caps
     for name, cap in (pol.get("caps") or {}).items():
         if not _company_match(name, company):

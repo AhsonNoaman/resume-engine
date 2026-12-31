@@ -237,6 +237,353 @@ def test_policy():
     assert not d.proceed and d.status_if_blocked == "deferred", d
 
 
+def test_one_job_on_two_boards(monkeypatch):
+    """Dalio Family Office posts each opening on its own board and on DFO Referrals (AEG Worldwide and AXS the same):
+    two post ids, one Greenhouse internal_job_id. The second post of a job already applied to is a duplicate."""
+    from engine.apply import jobid, run as R
+    real_fetch = jobid._fetch
+    monkeypatch.setattr(jobid, "_misses", 0)
+    monkeypatch.setattr(jobid, "_pause_until", 0.0)
+    internal = {"dforeferrals/6307979004": 5258655004, "marinomanagementllc/6307977004": 5258655004,
+                "dforeferrals/6308076004": 5258660004, "marinomanagementllc/6308074004": 5258660004,
+                "marinomanagementllc/6307423004": 5258544004,
+                "axs/8971826002": 6595899002, "aegworldwide/8971827002": 6595899002}
+    asked = []
+
+    def fake(url):
+        asked.append(url)
+        tail = url.split("/v1/boards/")[-1].replace("/jobs/", "/")
+        return {"id": int(tail.split("/")[-1]), "internal_job_id": internal[tail]} if tail in internal else None
+    monkeypatch.setattr(jobid, "_fetch", fake)
+    monkeypatch.setattr(jobid, "_cache", {})
+
+    def gh(board, jid, **kw):
+        return row(key=f"gh:{jid}", ats="greenhouse", board=board, url=f"https://job-boards.greenhouse.io/{board}/jobs/{jid}",
+                   apply_url=f"https://job-boards.greenhouse.io/{board}/jobs/{jid}", **kw)
+    dfo = gh("dforeferrals", "6307979004", company="DFO Referrals", title="Global Real Estate Operations Intern", priority=2, posted=1798666306.0)
+    dalio = gh("marinomanagementllc", "6307977004", company="Dalio Family Office", title="Global Real Estate Operations Intern", priority=2, posted=1798666304.0)
+    assert jobid.opening(dfo) == jobid.opening(dalio) == "greenhouse:5258655004"
+    assert jobid.opening(gh("axs", "8971826002")) == jobid.opening(gh("aegworldwide", "8971827002")) == "greenhouse:6595899002"
+    n = len(asked)
+    jobid.opening(dfo)
+    assert len(asked) == n   # once per run
+    lever = row(key="lv:abc", ats="lever", board="acme", url="https://jobs.lever.co/acme/abc")
+    assert jobid.opening(lever) == "" and len(asked) == n   # not a Greenhouse posting: no lookup at all
+    assert jobid.opening(gh("gone", "1")) == ""             # the board did not answer: nothing changes
+    assert jobid.opening(row(key="gh:6308076004", ats="greenhouse", board="dforeferrals",
+                             url="https://dalio.example/careers?gh_jid=6308076004")) == "greenhouse:5258660004"   # embedded board
+
+    today = dt.date(2026, 12, 31)
+    dfo["opening"], dalio["opening"] = jobid.opening(dfo), jobid.opening(dalio)
+    sent = {"key": dalio["key"], "company": "Dalio Family Office", "title": dalio["title"], "url": dalio["url"],
+            "status": "submitted", "at": "2026-12-31T00:44:32Z", "opening": dalio["opening"]}
+    d = policy.precheck(dfo, ANS, [sent], today)
+    assert not d.proceed and d.status_if_blocked == "duplicate" and "another of its postings" in d.reasons[0], d
+    d = policy.precheck(dfo, ANS, [{**sent, "status": "needs_you"}], today)
+    assert d.proceed, d                                      # stopped before the submit: the other post may still go
+    d = policy.precheck(dfo, ANS, [{**sent, "status": "needs_you", "submit_pressed": True}], today)
+    assert not d.proceed and d.status_if_blocked == "duplicate", d   # the button was pressed there: never again here
+    d = policy.precheck(dalio, ANS, [sent], today)
+    assert not d.proceed and d.reasons == ["already submitted to this posting"], d
+    d = policy.precheck({**dfo, "opening": "greenhouse:1"}, ANS, [sent], today)
+    assert d.proceed, d                                      # another opening at the same company: the usual rules
+
+    # an application from before the ledger kept openings is looked up when its title is close, and only then
+    old = {k: v for k, v in sent.items() if k != "opening"}
+    far = {"key": "gh:6308074004", "company": "Dalio Family Office", "title": "Office of the CEO Intern",
+           "url": "https://job-boards.greenhouse.io/marinomanagementllc/jobs/6308074004", "status": "submitted", "at": "2026-12-30T22:46:46Z"}
+    led = [old, far]
+    asked.clear()
+    monkeypatch.setattr(jobid, "_cache", {})
+    assert jobid.fill_in(led, dfo) == 1 and old["opening"] == "greenhouse:5258655004" and "opening" not in far
+    assert len(asked) == 1 and "6307977004" in asked[0]
+    assert jobid.fill_in(led, dfo) == 0 and len(asked) == 1   # once per run
+    d = policy.precheck(dfo, ANS, led, today)
+    assert not d.proceed and d.status_if_blocked == "duplicate", d
+    near = {**far, "key": "gh:6307423004", "title": "Philanthropies Programs and Operations Intern - Summer 2027",
+            "url": "https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307423004"}
+    programs = gh("dforeferrals", "6307425004", title="Programs and Operations Intern - Summer 2027", opening="greenhouse:5258544004")
+    assert jobid.fill_in([near], programs) == 1 and near["opening"] == "greenhouse:5258544004"   # one board adds a word
+    d = policy.precheck(programs, ANS, [near], today)
+    assert not d.proceed and d.status_if_blocked == "duplicate", d   # the December 30 pair would have stopped here
+    assert jobid.fill_in([dict(old)], {**dfo, "opening": ""}) == 0           # no opening on the row: nothing looked up
+
+    # the company's own board goes before its referrals board; priority still comes first
+    rows = sorted([dfo, dalio], key=R.order)
+    assert [r["company"] for r in rows] == ["Dalio Family Office", "DFO Referrals"], rows
+    assert sorted([{**dfo, "priority": 1}, dalio], key=R.order)[0]["company"] == "DFO Referrals"
+
+    # Greenhouse down: three lookups without an answer, then none for a minute; the next answer starts the count again. A
+    # post that is gone (404) is an answer, so a run of closed posts never pauses the lookups. No answer is never kept.
+    calls = []
+    monkeypatch.setattr(jobid, "_cache", {})
+    monkeypatch.setattr(jobid, "_fetch", lambda url: calls.append(url) or None)
+    assert [jobid.lookup(gh("down", str(100 + i))) for i in range(5)] == [None] * 5 and len(calls) == 3, calls
+    assert jobid._cache == {}                                # asked again later, never remembered as "no opening"
+    monkeypatch.setattr(jobid, "_pause_until", 0.0)          # the minute is over
+    monkeypatch.setattr(jobid, "_fetch", lambda url: calls.append(url) or {})
+    calls.clear()
+    assert [jobid.lookup(gh("closed", str(200 + i))) for i in range(5)] == [""] * 5 and len(calls) == 5 and jobid._misses == 0
+    import io
+    import urllib.error
+
+    def refused(code):
+        def fn(req, timeout=0):
+            raise urllib.error.HTTPError(req.full_url, code, "x", {}, io.BytesIO(b""))
+        return fn
+
+    def offline(req, timeout=0):
+        raise urllib.error.URLError("no route")
+    for fn, want in ((refused(404), {}), (refused(410), {}), (refused(403), None), (refused(429), None), (refused(503), None), (offline, None)):
+        monkeypatch.setattr(jobid.urllib.request, "urlopen", fn)
+        assert real_fetch("https://boards-api.greenhouse.io/v1/boards/x/jobs/1") == want, fn
+
+    class Reply(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    urls = []
+
+    def answer(req, timeout=0):
+        urls.append(req.full_url)
+        return Reply(b'{"id": 6307979004, "internal_job_id": 5258655004, "title": "Global Real Estate Operations Intern"}')
+    monkeypatch.setattr(jobid.urllib.request, "urlopen", answer)
+    monkeypatch.setattr(jobid, "_fetch", real_fetch)
+    monkeypatch.setattr(jobid, "_cache", {})
+    assert jobid.lookup(gh("dforeferrals", "6307979004")) == "greenhouse:5258655004"
+    eu = row(key="gh:42", ats="greenhouse", url="https://job-boards.eu.greenhouse.io/acme/jobs/42")
+    assert jobid.lookup(eu) == "greenhouse:5258655004"
+    assert urls == ["https://boards-api.greenhouse.io/v1/boards/dforeferrals/jobs/6307979004",
+                    "https://boards-api.eu.greenhouse.io/v1/boards/acme/jobs/42"], urls
+    monkeypatch.setattr(jobid.urllib.request, "urlopen", lambda req, timeout=0: Reply(b"[1, 2]"))
+    monkeypatch.setattr(jobid, "_cache", {})
+    assert jobid.lookup(gh("odd", "7")) is None              # a reply that is not a job record is no answer
+
+    # an application made through a careers page names no board: nothing to ask, unless the ledger kept the board
+    careers = {"key": "gh:5290803007", "title": "Global Real Estate Operations Intern", "status": "submitted",
+               "url": "https://careers.example.com/search/5290803007?gh_jid=5290803007"}
+    calls.clear()
+    monkeypatch.setattr(jobid, "_fetch", lambda url: calls.append(url) or {"internal_job_id": 1})
+    monkeypatch.setattr(jobid, "_cache", {})
+    assert jobid.fill_in([careers], dfo) == 0 and careers["opening"] == "" and calls == []
+    kept = {**{k: v for k, v in careers.items() if k != "opening"}, "board": "acme"}
+    assert jobid.fill_in([kept], dfo) == 1 and kept["opening"] == "greenhouse:1" and "boards/acme/jobs/5290803007" in calls[0]
+
+    # an earlier application whose lookup went unanswered keeps a close-title row waiting; one looked up does not
+    pending_old = {"key": "gh:6307977004", "title": "Global Real Estate Operations Intern", "status": "submitted", "_unanswered": True}
+    assert jobid.unresolved([pending_old], dfo) and not jobid.unresolved([{**pending_old, "opening": "greenhouse:1"}], dfo)
+    assert not jobid.unresolved([{**pending_old, "title": "Risk Intern"}], dfo) and not jobid.unresolved([{**pending_old, "_unanswered": False}], dfo)
+    # a possible twin (a close title waiting or applied to), and the employers its openings join
+    assert jobid.possible_twin(dfo, [dfo, dalio], []) and not jobid.possible_twin(dfo, [dfo, row(key="gh:9", title="Risk Intern")], [])
+    assert jobid.possible_twin(dfo, [], [sent]) and not jobid.possible_twin(dfo, [], [{**sent, "status": "needs_you"}])
+    sib = jobid.siblings([{"company": "Dalio Family Office", "opening": "greenhouse:1"}, {"company": "DFO Referrals", "opening": "greenhouse:1"},
+                          {"company": "DFO Referrals", "opening": "greenhouse:2"}, {"company": "Marino Management", "opening": "greenhouse:2"},
+                          {"company": "Acme", "opening": "greenhouse:3"}, {"company": "Acme", "opening": "greenhouse:3"}])
+    assert sib == {"dalio family office": {"dfo referrals", "marino management"}, "dfo referrals": {"dalio family office", "marino management"},
+                   "marino management": {"dalio family office", "dfo referrals"}}, sib
+    # the same employer's other board counts for the day; another company does not
+    today_sent = {**sent, "at": "2026-12-31T00:44:32Z", "opening": "greenhouse:77"}
+    other = gh("dforeferrals", "6301925004", company="DFO Referrals", title="Office of the CEO Intern", opening="greenhouse:78")
+    d = policy.precheck({**other, "siblings": ["dalio family office"]}, ANS, [today_sent], today)
+    assert not d.proceed and d.status_if_blocked == "deferred" and "through Dalio Family Office" in d.reasons[0], d
+    assert policy.precheck(other, ANS, [today_sent], today).proceed
+    # "Preferred" is not a referrals board
+    assert R.order(row(company="Preferred Networks", priority=2))[1] is False and R.order(row(board="dforeferrals", priority=2))[1] is True
+
+
+def test_run_applies_once_to_a_job_on_two_boards(monkeypatch):
+    """run.main() itself, on the two posts of one Dalio opening due on Jan 1, 2027 and on a DFO Referrals post whose twin
+    went out before the ledger kept openings: the company's own post is submitted, the other two are duplicates, in one
+    run or across runs (the opening is kept in apply/log.jsonl)."""
+    from engine.apply import jobid, ledger, notify, run as R, tap
+    real_apply_one = R.apply_one
+    internal = {"dforeferrals/6307979004": 5258655004, "marinomanagementllc/6307977004": 5258655004,
+                "dforeferrals/6307425004": 5258544004, "marinomanagementllc/6307423004": 5258544004}
+
+    def fetch(url):
+        tail = url.split("/v1/boards/")[-1].replace("/jobs/", "/")
+        return {"internal_job_id": internal[tail]} if tail in internal else {}
+
+    def stand_in(pw, row, answers, where, dry_run=False, headed=None, led=None):   # apply_one without a browser
+        d = policy.precheck(row, answers, led)
+        return {"key": row["key"], "company": row["company"], "title": row["title"], "url": row["url"], "where": where,
+                "status": "submitted" if d.proceed else d.status_if_blocked, "note": "; ".join(d.reasons), "answers": [], "shots": []}
+
+    def gh(board, jid, company, title, posted):
+        url = f"https://job-boards.greenhouse.io/{board}/jobs/{jid}"
+        return row(key=f"gh:{jid}", company=company, title=title, ats="greenhouse", board=board, url=url, apply_url=url,
+                   priority=2, posted=posted, built="2026-12-30T22:43")
+    monkeypatch.setattr(jobid, "_fetch", fetch)
+    monkeypatch.setattr(R, "apply_one", stand_in)
+    monkeypatch.setattr(notify, "send", lambda *a, **k: True)
+    monkeypatch.setattr(R, "launch", lambda *a, **k: (_ for _ in ()).throw(AssertionError("a browser was opened")))
+    monkeypatch.setattr(R.verify, "imap_configured", lambda: False)
+    for k in ("APPLY_DRY_RUN", "APPLY_ENABLED"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(sys, "argv", ["run"])
+    estate = "Global Real Estate Operations Intern"
+    earlier = {"at": "2026-12-30T22:46:46Z", "key": "gh:6307423004", "company": "Dalio Family Office", "status": "submitted",
+               "title": "Philanthropies Programs and Operations Intern - Summer 2027",
+               "url": "https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307423004"}   # no "opening": from before
+    for limit in (9, 1):
+        tmp = Path(tempfile.mkdtemp())
+        monkeypatch.setattr(ledger, "APPLY", tmp)
+        monkeypatch.setattr(tap, "TAPS", tmp / "taps.json")
+        monkeypatch.setattr(jobid, "_cache", {})
+        monkeypatch.setattr(jobid, "_misses", 0)
+        (tmp / "log.jsonl").write_text(json.dumps(earlier) + "\n")
+        ledger.write_queue([gh("dforeferrals", "6307979004", "DFO Referrals", estate, 1798666306.0),
+                            gh("marinomanagementllc", "6307977004", "Dalio Family Office", estate, 1798666304.0),
+                            gh("dforeferrals", "6307425004", "DFO Referrals", "Programs and Operations Intern - Summer 2027", 1798600000.0)])
+        for _ in range(3 if limit == 1 else 1):
+            monkeypatch.setattr(jobid, "_cache", {})   # each run starts with nothing looked up
+            assert R.main(["--where", "cloud", "--limit", str(limit)]) == 0
+        status = {r["key"]: r["status"] for r in ledger.read_queue()}
+        assert status == {"gh:6307977004": "submitted", "gh:6307979004": "duplicate", "gh:6307425004": "duplicate"}, (limit, status)
+        log = {e["key"]: e for e in ledger.read_ledger()}
+        assert log["gh:6307977004"]["opening"] == "greenhouse:5258655004", log   # kept for the runs after this one
+        assert log["gh:6307977004"]["board"] == "marinomanagementllc", log
+        assert "another of its postings" in log["gh:6307979004"]["note"] and "another of its postings" in log["gh:6307425004"]["note"], log
+
+    def fresh(queue, log=()):
+        tmp = Path(tempfile.mkdtemp())
+        monkeypatch.setattr(ledger, "APPLY", tmp)
+        monkeypatch.setattr(tap, "TAPS", tmp / "taps.json")
+        monkeypatch.setattr(jobid, "_cache", {})
+        monkeypatch.setattr(jobid, "_misses", 0)
+        monkeypatch.setattr(jobid, "_pause_until", 0.0)
+        (tmp / "log.jsonl").write_text("".join(json.dumps(e) + "\n" for e in log))
+        ledger.write_queue(queue)
+        return tmp
+    dalio = gh("marinomanagementllc", "6307977004", "Dalio Family Office", estate, 1798666304.0)
+    dfo = gh("dforeferrals", "6307979004", "DFO Referrals", estate, 1798666306.0)
+
+    # Greenhouse does not answer about the Dalio post: it waits for a later run, the DFO post goes, and the Dalio post is
+    # then a duplicate. Never both.
+    monkeypatch.setattr(jobid, "_fetch", lambda url: None if "marinomanagementllc" in url else fetch(url))
+    fresh([dalio, dfo])
+    assert R.main(["--where", "cloud"]) == 0
+    status = {r["key"]: r["status"] for r in ledger.read_queue()}
+    assert status == {"gh:6307977004": "ready", "gh:6307979004": "submitted"}, status
+    assert "did not answer" in [e for e in ledger.read_ledger() if e["key"] == "gh:6307977004"][-1]["note"]
+    monkeypatch.setattr(jobid, "_fetch", fetch)
+    for name, value in (("_cache", {}), ("_misses", 0), ("_pause_until", 0.0)):   # the next run is a new process
+        monkeypatch.setattr(jobid, name, value)
+    assert R.main(["--where", "cloud"]) == 0
+    assert {r["key"]: r["status"] for r in ledger.read_queue()} == {"gh:6307977004": "duplicate", "gh:6307979004": "submitted"}
+    # no answer and nothing with a close title: it goes as before (a lookup that fails must not stall every application)
+    monkeypatch.setattr(jobid, "_fetch", lambda url: None)
+    fresh([gh("acme", "11", "Acme", "Risk Intern", 1798600000.0)])
+    assert R.main(["--where", "cloud"]) == 0
+    assert [r["status"] for r in ledger.read_queue()] == ["submitted"]
+    monkeypatch.setattr(jobid, "_fetch", fetch)
+
+    # two Dalio openings waiting on both boards: one application to the employer today, on its own board; the referrals
+    # post of the other opening waits like the own-board one instead of going out through the side door
+    internal.update({"marinomanagementllc/6301920001": 5258000001, "dforeferrals/6301920002": 5258000001})
+    ops_dalio = gh("marinomanagementllc", "6301920001", "Dalio Family Office", "Business Operations Intern", 1798666000.0)
+    ops_dfo = gh("dforeferrals", "6301920002", "DFO Referrals", "Business Operations Intern", 1798666001.0)
+    fresh([dalio, dfo, ops_dalio, ops_dfo])
+    assert R.main(["--where", "cloud"]) == 0
+    status = {r["key"]: r["status"] for r in ledger.read_queue()}
+    assert status == {"gh:6307977004": "submitted", "gh:6307979004": "duplicate", "gh:6301920001": "ready", "gh:6301920002": "ready"}, status
+    notes = {e["key"]: e["note"] for e in ledger.read_ledger()}
+    assert "through Dalio Family Office" in notes["gh:6301920002"], notes
+
+    # the Dalio post stopped earlier for a question (on the to-do list); the DFO post goes: the Dalio row leaves the list
+    fresh([{**dalio, "status": "needs_you", "note": "questions I could not answer: X"}, dfo])
+    assert R.main(["--where", "cloud"]) == 0
+    status = {r["key"]: r["status"] for r in ledger.read_queue()}
+    assert status == {"gh:6307977004": "duplicate", "gh:6307979004": "submitted"}, status
+    assert "through another of its postings (DFO Referrals" in next(r for r in ledger.read_queue() if r["key"] == "gh:6307977004")["note"]
+    # a rehearsal changes nothing
+    fresh([{**dalio, "status": "needs_you"}, dfo])
+    assert R.main(["--where", "cloud", "--dry-run"]) == 0
+    assert {r["key"]: r["status"] for r in ledger.read_queue()} == {"gh:6307977004": "needs_you", "gh:6307979004": "ready"}
+
+    # the DFO post's own lookup answers, but Greenhouse does not answer about the Dalio post applied to before the ledger
+    # kept openings: the DFO post waits instead of going out unchecked, and is a duplicate once Greenhouse answers
+    old_dalio = {"at": "2026-12-30T23:00:00Z", "key": "gh:6307977004", "company": "Dalio Family Office", "title": estate,
+                 "status": "submitted", "url": "https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004"}
+    monkeypatch.setattr(jobid, "_fetch", lambda url: None if "marinomanagementllc" in url else fetch(url))
+    fresh([dfo], [old_dalio])
+    assert R.main(["--where", "cloud"]) == 0
+    assert [r["status"] for r in ledger.read_queue()] == ["ready"]
+    assert "did not answer" in ledger.read_ledger()[-1]["note"], ledger.read_ledger()[-1]
+    # ... and a rehearsal in the same state neither stamps nor announces the held row
+    sent_msgs = []
+    monkeypatch.setattr(notify, "send", lambda text, **k: sent_msgs.append(text) or True)
+    assert R.main(["--where", "cloud", "--dry-run"]) == 0
+    assert "rehearsed" not in ledger.read_queue()[0] and sent_msgs == [], (ledger.read_queue()[0], sent_msgs)
+    monkeypatch.setattr(notify, "send", lambda *a, **k: True)
+    monkeypatch.setattr(jobid, "_fetch", fetch)
+    for name, value in (("_cache", {}), ("_misses", 0), ("_pause_until", 0.0)):   # the next run is a new process
+        monkeypatch.setattr(jobid, name, value)
+    assert R.main(["--where", "cloud"]) == 0
+    assert [r["status"] for r in ledger.read_queue()] == ["duplicate"]
+
+    # one form named by its address: a rehearsal says what the real run would do, and both say it is the same posting
+    applied = {**old_dalio, "opening": "greenhouse:5258655004"}
+    for dry in (["--dry-run"], []):
+        fresh([], [applied])
+        sent_msgs.clear()
+        monkeypatch.setattr(notify, "send", lambda text, **k: sent_msgs.append(text) or True)
+        monkeypatch.setattr(R, "launch", lambda *a, **k: (_ for _ in ()).throw(AssertionError("a browser was opened")))
+        monkeypatch.setattr(R, "apply_one", real_apply_one)   # the real one: a duplicate never reaches a browser
+        assert R.main(["--where", "cloud", "--url", applied["url"]] + dry) == 0
+        assert len(ledger.read_ledger()) == (1 if dry else 2), ledger.read_ledger()   # a rehearsal records nothing
+        assert any("already submitted to this posting" in m for m in sent_msgs) or not dry, sent_msgs
+    assert ledger.read_ledger()[-1]["status"] == "duplicate" and ledger.read_ledger()[-1]["note"] == "already submitted to this posting"
+    monkeypatch.setattr(R, "apply_one", stand_in)   # back to the stand-in for the rest
+
+    # applied by hand from the to-do list and recorded with `ledger mark`: the opening is kept, and the next run takes the
+    # job's other posting off the to-do list (AXS and AEG Worldwide, one job)
+    internal.update({"axs/8971826002": 6595899002, "aegworldwide/8971827002": 6595899002})
+    eeo = "questions I could not answer: Equal Employment Opportunity Statement"
+    axs = {**gh("axs", "8971826002", "AXS", "Spring Intern, Product Knowledge (AXS)", 1798647933.0), "status": "needs_you", "note": eeo}
+    aeg = {**gh("aegworldwide", "8971827002", "AEG Worldwide", "Spring Intern, Product Knowledge (AXS)", 1798647959.0), "status": "needs_you", "note": eeo}
+    fresh([axs, aeg])
+    assert ledger.mark("gh:8971826002", "submitted", "applied by hand")
+    marked = next(e for e in ledger.read_ledger() if e["key"] == "gh:8971826002")
+    assert marked["opening"] == "greenhouse:6595899002" and marked["board"] == "axs", marked
+    status = {r["key"]: r["status"] for r in ledger.read_queue()}
+    assert status == {"gh:8971826002": "submitted", "gh:8971827002": "duplicate"}, status   # right away, before any run
+    assert R.main(["--where", "cloud"]) == 0
+    assert {r["key"]: r["status"] for r in ledger.read_queue()} == status
+    # one opening posted for two cities, the city in the title (titles not close): still one job
+    internal.update({"acme/501": 9000001, "acme/502": 9000001})
+    ny = {"at": "2026-12-31T10:00:00Z", "key": "gh:501", "company": "Acme", "title": "Strategy & Operations Intern - New York",
+          "status": "submitted", "url": "https://job-boards.greenhouse.io/acme/jobs/501", "opening": "greenhouse:9000001"}
+    to = {**gh("acme", "502", "Acme", "Strategy & Operations Intern - Toronto", 1798600000.0), "status": "needs_you"}
+    assert not jobid.close_titles(ny["title"], to["title"])
+    fresh([to], [ny])
+    assert R.main(["--where", "cloud"]) == 0 and ledger.read_queue()[0]["status"] == "duplicate"
+    # a retirement whose lookup goes unanswered is simply tried again on the next run
+    monkeypatch.setattr(jobid, "_fetch", lambda url: None if "/acme/" in url else fetch(url))
+    fresh([to], [ny])
+    assert R.main(["--where", "cloud"]) == 0 and ledger.read_queue()[0]["status"] == "needs_you"
+    monkeypatch.setattr(jobid, "_fetch", fetch)
+    for name, value in (("_cache", {}), ("_misses", 0), ("_pause_until", 0.0)):   # the next run is a new process
+        monkeypatch.setattr(jobid, name, value)
+    assert R.main(["--where", "cloud"]) == 0 and ledger.read_queue()[0]["status"] == "duplicate"
+    # a rehearsal retires nothing
+    fresh([to], [ny])
+    assert R.main(["--where", "cloud", "--dry-run"]) == 0 and ledger.read_queue()[0]["status"] == "needs_you"
+    # Greenhouse does not answer about the Toronto post: the New York application (same board, titles not close) holds it
+    # back; after six hours of holds it goes as before, so no row waits forever
+    monkeypatch.setattr(jobid, "_fetch", lambda url: None)
+    fresh([{**to, "status": "ready"}], [{**ny, "at": "2026-12-20T10:00:00Z"}])   # not today: the daily rule stays out of it
+    for i in range(6):
+        for name, value in (("_cache", {}), ("_misses", 0), ("_pause_until", 0.0)):
+            monkeypatch.setattr(jobid, name, value)
+        assert R.main(["--where", "cloud"]) == 0
+        assert ledger.read_queue()[0]["status"] == "ready" and ledger.read_ledger()[-1]["note"].startswith("Greenhouse did not answer"), i
+    assert R.main(["--where", "cloud"]) == 0 and ledger.read_queue()[0]["status"] == "submitted"
+    monkeypatch.setattr(jobid, "_fetch", fetch)
+
+
 def test_inbox_pending():
     import inbox
     now = time.time()
