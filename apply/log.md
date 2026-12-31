@@ -4,6 +4,8 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-31 03:42 | deferred | Dalio Family Office | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004) | cloud | already applied to Dalio Family Office today |
+| 2026-12-31 03:42 | deferred | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to DFO Referrals today |
 | 2026-12-31 02:42 | deferred | Dalio Family Office | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004) | cloud | already applied to Dalio Family Office today |
 | 2026-12-31 02:42 | deferred | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to DFO Referrals today |
 | 2026-12-31 01:42 | needs_you | TE Connectivity | [Product Manager Intern](https://careers.te.com/job/MIDDLETOWN-Product-Manager-Intern-PA-_/1461925800/?ats=successfactors) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
