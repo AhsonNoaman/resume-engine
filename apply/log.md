@@ -4,6 +4,10 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2026-12-31 00:44 | deferred | Dalio Family Office | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004) | cloud | already applied to Dalio Family Office today |
+| 2026-12-31 00:44 | deferred | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to DFO Referrals today |
+| 2026-12-31 00:44 | submitted | Dalio Family Office | [Global Strategic Planning Intern - Summer 2027](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6308074004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Dalio Family Office Back t |
+| 2026-12-31 00:43 | submitted | DFO Referrals | [Global Strategic Planning Intern - Summer 2027](https://job-boards.greenhouse.io/dforeferrals/jobs/6308076004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at DFO Referrals Back to job  |
 | 2026-12-30 23:41 | deferred | Dalio Family Office | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004) | cloud | already applied to Dalio Family Office today |
 | 2026-12-30 23:41 | deferred | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to DFO Referrals today |
 | 2026-12-30 23:41 | deferred | Dalio Family Office | [Global Strategic Planning Intern - Summer 2027](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6308074004) | cloud | already applied to Dalio Family Office today |
