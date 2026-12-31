@@ -1,0 +1,49 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_RBC_Summer_2027_CLAO_Procurement_Intern_Analyst_Technology_4_Mon.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_RBC_Summer_2027_CLAO_Procurement_Intern_Analyst_Technology_4_Mon.tex",
+ "company": "RBC",
+ "title": "Summer 2027 - CLAO, Procurement Intern Analyst - Technology (4 Months)",
+ "city": "TORONTO, ON",
+ "graduation": "Dec 2027",
+ "family": "supply_chain",
+ "pages": 1,
+ "fill": 0.991,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_lead",
+   "g_size",
+   "g_launch",
+   "g_metrics"
+  ],
+  "uber": [
+   "u_airport",
+   "u_dash",
+   "u_model",
+   "u_problem",
+   "u_north"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_cycle"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Data and Tools",
+  "AI",
+  "Certifications"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 546,
+ "angle": "",
+ "upcoming": "on: a finance title, so the finance term reads as a step toward it",
+ "ok": true
+}
