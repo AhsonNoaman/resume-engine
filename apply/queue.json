@@ -10145,5 +10145,33 @@
   "built": "2027-01-01T16:42",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2027-01-01T16:43:24Z"
+ },
+ {
+  "key": "ab:06e6947f-5336-40ed-bd61-fd1d035171e4",
+  "status": "needs_local",
+  "company": "EliseAI",
+  "title": "Associate Product Manager | Housing",
+  "location": "San Francisco",
+  "url": "https://jobs.ashbyhq.com/EliseAI/06e6947f-5336-40ed-bd61-fd1d035171e4",
+  "apply_url": "https://jobs.ashbyhq.com/EliseAI/06e6947f-5336-40ed-bd61-fd1d035171e4/application",
+  "ats": "ashby",
+  "board": "EliseAI",
+  "country": "United States",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 80,
+  "posted": 1798843014.838,
+  "resume": "out/Ahson_Noaman_Resume_EliseAI_Associate_Product_Manager_Housing.pdf",
+  "city": "San Francisco, CA",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "About EliseAI\nAt EliseAI, we're improving the industries that matter most: housing and healthcare. Everyone needs a place to live and access to quality healthcare, yet both are often harder to secure than they should be. \nBy integrating AI agents deeply into existing workflows, we make them more efficient, reduce costs, and improve the experience for everyone.\n - Housing: We simplify how renters tour apartments, sign leases, submit maintenance requests, and stay connected with their property team—bringing everything they need for their home into one place.\n - Healthcare: We make it easy to schedule appointments, complete intake forms, and we help patients communicate with providers, so everyone can focus on health instead of paperwork.\nWith EliseAI, organizations reduce manual work, improve accessibility, and deliver a seamless experience across essential services. We recently raised a $350 million https://eliseai.com/blog/intelligence-is-getting-cheaper-life-should-too funding round at a $4 billion valuation led by Andreessen Horowitz (a16z) and Bessemer Venture Partners to accelerate this mission.\nLearn more about our Engineering, Product, and Research teams and how we build at EliseAI here https://eliseai.com/engineering.\nAbout The Role\nEliseAI is rapidly expanding into new product lines serving large, sophisticated customers. As an Associate Product Manager, you will partner closely with Product and Engineering to identify customer needs, shape solutions, and bring enterp",
+  "built": "2027-01-01T23:42",
+  "note": "CAPTCHA blocked the submit; your own computer can finish this one",
+  "updated": "2027-01-01T23:43:18Z"
  }
 ]

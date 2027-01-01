@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2027-01-01 23:43 | needs_local | EliseAI | [Associate Product Manager / Housing](https://jobs.ashbyhq.com/EliseAI/06e6947f-5336-40ed-bd61-fd1d035171e4) | cloud | CAPTCHA blocked the submit; your own computer can finish this one |
 | 2027-01-01 16:43 | needs_you | AXOS | [Risk & Compliance Intern](https://axos.wd5.myworkdayjobs.com/axos/job/HQ---San-Diego-CA/Risk---Compliance-Intern_JR5636) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-01 13:43 | needs_you | The Church of Jesus Christ of Latter-day Saints | [Product Management Technical Intern](https://epej.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ChurchEmployment/job/379290) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-01 12:43 | needs_you | ASTM International | [Product Management Intern](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cb316e90-dff0-482d-84cc-2f99849ec539&jobId=9202099531856_1&requisitionId=9202099531856_1) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
