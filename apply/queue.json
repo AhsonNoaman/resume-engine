@@ -10087,5 +10087,33 @@
   "built": "2027-01-01T12:42",
   "note": "adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2027-01-01T12:43:20Z"
+ },
+ {
+  "key": "url:epej.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/churchemployment/job/379290",
+  "status": "needs_you",
+  "company": "The Church of Jesus Christ of Latter-day Saints",
+  "title": "Product Management Technical Intern",
+  "location": "Riverton, UT",
+  "url": "https://epej.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ChurchEmployment/job/379290",
+  "apply_url": "https://epej.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ChurchEmployment/job/379290",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 90,
+  "posted": 1798802948.0,
+  "resume": "out/Ahson_Noaman_Resume_The_Church_of_Jesus_Christ_of_Latter_day_Saints_Product_Management_Technical_Intern.pdf",
+  "city": "Riverton, UT",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "Church",
+  "built": "2027-01-01T13:43",
+  "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2027-01-01T13:43:25Z"
  }
 ]
