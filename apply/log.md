@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2027-01-01 16:43 | needs_you | AXOS | [Risk & Compliance Intern](https://axos.wd5.myworkdayjobs.com/axos/job/HQ---San-Diego-CA/Risk---Compliance-Intern_JR5636) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-01 13:43 | needs_you | The Church of Jesus Christ of Latter-day Saints | [Product Management Technical Intern](https://epej.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ChurchEmployment/job/379290) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-01 12:43 | needs_you | ASTM International | [Product Management Intern](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cb316e90-dff0-482d-84cc-2f99849ec539&jobId=9202099531856_1&requisitionId=9202099531856_1) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-01 00:43 | duplicate | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to this job through another of its postings |

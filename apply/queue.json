@@ -10115,5 +10115,35 @@
   "built": "2027-01-01T13:43",
   "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2027-01-01T13:43:25Z"
+ },
+ {
+  "key": "wd:axos:jr5636",
+  "status": "needs_you",
+  "company": "AXOS",
+  "title": "Risk & Compliance Intern",
+  "location": "HQ - San Diego, CA",
+  "url": "https://axos.wd5.myworkdayjobs.com/axos/job/HQ---San-Diego-CA/Risk---Compliance-Intern_JR5636",
+  "apply_url": "https://axos.wd5.myworkdayjobs.com/axos/job/HQ---San-Diego-CA/Risk---Compliance-Intern_JR5636",
+  "ats": "workday",
+  "board": "axos|wd5|axos",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "risk",
+  "level": "student",
+  "priority": 2,
+  "score": 75,
+  "posted": 1798734590.448782,
+  "resume": "out/Ahson_Noaman_Resume_AXOS_Risk_Compliance_Intern.pdf",
+  "city": "San Diego, CA",
+  "graduation": "Dec 2027",
+  "upcoming": "on: risk roles, where the finance term reads as adjacent",
+  "notes": [
+   "could not read the posting; built from the title only"
+  ],
+  "jd": "",
+  "built": "2027-01-01T16:42",
+  "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2027-01-01T16:43:24Z"
  }
 ]
