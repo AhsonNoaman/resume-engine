@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2027-01-01 12:43 | needs_you | ASTM International | [Product Management Intern](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cb316e90-dff0-482d-84cc-2f99849ec539&jobId=9202099531856_1&requisitionId=9202099531856_1) | cloud | adp: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-01 00:43 | duplicate | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to this job through another of its postings |
 | 2027-01-01 00:43 | submitted | Dalio Family Office | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/marinomanagementllc/jobs/6307977004) | cloud | Thank you for applying. Your application has been received. If there is a fit, someone will be getting back to you. View more jobs at Dalio Family Office Back t |
 | 2026-12-31 23:46 | deferred | DFO Referrals | [Global Real Estate Operations Intern](https://job-boards.greenhouse.io/dforeferrals/jobs/6307979004) | cloud | already applied to DFO Referrals today |
