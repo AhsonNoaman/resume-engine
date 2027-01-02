@@ -10830,5 +10830,33 @@
   "built": "2027-01-02T02:43",
   "note": "workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
   "updated": "2027-01-02T02:43:38Z"
+ },
+ {
+  "key": "url:jobs.dayforcehcm.com/en-us/woodmenlife/candidateportal/jobs/3050",
+  "status": "needs_you",
+  "company": "WoodmenLife",
+  "title": "Product Owner Intern",
+  "location": "Omaha, NE",
+  "url": "https://jobs.dayforcehcm.com/en-US/woodmenlife/CANDIDATEPORTAL/jobs/3050",
+  "apply_url": "https://jobs.dayforcehcm.com/en-US/woodmenlife/CANDIDATEPORTAL/jobs/3050",
+  "ats": "simplify",
+  "board": "",
+  "country": "",
+  "tier": 0,
+  "geo": "US",
+  "family": "product",
+  "level": "student",
+  "priority": 2,
+  "score": 85,
+  "posted": 1798869600.0,
+  "resume": "out/Ahson_Noaman_Resume_WoodmenLife_Product_Owner_Intern.pdf",
+  "city": "Omaha, NE",
+  "graduation": "Dec 2027",
+  "upcoming": "off: a product title, where a move to finance reads as moving away",
+  "notes": [],
+  "jd": "Job Details | Dayforce Jobs \n Skip to Content \n Sign In \n ©2009-2027 Dayforce HCM, Inc. All Rights Reserved. \n Privacy Policy \n Cookie Preferences",
+  "built": "2027-01-02T12:42",
+  "note": "the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF",
+  "updated": "2027-01-02T12:43:22Z"
  }
 ]

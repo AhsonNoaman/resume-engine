@@ -4,6 +4,7 @@ Newest first. Every attempt is here; `apply/log.jsonl` is the same record for pr
 
 | When (UTC) | Status | Company | Role | Where | Note |
 |---|---|---|---|---|---|
+| 2027-01-02 12:43 | needs_you | WoodmenLife | [Product Owner Intern](https://jobs.dayforcehcm.com/en-US/woodmenlife/CANDIDATEPORTAL/jobs/3050) | cloud | the company's own site: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-02 02:43 | needs_you | Lighthouseelectric | [Project Management Intern](https://lighthouseelectric.wd108.myworkdayjobs.com/lec_careers/job/Canonsburg-PA-400-Woodcliff-Drive/Project-Management-Intern_JR-00177) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-02 02:43 | needs_you | Tmhcc | [Operations Associate, CPLG (Internship)](https://tmhcc.wd108.myworkdayjobs.com/external/job/California---Encino/Operations-Associate--CPLG--Internship-_2026-1147) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
 | 2027-01-02 02:43 | needs_you | Withum | [Project Management Innovation Summer Internship 2027](https://withum.wd108.myworkdayjobs.com/cr_career_site/job/Whippany/Project-Management-Innovation-Summer-Internship-2027_JR-100749) | cloud | workday: no automatic adapter, and the cloud browser is blocked there; apply by hand with the PDF |
