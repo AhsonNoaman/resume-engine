@@ -1,0 +1,50 @@
+{
+ "pdf": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Sagardholdings_Chief_of_Staff_Intern_Portage.pdf",
+ "tex": "/home/runner/work/resume-engine/resume-engine/out/Ahson_Noaman_Resume_Sagardholdings_Chief_of_Staff_Intern_Portage.tex",
+ "company": "Sagardholdings",
+ "title": "Chief of Staff Intern, Portage",
+ "city": "Toronto, ON",
+ "graduation": "Dec 2027",
+ "family": "strategy_ops",
+ "pages": 1,
+ "fill": 0.994,
+ "overfull_lines": 0,
+ "bullets": {
+  "gemini": [
+   "g_size",
+   "g_collections_data",
+   "g_collections",
+   "g_lead",
+   "g_launch"
+  ],
+  "uber": [
+   "u_capstone",
+   "u_model",
+   "u_problem",
+   "u_airport",
+   "u_dash"
+  ],
+  "fund": [
+   "l_alloc"
+  ],
+  "onepassword": [
+   "op_role"
+  ],
+  "books": [
+   "b_recon"
+  ]
+ },
+ "skills": [
+  "Strategy and Operations",
+  "Finance",
+  "Data and Tools",
+  "AI"
+ ],
+ "ats_ok": true,
+ "ats_problems": [],
+ "fact_problems": [],
+ "words": 556,
+ "angle": "",
+ "upcoming": "on: strategy_ops roles, where the finance term reads as adjacent",
+ "ok": true
+}
